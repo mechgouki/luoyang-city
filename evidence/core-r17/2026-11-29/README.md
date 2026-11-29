@@ -2,14 +2,20 @@
 
 本目录保存“太极殿组—宫门序列—御道—永宁寺”R17 的实际验收结果。原始 GitHub Actions 附件有到期日；本目录保存其全部专项成员、逐文件校验、工作流元数据和日志。存档分支为 `evidence/core-r17-20261129`，与生产源码分开，以免归档本身触发重复部署。
 
-## 当前检查点
+## 最新状态：R17.1正式验收已补齐
+
+正式生产源 `3e124f860cb340d753002e1bf93dd29d82f3b6cf`，运行 [46216704330](https://github.com/mechgouki/luoyang-city/actions/runs/46216704330) 的 build、deploy、verify-live 均 success。`r17-1/` 保存全部生产R17专项构建/线上解包成员、运行与附件元数据、逐文件校验及说明。原 `pr/` 和 `local-review/` 原样保留。
+
+正在制作的R17.2石包塔座修订必须由自己的运行验收；此处R17.1通过结果不为其背书。最新发布后状态见 `verified-state.json`。
+
+## 原PR检查点（后续生产结果见上方）
 
 - PR：[#90](https://github.com/mechgouki/luoyang-city/pull/90)，已合并。
 - 研究分支最终提交：`1d49c0427c7a034ba4790d4c88d724910bb7fd0d`。
 - PR 验收：[46215560902](https://github.com/mechgouki/luoyang-city/actions/runs/46215560902)，build 成功；PR 的 deploy / verify-live 按工作流设计跳过。
 - PR 实际构建采用 GitHub 合并预览提交 `1ffe72a8c5a041a1a9b6455b713928104add9ea2`。浏览器报告中的 source_commit 记录该提交，不能误写成研究分支 head。
 - 生产合并提交：`3e124f860cb340d753002e1bf93dd29d82f3b6cf`。
-- 生产验收：[46216704330](https://github.com/mechgouki/luoyang-city/actions/runs/46216704330)，在本检查点尚在进行。未把合并或构建成功视作正式站验收成功。
+- 生产验收：[46216704330](https://github.com/mechgouki/luoyang-city/actions/runs/46216704330)，在原PR检查点时尚在进行；现已完成，下列原记录保留用于追踪。
 
 ## PR 证据
 

@@ -1,0 +1,236 @@
+{
+  "schema": "luoyang-core-r17-acceptance-archive-v1",
+  "archive_date_beijing": "2026-11-29",
+  "release_version": "core-r17.1",
+  "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
+  "release_status": "published_and_live_verified",
+  "archive_status": "complete_for_two_focused_r17_artifacts",
+  "production_url": "https://mechgouki.github.io/luoyang-city/",
+  "topic_url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
+  "production_run": {
+    "id": 46216704330,
+    "url": "https://github.com/mechgouki/luoyang-city/actions/runs/46216704330",
+    "workflow_path": ".github/workflows/pages.yml",
+    "run_number": 216,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-29T02:37:58Z",
+    "updated_at_utc": "2026-11-29T03:04:24Z",
+    "record": "metadata/production-run.json"
+  },
+  "production_jobs": {
+    "record": "metadata/production-jobs.json",
+    "jobs": [
+      {
+        "id": 141202354323,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141205445933,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141205544558,
+        "name": "verify-live",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact_metadata_record": "metadata/production-artifacts.json",
+  "retained_artifacts": [
+    {
+      "artifact_id": 15292521350,
+      "name": "core-r17-build-evidence",
+      "source_url": "https://api.github.com/repos/mechgouki/luoyang-city/actions/artifacts/15292521350",
+      "source_archive_sha256": "845810e4805f1d00af8360e42c83bf08f4daed88bd3ae5b7944f87130e3a1f83",
+      "source_archive_size_bytes": 5821715,
+      "source_archive_digest_matches_metadata": true,
+      "created_at_utc": "2026-11-29T02:51:28Z",
+      "expires_at_utc": "2026-12-29T02:51:27Z",
+      "retained_directory": "build",
+      "retained_members": 22,
+      "all_member_bytes_match_source_zip": true,
+      "source_zip_envelope_retained": false
+    },
+    {
+      "artifact_id": 15292313118,
+      "name": "core-r17-live-evidence",
+      "source_url": "https://api.github.com/repos/mechgouki/luoyang-city/actions/artifacts/15292313118",
+      "source_archive_sha256": "7facf4ac5efbc6198be6b0c97cdb9d02d1944e61e0aee0b254bd9e4ae3f82f3a",
+      "source_archive_size_bytes": 5885062,
+      "source_archive_digest_matches_metadata": true,
+      "created_at_utc": "2026-11-29T03:04:20Z",
+      "expires_at_utc": "2026-12-29T03:04:19Z",
+      "retained_directory": "live",
+      "retained_members": 20,
+      "all_member_bytes_match_source_zip": true,
+      "source_zip_envelope_retained": false
+    }
+  ],
+  "engineering_checks": {
+    "source_and_scene": {
+      "report": "build/core-r17-source-verify.json",
+      "evidence": {
+        "status": "passed",
+        "objects": 15,
+        "materials": 14,
+        "sources": 15,
+        "resolved_source_pointers": 84,
+        "frozen_input_files": 12,
+        "referenced_source_geometries": 34,
+        "historical_precision_upgraded": false
+      },
+      "scene": {
+        "status": "passed",
+        "source_geometries": 34,
+        "objects": 15,
+        "conditional_models": 7,
+        "conditional_wall_segments": 7,
+        "views": 5,
+        "ground_vertices_checked": 960,
+        "shared_camera_vertices_checked": 3369,
+        "tower_storeys": 9,
+        "south_gate_storeys": 3,
+        "west_gate_storeys": 2,
+        "new_verified_coordinates": 0,
+        "new_verified_heights": 0,
+        "material_scope_checked": true,
+        "partial_geometry_completed": false
+      }
+    },
+    "publication": {
+      "report": "build/core-r17-publication-verify.json",
+      "status": "passed",
+      "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
+      "version": "core-r17.1",
+      "page": "luoyang-core-r17.html",
+      "objects": 15,
+      "materials": 14,
+      "views": [
+        "plan",
+        "massing",
+        "tinted"
+      ],
+      "new_public_files": 31,
+      "pdf_pages": 5,
+      "protected_public_files": 1029,
+      "homepage_edits_exactly_reversible": true,
+      "offline_files_match_publication": true,
+      "new_ancient_coordinates": 0,
+      "historical_ground_truth_upgraded": false
+    },
+    "automated_tests": {
+      "report": "build/core-r17-tests.txt",
+      "tests": 14,
+      "status": "passed"
+    },
+    "browser_reports": [
+      {
+        "phase": "build",
+        "device": "desktop",
+        "report": "build/core-r17-browser/desktop-report.json",
+        "status": "passed",
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "checks": 8,
+        "screenshots": 6,
+        "retained_downloads": 4,
+        "errors": []
+      },
+      {
+        "phase": "build",
+        "device": "mobile",
+        "report": "build/core-r17-browser/mobile-report.json",
+        "status": "passed",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "checks": 7,
+        "screenshots": 5,
+        "retained_downloads": 1,
+        "errors": []
+      },
+      {
+        "phase": "live",
+        "device": "desktop",
+        "report": "live/live-core-r17-browser/desktop-report.json",
+        "status": "passed",
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "checks": 8,
+        "screenshots": 6,
+        "retained_downloads": 4,
+        "errors": []
+      },
+      {
+        "phase": "live",
+        "device": "mobile",
+        "report": "live/live-core-r17-browser/mobile-report.json",
+        "status": "passed",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "checks": 7,
+        "screenshots": 5,
+        "retained_downloads": 1,
+        "errors": []
+      }
+    ],
+    "live_https": {
+      "report": "live/live-http.json",
+      "status": "passed",
+      "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
+      "checked_files": 1063,
+      "all_listed_files_passed": true,
+      "checked_at_utc": "2026-11-29T02:52:49Z",
+      "core_r17": {
+        "status": "passed",
+        "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
+        "version": "core-r17.1",
+        "page": "luoyang-core-r17.html",
+        "objects": 15,
+        "materials": 14,
+        "views": [
+          "plan",
+          "massing",
+          "tinted"
+        ],
+        "new_public_files": 31,
+        "pdf_pages": 5,
+        "protected_public_files": 1029,
+        "homepage_edits_exactly_reversible": true,
+        "offline_files_match_publication": true,
+        "new_ancient_coordinates": 0,
+        "historical_ground_truth_upgraded": false
+      }
+    },
+    "retained_report_screenshot_and_download_hash_checks": 32
+  },
+  "archive_coverage": {
+    "all_extracted_members_of_selected_artifacts_retained": true,
+    "metadata_copied_without_content_changes": true,
+    "other_site_wide_artifact_packages_mirrored": false,
+    "source_zip_envelopes_duplicated": false,
+    "offline_zip_downloads_inside_original_artifacts_retained": true,
+    "note": "仅长期保存本次R17专项build/live两个artifact的全部解包成员与三个流水线metadata原件。其他全站大包未镜像；全站流水线通过情况见production-jobs.json，1063项HTTPS资源检查明细见live-http.json。原包内部的离线ZIP为浏览器实际下载证据，按原成员保留。"
+  },
+  "interpretation_limits": [
+    "passed表示软件行为、来源指针、绘图约束、文件完整性及发布一致性通过相应检查，不是历史准确率。",
+    "没有新增实测古代坐标、经核历史高度或共享现场控制点；上部体量仍有明确的条件方案。",
+    "此档案只证明core-r17.1与source_commit对应的发布验收，不为其后修改背书。",
+    "归档时R17.2石包台显示小修仍在制作；本档案不声称R17.2已发布或已完成正式验收。"
+  ],
+  "inventory": "inventory.json"
+}
