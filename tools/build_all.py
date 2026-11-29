@@ -109,6 +109,10 @@ SITE = [
         ('node', '--check', 'web/homepage-plan-r18.js'),
         ('python', 'tools/homepage_plan_r18.py'),
     ]),
+    ('R19 materialless city massing and core comparison from the shared layout', [
+        ('node', '--check', 'web/city-massing-r19.js'),
+        ('python', 'tools/city_massing_r19.py'),
+    ]),
 ]
 
 

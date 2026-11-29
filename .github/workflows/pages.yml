@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -100,6 +100,8 @@ jobs:
           python -m py_compile tools/core_r17.py tools/core_r17_scene.py tools/core_r17_validate.py tests/test_core_r17.py tests/browser_core_r17.py
           node --check web/homepage-plan-r18.js
           python -m py_compile tools/homepage_plan_r18.py tools/homepage_plan_r18_scene.py tests/test_homepage_plan_r18.py tests/browser_homepage_plan_r18.py
+          node --check web/city-massing-r19.js
+          python -m py_compile tools/city_massing_r19.py tools/city_massing_r19_scene.py tests/test_city_massing_r19.py tests/browser_city_massing_r19.py
       - name: Check all spatial, temporal, terrain and dual-map semantics
         shell: bash
         run: |
@@ -127,6 +129,8 @@ jobs:
       - name: Check the built prosperity maps and their evidence
         shell: bash
         run: |
+          python -m unittest discover -s tests -p 'test_city_massing_r19.py' -v 2>&1 | tee artifacts/city-massing-r19-tests.txt
+          python tools/city_massing_r19.py --verify | tee artifacts/city-massing-r19-publication-verify.json
           python -m unittest discover -s tests -p 'test_prosperity*.py' -v 2>&1 | tee artifacts/prosperity-semantic-tests.txt
           python -m unittest discover -s tests -p 'test_homepage_approved_v9.py' -v 2>&1 | tee artifacts/homepage-approved-v9-tests.txt
           python -m unittest discover -s tests -p 'test_city_nodes_r7.py' -v 2>&1 | tee artifacts/city-nodes-r7-tests.txt
@@ -153,7 +157,7 @@ jobs:
           docker pull mcr.microsoft.com/playwright/python:v1.57.0-noble
           docker image inspect --format '{{json .RepoDigests}}' mcr.microsoft.com/playwright/python:v1.57.0-noble > artifacts/browser-runtime-digest.json
       - name: Exercise current and all earlier map interactions
-        timeout-minutes: 12
+        timeout-minutes: 14
         shell: bash
         run: |
           docker run --rm --init --ipc=host \
@@ -161,6 +165,7 @@ jobs:
             --workdir /work mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_city_massing_r19.py
               python tests/browser_homepage_plan_r18.py
               python tests/browser_core_r17.py
               python tests/browser_homepage_yongning_v15.py
@@ -208,6 +213,16 @@ jobs:
               python tests/browser_prosperity_v1.py
               python tests/browser_prosperity_core_v2.py
             '
+      - name: Preserve focused R19 massing and comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-massing-r19-build-evidence
+          path: |
+            artifacts/city-massing-r19-tests.txt
+            artifacts/city-massing-r19-publication-verify.json
+            artifacts/city-massing-r19-browser/
+          retention-days: 30
       - name: Preserve build and browser evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -314,6 +329,7 @@ jobs:
             mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_city_massing_r19.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-massing-r19-browser
               python tests/browser_homepage_plan_r18.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-plan-r18-browser
               python tests/browser_core_r17.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-core-r17-browser
               python tests/browser_homepage_yongning_v15.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-yongning-v16-browser
@@ -361,6 +377,15 @@ jobs:
               python tests/browser_prosperity_v1.py --base-url "$SITE_URL" --output artifacts/live-prosperity-v1-browser
               python tests/browser_prosperity_core_v2.py --base-url "$SITE_URL" --output artifacts/live-prosperity-core-v2-browser
             '
+      - name: Preserve focused R19 massing and comparison live evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-massing-r19-live-evidence
+          path: |
+            artifacts/live-city-massing-r19-browser/
+            artifacts/live-http.json
+          retention-days: 30
       - name: Preserve live acceptance evidence
         if: always()
         uses: actions/upload-artifact@v4

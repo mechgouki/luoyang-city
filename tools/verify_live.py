@@ -56,6 +56,9 @@ try:
  # Reuse only the actual HTTPS bodies whose hashes were verified just above.
  # build-info.json stays uncached so deployment identity checks remain fresh.
  get=lambda path: verified_bytes[path] if path in verified_bytes else fetcher.get(path)
+ from city_massing_r19 import verify as verify_city_massing_r19, restore_homepage_plan_r18_context
+ current_city_massing_r19_report=verify_city_massing_r19(info,get)
+ info,get=restore_homepage_plan_r18_context(info,get)
  from homepage_plan_r18 import verify as verify_homepage_plan_r18, restore_core_r17_context
  current_homepage_plan_r18_report=verify_homepage_plan_r18(info,get)
  info,get=restore_core_r17_context(info,get)
@@ -938,6 +941,7 @@ try:
  report['panorama_review_v14']=verify_panorama_v14(info,get)
  report['core_r17']=current_core_r17_report
  report['homepage_plan_r18']=current_homepage_plan_r18_report
+ report['city_massing_r19']=current_city_massing_r19_report
  report['prosperity_gates_p465']=gates
  report['prosperity_field_p464']=field
  report['prosperity_corridors_p463']=corridors
