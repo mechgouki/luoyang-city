@@ -1,0 +1,97 @@
+{
+  "schema": "luoyang-r21-scene-render-audit-v1",
+  "version": "roads-water-r21.1",
+  "source_inputs_sha256": {
+    "research/homepage-plan-r18/plan.json": "1b28a29f0220d7d9e6253d79f39209f4c38cef57c2e697aa3130c0aa307a20b7",
+    "research/city-panorama-r20/scene.json": "dfaad05a12768cfd376000f39011d077fc6ace6ee4a7334a944ed1e9c2064475",
+    "research/city-panorama-r20/camera.json": "0894dd473df2d989b46b9addab18eb7aca26c48579281932aa27464d9e118f6d",
+    "research/city-panorama-r20/material-application.json": "5cf0e5b1a347e9528456fd8c1301801a95050694d7d4a2a1c77c1e9e9afb20c6",
+    "research/roads-r62/catalog.json": "ae2d1733ab8ff67df2c1bd003001323314e43990f9840daced059baf9c69d5cc",
+    "tools/roads_water_r21_scene.py": "34ac6b3f1122433ccb5f129870a51f2b1dc9f6779430062b185343d61a043ca0",
+    "tools/city_massing_r19_scene.py": "7b9274768e091e9656104201f17f90aa4ddcef36b189693215492f2272b42b49",
+    "tools/city_panorama_r20_scene.py": "76997826e30f2668637b0dc7a4b4370daa4f0b413d307dd8e585db5ac60cc422",
+    "research/roads-water-r21/roads-evidence.json": "9cf9f537519de0457a19b57fc843e64b563e7e3d08a2f349df269b9b089decbe"
+  },
+  "actual_svg_check": {
+    "status": "passed",
+    "method": "Actual SVG primitive coordinates compared with frozen source vertices and explicit viewport matrix",
+    "max_absolute_projection_error_px": 4.995980589228566e-07,
+    "tolerance_px": 1e-06,
+    "primitive_count": 807,
+    "unique_source_mesh_count": 230,
+    "rendered_mesh_instances": 460,
+    "original_source_path_instances_preserved": 345,
+    "display_fragment_instances": 2,
+    "new_historical_geometry_count": 0,
+    "original_four_cameras_modified": false
+  },
+  "render_date_local": "2026-11-30",
+  "render_timezone": "Asia/Shanghai",
+  "source_comparison_actual_svg_check": {
+    "status": "passed",
+    "method": "Actual SVG primitive coordinates compared with frozen source vertices and explicit viewport matrix",
+    "max_absolute_projection_error_px": 4.995980589228566e-07,
+    "tolerance_px": 1e-06,
+    "primitive_count": 807,
+    "unique_source_mesh_count": 230,
+    "rendered_mesh_instances": 460,
+    "original_source_path_instances_preserved": 345,
+    "display_fragment_instances": 2,
+    "new_historical_geometry_count": 0,
+    "original_four_cameras_modified": false
+  },
+  "output_sha256": {
+    "city-backbone.svg": "663c3000df4cbc0d1c91a75d1129e61bf45d6829af2b910e2adefa6f720d9fa8",
+    "city-backbone.png": "653c85e3f00698f3ce030d8cb767fb626ff07b29f4284399b38696f41dc96b23",
+    "city-source-comparison.svg": "1bff29357471502dec652162ea0b8af047cda5f2737d2ad47e98ea65898864fe",
+    "city-source-comparison.png": "ae319dbb8df4e2ffa81217c21bcf830a65e9bdb15c1e85c1d2a475fe2faf459a",
+    "scene-base.json": "4c6fd6a249fd55a69b7217dd748e543a19738b099ec72e08e49d1e9c54080a21",
+    "camera.json": "4c6c4884209083ec12c636e271d660f008a545fd8f2ba7e4f9e9496e3ab1ca64"
+  },
+  "visual_review_status": "passed_actual_png_review",
+  "visual_review": {
+    "review_date_local": "2026-11-30",
+    "timezone": "Asia/Shanghai",
+    "reviewed_outputs": [
+      "city-backbone.png",
+      "city-source-comparison.png"
+    ],
+    "reviewed_png_sha256": {
+      "city-backbone.png": "653c85e3f00698f3ce030d8cb767fb626ff07b29f4284399b38696f41dc96b23",
+      "city-source-comparison.png": "ae319dbb8df4e2ffa81217c21bcf830a65e9bdb15c1e85c1d2a475fe2faf459a"
+    },
+    "canvas_px": [
+      2880,
+      1620
+    ],
+    "checks": [
+      "全城取景与核心同向放大完整；道路、东沟和桥池候选点清楚分色。",
+      "金墉与纠错标签已分离；未见文字重叠或出画幅。",
+      "主图宫内旧直贯线留缺口，未使用核心阅读框补成另一条直线。",
+      "对照图顶部紫色标识醒目；旧R04全路径以紫色点划恢复，其他几何位置相同。",
+      "来源图线宽、候选点、图上高度与未定位岸线的界限有明确图内说明。"
+    ],
+    "pdf_review_included": false,
+    "note": "本记录只覆盖两幅场景PNG；最终两页PDF由R21总出版流程另行渲染并验收。"
+  },
+  "independent_validation": {
+    "status": "passed",
+    "material_oracle": "tests/test_city_panorama_r20.py::audit_materials with frozen research/core-r17/materials.json",
+    "checked_drawings": [
+      "city-backbone.svg",
+      "city-source-comparison.svg"
+    ],
+    "mesh_instances_per_drawing": 460,
+    "both_drawings_same_actual_world_and_screen_vertex_signature": true,
+    "frozen_r18_237_features_equal": true,
+    "frozen_r20_230_meshes_equal": true,
+    "same_raw_camera_direction": true,
+    "cut_interpolation_on_original_edges_checked_independently": true,
+    "nearest_projection_perpendicularity_checked": true,
+    "legacy_r20_source_and_material_unit_tests": {
+      "tests": 8,
+      "status": "passed"
+    },
+    "note": "Independent ad-hoc check imported the old test oracle, not the new renderer; new publication/browser tests are owned by the R21 integration."
+  }
+}
