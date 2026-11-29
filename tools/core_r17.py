@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / '_site'
 RESEARCH = ROOT / 'research/core-r17'
 KEY = 'core_r17'
-VERSION = 'core-r17.1'
+VERSION = 'core-r17.2'
 PAGE = 'luoyang-core-r17.html'
 FOLDER = 'core-r17'
 META = FOLDER + '/metadata.json'
@@ -203,7 +203,7 @@ def make_page(commit, evidence, materials, sources, scene):
         ident, label = obj['id'], obj.get('label', obj['id'])
         picks.append(f'<a href="#evidence-{esc(ident)}" data-object-target="{esc(ident)}">{esc(label)}</a>')
         ids = ' / '.join(obj.get('entity_ids', [])) or '构件 / 对象组'
-        materials_html = ''.join('<li>' + esc(material_by_id[mid]['label']) + '</li>'
+        materials_html = ''.join('<li><a href="#material-' + esc(mid) + '">' + esc(material_by_id[mid]['label']) + '</a></li>'
                                  for mid in obj.get('material_ids', []) if mid in material_by_id)
         refs = []
         for record in obj.get('source_records', []):
@@ -228,10 +228,14 @@ def make_page(commit, evidence, materials, sources, scene):
         assert re.fullmatch(r'#[0-9a-fA-F]{6}', colour), colour
         scope = '；'.join(text_values(mat.get('supported_scope')))
         object_names = '、'.join(names.get(i, i) for i in mat.get('object_ids', []))
+        rendering = mat['rendering']
+        rendering_label = {'rendered': '图中已表达', 'card_only': '仅保留证据卡'}[rendering['status']]
         meaning = '色号仅用于屏幕显示，不是出土材料的历史测色值。'
-        rows.append(f'<tr id="material-{esc(mat["id"])}"><th scope="row"><span class="swatch" style="background:{colour}" aria-hidden="true"></span>'
-                    + esc(mat['label']) + '<span class="material-code">' + esc(colour) + ' · 显示参数</span></th><td>'
-                    + esc(scope) + '<div class="material-ids">对应：' + esc(object_names) + '</div></td><td>'
+        rows.append(f'<tr id="material-{esc(mat["id"])}" data-render-status="{esc(rendering["status"])}"><th scope="row"><span class="swatch" style="background:{colour}" aria-hidden="true"></span>'
+                    + esc(mat['label']) + '<span class="material-code">' + esc(colour) + ' · 显示参数</span>'
+                    + '<span class="material-status">' + rendering_label + '</span></th><td>'
+                    + esc(scope) + '<div class="material-ids">对应：' + esc(object_names) + '</div>'
+                    + '<p class="material-application">本图：' + esc(rendering['reason']) + '</p></td><td>'
                     + esc(meaning) + '<div class="material-limits">' + esc('；'.join(text_values(mat.get('limits'))))
                     + '</div><div class="material-sources">' + source_links(mat.get('source_ids', [])) + '</div></td></tr>')
     source_items = []

@@ -141,6 +141,11 @@ def exercise(browser, base, device, output, expected_commit=None):
                 expect(image).to_be_visible()
                 page.wait_for_function('(image) => image.complete && image.naturalWidth > 0', arg=image.element_handle())
             assert page.locator('#materials tbody tr').count() == meta['material_count']
+            expect(page.locator('#material-mat-stone-plinth')).to_have_attribute('data-render-status', 'rendered')
+            expect(page.locator('#material-mat-stone-plinth .material-application')).to_contain_text('台壁')
+            for ident in ['mat-lime-floor-local', 'mat-taiji-plaster-observed', 'mat-gate-polychromy-hypothesis']:
+                expect(page.locator('#material-' + ident)).to_have_attribute('data-render-status', 'card_only')
+                expect(page.locator('#material-' + ident + ' .material-status')).to_have_text('仅保留证据卡')
             capture(page.locator('#materials'), 'materials')
             assert_loaded_viewport(page, tolerance=1, report=report)
             report['checks'].append('Both detailed PNGs decode and the complete material table is available on the current viewport')

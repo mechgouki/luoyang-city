@@ -4,9 +4,9 @@
 仓库：`mechgouki/luoyang-city`；既有研究工作线：**B1—B8**。
 
 <!-- current-state:start -->
-当前状态（2026-11-29）：研究 **R17 / core-r17.1**（太极殿组—宫门序列—御道—永宁寺可回查复原）；研究进度 **实施与验收中，尚未声明上线**；首页修订为 **结合原图空间环境修订的全幅图 `panorama-yongning-v16`**（V16发布验收已通过；历史空间校准继续推进）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
+当前状态（2026-11-29）：研究 **R17 / core-r17.2**（太极殿组—宫门序列—御道—永宁寺可回查复原）；研究进度 **R17.1已上线；R17.2材料落实修订验收中**；首页修订为 **结合原图空间环境修订的全幅图 `panorama-yongning-v16`**（V16发布验收已通过；历史空间校准继续推进）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html) · [上一已验收发布 `6b06b81`](https://github.com/mechgouki/luoyang-city/actions/runs/46145496695) · [长期验收证据](https://github.com/mechgouki/luoyang-city/tree/cadc6abcee799f8be9b09ec6147f443d974c355d/evidence/homepage-yongning-v16/2026-11-28) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html) · [上一已验收发布 `3e124f8`](https://github.com/mechgouki/luoyang-city/actions/runs/46216704330) · [长期验收证据](https://github.com/mechgouki/luoyang-city/tree/evidence/core-r17-20261129/evidence/core-r17/2026-11-29/r17-1) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
 
 以上摘要由[当前状态登记](research/current-state.json)生成。首页、研究批次和封存底图的版本分别理解；旧批次中的 V9／V11 与旧进度仅为历史记录。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。
 <!-- current-state:end -->
