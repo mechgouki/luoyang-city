@@ -117,6 +117,10 @@ SITE = [
         ('node', '--check', 'web/city-panorama-r20.js'),
         ('python', 'tools/city_panorama_r20.py'),
     ]),
+    ('R21 road correction and hydrological network with shared-ground city view', [
+        ('node', '--check', 'web/roads-water-r21.js'),
+        ('python', 'tools/roads_water_r21.py'),
+    ]),
 ]
 
 

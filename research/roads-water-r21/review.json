@@ -1,0 +1,60 @@
+{
+  "schema": "luoyang-roads-water-r21-review-v1",
+  "version": "roads-water-r21.1",
+  "reviewed_at": "2026-11-30T00:40:00+08:00",
+  "visual_review": {
+    "status": "passed_actual_png_and_pdf_render_review",
+    "reviewer": "root assistant; independent geometry and water agents",
+    "actual_files_viewed": [
+      "city-backbone.png",
+      "city-source-comparison.png",
+      "network.png",
+      "roads-water-r21-atlas.pdf:page1",
+      "roads-water-r21-atlas.pdf:page2"
+    ],
+    "pdf_render_method": "pdftoppm -r 100 -png; actual two page render inspected",
+    "findings": [
+      "同源全城与核心区相机方向一致，主图R04直贯段仅按已存显示区间撤下。",
+      "旧来源对照以显著紫色点划和顶部文字区分，不作新复原线。",
+      "道路关系、水流关系及来源图框明确区分；四处非汇流横线已实际断开且无节点圆。",
+      "外郭道路下端标注与说明已分开；两页图册无溢出、缺字或裁切。",
+      "古洛水等岸线为空缺，方位示意框和排版坐标未作为古河道定位。"
+    ],
+    "known_limits": [
+      "所有河岸、桥头与道路尚未全部定位，关系总图不是同时期完整测绘网络。",
+      "V16艺术全景仍待后续古岸线与桥位定位后改绘，本轮首页增加可追溯同源骨架图。"
+    ],
+    "pdf_pages_reviewed": [
+      1,
+      2
+    ],
+    "revision_notes": [
+      "外郭来源图框的11项道路标签升至约8pt的PDF字号；O04标签独立放置，与相邻路名和图线无重叠。",
+      "重新检查最终network.png及PDF第2页；PDF第1页100dpi渲染与前次已目检页面逐字节相同。"
+    ],
+    "unchanged_pdf_page1_render_sha256": "73ceb1844ca0a0bfd82b1207c9ea6f2603fbd4e9d02b3ec252703c730225c9a3"
+  },
+  "outputs_sha256": {
+    "baseline-audit.json": "1ecea95be41006f60c8af67c9383b9f75d9ff65d0f1f74d0fda5874b324fcc83",
+    "baseline-audit.md": "386bc4b4c833de06d3c0b8fb553c787efcf9e0a1ad615cc81470d350c2db26e8",
+    "roads-evidence.json": "9cf9f537519de0457a19b57fc843e64b563e7e3d08a2f349df269b9b089decbe",
+    "roads-research.md": "16969a6b726a515f15960096ad4c2987a1f6f809d6e98153b58d48704a18186c",
+    "water-evidence.json": "0f9067984c4a708235ca318f3b5c6f81f5067384e66a6f9bddbed066871dd029",
+    "water-research.md": "6b3cff40c2e01fa283d57b80b847058ad14d393ed9c22206d74de583b14e8424",
+    "network-water-layout.json": "f2594757567a677b6651d077a8f43b9b5c73c833384cd3cc3d6933a6e3facd0e",
+    "scene-base.json": "4c6fd6a249fd55a69b7217dd748e543a19738b099ec72e08e49d1e9c54080a21",
+    "camera.json": "4c6c4884209083ec12c636e271d660f008a545fd8f2ba7e4f9e9496e3ab1ca64",
+    "scene-render-audit.json": "f2831e4b004330ecad8f455089d484811813f3763e62f7488b415f8c4180d734",
+    "city-backbone.svg": "663c3000df4cbc0d1c91a75d1129e61bf45d6829af2b910e2adefa6f720d9fa8",
+    "city-backbone.png": "653c85e3f00698f3ce030d8cb767fb626ff07b29f4284399b38696f41dc96b23",
+    "city-source-comparison.svg": "1bff29357471502dec652162ea0b8af047cda5f2737d2ad47e98ea65898864fe",
+    "city-source-comparison.png": "ae319dbb8df4e2ffa81217c21bcf830a65e9bdb15c1e85c1d2a475fe2faf459a",
+    "network.svg": "f44dc3c136828a77a8a5cf3ac8d0ccef3fbe3764c7d48cf26ead52e3572721e4",
+    "network.png": "5aed1aa754f9d290c1278676ab1bb4cbdc71e269e8c7747184d37d9adbab946a",
+    "network.json": "4bf01a29ae58e9ac381bb4675aba41ce06dff328201a367e37cef95095bfac15",
+    "catalog.json": "03b319f9ea0154002bbc71df9205813484acff8b6112b2ec0f20d6effb374b9e",
+    "catalog.csv": "ddb9214004ae3d4d68f2e4b69d1b978327b7ad3a9adc4fffa6c780a2f0e81eab",
+    "roads-water-r21-atlas.pdf": "02432ed275c6ba9f96d0e2ded5b3d536d7840534526ab406964abd51b1e8ac20"
+  },
+  "publication_gate": "This source review does not claim production publication; desktop/mobile browser, download and exact live commit gates remain required."
+}
