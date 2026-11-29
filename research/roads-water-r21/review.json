@@ -1,7 +1,7 @@
 {
   "schema": "luoyang-roads-water-r21-review-v1",
   "version": "roads-water-r21.1",
-  "reviewed_at": "2026-11-30T00:17:00+08:00",
+  "reviewed_at": "2026-11-30T00:40:00+08:00",
   "visual_review": {
     "status": "passed_actual_png_and_pdf_render_review",
     "reviewer": "root assistant; independent geometry and water agents",
@@ -27,7 +27,12 @@
     "pdf_pages_reviewed": [
       1,
       2
-    ]
+    ],
+    "revision_notes": [
+      "外郭来源图框的11项道路标签升至约8pt的PDF字号；O04标签独立放置，与相邻路名和图线无重叠。",
+      "重新检查最终network.png及PDF第2页；PDF第1页100dpi渲染与前次已目检页面逐字节相同。"
+    ],
+    "unchanged_pdf_page1_render_sha256": "73ceb1844ca0a0bfd82b1207c9ea6f2603fbd4e9d02b3ec252703c730225c9a3"
   },
   "outputs_sha256": {
     "baseline-audit.json": "1ecea95be41006f60c8af67c9383b9f75d9ff65d0f1f74d0fda5874b324fcc83",
@@ -44,12 +49,12 @@
     "city-backbone.png": "653c85e3f00698f3ce030d8cb767fb626ff07b29f4284399b38696f41dc96b23",
     "city-source-comparison.svg": "1bff29357471502dec652162ea0b8af047cda5f2737d2ad47e98ea65898864fe",
     "city-source-comparison.png": "ae319dbb8df4e2ffa81217c21bcf830a65e9bdb15c1e85c1d2a475fe2faf459a",
-    "network.svg": "277a4d6afeb7069845ae53c1ca29aeb08a97d8f6e173ec5b29ad67edfe03d43b",
-    "network.png": "acd90aeefd8c9609a66b449f56dac7d4e91ecce9a493cb15b1128480f52256f8",
+    "network.svg": "f44dc3c136828a77a8a5cf3ac8d0ccef3fbe3764c7d48cf26ead52e3572721e4",
+    "network.png": "5aed1aa754f9d290c1278676ab1bb4cbdc71e269e8c7747184d37d9adbab946a",
     "network.json": "4bf01a29ae58e9ac381bb4675aba41ce06dff328201a367e37cef95095bfac15",
     "catalog.json": "03b319f9ea0154002bbc71df9205813484acff8b6112b2ec0f20d6effb374b9e",
     "catalog.csv": "ddb9214004ae3d4d68f2e4b69d1b978327b7ad3a9adc4fffa6c780a2f0e81eab",
-    "roads-water-r21-atlas.pdf": "39b88efab1c97f122df14041326afa1684205407e6bd455128a59efd247a8b70"
+    "roads-water-r21-atlas.pdf": "02432ed275c6ba9f96d0e2ded5b3d536d7840534526ab406964abd51b1e8ac20"
   },
   "publication_gate": "This source review does not claim production publication; desktop/mobile browser, download and exact live commit gates remain required."
 }

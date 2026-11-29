@@ -219,20 +219,20 @@ def draw_outer(root, roads):
                 el(group, 'circle', cx=x, cy=y, r=5.5, fill=CARD, stroke=ROAD, stroke_width=2)
             x, y = points[-1]
             if x < 430:
-                text(group, x-15, y-17, item['id']+' '+item['name'].replace('外郭御道','').replace('（西门）',''), 21, ROAD)
+                text(group, x-15, y-17, item['id']+' '+item['name'].replace('外郭御道','').replace('（西门）',''), 36, ROAD)
             else:
-                text(group, x-4, y-17, item['id']+' '+item['name'].replace('外郭御道',''), 21, ROAD, 'end')
+                text(group, x-4, y-17, item['id']+' '+item['name'].replace('外郭御道',''), 36, ROAD, 'end')
         else:
             for points in geom['coordinates']:
                 line(group, points, ROAD, 3.5, data_source_record=item['id'], data_role='source_reconstruction_trace',
                      data_source_points=json.dumps(points, separators=(',', ':')))
             x, y = geom['coordinates'][0][0]
             if item['id'] == 'O04':
-                text(group, x-65, y+26, 'O04 承明', 20, ROAD, 'end')
+                text(group, 520, 245, 'O04 承明', 36, ROAD)
             elif item['id'] in ('O05','O06'):
-                text(group, x+(-25 if item['id']=='O05' else 35), 125, item['id']+' '+('大夏' if item['id']=='O05' else '广莫'), 20, ROAD, 'end' if item['id']=='O05' else 'start')
+                text(group, x+(-25 if item['id']=='O05' else 35), 125, item['id']+' '+('大夏' if item['id']=='O05' else '广莫'), 36, ROAD, 'end' if item['id']=='O05' else 'start')
             else:
-                text(group, x+(-18 if item['id']=='O11' else 20), 712, item['id']+' '+('平昌' if item['id']=='O11' else '开阳'), 20, ROAD, 'end' if item['id']=='O11' else 'start')
+                text(group, x+(-18 if item['id']=='O11' else 20), 712, item['id']+' '+('平昌' if item['id']=='O11' else '开阳'), 36, ROAD, 'end' if item['id']=='O11' else 'start')
     text(parent, 2480, 1358, '5 路保留原读线；6 组只显示门端关系，不据端点补出实测道路。', 21, MUTED)
 
 

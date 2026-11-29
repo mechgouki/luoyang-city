@@ -149,8 +149,14 @@ def exercise(browser, base, device, output, expected_commit=None):
                               'a[href="./roads-water-r21/scene-base.json"]', 'a[href="./roads-water-r21/camera.json"]']
             retained_dir = output / (device + '-downloads')
             retained_dir.mkdir(exist_ok=True)
-            for selector in selectors:
+            for index, selector in enumerate(selectors):
+                # Match the existing R17/R20 user-paced download acceptance.
+                # Chromium throttles a burst of ten downloads from one tab;
+                # preserve every real click and byte check without disabling it.
+                if index:
+                    page.wait_for_timeout(2200)
                 anchor = page.locator(selector)
+                anchor.scroll_into_view_if_needed()
                 path = anchor.get_attribute('href').removeprefix('./')
                 with page.expect_download() as pending:
                     anchor.click()
