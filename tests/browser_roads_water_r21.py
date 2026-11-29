@@ -1,0 +1,349 @@
+"""Exercise the actual R21 road and water views, downloads and offline reading.
+
+The existing pinned CI browser is reused. Native downloads are retained and
+compared with the live manifest, rather than substituted with HTTP requests.
+"""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import struct
+import tempfile
+import time
+from urllib.parse import parse_qs, urlsplit
+from zipfile import ZipFile
+import xml.etree.ElementTree as ET
+
+from playwright.sync_api import expect, sync_playwright
+from pypdf import PdfReader
+from browser_city_west_p472 import SIZES, base_url
+from browser_layout import assert_loaded_viewport
+
+ROOT = Path(__file__).resolve().parents[1]
+KEY = 'roads_water_r21'
+PAGE = 'luoyang-roads-water-r21.html'
+FOLDER = 'roads-water-r21'
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def safe_member(name):
+    path = PurePosixPath(name)
+    assert name and not path.is_absolute() and '..' not in path.parts and '\\' not in name, name
+    return path
+
+
+def image_state(page):
+    return page.locator('.view-panel img').evaluate_all('''images => images.map(image => ({
+        src: image.getAttribute('src'), width: image.naturalWidth, height: image.naturalHeight
+    }))''')
+
+
+def exercise(browser, base, device, output, expected_commit=None):
+    start = time.monotonic()
+    settings = dict(viewport=SIZES[device], is_mobile=device == 'mobile',
+                    has_touch=device == 'mobile', reduced_motion='reduce')
+    report = {'device': device, 'viewport': SIZES[device], 'checks': [],
+              'screenshots': {}, 'downloads': {}, 'retained_downloads': {}, 'errors': []}
+    downloaded_bundle = None
+    with browser.new_context(**settings, accept_downloads=True) as context:
+        page = context.new_page()
+        page.set_default_timeout(20000)
+        page.on('pageerror', lambda error: report['errors'].append(str(error)))
+
+        def capture(where, label):
+            path = output / (device + '-' + label + '.png')
+            raw = where.screenshot(path=str(path), animations='disabled')
+            report['screenshots'][path.name] = digest(raw)
+
+        def loaded_images(where):
+            for image in where.locator('.view-panel img').all():
+                page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
+                                       arg=image.element_handle())
+
+        try:
+            response = context.request.get(base + 'build-info.json')
+            assert response.ok
+            info = response.json()
+            meta = info[KEY]
+            hashes = info['files_sha256']
+            if expected_commit:
+                assert info['source_commit'] == expected_commit
+            assert meta['source_commit'] == info['source_commit']
+            report.update(source_commit=info['source_commit'], highlighted_features=len(meta['highlight_feature_ids']), source_count=meta['source_count'], gap_count=meta['gap_count'])
+
+            page.goto(base + 'index.html', wait_until='load')
+            home_image = page.locator('#home-plan-r18 img').first
+            expect(home_image).to_be_visible()
+            page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
+                                   arg=home_image.element_handle())
+            assert_loaded_viewport(page, tolerance=1, report=report)
+            assert page.locator('#home-plan-r18').evaluate('(plan) => !!(plan.compareDocumentPosition(document.getElementById("home-roads-water-r21")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+            expect(page.locator('#home-massing-r19-open')).to_be_visible()
+            thumbnail = page.locator('#home-roads-water-r21 img')
+            thumbnail.scroll_into_view_if_needed()
+            page.wait_for_function('(image) => image.complete && image.naturalWidth > 0', arg=thumbnail.element_handle())
+            expect(thumbnail).to_be_visible()
+            assert page.locator('#home-roads-water-r21').evaluate('(entry) => !!(entry.compareDocumentPosition(document.getElementById("home-panorama-r20")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+            capture(page.locator('#home-roads-water-r21'), 'homepage-entry')
+            page.locator('#home-roads-water-r21-open').click()
+            page.wait_for_url('**/' + PAGE + '#**')
+            expect(page.locator('body')).to_have_attribute('data-roads-water-ready', 'true')
+            expect(page.locator('#view-city')).to_be_visible()
+            expect(page.locator('#view-core')).to_be_hidden()
+            expect(page.locator('[data-feature-id]')).to_have_count(13)
+            loaded_images(page)
+            assert_loaded_viewport(page, tolerance=1, report=report)
+            capture(page, 'opening')
+            capture(page.locator('#view-city'), 'city-water-roads')
+            report['checks'].append('The R18 plan and R19 massing remain on the homepage, and the R21 image entry opens both source road/water drawings and evidence records')
+
+            original = image_state(page)
+            for view, filename in [('core', 'core-water-roads.svg'), ('city', 'city-water-roads.svg')]:
+                page.locator('#tab-' + view).click()
+                expect(page.locator('#view-' + view)).to_be_visible()
+                expect(page.locator('.view-panel:visible')).to_have_count(1)
+                assert parse_qs(urlsplit(page.url).fragment)['view'] == [view]
+                expect(page.locator('#download-view-svg')).to_have_attribute('href', './' + FOLDER + '/' + filename)
+            assert image_state(page) == original
+            page.goto(base + PAGE + '#view=core&zoom=150', wait_until='load')
+            expect(page.locator('#view-core')).to_be_visible()
+            expect(page.locator('#zoom-label')).to_have_text('150%')
+            page.reload(wait_until='load')
+            expect(page.locator('#view-core')).to_be_visible()
+            expect(page.locator('#zoom-label')).to_have_text('150%')
+            page.locator('#tab-core').focus()
+            page.keyboard.press('Home')
+            expect(page.locator('#view-city')).to_be_visible()
+            page.keyboard.press('End')
+            expect(page.locator('#view-core')).to_be_visible()
+            report['checks'].append('Both views, reloadable direct URLs and keyboard tabs work without changing either source image')
+
+            page.locator('#zoom-in').click()
+            expect(page.locator('#zoom-label')).to_have_text('200%')
+            assert parse_qs(urlsplit(page.url).fragment)['zoom'] == ['200']
+            assert_loaded_viewport(page, tolerance=1, report=report)
+            assert image_state(page) == original
+            page.goto(base + PAGE + '#view=core&zoom=800', wait_until='load')
+            expect(page.locator('#zoom-label')).to_have_text('800%')
+            expect(page.locator('#zoom-in')).to_be_disabled()
+            assert_loaded_viewport(page, tolerance=1, report=report)
+            page.locator('#zoom-out').click()
+            expect(page.locator('#zoom-label')).to_have_text('750%')
+            page.locator('#zoom-fit').click()
+            expect(page.locator('#zoom-label')).to_have_text('100%')
+            expect(page.locator('#zoom-out')).to_be_disabled()
+            capture(page.locator('#view-core'), 'core-water-roads')
+            expect(page.locator('[data-source-id]')).to_have_count(meta['source_count'])
+            expect(page.locator('[data-gap-id]')).to_have_count(meta['gap_count'])
+            feature = page.locator('[data-feature-id="r11-yongning-YN11-DITCH-E-W"]')
+            feature.locator('summary').click()
+            expect(feature.locator('.feature-detail')).to_be_visible()
+            assert '东阳渠' in feature.inner_text()
+            assert feature.locator('a[href^="https://"]').count() >= 1
+            feature.locator('summary').click()
+            report['checks'].append('All 13 source-line cards, source audit and open interfaces remain readable, including the actual Yongning ditch evidence')
+
+            page.locator('#road-register > summary').click()
+            expect(page.locator('[data-road-record]')).to_have_count(84)
+            expect(page.locator('[data-road-record="R01"]')).to_be_visible()
+            page.locator('#water-register > summary').click()
+            expect(page.locator('[data-water-record]')).to_have_count(34)
+            expect(page.locator('[data-water-record="W01"]')).to_be_visible()
+            assert_loaded_viewport(page, tolerance=1, report=report)
+            if device == 'mobile':
+                for selector in ('#road-register .register-scroll', '#water-register .register-scroll'):
+                    assert page.locator(selector).evaluate('(box) => box.scrollWidth > box.clientWidth')
+                    page.locator(selector).evaluate('(box) => { box.scrollLeft = box.scrollWidth; }')
+                    assert page.locator(selector).evaluate('(box) => box.scrollLeft > 0')
+            capture(page.locator('#water-register'), 'water-register')
+            page.locator('#road-register .register-scroll').evaluate('(box) => { box.scrollLeft = 0; box.scrollTop = 0; }')
+            page.locator('[data-road-record="R01"] a').click()
+            page.wait_for_url('**/luoyang-all-roads.html#R01')
+            expect(page.locator('#R01 .road-body')).to_be_visible()
+            page.go_back(wait_until='load')
+            expect(page.locator('body')).to_have_attribute('data-roads-water-ready', 'true')
+            expect(page.locator('#view-core')).to_be_visible()
+            report['checks'].append('All 84 road and 34 water records are readable without JSON; tables scroll within mobile viewports and the real R01 evidence link opens')
+
+            page.locator('#compare-panorama-link').click()
+            page.wait_for_url('**/luoyang-city-panorama-r20.html#**')
+            expect(page.locator('body')).to_have_attribute('data-panorama-ready', 'true')
+            expect(page.locator('#view-core')).to_be_visible()
+            page.go_back(wait_until='load')
+            expect(page.locator('body')).to_have_attribute('data-roads-water-ready', 'true')
+            expect(page.locator('#view-core')).to_be_visible()
+            report['checks'].append('The actual R20 panorama opens at the core view and browser Back restores the R21 reading state')
+
+            downloads = [(FOLDER + '/core-water-roads.svg', '#download-view-svg', 'core'),
+                         (FOLDER + '/core-water-roads.png', '#download-view-png', 'core')]
+            if device == 'desktop':
+                downloads += [(FOLDER + '/city-water-roads.svg', '#download-view-svg', 'city'),
+                              (FOLDER + '/city-water-roads.png', '#download-view-png', 'city'),
+                              (FOLDER + '/luoyang-roads-water-r21-atlas.pdf', '#download-atlas', None),
+                              (FOLDER + '/study.json', '#download-study-json', None),
+                              (FOLDER + '/camera.json', '#download-camera-json', None),
+                              (FOLDER + '/source-audit.json', '#download-sources-json', None),
+                              (FOLDER + '/gaps.json', '#download-gaps-json', None),
+                              (FOLDER + '/review.json', '#download-review-json', None),
+                              (FOLDER + '/renderer-audit.json', '#download-renderer-audit-json', None),
+                              (FOLDER + '/road-acquisition-audit.json', '#download-road-audit-json', None),
+                              (FOLDER + '/water-acquisition-audit.json', '#download-water-audit-json', None),
+                              (FOLDER + '/roads-water-r21-research.md', '#download-research-notes', None),
+                              (meta['bundle'], '#download-bundle', None)]
+            for index, (path, selector, view) in enumerate(downloads):
+                if index:
+                    page.wait_for_timeout(2200)
+                if view:
+                    page.locator('#tab-' + view).click()
+                anchor = page.locator(selector)
+                anchor.scroll_into_view_if_needed()
+                with page.expect_download(timeout=30000) as event:
+                    anchor.click()
+                download = event.value
+                assert download.failure() is None
+                retained = output / (device + '-download-' + PurePosixPath(path).name)
+                download.save_as(str(retained))
+                raw = retained.read_bytes()
+                assert digest(raw) == hashes[path], (path, 'Download differs from the current public manifest')
+                if path.endswith('.svg'):
+                    assert ET.fromstring(raw).tag == '{http://www.w3.org/2000/svg}svg'
+                elif path.endswith('.png'):
+                    assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+                    width, height = struct.unpack('>II', raw[16:24])
+                    assert width > 1000 and height > 700
+                elif path.endswith('.pdf'):
+                    pdf = PdfReader(io.BytesIO(raw))
+                    assert len(pdf.pages) == meta['pdf']['pages']
+                    assert info['source_commit'] in str((pdf.metadata or {}).get('/Keywords', ''))
+                    for plate in pdf.pages:
+                        assert sum('\u3400' <= c <= '\u9fff' for c in (plate.extract_text() or '')) >= 8
+                elif path.endswith('.json'):
+                    data = json.loads(raw)
+                    assert isinstance(data, dict) and data
+                    if path.endswith('/study.json'):
+                        assert data['frame']['id'] == 'r11-xian1980-source-local-aeqd'
+                        assert len(data['source_geometry_features']) == 237
+                        assert data['highlight_feature_ids'] == meta['highlight_feature_ids']
+                        assert len(data['core_geometry_ids']) == 39
+                elif path.endswith('.md'):
+                    assert len(raw.decode('utf-8')) > 100
+                else:
+                    downloaded_bundle = raw
+                    with ZipFile(io.BytesIO(raw)) as archive:
+                        manifest = json.loads(archive.read(FOLDER + '/manifest.json'))
+                        assert manifest['source_commit'] == info['source_commit']
+                        assert set(archive.namelist()) == set(manifest['files_sha256']) | {FOLDER + '/manifest.json'}
+                        for member, expected in manifest['files_sha256'].items():
+                            safe_member(member)
+                            assert digest(archive.read(member)) == expected == hashes[member]
+                report['downloads'][path] = digest(raw)
+                report['retained_downloads'][path] = {'path': str(retained), 'bytes': len(raw), 'sha256': digest(raw)}
+            report['checks'].append('Native SVG/PNG/PDF/JSON/ZIP downloads have parseable content and match the exact published bytes')
+            assert not report['errors'], report['errors']
+
+            with browser.new_context(**settings, java_script_enabled=False) as nojs:
+                plain = nojs.new_page()
+                plain.goto(base + PAGE, wait_until='load')
+                expect(plain.locator('.view-panel:visible')).to_have_count(2)
+                expect(plain.locator('[data-feature-id]')).to_have_count(13)
+                expect(plain.locator('[data-source-id]')).to_have_count(meta['source_count'])
+                expect(plain.locator('[data-gap-id]')).to_have_count(meta['gap_count'])
+                plain.locator('#water-register > summary').click()
+                expect(plain.locator('[data-water-record="W01"]')).to_be_visible()
+                expect(plain.locator('[data-road-record]')).to_have_count(84)
+                expect(plain.locator('[data-water-record]')).to_have_count(34)
+                expect(plain.locator('#download-atlas')).to_be_visible()
+                expect(plain.locator('#download-bundle')).to_be_visible()
+                for image in plain.locator('.view-panel img').all():
+                    plain.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
+                                            arg=image.element_handle())
+                assert_loaded_viewport(plain, tolerance=1, report=report)
+                capture(plain, 'no-js')
+            report['checks'].append('Without JavaScript both drawings, all evidence links and downloads remain readable')
+
+            if downloaded_bundle:
+                with tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    with ZipFile(io.BytesIO(downloaded_bundle)) as archive:
+                        for name in archive.namelist():
+                            target = root.joinpath(*safe_member(name).parts)
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_bytes(archive.read(name))
+                    with browser.new_context(**settings) as offline:
+                        offline.route('http*://**/*', lambda route: route.abort())
+                        local = offline.new_page()
+                        errors = []
+                        local.on('pageerror', lambda error: errors.append(str(error)))
+                        local.goto((root / PAGE).as_uri() + '#view=core&zoom=150', wait_until='load')
+                        expect(local.locator('body')).to_have_attribute('data-roads-water-ready', 'true')
+                        expect(local.locator('#view-core')).to_be_visible()
+                        expect(local.locator('#zoom-label')).to_have_text('150%')
+                        local.locator('#tab-city').click()
+                        expect(local.locator('#view-city')).to_be_visible()
+                        local.locator('#zoom-in').click()
+                        expect(local.locator('#zoom-label')).to_have_text('200%')
+                        local.locator('#zoom-fit').click()
+                        expect(local.locator('#zoom-label')).to_have_text('100%')
+                        for image in local.locator('.view-panel img').all():
+                            local.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
+                                                    arg=image.element_handle())
+                        assert_loaded_viewport(local, tolerance=1, report=report)
+                        assert not errors, errors
+                        capture(local, 'offline-package')
+                report['checks'].append('The actual downloaded ZIP opens locally with both drawings and working view controls')
+            report['status'] = 'passed'
+        except Exception as error:
+            report.update(status='failed', error=repr(error), url=page.url)
+            try:
+                capture(page, 'failure')
+            except Exception:
+                pass
+            raise
+        finally:
+            report['elapsed_seconds'] = round(time.monotonic() - start, 3)
+            (output / (device + '-report.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--base-url')
+    parser.add_argument('--commit')
+    parser.add_argument('--output', default='artifacts/roads-water-r21-browser')
+    parser.add_argument('--browser-executable')
+    args = parser.parse_args()
+    output = ROOT / args.output
+    output.mkdir(parents=True, exist_ok=True)
+    summary = {'status': 'running', 'devices': {}, 'errors': []}
+    try:
+        with base_url(args.base_url) as base, sync_playwright() as playwright:
+            summary['base_url'] = base
+            executable = args.browser_executable or os.environ.get('CHROMIUM_PATH')
+            browser = playwright.chromium.launch(**({'executable_path': executable} if executable else {}))
+            try:
+                for device in SIZES:
+                    try:
+                        result = exercise(browser, base, device, output, args.commit)
+                        summary['devices'][device] = {'status': 'passed', 'report': device + '-report.json'}
+                        print(f'PASS R21 {device}: {len(result["checks"])} groups, {len(result["downloads"])} real downloads', flush=True)
+                    except Exception as error:
+                        summary['devices'][device] = {'status': 'failed', 'report': device + '-report.json', 'error': repr(error)}
+                        summary['errors'].append(device + ': ' + repr(error))
+                        print(f'FAIL R21 {device}: {error}', flush=True)
+            finally:
+                browser.close()
+    except Exception as error:
+        summary['errors'].append(repr(error))
+    finally:
+        summary['status'] = 'passed' if not summary['errors'] and set(summary['devices']) == set(SIZES) else 'failed'
+        (output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return 0 if summary['status'] == 'passed' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

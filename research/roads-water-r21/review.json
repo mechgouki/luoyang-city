@@ -1,0 +1,56 @@
+{
+  "schema": "luoyang-roads-water-r21-review-v1",
+  "version": "roads-water-r21.1",
+  "baseline_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
+  "source_inputs_sha256": {
+    "research/homepage-plan-r18/plan.json": "1b28a29f0220d7d9e6253d79f39209f4c38cef57c2e697aa3130c0aa307a20b7",
+    "research/city-panorama-r20/scene.json": "dfaad05a12768cfd376000f39011d077fc6ace6ee4a7334a944ed1e9c2064475",
+    "research/city-panorama-r20/camera.json": "0894dd473df2d989b46b9addab18eb7aca26c48579281932aa27464d9e118f6d",
+    "research/city-panorama-r20/city-panorama.svg": "c81aa59955d18153fd6a3bf28538ad50fe1e6982e1ad6ace2d561dc33813afcd",
+    "research/city-panorama-r20/core-panorama.svg": "a0a7ebc88fa5274b4ca535c2418fa2a6cb260b2e574f0e54286315126ba06056",
+    "research/roads-r62/catalog.json": "ae2d1733ab8ff67df2c1bd003001323314e43990f9840daced059baf9c69d5cc",
+    "research/prosperity-v4/hydro-roads-anchor-p46.json": "a14790ea3a635ee751e64e8e2fa639ebc5fa40ac7736fa6828d0035ca13d2b73",
+    "research/city-plan-r11/yongning-published-plan.json": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+    "research/city-plan-r11/palace-2013-published-plan.json": "1c541fa221638c8687736210896d40442eb5c8adf91b25082dd5a70af794943b",
+    "research/roads-water-r21/renderer-audit.json": "3e08769af4e1d1445bf246e7b5252614ca84746a25585043f81aea72d0b43894",
+    "research/roads-water-r21/road-acquisition-audit.json": "37afa4f5c61e49c24e6dabbeaa8408e842ffe8646770cca2f88f4c3596053f2c",
+    "research/roads-water-r21/water-acquisition-audit.json": "9b9a0d7b447a926d5efedb0a945f5e6c2963241cb2de8c243430b97416149cda",
+    "tools/roads_water_r21_scene.py": "1f2cb22b143658495544d34caa64b55d7f779ca086c1294a69206ea765147468"
+  },
+  "output_sha256": {
+    "city-water-roads.svg": "4cc3ae20156f34d24b2ac6765cb244b470a62516d0849ce1ab0001bfef25f0bd",
+    "city-water-roads.png": "a96e103a48d52129492873c6b8976265412ebde52bae421b0d837ab84b52652a",
+    "core-water-roads.svg": "0b4889c538351b7be76d1cd97805af1ee3047901272292ca0983e7b4b5c41229",
+    "core-water-roads.png": "63242a417e3a63ab41e7b0f327b93b3aabf2a9d607aea51a1689a7d110ccf0b5",
+    "luoyang-roads-water-r21-atlas.pdf": "356e3e132f3031721f18694c915fdb4b7334d993c5d55a544451f0533dfe3653",
+    "study.json": "d01d083e52db6d35d51b2eb5c6d294fb61b1029f8b6aa88c61a4ab063af37de3",
+    "camera.json": "0894dd473df2d989b46b9addab18eb7aca26c48579281932aa27464d9e118f6d",
+    "source-audit.json": "9204613181b186748962fa68e2cc6b467e71cb03692958ba285ed664af078dec",
+    "gaps.json": "5a9a5e451c8e08e4b4f4ffd8e24d7eba723168864ab3c0ab50b662ee046fc982"
+  },
+  "visual_review": {
+    "status": "passed_actual_png_and_pdf_render_review",
+    "reviewed_outputs": [
+      "city-water-roads.png",
+      "core-water-roads.png",
+      "luoyang-roads-water-r21-atlas.pdf"
+    ],
+    "pdf_pages_reviewed": 10,
+    "reviewed_at_beijing": "2026-11-30",
+    "method": "Actual full PNG and all ten PDF page renders inspected by root with independent road and water reviewers; corrected core-plan label overlap, CJK line breaks and W26/W27 reference identities before final approval.",
+    "scope": "Evidence display and readable layout only; no full historic reconstruction or user final artwork approval claimed."
+  },
+  "pdf_pages": 10,
+  "historical_coordinates_added": 0,
+  "world_geometry_changed": false,
+  "camera_bytes_equal_to_r20": true,
+  "next_stage": "Reviewed drawings ready for publication build, browser/download checks, main deployment and live acceptance.",
+  "independent_geometry_review": {
+    "source_road_features": 8,
+    "source_road_segments": 30,
+    "road_world_vertices_exact": true,
+    "ditch_render_instances_in_four_views": 8,
+    "maximum_observed_projection_error_px": 6.240227e-07,
+    "source_frame_or_phase_upgraded": false
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schema": "luoyang-roads-water-r21-water-acquisition-audit-v1",
+  "version": "roads-water-r21.1",
+  "audit_date": "2026-11-29",
+  "audit_id": "R21-WATER-ACQUISITION-001",
+  "baseline_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
+  "scope": "续取2011东阳渠、鸿池陂正式简报及可能重刊原图；只更新取得状态，不复读旧材料冒充新研究。",
+  "target_period_years_ce": [
+    516,
+    528
+  ],
+  "target_publication": {
+    "author": "偃师市文物管理局",
+    "title": "汉魏洛阳城东阳渠、鸿池陂考古勘察简报",
+    "publication": "《华夏考古》2011年第1期",
+    "pages": "20–25",
+    "catalogue_id": "HXKG2011001003",
+    "page_count": 6,
+    "priority_pages": "22—23；取得后仍需核完整20—25页及全部图例、图号、比例尺与分期",
+    "bibliography_status": "沿用既有registry；本轮未从原刊篇首页重新核验",
+    "original_full_text_obtained": false,
+    "original_map_verified": false,
+    "original_scale_verified": false,
+    "original_stratigraphy_verified": false,
+    "original_figure_numbers": null,
+    "new_original_artifact_paths": [],
+    "new_original_artifact_sha256": [],
+    "baseline_record": {
+      "path": "research/prosperity-v4/network-462/east-sources.json",
+      "pointer": "/0",
+      "sha256": "c136047ef024f89605d9af8709ec427d60a50af08ef92974c8230be893c92b98"
+    }
+  },
+  "reused_baseline_sources": [
+    {
+      "path": "research/prosperity-v4/network-462/east-sources.json",
+      "sha256": "c136047ef024f89605d9af8709ec427d60a50af08ef92974c8230be893c92b98",
+      "role": "既有2011题录、摘要及2024重刊线索"
+    },
+    {
+      "path": "research/prosperity-v4/source-checks/ward-hongchi.md",
+      "sha256": "c85ceaf2dcca028209dc1b591142c2693164807eb6090baa601ef80aa55f5d32",
+      "role": "本轮去重和断点确认；不计新增历史证据"
+    },
+    {
+      "path": "research/prosperity-v4/anchor-461/acquisition.csv",
+      "sha256": "3c25aee8108482946d16dd1dffccd4ac3013187cd87f564b4709b874056e7626",
+      "role": "本轮去重和断点确认；不计新增历史证据"
+    },
+    {
+      "path": "research/prosperity-v4/anchor-461/hongchi.json",
+      "sha256": "b20adffff2272b2bee9cd2255b627b8e55e113391e336bd9fc95be9add85e0b2",
+      "role": "本轮去重和断点确认；不计新增历史证据"
+    }
+  ],
+  "inherited_leads": [
+    {
+      "id": "Yanshi2011",
+      "classification": "old_lead",
+      "baseline_path": "research/prosperity-v4/network-462/east-sources.json",
+      "baseline_pointer": "/0",
+      "article_url": "https://www.ncpssd.org/Literature/articleinfo?id=HXKG2011001003&type=journalArticle&typename=%E4%B8%AD%E6%96%87%E6%9C%9F%E5%88%8A%E6%96%87%E7%AB%A0&nav=1&langType=1",
+      "catalogue_url": "https://www.ncpssd.org/journal/details?gch=83083X&years=2011&num=1&langType=1&nav=1",
+      "inherited_state": "题录、摘要已核；原图未核；本轮保持此状态"
+    },
+    {
+      "id": "Huang2026-east",
+      "classification": "old_secondary_citation",
+      "baseline_path": "research/prosperity-v4/network-462/east-sources.json",
+      "baseline_pointer": "/1",
+      "url": "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/54295f2f542f9053ceb1930fc8765eea",
+      "inherited_state": "已知其转引2011第22—23页，不能替代简报原图、钻探点和断面分期"
+    },
+    {
+      "id": "LuoyangReprint2024",
+      "classification": "old_reprint_lead",
+      "baseline_path": "research/prosperity-v4/network-462/east-sources.json",
+      "baseline_pointer": "/3",
+      "title": "汉魏洛阳城考古发现和研究",
+      "author": "洛阳汉魏隋唐都城遗址保护中心编",
+      "publication": "中州古籍出版社，2024年6月；目录书讯刊于2025年3月15日",
+      "isbn": "9787573814067",
+      "url": "https://www.sohu.com/a/871524168_121124388",
+      "holdings": {
+        "institution": "北京大学考古文博学院",
+        "call_number": "K872.615/0170",
+        "url": "https://archaeology.pku.edu.cn/info/1032/40605.htm"
+      },
+      "union_catalogue": "https://ci.nii.ac.jp/ncid/BD12756950",
+      "inherited_state": "目录已知收有2011简报；本轮仍未取得重刊篇页或图版"
+    },
+    {
+      "id": "Luoyang2016-water-survey",
+      "classification": "old_related_lead_not_newly_retrieved",
+      "baseline_path": "research/prosperity-v4/source-checks/ward-hongchi.md",
+      "url": "https://www.lykgyjy.cn/Y2016565/",
+      "inherited_state": "原项目已记目录阅读链接为空；本轮不声称重新取得该期"
+    }
+  ],
+  "new_access_attempts": [
+    {
+      "id": "A01",
+      "date": "2026-11-29",
+      "attempt_type": "revisit_of_old_article_lead",
+      "url": "https://www.ncpssd.org/Literature/articleinfo?id=HXKG2011001003&type=journalArticle&langType=1",
+      "method": "公开网页读取与题名检索",
+      "observed_result": "网页工具未取得可读原文；现有题录来自原项目记录，不能当成本轮原刊查阅",
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A02",
+      "date": "2026-11-29",
+      "attempt_type": "new_domain_route_of_old_lead",
+      "url": "https://www.ncpssd.cn/Literature/articleinfo?id=HXKG2011001003&type=journalArticle&langType=1",
+      "method": "公开网页读取及Python urllib.request正常HTTP请求，未使用登录凭据",
+      "observed_result": "网页工具不可读；正常HTTP请求返回403 Forbidden",
+      "http_status": 403,
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A03",
+      "date": "2026-11-29",
+      "attempt_type": "new_domain_route_of_old_issue_lead",
+      "url": "https://www.ncpssd.cn/journal/details?gch=83083X&years=2011&num=1&langType=1&nav=1",
+      "method": "公开网页读取及Python urllib.request正常HTTP请求",
+      "observed_result": "网页工具不可读；正常HTTP请求返回403 Forbidden",
+      "http_status": 403,
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A04",
+      "date": "2026-11-29",
+      "attempt_type": "search_indexed_current_journal_route",
+      "url": "https://www.ncpssd.cn/journal/details?gch=83083X&langType=1&nav=1",
+      "method": "公开网络检索",
+      "observed_result": "检索结果可见期刊资料与当期期次，未返回2011简报正文或图页",
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A05",
+      "date": "2026-11-29",
+      "attempt_type": "search_indexed_public_journal_route",
+      "url": "https://www.ncpssd.org/journal/secure/details?params=azlmMzBjSXJqelZQcmdxUXVFZmlDUEVJUE8yTmpKZDFHMElFUUNUR0MyWT0",
+      "method": "正常打开检索结果提供的公开URL；未构造或更改其参数",
+      "observed_result": "网页读取返回403 Forbidden",
+      "http_status": 403,
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A06",
+      "date": "2026-11-29",
+      "attempt_type": "new_official_journal_entry_check",
+      "url": "https://hxkg.cbpt.cnki.net/",
+      "final_url": "https://hxkg.cbpt.cnki.net/EditorH2N/Quit.aspx",
+      "method": "网络检索后打开期刊官方入口",
+      "observed_result": "重定向至仅有外审专家工作区、作者工作区、编辑工作区的页面；无公开原刊阅读入口",
+      "new_access_information_obtained": true,
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A07",
+      "date": "2026-11-29",
+      "attempt_type": "official_publisher_site_search",
+      "url": "https://www.hnswwkgyjy.cn/NewsView.php?News_ID=67",
+      "method": "省院官网题名/年份检索，网页读取及Python urllib.request正常HTTP请求",
+      "observed_result": "检索见期刊简介及较近年总目；网页工具读取简介页502，正常HTTP请求503；未找到本篇6页扫描或原图",
+      "web_fetch_status": 502,
+      "http_status": 503,
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A08",
+      "date": "2026-11-29",
+      "attempt_type": "recheck_of_old_reprint_contents",
+      "url": "https://www.sohu.com/a/871524168_121124388",
+      "method": "题名检索及既有来源JSON对照",
+      "observed_result": "目录仍能核到简报题名；未取得书内原文或图版；此重刊已在基线登记",
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    },
+    {
+      "id": "A09",
+      "date": "2026-11-29",
+      "attempt_type": "recheck_of_old_formal_secondary_citation",
+      "url": "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/54295f2f542f9053ceb1930fc8765eea",
+      "method": "期刊参考文献检索",
+      "observed_result": "两处引据仍指2011简报22—23页；本轮只验证查阅断点，不把二手引文当原刊已读",
+      "new_historical_content_obtained": false,
+      "original_pages_obtained": false
+    }
+  ],
+  "search_scope": {
+    "languages": [
+      "简体中文题名",
+      "英文转写题名"
+    ],
+    "queries_representative": [
+      "汉魏洛阳城东阳渠、鸿池陂考古勘察简报 pdf",
+      "汉魏洛阳城东阳渠 2011 图",
+      "华夏考古 2011年01期",
+      "HXKG201101003",
+      "汉魏洛阳城东阳渠 鸿池陂 20-25",
+      "Hanwei Luoyangcheng dongyangqu hongchi bei kaogu kancha jianbao"
+    ],
+    "limits": "检索无命中不证明互联网不存在原件；本记录只说明本次正常公开获取未成功。",
+    "paid_or_authenticated_access_attempted": false,
+    "credentials_requested": false,
+    "external_messages_sent": false,
+    "access_controls_bypassed": false
+  },
+  "unresolved_evidence_gaps": [
+    {
+      "id": "G01",
+      "need": "完整第20—25页及全部图例、图号、标尺、指北针",
+      "reason": "不能由转述线路或书讯目录确认实测边与复原边"
+    },
+    {
+      "id": "G02",
+      "need": "钻探点/断面编号与鸿池东西渠段相互定位",
+      "reason": "不能把宽窄概述平均成全段统一河宽或一条光滑中线"
+    },
+    {
+      "id": "G03",
+      "need": "各段沉积、出土物、分期论证原文",
+      "reason": "汉魏或隋唐以前的概括不自动证明516—528年通水与通航"
+    },
+    {
+      "id": "G04",
+      "need": "鸿池北半残岸、南部破坏区和出口同一尺度图",
+      "reason": "现有残存尺寸和文献关系不能补成封闭南岸或精确出口"
+    },
+    {
+      "id": "G05",
+      "need": "原图与R11母图可验证的同一物理控制点",
+      "reason": "同名村庄、广义城门图符及共同绘图坐标不等于田野配准"
+    }
+  ],
+  "deduplication": {
+    "2012_west_palace_channel": "已在water-468/west-palace-source-audit.json及后续R11收录，本轮不计新增",
+    "2013_nabunken_original": "已读原件，非本轮新增",
+    "2024_yin_luo_geomorphology": "原项目已登记全文及图2/4/7，本分工不据复查计新增；根代理另负责当轮核查",
+    "2026_huang_article": "原项目已广泛接入，非本轮新增",
+    "2022_channel_report": "遵照当前分工暂停，不扩大研究或落图范围"
+  },
+  "outcome": {
+    "status": "original_not_obtained_gap_retained",
+    "new_original_publications_obtained": 0,
+    "new_original_figures_verified": 0,
+    "new_watercourse_geometry_authorized_by_this_search": 0,
+    "new_shoreline_geometries": 0,
+    "evidence_grade_upgrades": 0,
+    "original_map_verified_stays_false": true,
+    "concrete_increment_elsewhere": "本轮的真实增量为renderer-audit.json中独立核得的两条既有水沟线型丢失；属于呈现审计，不属新考古发现。"
+  },
+  "next_retrieval_target": "取得2011原刊20—25页或已知2024重刊中的完整对应篇页，先核22—23页再核全图；获取前保持几何与时相边界。"
+}

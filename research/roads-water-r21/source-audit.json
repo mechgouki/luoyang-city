@@ -1,0 +1,123 @@
+{
+  "schema": "luoyang-roads-water-r21-source-audit-v1",
+  "version": "roads-water-r21.1",
+  "checked_at_beijing": "2026-11-30",
+  "baseline_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
+  "new_primary_geometric_sources_obtained": 0,
+  "method": "既有证据去重后检查原图身份、分期、共同图框与实际显示；本轮原页复读不计新增发现。",
+  "sources": [
+    {
+      "id": "SOURCE06A",
+      "title": "汉魏洛阳城遗址保护管理规划（2012）图06a",
+      "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=3457",
+      "locator": "PDF第3457页；沿用R11/R18来源折线与转换",
+      "status": "retained_previously_verified_source_geometry",
+      "findings": [
+        "八项地下道路图示保留原始多段折线，R21统一道路专色。"
+      ],
+      "limits": [
+        "概略遗存线不是完整道路边界；线宽不表示路宽。",
+        "原图断笔不自动等于古路在该处中断；也不得跨断笔补线。",
+        "相同图框不增加独立现场定位精度。"
+      ]
+    },
+    {
+      "id": "DPM2025-HK-P61-F2R",
+      "title": "杭侃《〈洛阳伽蓝记〉慧嶷故事四论》图二右图",
+      "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+      "locator": "《故宫博物院院刊》2025年第11期，印页061／PDF第9页；重刊1996年永宁寺报告第7页总平面",
+      "status": "previously_traced_primary_page_reopened_and_visually_checked_in_r21",
+      "findings": [
+        "本轮实际查看该原页；来源图可辨津阳门大道、寺东水沟及坊间道路。",
+        "沿用三条道路边线、两条水沟边线的既有坐标；把五项纳入三个既有核心阅读窗。",
+        "纠正R19/R20水沟中文点划线未被识别而显示为实线的问题。"
+      ],
+      "limits": [
+        "候选绑定、真北与现场共同控制未独立验证。",
+        "仅有图示段；东侧坊间路只有一条边，不能镜像生成另一边。",
+        "水沟双线不作实测净宽；不自动填水面或外接阳渠。",
+        "遗址516—534年使用期与目标516—528年相交；各线没有逐年独立分期。"
+      ]
+    },
+    {
+      "id": "NARA2012-WEST",
+      "title": "钱国祥：宫城西侧汉晋河渠与北魏改造资料",
+      "url": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf",
+      "locator": "2012年国际学术报告集，相关章节印页22—31，重点印页30；既有water-468审计",
+      "status": "retained_prior_phase_audit_not_new_discovery",
+      "findings": [
+        "宫西大型早期河渠与北魏道路、砖砌暗渠必须分期表达。"
+      ],
+      "limits": [
+        "局部发掘不能推出整条宫西渠在北魏同时废弃。",
+        "早期宽大渠槽不能直接作为516—528年明渠画入。",
+        "暗渠的局部断面量值不能据此延伸完整线路。"
+      ]
+    },
+    {
+      "id": "NARA2013-PALACE",
+      "title": "奈良文化财研究所2013宫城合作调查图",
+      "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/6157/1/BA67898227_2013_052_053.pdf",
+      "locator": "图69及既有palace-2013-published-plan.json",
+      "status": "retained_independent_source_frame",
+      "findings": [
+        "24项独立比较图形继续作为独立资料；其中五项为道路带。"
+      ],
+      "limits": [
+        "SW5是调查位置点，不是水池中心或新水道测线。",
+        "独立图框未完成共同控制与目标时相验证，继续不进入默认全景。"
+      ]
+    },
+    {
+      "id": "GEOMORPH2024",
+      "title": "尹玲玲、罗丽娟：从地质背景看汉魏隋唐时期洛阳盆地的河道变迁",
+      "url": "https://www.lsdlyj.com.cn/EN/abstract/article/2096-6822/56666",
+      "locator": "《历史地理研究》2024年第44卷第1期，第1—16页；DOI 10.20166/j.issn.2096-6822.L20230083",
+      "status": "retained_prior_regional_geomorphology_evidence",
+      "findings": [
+        "区域构造与河道迁移资料用于校核历史河流走廊和时相范围。"
+      ],
+      "limits": [
+        "宽时段地貌示意不提供516—528年精确河岸、逐段断面或常年水面。",
+        "现代洛河参考线继续从目标年代水面中排除。"
+      ]
+    },
+    {
+      "id": "WUHOUCI1973-ENTRY",
+      "title": "成都武侯祠博物馆：1973《汉魏洛阳城初步勘查》及平面实测图附件入口",
+      "url": "https://www.wuhouci.net.cn/ycdc_list_Detail?id=665250624719294464",
+      "locator": "报告详情与图片详情665250625642041344；2026-11-30实际访问",
+      "status": "new_official_entry_found_attachments_404_original_not_obtained",
+      "findings": [
+        "新核到官方附件链；报告页可读，但所链PDF与实测图图片均返回404。"
+      ],
+      "limits": [
+        "不标记原图已读；不从目录或OCR量取道路端点。",
+        "仅是资料取得状态的新增，不是测绘证据新增。"
+      ]
+    },
+    {
+      "id": "HXKG2011001003",
+      "title": "汉魏洛阳城东阳渠、鸿池陂考古勘察简报",
+      "url": "https://www.ncpssd.org/Literature/articleinfo?id=HXKG2011001003&type=journalArticle&langType=1",
+      "locator": "《华夏考古》2011年第1期，第20—25页；优先核22—23页及全部原图",
+      "status": "original_six_pages_and_complete_figures_not_obtained",
+      "findings": [
+        "本轮定向追索仍未取得六页原刊；后出引文不能替代原图核验。"
+      ],
+      "limits": [
+        "图例、比例尺、钻探点、北魏使用层位和可配准控制点尚待原刊。",
+        "东阳渠—鸿池陂不能因此升级成精确同层岸线。"
+      ]
+    }
+  ],
+  "acquisition_audit_refs": [
+    "road-acquisition-audit.json",
+    "water-acquisition-audit.json"
+  ],
+  "renderer_audit_ref": "renderer-audit.json",
+  "deferred_source": "2022年渠系报告继续遵从既有延期安排；本轮未追索、未向用户索取。",
+  "new_field_coordinates": 0,
+  "new_shoreline_geometries": 0,
+  "confidence_upgrades": 0
+}

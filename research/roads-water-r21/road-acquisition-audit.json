@@ -1,0 +1,159 @@
+{
+  "schema": "roads-water-r21.1",
+  "version": "roads-water-r21.1",
+  "checked_at_beijing": "2026-11-30",
+  "title": "道路原始资料定向获取审计：1993、1973与2020三项目标",
+  "purpose": "为R21水陆证据工作图检查是否取得可改变既有地面几何的新原页、图例或联测资料。",
+  "baseline_audit": {
+    "path": "research/roads-r6/source-1993-audit.json",
+    "version": "R6.1",
+    "checked_at_beijing": "2026-11-21",
+    "read_before_search": true,
+    "old_failed_entries_retried": false,
+    "distinction": "1993原报告仍沿用旧审计的未取得状态；本轮新发现的是1973报告的武侯祠博物馆官方附件入口，两者不是同一文献或同一附图。"
+  },
+  "targets": [
+    {
+      "id": "road-original-1993",
+      "title": "中国社会科学院考古研究所洛阳汉魏城工作队《北魏洛阳外廓城和水道的勘查》",
+      "publication": "《考古》1993年第7期，602—608页",
+      "required_material": "完整7印页及《汉魏洛阳城遗址及地形图》完整附图，含图例、比例尺和边缘注记。",
+      "official_entries": [
+        {
+          "url": "https://www.cqvip.com/journal/94762X/1000076712",
+          "role": "期次目录",
+          "http_status_this_run": null,
+          "last_observed_http_status": 200,
+          "observation_basis": "2026-11-21旧审计；本轮未重试"
+        },
+        {
+          "url": "https://www.cqvip.com/doc/journal/1002554709",
+          "role": "文章详情与公开摘要",
+          "http_status_this_run": null,
+          "last_observed_http_status": 200,
+          "observation_basis": "2026-11-21旧审计；本轮未重试"
+        },
+        {
+          "url": "http://kns.cnki.net/KCMS/detail/detail.aspx?dbcode=CJFD&dbname=CJFD9093&filename=KAGU199307004",
+          "role": "旧公开详情页给出的原文入口",
+          "http_status_this_run": null,
+          "last_observed_http_status": 418,
+          "observation_basis": "2026-11-21旧审计；本轮未重试"
+        },
+        {
+          "url": "https://ncpssd.org/journal/details.aspx?gch=94762X&langType=1&num=7&years=1993",
+          "role": "原刊期次入口",
+          "http_status_this_run": null,
+          "last_observed_http_status": 403,
+          "observation_basis": "2026-11-21旧审计；本轮未重试"
+        }
+      ],
+      "actual_attachment_url": null,
+      "this_run_result": "精确题名、外廓/外郭异体题名及PDF检索未检得机构公开完整原页。新结果仍是目录、参考文献及后出转引；不将电子书下载站或二次示意图计作原件。",
+      "original_article_read_this_run": false,
+      "complete_original_figure_read": false,
+      "original_figure_number_verified": false,
+      "blocking_evidence": "未取得原图图例、逐路测线及末测点；后出复原线不能升级为连续田野实测。",
+      "new_historical_coordinates": 0,
+      "new_geometry": 0,
+      "confidence_upgrades": 0
+    },
+    {
+      "id": "road-original-1973",
+      "title": "中国科学院考古研究所洛阳工作队《汉魏洛阳城初步勘查》",
+      "publication": "《考古》1973年第4期，198—208页",
+      "required_material": "原报告完整印页及图一《汉魏洛阳城平面实测图》的可辨原图、图例与比例尺。",
+      "new_entry_this_run": true,
+      "official_provider": "成都武侯祠博物馆·三国历史文化遗存数据库",
+      "official_entries": [
+        {
+          "url": "https://www.wuhouci.net.cn/ycdc_list_Detail?id=665250624719294464",
+          "role": "调查报告详情；实际列出PDF链接",
+          "http_status_this_run": 200,
+          "observation_basis": "公开网页读取；下列PDF地址由页面链接直接取得"
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/ycdc_list_Detail?id=665250625642041344",
+          "role": "相关图片详情；实际标注汉魏洛阳城平面实测图",
+          "http_status_this_run": 200,
+          "observation_basis": "公开网页读取及普通HTTPS GET；下列图像地址来自页面CSS background-image"
+        }
+      ],
+      "actual_attachments": [
+        {
+          "url": "https://www.wuhouci.net.cn/uploads/1/file/public/201801/20180103093457_s4es95i8le.pdf",
+          "label": "汉魏洛阳城初步勘查.pdf",
+          "http_status_this_run": 404,
+          "observation_basis": "公开页面链接点击及普通HTTPS GET均返回404",
+          "original_read": false
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/uploads/1/image/public/201801/20180103093537_6ss8151odg.jpg",
+          "label": "汉魏洛阳城平面实测图",
+          "http_status_this_run": 404,
+          "observation_basis": "普通HTTPS GET确认404；网页检索工具亦无法取得",
+          "original_read": false
+        }
+      ],
+      "secondary_lead": {
+        "url": "https://www.scribd.com/document/968336271/汉魏洛阳城初步勘查",
+        "type": "用户上传文献的公开OCR页",
+        "observed": "页面列11页并含图一题名与印页199的OCR；未取得可独立检查比例尺、线型和边缘的原始图像。",
+        "counted_as_lawfully_published_complete_original": false,
+        "used_for_measurement": false,
+        "download_or_signin_attempted": false
+      },
+      "this_run_result": "新增官方入口已核，但实际原件附件失效；不是新取得原图。",
+      "original_article_read_this_run": false,
+      "complete_original_figure_read": false,
+      "blocking_evidence": "官方PDF及实测图均404；OCR无法替代图例与线型的视觉核验。",
+      "new_historical_coordinates": 0,
+      "new_geometry": 0,
+      "confidence_upgrades": 0
+    },
+    {
+      "id": "road-original-2020-southern-avenue",
+      "title": "2020年西明门—青阳门大道与铜驼街发掘的探沟联测图",
+      "required_material": "带探沟编号、指北针、比例尺、共同控制点的整体发掘或勘探平面；若用于南垣或永桥定位，另需南墙—道路—同期古岸的联测证据。",
+      "official_entries": [
+        {
+          "url": "https://www.xinhuanet.com/politics/2020-09/22/c_1126525395.htm",
+          "title": "汉魏洛阳城东西向大道重现天日 见证500多年间王朝更迭",
+          "publisher": "新华社",
+          "published_at": "2020-09-22",
+          "role": "采访发掘者的公开报道；现场照片由考古所提供",
+          "http_status_this_run": 200,
+          "observation_basis": "网页读取及普通HTTPS GET；Content-Type为text/html"
+        }
+      ],
+      "actual_survey_plan_attachment_url": null,
+      "this_run_result": "检得报道与车辙、路土剖面、砖砌水道等现场照片；没有取得可配准探沟平面或南墙联测图。",
+      "original_report_read_this_run": false,
+      "complete_original_survey_plan_read": false,
+      "blocking_evidence": "多点解剖、以点连线的采访说明不含各点坐标及末测点。报道的城址南部发掘不等于内城南墙被定位。",
+      "period_limit": "报道所述底部砖砌水道推测为汉晋；不得仅凭邻近北魏路土就赋为516—528年持续使用的水工设施。",
+      "new_historical_coordinates": 0,
+      "new_geometry": 0,
+      "confidence_upgrades": 0
+    }
+  ],
+  "result": {
+    "new_complete_original_articles": 0,
+    "new_complete_original_figures": 0,
+    "new_survey_points": 0,
+    "new_road_measurements": 0,
+    "new_historical_coordinates": 0,
+    "new_geometry": 0,
+    "new_shoreline": 0,
+    "new_bridgehead_positions": 0,
+    "confidence_upgrades": 0,
+    "change_existing_source_coordinates": false,
+    "mapping_action": "沿用R18/R11统一地面；R21只标示已有证据与待核接口，不增补无来源连接。"
+  },
+  "next_evidence_needed": [
+    "1993年602—608原页和完整地形附图；先核图例，再提取逐路实测/推定分界。",
+    "1973图一清晰完整原件；官方附件修复或出现其他机构公开原件后再核读。",
+    "2020各探沟编号与联测平面；若无南墙和同期古岸关联，不移动宣阳门、永桥或南岸。"
+  ],
+  "scope_note": "两个阊阖门、永桥四里、永巷折绕、白马寺里坊2024—2025材料均已纳入R6.2及既有研究，本轮不重复计作新成果。未新增道路统计源。"
+}
