@@ -113,6 +113,10 @@ SITE = [
         ('node', '--check', 'web/city-massing-r19.js'),
         ('python', 'tools/city_massing_r19.py'),
     ]),
+    ('R20 pale-colour city panorama with preserved geometry and scoped materials', [
+        ('node', '--check', 'web/city-panorama-r20.js'),
+        ('python', 'tools/city_panorama_r20.py'),
+    ]),
 ]
 
 
