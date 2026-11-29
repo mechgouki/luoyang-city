@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | S1 图稿 | 全城体量 SVG/PNG；核心正射／轴测对照 SVG/PNG；两页 A3 PDF；场景、相机、参数与来源 | 已 commit、push：`d5b2290be07a9c182b5ee26f23417e5e2bd72c26`。8 项独立来源／实际几何验收通过。 |
 | S2 网页 | 专题阅读、首页入口、对象回查、原图与 PDF/JSON 下载、离线包 | 已 commit、push：`14b3976dbef4d74825629942c32dcda36af09d02`；PR #93 完整构建与 47 条浏览器命令通过，实际桌面／手机截图复核通过。 |
-| S3 正式验收 | main 部署、正式资源与桌面／手机／下载检查、长期证据 | 已合并 main：`db18dec6f8b9f8b04c3f9a0f1fec321cc84b60a0`；生产 run `46248097518` 运行中。PR 证据先永久归档，正式站验收仍待完成。 |
+| S3 正式验收 | main 部署、正式资源与桌面／手机／下载检查、长期证据 | main `db18dec6f8b9f8b04c3f9a0f1fec321cc84b60a0` 的 build、deploy、全站 HTTPS、root 实际页面操作均通过。生产 run `46248097518` 的完整 live 浏览器批次仍在运行。 |
 
 ## 不补入的内容
 
@@ -56,6 +56,8 @@
 
 本轮 PR 桌面／手机报告均 passed，JavaScript errors 为空。桌面 11 份原生下载、手机 2 份下载的真实字节对应当次发布哈希；实际下载的 ZIP 离线打开与视图操作通过。两张入口截图与两张核心截图另做实看复核，无裁切、文字溢出或入口层级阻塞。
 
-生产提交 `db18dec6f8b9f8b04c3f9a0f1fec321cc84b60a0` 正由 [run 46248097518](https://github.com/mechgouki/luoyang-city/actions/runs/46248097518) 执行。当前档案是**PR 已验收、生产进行中**的检查点，不能据此宣称正式站验收完成。
+生产提交 `db18dec6f8b9f8b04c3f9a0f1fec321cc84b60a0` 正由 [run 46248097518](https://github.com/mechgouki/luoyang-city/actions/runs/46248097518) 执行。build 于北京时间 17:49:17 成功，deploy 于 17:49:37 成功，全站 HTTPS 步骤于 17:50:12 成功。root 另核对本轮全部 26 项新增／修改资源及 build-info，并实际操作首页入口、核心视图、150% 刷新恢复和永宁塔对象回查，均通过。**当前仍待整批 live 浏览器回归终态，不能据此宣称完整正式站验收已经结束。**
 
 永久档案位于 `evidence/city-massing-r19-20261129` 分支的 `evidence/city-massing-r19/2026-11-29/`。已保存 PR run/jobs/artifacts 元数据、完整 build 日志、focused ZIP、实际报告及精选截图。ZIP SHA-256 为 `edd8786930b409a4ad26de08e08e0c6309c535ef7c37652700653eeddb35cacb`，与 GitHub artifact digest 一致。下一处接续：补齐正式 build/deploy/verify-live、HTTPS、实际下载和截图，完成最终归档并追加 #52 交接。
+
+生产 build focused ZIP 已保存，SHA-256 为 `014711abff3eadafbbf7a6fa3dfb180ae9570f4e041206549ff4d7b82becda28`，同样匹配 GitHub digest。`production-46248097518/downloads/` 中提供绑定正式 main 的 PDF 与离线包，其字节已与正式 HTTPS 清单核对；最终 live 原生下载完成后再与这些文件逐项对照。
