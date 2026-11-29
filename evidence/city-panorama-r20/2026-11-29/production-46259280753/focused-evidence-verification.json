@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "run_id": 46259280753,
+  "source_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
+  "jobs": [
+    {
+      "id": 141334990198,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T11:51:19Z",
+      "completed_at": "2026-11-29T12:08:39Z"
+    },
+    {
+      "id": 141339534334,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T12:08:44Z",
+      "completed_at": "2026-11-29T12:09:05Z"
+    },
+    {
+      "id": 141339649413,
+      "name": "verify-live",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-29T12:09:07Z",
+      "completed_at": "2026-11-29T12:21:37Z"
+    }
+  ],
+  "https": {
+    "status": "passed",
+    "checked_files": 1133,
+    "total_bytes": 505214236,
+    "http_retries": 0,
+    "checked_at": "2026-11-29T12:09:47Z"
+  },
+  "root_http_resources": 28,
+  "browser": {
+    "build": {
+      "desktop": {
+        "status": "passed",
+        "checks": 7,
+        "downloads": 13,
+        "screenshots": 6,
+        "errors": []
+      },
+      "mobile": {
+        "status": "passed",
+        "checks": 6,
+        "downloads": 2,
+        "screenshots": 5,
+        "errors": []
+      }
+    },
+    "live": {
+      "desktop": {
+        "status": "passed",
+        "checks": 7,
+        "downloads": 13,
+        "screenshots": 6,
+        "errors": []
+      },
+      "mobile": {
+        "status": "passed",
+        "checks": 6,
+        "downloads": 2,
+        "screenshots": 5,
+        "errors": []
+      }
+    }
+  },
+  "build_archive": {
+    "artifact_id": 15309049565,
+    "zip_bytes": 4699939,
+    "actual_sha256": "e916f14100cf0d4b44d5158bb260a7fb0ff6d2e528263de3a3a3194cc8f2a3b7",
+    "digest_matches": true,
+    "member_count": 31
+  },
+  "live_archive": {
+    "artifact_id": 15309989071,
+    "zip_bytes": 4768072,
+    "actual_sha256": "72960135f731e279b8a8c312fc8a4fff427cf25329dbf9963de81721617c17d5",
+    "digest_matches": true,
+    "member_count": 30
+  }
+}

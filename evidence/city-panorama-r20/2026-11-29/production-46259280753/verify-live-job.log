@@ -1,0 +1,899 @@
+﻿2026-11-29T12:09:07.5323290Z Current runner version: '2.338.2'
+2026-11-29T12:09:07.5362118Z ##[group]Runner Image Provisioner
+2026-11-29T12:09:07.5362757Z Hosted Compute Agent
+2026-11-29T12:09:07.5363161Z Version: 20261111.635
+2026-11-29T12:09:07.5363706Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T12:09:07.5364224Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T12:09:07.5364699Z Worker ID: {07964732-8891-46d7-b22a-0ea08ff32c9d}
+2026-11-29T12:09:07.5365204Z Region: us-east-1
+2026-11-29T12:09:07.5365890Z Cloud: AWS
+2026-11-29T12:09:07.5366326Z ##[endgroup]
+2026-11-29T12:09:07.5367332Z ##[group]Operating System
+2026-11-29T12:09:07.5367773Z Ubuntu
+2026-11-29T12:09:07.5368145Z 24.04.5
+2026-11-29T12:09:07.5368504Z LTS
+2026-11-29T12:09:07.5368895Z ##[endgroup]
+2026-11-29T12:09:07.5369292Z ##[group]Runner Image
+2026-11-29T12:09:07.5369718Z Image: ubuntu-24.04
+2026-11-29T12:09:07.5370117Z Version: 20261122.23.1
+2026-11-29T12:09:07.5371068Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-29T12:09:07.5372138Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-29T12:09:07.5372818Z ##[endgroup]
+2026-11-29T12:09:07.5373622Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T12:09:07.5375179Z Contents: read
+2026-11-29T12:09:07.5375886Z Metadata: read
+2026-11-29T12:09:07.5376297Z ##[endgroup]
+2026-11-29T12:09:07.5377826Z Secret source: Actions
+2026-11-29T12:09:07.5378436Z Cache mode: write
+2026-11-29T12:09:07.5378971Z Prepare workflow directory
+2026-11-29T12:09:07.5607184Z Prepare all required actions
+2026-11-29T12:09:07.5643840Z Getting action download info
+2026-11-29T12:09:07.7211855Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T12:09:09.2648994Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-29T12:09:09.4166346Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T12:09:09.7826904Z Complete job name: verify-live
+2026-11-29T12:09:09.8634576Z ##[group]Run actions/checkout@v4
+2026-11-29T12:09:09.8636093Z with:
+2026-11-29T12:09:09.8636876Z   repository: mechgouki/luoyang-city
+2026-11-29T12:09:09.8644280Z   token: ***
+2026-11-29T12:09:09.8645015Z   ssh-strict: true
+2026-11-29T12:09:09.8645959Z   ssh-user: git
+2026-11-29T12:09:09.8646765Z   persist-credentials: true
+2026-11-29T12:09:09.8647584Z   clean: true
+2026-11-29T12:09:09.8648343Z   sparse-checkout-cone-mode: true
+2026-11-29T12:09:09.8649230Z   fetch-depth: 1
+2026-11-29T12:09:09.8649965Z   fetch-tags: false
+2026-11-29T12:09:09.8650756Z   show-progress: true
+2026-11-29T12:09:09.8651514Z   lfs: false
+2026-11-29T12:09:09.8652238Z   submodules: false
+2026-11-29T12:09:09.8653011Z   set-safe-directory: true
+2026-11-29T12:09:09.8653856Z   allow-unsafe-pr-checkout: false
+2026-11-29T12:09:09.8654940Z ##[endgroup]
+2026-11-29T12:09:12.9039039Z Syncing repository: mechgouki/luoyang-city
+2026-11-29T12:09:12.9040452Z ##[group]Getting Git version info
+2026-11-29T12:09:12.9040994Z Working directory is '/home/runner/work/luoyang-city/luoyang-city'
+2026-11-29T12:09:12.9041614Z [command]/usr/bin/git version
+2026-11-29T12:09:13.1393378Z git version 2.56.1
+2026-11-29T12:09:13.1408467Z ##[endgroup]
+2026-11-29T12:09:13.1420603Z Temporarily overriding HOME='/home/runner/work/_temp/5839503c-6a23-4b45-848e-e8125a7ee260' before making global git config changes
+2026-11-29T12:09:13.1421564Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T12:09:13.1425143Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/luoyang-city/luoyang-city
+2026-11-29T12:09:13.1828846Z Deleting the contents of '/home/runner/work/luoyang-city/luoyang-city'
+2026-11-29T12:09:13.1831486Z ##[group]Initializing the repository
+2026-11-29T12:09:13.1835932Z [command]/usr/bin/git init /home/runner/work/luoyang-city/luoyang-city
+2026-11-29T12:09:13.2280850Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T12:09:13.2282231Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T12:09:13.2282786Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T12:09:13.2283225Z hint: call:
+2026-11-29T12:09:13.2283551Z hint:
+2026-11-29T12:09:13.2283918Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T12:09:13.2284240Z hint:
+2026-11-29T12:09:13.2284575Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T12:09:13.2285039Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T12:09:13.2285705Z hint:
+2026-11-29T12:09:13.2285968Z hint: 	git branch -m <name>
+2026-11-29T12:09:13.2286226Z hint:
+2026-11-29T12:09:13.2286615Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T12:09:13.2288972Z Initialized empty Git repository in /home/runner/work/luoyang-city/luoyang-city/.git/
+2026-11-29T12:09:13.2300241Z [command]/usr/bin/git remote add origin https://github.com/mechgouki/luoyang-city
+2026-11-29T12:09:13.2351032Z ##[endgroup]
+2026-11-29T12:09:13.2351741Z ##[group]Disabling automatic garbage collection
+2026-11-29T12:09:13.2354235Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T12:09:13.2379107Z ##[endgroup]
+2026-11-29T12:09:13.2379566Z ##[group]Setting up auth
+2026-11-29T12:09:13.2384644Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T12:09:13.2412445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T12:09:13.5508420Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T12:09:13.5538091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T12:09:13.5692244Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T12:09:13.5718961Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T12:09:13.5881518Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T12:09:13.5912267Z ##[endgroup]
+2026-11-29T12:09:13.5913216Z ##[group]Fetching the repository
+2026-11-29T12:09:13.5924159Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +de21a7daf7df7eecb625f4c7c7f2ff194368a7c5:refs/remotes/origin/main
+2026-11-29T12:09:17.2930004Z From https://github.com/mechgouki/luoyang-city
+2026-11-29T12:09:17.2930919Z  * [new ref]         de21a7daf7df7eecb625f4c7c7f2ff194368a7c5 -> origin/main
+2026-11-29T12:09:17.2934027Z ##[endgroup]
+2026-11-29T12:09:17.2934777Z ##[group]Determining the checkout info
+2026-11-29T12:09:17.2937437Z ##[endgroup]
+2026-11-29T12:09:17.2941765Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T12:09:17.3010557Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T12:09:17.3038760Z ##[group]Checking out the ref
+2026-11-29T12:09:17.3040412Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-29T12:09:17.8072231Z Switched to a new branch 'main'
+2026-11-29T12:09:17.8076596Z branch 'main' set up to track 'origin/main'.
+2026-11-29T12:09:17.8137968Z ##[endgroup]
+2026-11-29T12:09:17.8140415Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T12:09:17.8161391Z de21a7daf7df7eecb625f4c7c7f2ff194368a7c5
+2026-11-29T12:09:17.8372539Z ##[group]Run actions/setup-python@v5
+2026-11-29T12:09:17.8372843Z with:
+2026-11-29T12:09:17.8373066Z   python-version: 3.11
+2026-11-29T12:09:17.8373308Z   check-latest: false
+2026-11-29T12:09:17.8375343Z   token: ***
+2026-11-29T12:09:17.8375940Z   update-environment: true
+2026-11-29T12:09:17.8376241Z   allow-prereleases: false
+2026-11-29T12:09:17.8376491Z   freethreaded: false
+2026-11-29T12:09:17.8376758Z ##[endgroup]
+2026-11-29T12:09:17.9417419Z ##[group]Installed versions
+2026-11-29T12:09:18.2454717Z (node:2203) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:09:18.2455620Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:09:18.2456135Z Successfully set up CPython (3.11.18)
+2026-11-29T12:09:18.2456843Z ##[endgroup]
+2026-11-29T12:09:18.2576009Z ##[group]Run python -m pip install pillow==11.2.1 pypdf==5.9.0
+2026-11-29T12:09:18.2576555Z [36;1mpython -m pip install pillow==11.2.1 pypdf==5.9.0[0m
+2026-11-29T12:09:18.6631928Z shell: /usr/bin/bash -e {0}
+2026-11-29T12:09:18.6632268Z env:
+2026-11-29T12:09:18.6632668Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:18.6633083Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:09:18.6633502Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:18.6633866Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:18.6634195Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:18.6634552Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:09:18.6634855Z ##[endgroup]
+2026-11-29T12:09:23.4647538Z Collecting pillow==11.2.1
+2026-11-29T12:09:23.5020725Z   Downloading pillow-11.2.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (8.9 kB)
+2026-11-29T12:09:23.5167617Z Collecting pypdf==5.9.0
+2026-11-29T12:09:23.5194497Z   Downloading pypdf-5.9.0-py3-none-any.whl.metadata (7.1 kB)
+2026-11-29T12:09:23.5307096Z Downloading pillow-11.2.1-cp311-cp311-manylinux_2_28_x86_64.whl (4.6 MB)
+2026-11-29T12:09:23.5720990Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 181.4 MB/s  0:00:00
+2026-11-29T12:09:23.5751651Z Downloading pypdf-5.9.0-py3-none-any.whl (313 kB)
+2026-11-29T12:09:23.8647190Z Installing collected packages: pypdf, pillow
+2026-11-29T12:09:24.1879517Z 
+2026-11-29T12:09:24.1886273Z Successfully installed pillow-11.2.1 pypdf-5.9.0
+2026-11-29T12:09:24.2511937Z ##[group]Run python tools/verify_live.py --base-url "$SITE_URL" --commit "$GITHUB_SHA"
+2026-11-29T12:09:24.2512451Z [36;1mpython tools/verify_live.py --base-url "$SITE_URL" --commit "$GITHUB_SHA"[0m
+2026-11-29T12:09:24.2537882Z shell: /usr/bin/bash -e {0}
+2026-11-29T12:09:24.2538146Z env:
+2026-11-29T12:09:24.2538435Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:24.2538842Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:09:24.2539237Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:24.2539599Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:24.2539926Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:24.2540268Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:09:24.2540661Z   SITE_URL: https://mechgouki.github.io/luoyang-city/
+2026-11-29T12:09:24.2540951Z ##[endgroup]
+2026-11-29T12:09:55.1827669Z LIVE PASS: 1133 public assets verified, including B1-B8, H1 and prosperity P1-P3; HTTP retries: 0
+2026-11-29T12:09:55.2602146Z ##[group]Run docker pull mcr.microsoft.com/playwright/python:v1.57.0-noble
+2026-11-29T12:09:55.2602709Z [36;1mdocker pull mcr.microsoft.com/playwright/python:v1.57.0-noble[0m
+2026-11-29T12:09:55.2603045Z [36;1mmkdir -p artifacts[0m
+2026-11-29T12:09:55.2603576Z [36;1mdocker image inspect --format '{{json .RepoDigests}}' mcr.microsoft.com/playwright/python:v1.57.0-noble > artifacts/browser-runtime-digest.json[0m
+2026-11-29T12:09:55.2626789Z shell: /usr/bin/bash -e {0}
+2026-11-29T12:09:55.2627065Z env:
+2026-11-29T12:09:55.2627357Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:55.2627760Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:09:55.2628255Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:55.2628591Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:55.2628940Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:09:55.2629397Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:09:55.2629690Z ##[endgroup]
+2026-11-29T12:09:56.5503172Z v1.57.0-noble: Pulling from playwright/python
+2026-11-29T12:09:56.6329575Z 02de03a7213b: Pulling fs layer
+2026-11-29T12:09:56.6330383Z 7b5874a20bcf: Pulling fs layer
+2026-11-29T12:09:56.6331318Z 4b7186aead47: Pulling fs layer
+2026-11-29T12:09:56.6331754Z b7c8fb4e771e: Pulling fs layer
+2026-11-29T12:09:56.6332285Z b7c8fb4e771e: Waiting
+2026-11-29T12:09:56.8069227Z 02de03a7213b: Verifying Checksum
+2026-11-29T12:09:56.8070444Z 02de03a7213b: Download complete
+2026-11-29T12:09:56.9245546Z 7b5874a20bcf: Download complete
+2026-11-29T12:09:57.0508486Z 4b7186aead47: Verifying Checksum
+2026-11-29T12:09:57.0509646Z 4b7186aead47: Download complete
+2026-11-29T12:09:57.5215995Z 02de03a7213b: Pull complete
+2026-11-29T12:09:58.6307619Z 7b5874a20bcf: Pull complete
+2026-11-29T12:09:58.9110743Z 4b7186aead47: Pull complete
+2026-11-29T12:10:00.2009139Z b7c8fb4e771e: Download complete
+2026-11-29T12:10:09.3718691Z b7c8fb4e771e: Pull complete
+2026-11-29T12:10:09.3748001Z Digest: sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+2026-11-29T12:10:09.3762823Z Status: Downloaded newer image for mcr.microsoft.com/playwright/python:v1.57.0-noble
+2026-11-29T12:10:09.3768450Z mcr.microsoft.com/playwright/python:v1.57.0-noble
+2026-11-29T12:10:09.3968616Z ##[group]Run docker run --rm --init --ipc=host \
+2026-11-29T12:10:09.3969271Z [36;1mdocker run --rm --init --ipc=host \[0m
+2026-11-29T12:10:09.3969752Z [36;1m  --mount "type=bind,source=$GITHUB_WORKSPACE,target=/work" \[0m
+2026-11-29T12:10:09.3970311Z [36;1m  --workdir /work --env SITE_URL --env GITHUB_SHA \[0m
+2026-11-29T12:10:09.3970791Z [36;1m  mcr.microsoft.com/playwright/python:v1.57.0-noble \[0m
+2026-11-29T12:10:09.3971354Z [36;1m  bash -euo pipefail -c '[0m
+2026-11-29T12:10:09.3971953Z [36;1m    python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0[0m
+2026-11-29T12:10:09.3972837Z [36;1m    python tests/browser_city_panorama_r20.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-panorama-r20-browser[0m
+2026-11-29T12:10:09.3973888Z [36;1m    python tests/browser_city_massing_r19.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-massing-r19-browser[0m
+2026-11-29T12:10:09.3974941Z [36;1m    python tests/browser_homepage_plan_r18.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-plan-r18-browser[0m
+2026-11-29T12:10:09.3976110Z [36;1m    python tests/browser_core_r17.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-core-r17-browser[0m
+2026-11-29T12:10:09.3977138Z [36;1m    python tests/browser_homepage_yongning_v15.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-yongning-v16-browser[0m
+2026-11-29T12:10:09.3978129Z [36;1m    python tests/browser_city_common_p470.py --base-url "$SITE_URL" --output artifacts/live-city-common-p470-browser[0m
+2026-11-29T12:10:09.3978953Z [36;1m    python tests/browser_city_north_p471.py --base-url "$SITE_URL" --output artifacts/live-city-north-p471-browser[0m
+2026-11-29T12:10:09.3979768Z [36;1m    python tests/browser_city_west_p472.py --base-url "$SITE_URL" --output artifacts/live-city-west-p472-browser[0m
+2026-11-29T12:10:09.3980659Z [36;1m    python tests/browser_city_atlas_r4.py --base-url "$SITE_URL" --output artifacts/live-city-atlas-r4-browser[0m
+2026-11-29T12:10:09.3981567Z [36;1m    python tests/browser_city_panorama_r5.py --base-url "$SITE_URL" --output artifacts/live-city-panorama-r5-browser[0m
+2026-11-29T12:10:09.3982445Z [36;1m    python tests/browser_road_atlas_r6.py --base-url "$SITE_URL" --output artifacts/live-road-atlas-r6-browser[0m
+2026-11-29T12:10:09.3983535Z [36;1m    python tests/browser_all_road_atlas_r62.py --base-url "$SITE_URL" --output artifacts/live-all-road-atlas-r62-browser[0m
+2026-11-29T12:10:09.3984395Z [36;1m    python tests/browser_city_nodes_r7.py --base-url "$SITE_URL" --output artifacts/live-city-nodes-r7-browser[0m
+2026-11-29T12:10:09.3985585Z [36;1m    python tests/browser_panorama_v13.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-panorama-v13-browser[0m
+2026-11-29T12:10:09.3986646Z [36;1m    python tests/browser_city_spatial_r9.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-spatial-r9-browser[0m
+2026-11-29T12:10:09.3987711Z [36;1m    python tests/browser_panorama_v13_r2.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-panorama-v13-r2-browser[0m
+2026-11-29T12:10:09.3988704Z [36;1m    python tests/browser_city_layout_r10.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-layout-r10-browser[0m
+2026-11-29T12:10:09.3989795Z [36;1m    python tests/browser_city_plan_r11.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-plan-r11-browser[0m
+2026-11-29T12:10:09.3990758Z [36;1m    python tests/browser_panorama_v14.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-panorama-v14-browser[0m
+2026-11-29T12:10:09.3991714Z [36;1m    python tests/browser_yongning_study.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-yongning-study-browser[0m
+2026-11-29T12:10:09.3992896Z [36;1m    python tests/browser_prosperity_gate_v3.py --base-url "$SITE_URL" --output artifacts/live-prosperity-gate-v3-browser[0m
+2026-11-29T12:10:09.3993839Z [36;1m    python tests/browser_prosperity_axis_v4.py --base-url "$SITE_URL" --output artifacts/live-prosperity-axis-v4-browser[0m
+2026-11-29T12:10:09.3994925Z [36;1m    python tests/browser_prosperity_axis_sources_p41.py --base-url "$SITE_URL" --output artifacts/live-prosperity-axis-sources-p41-browser[0m
+2026-11-29T12:10:09.3996132Z [36;1m    python tests/browser_prosperity_taiji_courts_p42.py --base-url "$SITE_URL" --output artifacts/live-prosperity-taiji-courts-p42-browser[0m
+2026-11-29T12:10:09.3996966Z [36;1m     python tests/browser_prosperity_palace_boundaries_p43.py --base-url "$SITE_URL" --output artifacts/live-prosperity-palace-boundaries-p43-browser[0m
+2026-11-29T12:10:09.3997769Z [36;1m    python tests/browser_prosperity_architecture_p44.py --base-url "$SITE_URL" --output artifacts/live-prosperity-architecture-p44-browser[0m
+2026-11-29T12:10:09.3998377Z [36;1m    python tests/browser_v25.py --base-url "$SITE_URL" --output artifacts/live-browser[0m
+2026-11-29T12:10:09.3998946Z [36;1m    python tests/browser_v26.py --base-url "$SITE_URL" --output artifacts/live-v26-browser[0m
+2026-11-29T12:10:09.3999441Z [36;1m    python tests/browser_v27.py --base-url "$SITE_URL" --output artifacts/live-v27-browser[0m
+2026-11-29T12:10:09.3999901Z [36;1m    python tests/browser_v28.py --base-url "$SITE_URL" --output artifacts/live-v28-browser[0m
+2026-11-29T12:10:09.4000371Z [36;1m    python tests/browser_v29.py --base-url "$SITE_URL" --output artifacts/live-v29-browser[0m
+2026-11-29T12:10:09.4000823Z [36;1m    python tests/browser_v30.py --base-url "$SITE_URL" --output artifacts/live-v30-browser[0m
+2026-11-29T12:10:09.4001334Z [36;1m    python tests/browser_dual.py --base-url "$SITE_URL" --output artifacts/live-dual-browser[0m
+2026-11-29T12:10:09.4001833Z [36;1m    python tests/browser_west_b3.py --base-url "$SITE_URL" --output artifacts/live-west-b3-browser[0m
+2026-11-29T12:10:09.4002345Z [36;1m    python tests/browser_north_b4.py --base-url "$SITE_URL" --output artifacts/live-north-b4-browser[0m
+2026-11-29T12:10:09.4002878Z [36;1m    python tests/browser_west_roads_b5.py --base-url "$SITE_URL" --output artifacts/live-west-roads-b5-browser[0m
+2026-11-29T12:10:09.4003422Z [36;1m    python tests/browser_southeast_b6.py --base-url "$SITE_URL" --output artifacts/live-southeast-b6-browser[0m
+2026-11-29T12:10:09.4004080Z [36;1m    python tests/browser_luonan_b7.py --base-url "$SITE_URL" --output artifacts/live-luonan-b7-browser[0m
+2026-11-29T12:10:09.4004615Z [36;1m    python tests/browser_city_b8.py --base-url "$SITE_URL" --output artifacts/live-city-b8-browser[0m
+2026-11-29T12:10:09.4005130Z [36;1m    python tests/browser_homepage_v1.py --base-url "$SITE_URL" --output artifacts/live-homepage-v1-browser[0m
+2026-11-29T12:10:09.4005886Z [36;1m    python tests/browser_homepage_approved_v9.py --base-url "$SITE_URL" --output artifacts/live-homepage-approved-v9-browser[0m
+2026-11-29T12:10:09.4006596Z [36;1m    python tests/browser_prosperity_city_distribution_p451.py --base-url "$SITE_URL" --output artifacts/live-prosperity-city-distribution-p451-browser[0m
+2026-11-29T12:10:09.4007352Z [36;1m    python tests/browser_prosperity_road_functions_p452.py --base-url "$SITE_URL" --output artifacts/live-prosperity-road-functions-p452-browser[0m
+2026-11-29T12:10:09.4008079Z [36;1m    python tests/browser_prosperity_street_clusters_p453.py --base-url "$SITE_URL" --output artifacts/live-prosperity-street-clusters-p453-browser[0m
+2026-11-29T12:10:09.4008775Z [36;1m    python tests/browser_prosperity_hydro_roads_p46.py --base-url "$SITE_URL" --output artifacts/live-prosperity-hydro-roads-p46-browser[0m
+2026-11-29T12:10:09.4009437Z [36;1m    python tests/browser_backbone_p469.py --base-url "$SITE_URL" --output artifacts/live-prosperity-backbone-p469-browser[0m
+2026-11-29T12:10:09.4010102Z [36;1m    python tests/browser_prosperity_v1.py --base-url "$SITE_URL" --output artifacts/live-prosperity-v1-browser[0m
+2026-11-29T12:10:09.4010708Z [36;1m    python tests/browser_prosperity_core_v2.py --base-url "$SITE_URL" --output artifacts/live-prosperity-core-v2-browser[0m
+2026-11-29T12:10:09.4011128Z [36;1m  '[0m
+2026-11-29T12:10:09.4035966Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T12:10:09.4036394Z env:
+2026-11-29T12:10:09.4036688Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:10:09.4037097Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:10:09.4037475Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:10:09.4037901Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:10:09.4038237Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:10:09.4038575Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:10:09.4038938Z   SITE_URL: https://mechgouki.github.io/luoyang-city/
+2026-11-29T12:10:09.4039227Z ##[endgroup]
+2026-11-29T12:10:12.8193504Z Collecting playwright==1.57.0
+2026-11-29T12:10:12.8614930Z   Downloading playwright-1.57.0-py3-none-manylinux1_x86_64.whl.metadata (3.5 kB)
+2026-11-29T12:10:12.8783971Z Collecting pypdf==5.9.0
+2026-11-29T12:10:12.8808416Z   Downloading pypdf-5.9.0-py3-none-any.whl.metadata (7.1 kB)
+2026-11-29T12:10:12.8942700Z Collecting pyee<14,>=13 (from playwright==1.57.0)
+2026-11-29T12:10:12.8965926Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-11-29T12:10:13.0055628Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.57.0)
+2026-11-29T12:10:13.0092065Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-11-29T12:10:13.0232818Z Collecting typing-extensions (from pyee<14,>=13->playwright==1.57.0)
+2026-11-29T12:10:13.0259603Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-29T12:10:13.0358446Z Downloading playwright-1.57.0-py3-none-manylinux1_x86_64.whl (46.0 MB)
+2026-11-29T12:10:13.3005993Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.0/46.0 MB 181.0 MB/s  0:00:00
+2026-11-29T12:10:13.3031839Z Downloading pypdf-5.9.0-py3-none-any.whl (313 kB)
+2026-11-29T12:10:13.3096748Z Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+2026-11-29T12:10:13.3138716Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 147.0 MB/s  0:00:00
+2026-11-29T12:10:13.3165157Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-11-29T12:10:13.3203763Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-29T12:10:13.3696768Z Installing collected packages: typing-extensions, pypdf, greenlet, pyee, playwright
+2026-11-29T12:10:14.2174730Z 
+2026-11-29T12:10:14.2198264Z WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-11-29T12:10:14.2199953Z Successfully installed greenlet-3.5.6 playwright-1.57.0 pyee-13.0.1 pypdf-5.9.0 typing-extensions-4.16.0
+2026-11-29T12:10:45.0131572Z PASS R20 desktop: 7 groups, 13 real downloads
+2026-11-29T12:10:49.2154537Z PASS R20 mobile: 6 groups, 2 real downloads
+2026-11-29T12:11:14.9881955Z PASS R19 desktop: 6 groups, 11 real downloads
+2026-11-29T12:11:18.7738404Z PASS R19 mobile: 5 groups, 2 real downloads
+2026-11-29T12:11:28.4737624Z PASS R18 desktop: 6 groups, 4 real downloads
+2026-11-29T12:11:29.8146752Z PASS R18 mobile: 5 groups, 1 real downloads
+2026-11-29T12:11:40.2218268Z PASS R17 desktop: 8 groups, 4 real downloads
+2026-11-29T12:11:42.4968415Z PASS R17 mobile: 7 groups, 1 real downloads
+2026-11-29T12:11:45.9571672Z PASS homepage/V6 desktop: 7 groups, 2 real downloads, 3.058s
+2026-11-29T12:11:48.2166940Z PASS homepage/V6 mobile: 7 groups, 2 real downloads, 2.243s
+2026-11-29T12:11:54.9677279Z PASS P4.7 desktop: four map cards, three scenes, six downloads and no-JS
+2026-11-29T12:12:00.4907360Z PASS P4.7 mobile: four map cards, three scenes, six downloads and no-JS
+2026-11-29T12:12:09.9808157Z PASS P4.7.1 desktop: two maps, three entries, 16 readings, seven downloads and no-JS
+2026-11-29T12:12:18.6084829Z PASS P4.7.1 mobile: two maps, three entries, 16 readings, seven downloads and no-JS
+2026-11-29T12:12:23.5480565Z PASS P472 desktop: 6 groups, 7 downloads, 6 screenshots
+2026-11-29T12:12:27.6811018Z PASS P472 mobile: 6 groups, 7 downloads, 6 screenshots
+2026-11-29T12:15:38.9897905Z PASS R11 desktop: 7 groups, 26 downloads, 25.149s
+2026-11-29T12:16:09.5254618Z PASS R11 mobile: 7 groups, 26 downloads, 30.526s
+2026-11-29T12:16:23.5686455Z PASS V14 desktop: 6 groups, 27 downloads, 13.611s
+2026-11-29T12:16:33.4192565Z PASS V14 mobile: 6 groups, 27 downloads, 9.84s
+2026-11-29T12:16:37.5907474Z PASS Yongning study desktop: 3 groups, 8 downloads, 3.789s
+2026-11-29T12:16:40.2549051Z PASS Yongning study mobile: 3 groups, 8 downloads, 2.646s
+2026-11-29T12:16:41.5973286Z PASS opening comparison shows both original JPEG and aligned ten-source-pixel traces with working overlay controls
+2026-11-29T12:16:41.8883802Z PASS desktop source-backed plan occupies the main workspace and verifies its release
+2026-11-29T12:16:41.9205127Z PASS comparison tracing selects the evidence-backed component and updates its deep link
+2026-11-29T12:16:41.9516968Z PASS keyboard map selection and native component selector expose the actual source notes
+2026-11-29T12:16:43.9782885Z PASS zoom, keyboard camera controls, drag, reset, and component framing work
+2026-11-29T12:16:45.0740287Z PASS three views, original-layer state, reload, and browser history retain deep-link selection
+2026-11-29T12:16:45.4107913Z PASS share URL fallback, unknown-state normalization, and in-page original comparison work
+2026-11-29T12:16:45.6265098Z PASS every advertised SVG, source raster, PDF, ZIP, CSV, JSON, and method download resolves
+2026-11-29T12:16:46.6821061Z PASS mobile layout has no overflow and keeps view, source, component, and download controls usable
+2026-11-29T12:16:47.4461522Z PASS without JavaScript the static plan, initial evidence, original, and complete download list remain
+2026-11-29T12:16:48.0430157Z PASS a failed data request preserves static reading and direct downloads
+2026-11-29T12:16:49.5446092Z PASS three genuine scale figures and visible 475/460 difference load in P4 desktop
+2026-11-29T12:16:50.1636779Z PASS three archaeological phases switch evidence and preserve URL state after reload
+2026-11-29T12:16:50.1849385Z PASS original publications are directly reachable as links and Taiji uncertainty remains visible
+2026-11-29T12:16:50.2868628Z PASS all three SVGs, source-scoped CSV/JSON, three-page PDF and ZIP download correctly
+2026-11-29T12:16:50.3068891Z PASS P4 is discoverable from the already-published original comparison and home entry
+2026-11-29T12:16:51.1532172Z PASS mobile reading, all source comparison figures and phase selection have no overflow
+2026-11-29T12:16:51.7793469Z PASS without JavaScript all source diagrams, public links and default archaeological phase remain readable
+2026-11-29T12:16:53.2847645Z PASS P4.1 opens two auditable comparison SVGs, source list, gate identity and 200m default
+2026-11-29T12:16:53.8356427Z PASS 200m/300m source alternatives have correct 375/475 totals and reload-stable selection
+2026-11-29T12:16:53.8520393Z PASS 2009/2010/2011/2013 public originals link to their precise journal PDFs and formal missing plans stay flagged
+2026-11-29T12:16:53.9963368Z PASS SVG, CSV, JSON, 2-page PDF, ZIP and source reading limits all download successfully
+2026-11-29T12:16:54.0151176Z PASS home, original comparison and earlier P4 view all expose the new source-audit entry
+2026-11-29T12:16:54.8677568Z PASS 390px mobile shows source inventory, both original-based charts and scenario selection without overflow
+2026-11-29T12:16:55.4793199Z PASS static no-JavaScript fallback retains both diagrams, original links and default uncertainty explanation
+2026-11-29T12:16:57.0590093Z PASS P4.2 displays three legitimate source-scope figures and the default Northern Wei reconstruction phase
+2026-11-29T12:16:57.6967972Z PASS three chronological building types toggle correctly and maintain the URL/refresh state
+2026-11-29T12:16:58.2442630Z PASS alternative 340x310 and 320x380 courtyard-report dimensions remain separately selectable
+2026-11-29T12:16:58.2540240Z PASS partial excavation limits, hall dimension variations, phase labels and original publications are explicit
+2026-11-29T12:16:58.3972259Z PASS all three P4.2 SVGs and the public JSON, CSV, PDF and ZIP resolve from the built or live site
+2026-11-29T12:16:58.4335998Z PASS the home and all earlier source comparison pages link to the new P4.2 milestone
+2026-11-29T12:16:59.2642384Z PASS 390px mobile has usable source comparisons and phase/extents controls without horizontal overflow
+2026-11-29T12:16:59.8909128Z PASS without JavaScript all three figures and their citations are still readable
+2026-11-29T12:17:01.1562340Z PASS Desktop renders three same-scale reported scopes with explicit provenance and caveat
+2026-11-29T12:17:01.2944045Z PASS All public evidence downloads and old P4.2 next-stage link resolve
+2026-11-29T12:17:02.0057271Z PASS Mobile 390px viewport has no horizontal overflow, all source material readable
+2026-11-29T12:17:03.3590729Z PASS P4.4 desktop displays three original morphology panels with the east-ge source scope selected
+2026-11-29T12:17:03.9493970Z PASS Architecture type selection changes actual evidence panels and persists in URL/refresh
+2026-11-29T12:17:04.1399287Z PASS Live assets and old P4.3 next-stage link resolve, with zero inferred geographic controls
+2026-11-29T12:17:04.9447440Z PASS 390px mobile supports type selection, all original diagrams and no horizontal overflow
+2026-11-29T12:17:05.5390260Z PASS All six source interpretations remain readable without JavaScript
+2026-11-29T12:17:06.8931719Z PASS project subpath loads all baseline records and marker overlay
+2026-11-29T12:17:08.1742335Z PASS all 11 region centers lie inside the selected camera
+2026-11-29T12:17:08.3312441Z PASS ordinary physical marker click opens Yongning
+2026-11-29T12:17:09.3934707Z PASS copied entity URL opens the same place in a fresh page
+2026-11-29T12:17:09.5179702Z PASS Yongning to Taiwei relationship navigation
+2026-11-29T12:17:10.1088963Z PASS C01 preserves legacy plate and links current stable sheet IDs
+2026-11-29T12:17:10.1498187Z PASS 30 questions are classified; clarified status is not an unresolved count
+2026-11-29T12:17:10.8485908Z PASS evidence deep link restores panel B and E07 after full reload
+2026-11-29T12:17:12.0285057Z PASS all three diagrams render with evidence cards
+2026-11-29T12:17:12.2708864Z PASS site search works
+2026-11-29T12:17:12.2801508Z PASS unlocated record does not acquire a map point
+2026-11-29T12:17:12.3908031Z PASS 37 original atlas sheets remain available
+2026-11-29T12:17:13.2248736Z PASS overview/detail label switch does not mutate source SVG
+2026-11-29T12:17:16.3666620Z PASS mobile filters, region selection and evidence drawer
+2026-11-29T12:17:16.6055854Z PASS mobile research layout has no page overflow
+2026-11-29T12:17:16.6056392Z PASS no browser runtime errors
+2026-11-29T12:17:17.8566704Z PASS s011 provides two feasible sides for the same premises
+2026-11-29T12:17:18.6718828Z PASS candidate deep link restores the east witness after full reload
+2026-11-29T12:17:18.8092899Z PASS candidate point click explains both active and disabled premises
+2026-11-29T12:17:19.5902700Z PASS enabling west-side inheritance removes the incompatible east witness
+2026-11-29T12:17:19.7230906Z PASS removing emendation alone retains alternative deduction
+2026-11-29T12:17:19.7687988Z PASS removing both supporting premises exposes indeterminacy
+2026-11-29T12:17:19.7906615Z PASS same identity-time-reference model exposes conflict cores
+2026-11-29T12:17:19.9835162Z PASS relaxing each conflict premise restores consistency without asserting historical migration
+2026-11-29T12:17:21.5704515Z PASS atomic assumptions link to underlying v2.5 evidence
+2026-11-29T12:17:21.7463904Z PASS 482 lossless rows and the broken pre-existing reference remain reviewable
+2026-11-29T12:17:21.7633021Z PASS all 16 scenario results are visible
+2026-11-29T12:17:21.8136638Z PASS source ablations and identity comparison do not fabricate new geographic layouts
+2026-11-29T12:17:22.0120346Z PASS baseline map links to the new model without changing entity IDs
+2026-11-29T12:17:22.6967607Z PASS all 13 generated SVG candidates load
+2026-11-29T12:17:23.7673267Z PASS mobile candidate switching stays within page width
+2026-11-29T12:17:23.9380600Z PASS mobile relation review has contained table scrolling
+2026-11-29T12:17:23.9381393Z PASS no runtime errors in desktop or mobile
+2026-11-29T12:17:25.1596867Z PASS new network entry loads all queries and four explicit conditions
+2026-11-29T12:17:25.3047686Z PASS cross-source east path needs J1
+2026-11-29T12:17:25.9774175Z PASS join settings survive a complete reload
+2026-11-29T12:17:26.1018109Z PASS southern canal path changes only with J2
+2026-11-29T12:17:26.2428267Z PASS bridge identity and alignment never become flow
+2026-11-29T12:17:26.3683616Z PASS historical overflow is conditional rather than default permanent flow
+2026-11-29T12:17:26.4015719Z PASS source filtering removes its text and dependent joins
+2026-11-29T12:17:26.4502342Z PASS path certificate shows actual selected edges and premises
+2026-11-29T12:17:27.3039626Z PASS all four typed network diagrams render
+2026-11-29T12:17:27.3374317Z PASS evidence deep link preserves source wording and selection
+2026-11-29T12:17:27.3663787Z PASS 527 bridge event does not shift to Yong bridge or to 534 tower fire
+2026-11-29T12:17:27.6085764Z PASS construction interval does not generate completion or permanent construction status
+2026-11-29T12:17:27.6353231Z PASS 547 preserves undated columns, unknown later condition and aggregate scope
+2026-11-29T12:17:27.8672027Z PASS a bridge without a sampled event does not inherit another bridge damage
+2026-11-29T12:17:27.9471962Z PASS event coverage audit retains every baseline object
+2026-11-29T12:17:28.4911891Z PASS baseline entity links to its scoped event view
+2026-11-29T12:17:28.5995756Z PASS standalone reports and data exports are public
+2026-11-29T12:17:29.6942832Z PASS mobile controls, tables and event cards remain within viewport
+2026-11-29T12:17:29.6943627Z PASS no desktop or mobile runtime errors
+2026-11-29T12:17:31.0547648Z PASS root homepage visibly shows current integrated release, not v2.4 title
+2026-11-29T12:17:31.0625109Z PASS 35 research overlays and 179 original click targets share the default map
+2026-11-29T12:17:31.1119561Z PASS actual release metadata matches deployed build commit
+2026-11-29T12:17:31.9395955Z PASS baseline and research layers genuinely change the displayed map
+2026-11-29T12:17:32.0712196Z PASS event layer marks only four existing anchors; unmapped movable objects get no invented point
+2026-11-29T12:17:32.1499830Z PASS 547 entity reading retains scoped past events without asserting permanent destruction
+2026-11-29T12:17:32.6792477Z PASS real marker click opens integrated evidence and model entry
+2026-11-29T12:17:34.2087513Z PASS separate release URL restores layer and year on reload
+2026-11-29T12:17:34.2139960Z PASS every executing script and stylesheet uses content-addressed URLs
+2026-11-29T12:17:35.0066529Z PASS new entry ignores simulated stale unversioned v2.4 JS, CSS, JSON and map cache
+2026-11-29T12:17:35.1390962Z PASS different release commit produces an explicit update path
+2026-11-29T12:17:35.2668137Z PASS failed online check never claims verified freshness
+2026-11-29T12:17:35.5099099Z PASS new map download, release report and coverage data are publicly accessible
+2026-11-29T12:17:36.5016530Z PASS mobile prior-release page retains release and working event-layer controls without overflow
+2026-11-29T12:17:36.5017371Z PASS no runtime errors in normal and stale-cache browser contexts
+2026-11-29T12:17:37.8503046Z PASS default homepage visibly links the new temporal comparison
+2026-11-29T12:17:37.8865098Z PASS current release and build manifest agree
+2026-11-29T12:17:38.0642636Z PASS twelve dossiers share eleven pre-existing independent anchors
+2026-11-29T12:17:38.1748592Z PASS zoom synchronizes both reference views
+2026-11-29T12:17:38.3387965Z PASS drag synchronizes both reference views
+2026-11-29T12:17:38.5395079Z PASS physical existing map anchor opens the matching dossier
+2026-11-29T12:17:38.6307286Z PASS 534 tower fire does not become a 547 whole-temple state
+2026-11-29T12:17:39.0021929Z PASS group-only inner Jianzhong remains unplaced and preserves competing dates
+2026-11-29T12:17:39.0467827Z PASS alternative chronology is not flattened to a continuous interval
+2026-11-29T12:17:39.1535645Z PASS eastern Jianzhong remains a separate entity with an open time bound
+2026-11-29T12:17:39.4065851Z PASS explicit 533 tower completion is not projected backward into the prosperous layer
+2026-11-29T12:17:39.4906611Z PASS Jingming construction start and inscription commission remain distinct
+2026-11-29T12:17:41.1347876Z PASS deep-link reload preserves site, year and activity-versus-building distinction
+2026-11-29T12:17:41.2094940Z PASS portable stones use a related place, not an invented object coordinate
+2026-11-29T12:17:42.2312343Z PASS every dossier maintains the same reference and two matching viewports
+2026-11-29T12:17:43.1927566Z PASS main map inspector links directly into new research
+2026-11-29T12:17:43.3104884Z PASS new downloads exist and executing dependencies stay fingerprinted
+2026-11-29T12:17:44.4742593Z PASS mobile dossier controls, unknown placement and side-by-side reference stack without overflow
+2026-11-29T12:17:44.4743131Z PASS no runtime errors in desktop or mobile
+2026-11-29T12:17:45.8323367Z PASS default website visibly shows current terrain release and real preview
+2026-11-29T12:17:46.2236694Z PASS real terrain entry loads under the repository subpath
+2026-11-29T12:17:46.2258153Z PASS real raster, not synthetic fixture or empty placeholder
+2026-11-29T12:17:46.4421895Z PASS elevation, hillshade, raw and smoothed slopes switch actual images
+2026-11-29T12:17:46.5123882Z PASS contours and archival sheet seam are independent overlays
+2026-11-29T12:17:46.5781067Z PASS terrain camera zoom and reset
+2026-11-29T12:17:46.5928296Z PASS physical map click reads a labelled coarse modern-surface sample
+2026-11-29T12:17:47.2177184Z PASS terrain layer and contour deep link restore after full reload
+2026-11-29T12:17:47.2512968Z PASS archival maps expose edition, compilation, printing and unresolved datum
+2026-11-29T12:17:47.5906856Z PASS historical network remains textual, filtered and explicitly unregistered
+2026-11-29T12:17:48.6249640Z PASS actual product downloads and manifest are publicly accessible
+2026-11-29T12:17:49.4963287Z PASS mobile terrain controls work without horizontal page overflow
+2026-11-29T12:17:49.4964033Z PASS zero runtime errors
+2026-11-29T12:17:50.8388385Z PASS default home exposes the released B1+B2, not a hidden branch
+2026-11-29T12:17:50.8472913Z PASS current main map really redraws 15 groups while preserving all original click targets
+2026-11-29T12:17:50.9987539Z PASS physical main-map click opens the new evidence section
+2026-11-29T12:17:52.0020624Z PASS approved B1 independently published with its original first-region entry
+2026-11-29T12:17:52.2877392Z PASS archive comparison actually loads the old SVG rather than hiding a ring
+2026-11-29T12:17:52.5773323Z PASS all four regional maps load from the same current masters
+2026-11-29T12:17:53.2619468Z PASS B2 actual release metadata and zoom/reset controls work
+2026-11-29T12:17:53.4071053Z PASS B2 physical building click resolves to component evidence
+2026-11-29T12:17:54.1362684Z PASS region and selected object restore after full page reload
+2026-11-29T12:17:54.2933848Z PASS Diaotai alternatives affect an explicit membership diagram, not a new coordinate
+2026-11-29T12:17:54.4383218Z PASS underground collective relationships are distinct from surface-flow geometry
+2026-11-29T12:17:55.3234042Z PASS independent terrain board shows unregistered ancient inserts without fake coordinates
+2026-11-29T12:17:55.6864573Z PASS modern raw relief, heuristic classification and interpretive board are distinct views
+2026-11-29T12:17:55.8382145Z PASS 14 prior decisions and 16 next-region evidence records are inspectable
+2026-11-29T12:17:56.7568943Z PASS published PDFs, reports, data and archive downloads are reachable and match the release
+2026-11-29T12:17:56.7569707Z PASS new evidence and modern terrain do not manufacture ancient geographic positions
+2026-11-29T12:17:56.7716149Z PASS all independently archived earlier entrypoints remain available
+2026-11-29T12:17:57.7078817Z PASS mobile tabs, terrain and object selection work without page overflow
+2026-11-29T12:17:57.7079348Z PASS zero JavaScript runtime errors
+2026-11-29T12:17:59.0388995Z PASS homepage new B3 glyphs and banner; B1+B2 and 179 original targets preserved
+2026-11-29T12:17:59.6834013Z PASS separate city-west research page and 16 evidence records load
+2026-11-29T12:17:59.6934770Z PASS four-boundary Shouqiu evidence shows its original units and coordinate limits
+2026-11-29T12:17:59.7689218Z PASS text relations and actual modern terrain are separate views
+2026-11-29T12:17:59.8121117Z PASS all 16 full evidence cards inspectable
+2026-11-29T12:18:00.5036161Z PASS deep link and selected evidence survive reload
+2026-11-29T12:18:00.6840593Z PASS PDF/CSV/SVG/JSON and all prior independent version entries accessible
+2026-11-29T12:18:01.5624320Z PASS mobile evidence and terrain toggles work with no horizontal page overflow
+2026-11-29T12:18:01.5624743Z PASS no browser runtime errors
+2026-11-29T12:18:02.8997727Z PASS current main contains four B4 type groups and preserves B1/B2/B3 and 179 original targets
+2026-11-29T12:18:03.0044923Z PASS physical Daxia main-map click opens B4 evidence without script-order errors
+2026-11-29T12:18:03.8890033Z PASS new region and 16 attributed evidence records load with matching build metadata
+2026-11-29T12:18:04.7918968Z PASS same-region archive comparison, selection deep link and zoom/reset work
+2026-11-29T12:18:04.9164109Z PASS directions, front relations and unlocated membership have separate readable views
+2026-11-29T12:18:05.7091687Z PASS printed-grid controls, held-out point crop and removable crosshair are inspectable
+2026-11-29T12:18:06.9716038Z PASS both sheets, physical point clicks, image rectification and deep-link restoration work
+2026-11-29T12:18:07.9267135Z PASS PDF/CSV/ZIP/SVG and research records publish with source identity and no ancient registration
+2026-11-29T12:18:10.4055586Z PASS mobile main navigation, evidence and both map sheets work without page overflow
+2026-11-29T12:18:10.4056041Z PASS zero browser runtime errors
+2026-11-29T12:18:11.7254698Z PASS eleven B5 symbols coexist with B1-B4; 179 original targets and nonspatial sidecars preserved
+2026-11-29T12:18:11.8401402Z PASS physical Rongjue click opens attributed B5 evidence
+2026-11-29T12:18:12.6524489Z PASS L07 and 24 source records load with correct release identity
+2026-11-29T12:18:13.3850374Z PASS archive, evidence deep link and zoom restore correctly
+2026-11-29T12:18:13.5372640Z PASS partial-order, neighbour and house-to-temple time layers are inspectable
+2026-11-29T12:18:14.2977380Z PASS both original scan margins and digital-provider provenance are inspectable
+2026-11-29T12:18:15.0861343Z PASS candidate screening and deep links preserve zero approved ground controls
+2026-11-29T12:18:17.0180542Z PASS new downloads, all prior assets and research metadata retain identity and interpretation boundaries
+2026-11-29T12:18:19.3308684Z PASS 390px main, literary evidence and historical datum controls work without horizontal overflow
+2026-11-29T12:18:19.3309419Z PASS zero browser runtime errors
+2026-11-29T12:18:20.6660309Z PASS twenty B6 symbols coexist with B1-B5 and all 179 original hit targets
+2026-11-29T12:18:20.9046418Z PASS physical Zhaoyi and Dianyu clicks open the corresponding B6 evidence
+2026-11-29T12:18:21.6746730Z PASS five literary views and 34 evidence records load with matching build identity
+2026-11-29T12:18:21.7028411Z PASS selecting evidence automatically follows its inner or outer literary region
+2026-11-29T12:18:22.5201613Z PASS L08 archive, evidence hash and zoom survive the expected interactions
+2026-11-29T12:18:23.1960670Z PASS L09 has its own working archive and restores its evidence deep link
+2026-11-29T12:18:23.6669177Z PASS relation, time-layer and full-source views keep attribution and regional navigation
+2026-11-29T12:18:24.5912649Z PASS Baima opens three distinct original-scan crops with explicit source access
+2026-11-29T12:18:25.0685178Z PASS railway-bridge record loads its own crops and modern-source attribution
+2026-11-29T12:18:25.6577745Z PASS pending, excluded and empty approved filters work and restore without false controls
+2026-11-29T12:18:26.2793497Z PASS independent source selection and expanded provenance restore from the ground-review hash
+2026-11-29T12:18:27.0598612Z PASS four upstream-map lineage records remain distinct and persist independently of source selection
+2026-11-29T12:18:32.0381535Z PASS sixteen actual downloads and diagrams match the published SHA256 manifest
+2026-11-29T12:18:32.0591583Z PASS B6 metadata preserves source identity, prior assets and zero unearned geographic controls
+2026-11-29T12:18:34.3212562Z PASS 390px main map and literary tabs, evidence and archive controls work without page overflow
+2026-11-29T12:18:35.7393029Z PASS 390px ground-review filters, crops, source details and lineage survive reload and empty results
+2026-11-29T12:18:35.7393663Z PASS zero browser runtime errors
+2026-11-29T12:18:37.0734933Z PASS seven B7 reading groups preserve earlier symbols and 179 targets without a new bridge point
+2026-11-29T12:18:37.4007875Z PASS existing ward and market clicks plus the unlocated bridge record expose B7 evidence links
+2026-11-29T12:18:38.1848452Z PASS five literary views and all 25 evidence records load with matching build identity
+2026-11-29T12:18:38.9607668Z PASS L10 archive, evidence deep link and all zoom controls restore correctly
+2026-11-29T12:18:39.0218710Z PASS institutional correspondences retain unrecorded waiting periods and undated temple conversion
+2026-11-29T12:18:39.2374092Z PASS market records remain distinct and the textual date variants are accessible
+2026-11-29T12:18:39.8647263Z PASS time layers preserve the former residence, unscaled huabiao and later lion events
+2026-11-29T12:18:40.5678165Z PASS the full evidence view restores from its hash and links back to the selected map record
+2026-11-29T12:18:41.2732687Z PASS three catalog records open with separate production dates and zero new historical scans
+2026-11-29T12:18:41.3154236Z PASS period and earlier-edition filters select only eligible records and their official source links
+2026-11-29T12:18:41.3497263Z PASS timeline and source lineage switch for the same record without asserting an AMS source match
+2026-11-29T12:18:42.2115933Z PASS record, filter, view and expanded source details restore from all four hash fields
+2026-11-29T12:18:43.4595837Z PASS eighteen actual downloads and diagrams match the published SHA256 manifest
+2026-11-29T12:18:43.4816205Z PASS B7 metadata binds the release and preserves unlocated literary records and unconfirmed catalog matches
+2026-11-29T12:18:45.8726436Z PASS 390px main map and all literary tabs, archive and evidence controls work without page overflow
+2026-11-29T12:18:47.2442063Z PASS 390px source-continuity filtering, reading views and expanded details survive reload without overflow
+2026-11-29T12:18:47.2442609Z PASS zero browser runtime errors
+2026-11-29T12:18:48.5972406Z PASS B8 reading rings retain all earlier drawing batches and the original 179 interactive targets
+2026-11-29T12:18:48.7605225Z PASS the main inspector separates Baoming conditions from its legacy field and keeps Yong bridge unlocated
+2026-11-29T12:18:49.8888969Z PASS four city views load all 339 records and 179 reading rings with the matching release identity
+2026-11-29T12:18:49.9501089Z PASS interaction filters expose the actual 136 individual, 101 grouped and 102 untargeted entities
+2026-11-29T12:18:50.0016370Z PASS evidence and case filters distinguish explicit references from historical verification
+2026-11-29T12:18:50.1874407Z PASS name, map-number and entity-ID searches work and empty results do not create a selected point
+2026-11-29T12:18:50.3443518Z PASS region filtering uses explicit focus membership while bridge and incidental crop matches retain their limits
+2026-11-29T12:18:50.5428422Z PASS the shared palace-reserve area keeps one target for two members and supports physical ring selection
+2026-11-29T12:18:51.4286331Z PASS zoom and overlay controls work and all seven city hash fields restore the selected filtered record
+2026-11-29T12:18:51.6808808Z PASS the full ledger and filtered rows navigate to the same entity without assigning a new marker
+2026-11-29T12:18:51.7168148Z PASS Baoming presents its current identity condition beside the preserved baseline temporal field
+2026-11-29T12:18:52.6114777Z PASS fourteen cases include a restored G15 quotation correction while the earlier B2 record remains unchanged
+2026-11-29T12:18:53.0532398Z PASS source access distinguishes catalog and index leads from scans, actual map matches and surviving controls
+2026-11-29T12:18:53.0534816Z PASS published metadata retains one commit and zero added historical verification, coordinates or control points
+2026-11-29T12:18:54.0941749Z PASS all 23 declared B8 downloads and metadata match their actual published SHA256 hashes
+2026-11-29T12:18:56.4395539Z PASS 390px main and city maps retain 179 targets and restore the untargeted bridge filter without overflow
+2026-11-29T12:18:57.5181141Z PASS 390px ledger, quotation correction and source views remain usable and restore without page overflow
+2026-11-29T12:18:57.5181582Z PASS zero browser runtime errors
+2026-11-29T12:18:59.5678797Z PASS desktop homepage presents the large panorama, three questions, live map and research in order
+2026-11-29T12:19:01.8707645Z PASS start exploration reaches the actual map; zoom, region, search and shared entity reload work
+2026-11-29T12:19:02.0099264Z PASS the relocated research area keeps B1-B8 access and the working map overlay control
+2026-11-29T12:19:03.6012379Z PASS yongning question opens the intended evidence, survives reload and returns to the homepage
+2026-11-29T12:19:04.9826765Z PASS markets question opens the intended evidence, survives reload and returns to the homepage
+2026-11-29T12:19:06.4022596Z PASS identity question opens the intended evidence, survives reload and returns to the homepage
+2026-11-29T12:19:07.1518011Z PASS existing research and about routes stay direct; the current release URL has the same homepage
+2026-11-29T12:19:08.0588853Z PASS 900px wrapped navigation stays above the panorama without overlap or horizontal overflow
+2026-11-29T12:19:11.4033456Z PASS 390px homepage, tap-to-map, regional filters and question navigation work without page overflow
+2026-11-29T12:19:11.4034080Z PASS zero browser runtime errors during the homepage journeys
+2026-11-29T12:19:12.2112587Z PASS Both homepage URLs use the current approved full-frame source; current and V12 WebP hashes, the V12 provenance chain and V11 archive remain verified
+2026-11-29T12:19:13.4946926Z PASS 1500px index displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:14.2780101Z PASS 1500px dual displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:15.2694057Z PASS 1920px index displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:16.0927714Z PASS 1920px dual displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:17.0008659Z PASS 768px index displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:17.7683479Z PASS 768px dual displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:18.8132011Z PASS 390px index displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:19.0041062Z PASS 390px index opens the actual map from the full-frame homepage
+2026-11-29T12:19:19.7355749Z PASS 390px dual displays the entire panorama in proportion, with its title and caption below the image
+2026-11-29T12:19:19.8256741Z PASS 390px dual opens the actual map from the full-frame homepage
+2026-11-29T12:19:21.2492262Z PASS Desktop renders four selectable source-map anchors without adding geodetic locations
+2026-11-29T12:19:22.5119203Z PASS Selection from cards or original map markers updates the evidence, URL and reloaded focus
+2026-11-29T12:19:22.8531449Z PASS Published SVG/PDF/ZIP/CSV/JSON and H2-approved homepage link resolve on the same host
+2026-11-29T12:19:23.7180115Z PASS 390px mobile shows full evidence maps, source content and working tap selection
+2026-11-29T12:19:24.3071218Z PASS All static source diagrams and explanatory data stay readable without JavaScript
+2026-11-29T12:19:25.7485326Z PASS Desktop displays eight source-map road remnants and five separate documentary contexts
+2026-11-29T12:19:26.5377428Z PASS Road cards, map keyboard selection, text contexts and URL deep links update real evidence
+2026-11-29T12:19:26.8566004Z PASS New PDF/ZIP/SVG/CSV/JSON download; approved H2 hero and P4.5.1 upstream link preserved
+2026-11-29T12:19:27.7367978Z PASS 390px mobile displays both relation diagrams without overflow and permits real taps
+2026-11-29T12:19:28.3314882Z PASS No-JS fallback still shows original map, road table and source/function diagrams
+2026-11-29T12:19:29.6485127Z PASS Desktop defaults to the 8 palace textual relations, without showing all cluster panels at once
+2026-11-29T12:19:30.2851808Z PASS Cluster tabs and A/C evidence filter update visible rows and deep links survive refresh
+2026-11-29T12:19:30.5542688Z PASS JSON, three source-graded SVGs, byte-preserved original index, PDF/ZIP/CSVs and upstream link accessible
+2026-11-29T12:19:31.3930957Z PASS 390px mobile supports direct-link to Luonan and switches back to palace, without horizontal overflow
+2026-11-29T12:19:32.0244957Z PASS All three source manuscript context plates remain visible without JavaScript
+2026-11-29T12:19:33.5689192Z PASS Desktop: 34 water entries, 21 road reports and four source-review diagrams
+2026-11-29T12:19:34.2245843Z PASS Source-tier filters separate one modern river from eight source roads and eleven outer road reports
+2026-11-29T12:19:34.5906288Z PASS Public source SVG is byte-identical; PDF/ZIP/CSV JSON and upstream link accessible
+2026-11-29T12:19:36.5511481Z PASS P4.6.1 desktop and mobile: navigate from P4.6, inspect source readings, reload an anchor and return
+2026-11-29T12:19:52.3595546Z PASS P4.6.7 desktop: 5 maps, layers, deep links, zoom/pan, downloads and no-JS evidence
+2026-11-29T12:19:59.4467322Z PASS P4.6.8 desktop: 5 maps, layers, deep links, zoom/pan, downloads and no-JS evidence
+2026-11-29T12:20:06.8057332Z PASS P4.6.7 mobile: 5 maps, layers, deep links, zoom/pan, downloads and no-JS evidence
+2026-11-29T12:20:15.1778469Z PASS P4.6.8 mobile: 5 maps, layers, deep links, zoom/pan, downloads and no-JS evidence
+2026-11-29T12:20:15.5301884Z PASS P4.6.2–P4.6.4 desktop and mobile: navigate through all three studies, reload deep links, inspect figures, fetch downloads, return
+2026-11-29T12:20:15.5350630Z PASS 390px mobile supports water/road selection and shows all four diagrams without overflow
+2026-11-29T12:20:16.1673497Z PASS No-JS fallback shows full unmodified evidence inventory
+2026-11-29T12:20:37.4571382Z PASS P4.6.9 desktop: two source frames, context interactions, downloads and no-JS
+2026-11-29T12:20:57.6259746Z PASS P4.6.9 mobile: two source frames, context interactions, downloads and no-JS
+2026-11-29T12:20:59.0774110Z PASS the prosperity page loads its real documentary map, bounded geography mode and all object records
+2026-11-29T12:20:59.3960399Z PASS the actual SVG supports zoom, drag and restoration of its original view
+2026-11-29T12:20:59.5708332Z PASS keyboard and pointer selection on real map features open existing entities and clear incompatible filters
+2026-11-29T12:21:00.3244580Z PASS shared map positions first offer members, preserve group identity and never silently choose a separate address
+2026-11-29T12:21:01.0449104Z PASS search, empty results, clearing and deep-link reload preserve the selected documentary record
+2026-11-29T12:21:01.2085523Z PASS region and type filters show the records explicitly assigned to each selection
+2026-11-29T12:21:01.2737564Z PASS the selected record loads its actual relationship figure together with its explanatory caption
+2026-11-29T12:21:01.5906926Z PASS documentary and geographic maps retain separate camera positions and display their own source basis
+2026-11-29T12:21:02.3441657Z PASS modern geographic references start hidden and can be toggled independently with their deep-link state preserved
+2026-11-29T12:21:02.3621487Z PASS unlocated objects keep their records but acquire no selectable geographic point or focus position
+2026-11-29T12:21:02.3939511Z PASS mapped source positions, extents or candidates open their actual geometry and retain their stated evidential limits
+2026-11-29T12:21:03.0873783Z PASS independent source-map features open their own evidence, focus their drawn geometry and restore without adding city entities
+2026-11-29T12:21:03.7865648Z PASS geographic entity links survive reload and browser back navigation
+2026-11-29T12:21:06.7933776Z PASS the current SVG, source catalog, global text-review decisions and downloadable artifacts remain accessible
+2026-11-29T12:21:08.9035072Z PASS the optional layout-derived panorama loads its declared model and evidential basis
+2026-11-29T12:21:09.7391521Z PASS the 900px layout keeps navigation, both maps and the inspector within the page
+2026-11-29T12:21:11.3365863Z PASS 390px touch navigation, object search, unlocated records and sources work without horizontal overflow
+2026-11-29T12:21:11.3366779Z PASS zero browser runtime errors during the prosperity journeys
+2026-11-29T12:21:12.7461193Z PASS the core-scale page loads real data, three formal keyboard targets and a matching public build
+2026-11-29T12:21:13.0035741Z PASS the real map zooms, drags and restores the selected regional view
+2026-11-29T12:21:13.0844386Z PASS each scale fragment is keyboard-selectable and opens its actual dimension, position, orientation and height notes
+2026-11-29T12:21:13.2354250Z PASS ordinary pointer clicks on a real drawing hit zone select the building without forced events
+2026-11-29T12:21:13.6963136Z PASS regional focus uses the supplied bounds and planar and oblique drawings retain their separate cameras
+2026-11-29T12:21:14.3226947Z PASS mode, selected building and regional focus survive a deep-link reload and browser back
+2026-11-29T12:21:14.3590105Z PASS empty or unknown URL parameters return to a valid overview and existing building
+2026-11-29T12:21:14.4438128Z PASS the current SVG opens and the original sources and downloadable artifacts have valid links
+2026-11-29T12:21:18.0861254Z PASS the actual scale comparison and local relationship drawings load with their explanatory captions
+2026-11-29T12:21:18.8624238Z PASS the 900px layout keeps the map, selection controls and evidence within the page
+2026-11-29T12:21:20.6187006Z PASS 390px touch controls, focus, selected evidence and reload work without horizontal overflow
+2026-11-29T12:21:20.6187530Z PASS zero JavaScript runtime errors throughout the core-scale journeys
+2026-11-29T12:21:20.7594161Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:20.7594468Z with:
+2026-11-29T12:21:20.7594720Z   name: city-panorama-r20-live-evidence
+2026-11-29T12:21:20.7595119Z   path: artifacts/live-city-panorama-r20-browser/
+artifacts/live-http.json
+
+2026-11-29T12:21:20.7595736Z   retention-days: 30
+2026-11-29T12:21:20.7596007Z   if-no-files-found: warn
+2026-11-29T12:21:20.7596350Z   compression-level: 6
+2026-11-29T12:21:20.7596591Z   overwrite: false
+2026-11-29T12:21:20.7596811Z   include-hidden-files: false
+2026-11-29T12:21:20.7597093Z env:
+2026-11-29T12:21:20.7597385Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:20.7597828Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:20.7598230Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:20.7598588Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:20.7599093Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:20.7599438Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:20.7599765Z ##[endgroup]
+2026-11-29T12:21:20.8865219Z (node:7344) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:20.8866416Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:20.8956511Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T12:21:20.8958252Z The least common ancestor is /home/runner/work/luoyang-city/luoyang-city/artifacts. This will be the root directory of the artifact
+2026-11-29T12:21:20.8959152Z With the provided path, there will be 30 files uploaded
+2026-11-29T12:21:20.8959833Z Artifact name is valid!
+2026-11-29T12:21:20.8960180Z Root directory input is valid!
+2026-11-29T12:21:21.2855859Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:21.5380034Z (node:7344) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:21.6603180Z Uploaded bytes 4768072
+2026-11-29T12:21:21.6785990Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:21.6790062Z SHA256 digest of uploaded artifact zip is 72960135f731e279b8a8c312fc8a4fff427cf25329dbf9963de81721617c17d5
+2026-11-29T12:21:21.6790555Z Finalizing artifact upload
+2026-11-29T12:21:22.0100373Z Artifact city-panorama-r20-live-evidence.zip successfully finalized. Artifact ID 15309989071
+2026-11-29T12:21:22.0101237Z Artifact city-panorama-r20-live-evidence has been successfully uploaded! Final size is 4768072 bytes. Artifact ID is 15309989071
+2026-11-29T12:21:22.0106151Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15309989071
+2026-11-29T12:21:22.0245942Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:22.0246239Z with:
+2026-11-29T12:21:22.0246614Z   name: city-massing-r19-live-evidence
+2026-11-29T12:21:22.0247013Z   path: artifacts/live-city-massing-r19-browser/
+artifacts/live-http.json
+
+2026-11-29T12:21:22.0247402Z   retention-days: 30
+2026-11-29T12:21:22.0247654Z   if-no-files-found: warn
+2026-11-29T12:21:22.0247898Z   compression-level: 6
+2026-11-29T12:21:22.0248139Z   overwrite: false
+2026-11-29T12:21:22.0248417Z   include-hidden-files: false
+2026-11-29T12:21:22.0248664Z env:
+2026-11-29T12:21:22.0248940Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:22.0249314Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:22.0249731Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:22.0250091Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:22.0250522Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:22.0250882Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:22.0251199Z ##[endgroup]
+2026-11-29T12:21:22.1517609Z (node:7358) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:22.1518413Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:22.1605141Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T12:21:22.1607534Z The least common ancestor is /home/runner/work/luoyang-city/luoyang-city/artifacts. This will be the root directory of the artifact
+2026-11-29T12:21:22.1608446Z With the provided path, there will be 28 files uploaded
+2026-11-29T12:21:22.1609450Z Artifact name is valid!
+2026-11-29T12:21:22.1609942Z Root directory input is valid!
+2026-11-29T12:21:22.3474573Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:22.5387359Z (node:7358) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:22.6672842Z Uploaded bytes 4940411
+2026-11-29T12:21:22.6824561Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:22.6825314Z SHA256 digest of uploaded artifact zip is 77ac1f2fb4b42670af5177818f1c00dfa058d3a984b47c7d4be06b12cce5aa49
+2026-11-29T12:21:22.6826267Z Finalizing artifact upload
+2026-11-29T12:21:22.9869743Z Artifact city-massing-r19-live-evidence.zip successfully finalized. Artifact ID 15310103471
+2026-11-29T12:21:22.9870395Z Artifact city-massing-r19-live-evidence has been successfully uploaded! Final size is 4940411 bytes. Artifact ID is 15310103471
+2026-11-29T12:21:22.9874873Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15310103471
+2026-11-29T12:21:23.0136195Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:23.0136547Z with:
+2026-11-29T12:21:23.0136795Z   name: live-acceptance-evidence
+2026-11-29T12:21:23.0137034Z   path: artifacts
+2026-11-29T12:21:23.0137250Z   retention-days: 30
+2026-11-29T12:21:23.0137424Z   if-no-files-found: warn
+2026-11-29T12:21:23.0137608Z   compression-level: 6
+2026-11-29T12:21:23.0137784Z   overwrite: false
+2026-11-29T12:21:23.0137946Z   include-hidden-files: false
+2026-11-29T12:21:23.0138117Z env:
+2026-11-29T12:21:23.0138316Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:23.0138629Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:23.0138938Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:23.0139212Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:23.0139479Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:23.0139790Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:23.0140019Z ##[endgroup]
+2026-11-29T12:21:23.1374473Z (node:7370) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:23.1375992Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:23.2034307Z With the provided path, there will be 830 files uploaded
+2026-11-29T12:21:23.2034969Z Artifact name is valid!
+2026-11-29T12:21:23.2035282Z Root directory input is valid!
+2026-11-29T12:21:23.4074402Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:23.6780549Z (node:7370) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:23.8615049Z Uploaded bytes 8388608
+2026-11-29T12:21:24.0414768Z Uploaded bytes 16777216
+2026-11-29T12:21:24.3428324Z Uploaded bytes 25165824
+2026-11-29T12:21:24.5558254Z Uploaded bytes 33554432
+2026-11-29T12:21:24.7946590Z Uploaded bytes 41943040
+2026-11-29T12:21:25.0616878Z Uploaded bytes 50331648
+2026-11-29T12:21:25.3437137Z Uploaded bytes 58720256
+2026-11-29T12:21:25.6817819Z Uploaded bytes 67108864
+2026-11-29T12:21:25.9703567Z Uploaded bytes 75497472
+2026-11-29T12:21:26.2136866Z Uploaded bytes 83886080
+2026-11-29T12:21:26.4444958Z Uploaded bytes 92274688
+2026-11-29T12:21:26.7226935Z Uploaded bytes 100663296
+2026-11-29T12:21:26.9569002Z Uploaded bytes 109051904
+2026-11-29T12:21:27.1796131Z Uploaded bytes 117440512
+2026-11-29T12:21:27.4176159Z Uploaded bytes 125829120
+2026-11-29T12:21:27.6432103Z Uploaded bytes 134217728
+2026-11-29T12:21:27.8634902Z Uploaded bytes 142606336
+2026-11-29T12:21:28.1201176Z Uploaded bytes 150994944
+2026-11-29T12:21:28.3809516Z Uploaded bytes 159383552
+2026-11-29T12:21:28.5939929Z Uploaded bytes 167772160
+2026-11-29T12:21:28.9145920Z Uploaded bytes 176160768
+2026-11-29T12:21:29.0922217Z Uploaded bytes 184549376
+2026-11-29T12:21:29.3168721Z Uploaded bytes 192937984
+2026-11-29T12:21:29.5311802Z Uploaded bytes 201326592
+2026-11-29T12:21:29.7699492Z Uploaded bytes 209715200
+2026-11-29T12:21:30.0220886Z Uploaded bytes 218103808
+2026-11-29T12:21:30.2460420Z Uploaded bytes 226492416
+2026-11-29T12:21:30.5109355Z Uploaded bytes 234881024
+2026-11-29T12:21:30.7401581Z Uploaded bytes 243269632
+2026-11-29T12:21:31.0041862Z Uploaded bytes 251658240
+2026-11-29T12:21:31.2214784Z Uploaded bytes 257340239
+2026-11-29T12:21:31.2378139Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:31.2379828Z SHA256 digest of uploaded artifact zip is 701b3edfc15cd916a1b6cb3f92b1781d52cbc12f0c0fbf9816c15ed73b82f42e
+2026-11-29T12:21:31.2381266Z Finalizing artifact upload
+2026-11-29T12:21:31.5995872Z Artifact live-acceptance-evidence.zip successfully finalized. Artifact ID 15309759903
+2026-11-29T12:21:31.5996724Z Artifact live-acceptance-evidence has been successfully uploaded! Final size is 257340239 bytes. Artifact ID is 15309759903
+2026-11-29T12:21:31.6000644Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15309759903
+2026-11-29T12:21:31.6167074Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:31.6167445Z with:
+2026-11-29T12:21:31.6167703Z   name: yongning-study-live-evidence
+2026-11-29T12:21:31.6168032Z   path: artifacts/live-yongning-study-browser/
+2026-11-29T12:21:31.6168372Z   retention-days: 30
+2026-11-29T12:21:31.6168632Z   if-no-files-found: warn
+2026-11-29T12:21:31.6168916Z   compression-level: 6
+2026-11-29T12:21:31.6169167Z   overwrite: false
+2026-11-29T12:21:31.6169427Z   include-hidden-files: false
+2026-11-29T12:21:31.6169677Z env:
+2026-11-29T12:21:31.6169950Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:31.6170424Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:31.6170908Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:31.6171342Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:31.6171788Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:31.6172278Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:31.6172881Z ##[endgroup]
+2026-11-29T12:21:31.7425206Z (node:7383) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:31.7426162Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:31.7502612Z With the provided path, there will be 24 files uploaded
+2026-11-29T12:21:31.7503393Z Artifact name is valid!
+2026-11-29T12:21:31.7503787Z Root directory input is valid!
+2026-11-29T12:21:31.9252266Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:32.1939885Z (node:7383) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:32.3227143Z Uploaded bytes 8388608
+2026-11-29T12:21:32.6028424Z Uploaded bytes 16777216
+2026-11-29T12:21:32.7679369Z Uploaded bytes 21914747
+2026-11-29T12:21:32.7813064Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:32.7813700Z SHA256 digest of uploaded artifact zip is 0658f1ebc620977a980e3a7b8429836841e69b4b7e4e97c931ca06864b2c84ce
+2026-11-29T12:21:32.7814908Z Finalizing artifact upload
+2026-11-29T12:21:33.0883250Z Artifact yongning-study-live-evidence.zip successfully finalized. Artifact ID 15310238004
+2026-11-29T12:21:33.0883816Z Artifact yongning-study-live-evidence has been successfully uploaded! Final size is 21914747 bytes. Artifact ID is 15310238004
+2026-11-29T12:21:33.0888669Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15310238004
+2026-11-29T12:21:33.1025165Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:33.1026844Z with:
+2026-11-29T12:21:33.1027123Z   name: homepage-yongning-v16-live-evidence
+2026-11-29T12:21:33.1027500Z   path: artifacts/live-homepage-yongning-v16-browser/
+2026-11-29T12:21:33.1027842Z   retention-days: 30
+2026-11-29T12:21:33.1028092Z   if-no-files-found: warn
+2026-11-29T12:21:33.1028369Z   compression-level: 6
+2026-11-29T12:21:33.1028613Z   overwrite: false
+2026-11-29T12:21:33.1028859Z   include-hidden-files: false
+2026-11-29T12:21:33.1029121Z env:
+2026-11-29T12:21:33.1029412Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.1029868Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:33.1030331Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.1030778Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.1031204Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.1031706Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:33.1032073Z ##[endgroup]
+2026-11-29T12:21:33.2301203Z (node:7395) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:33.2301989Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:33.2368006Z With the provided path, there will be 23 files uploaded
+2026-11-29T12:21:33.2371308Z Artifact name is valid!
+2026-11-29T12:21:33.2371630Z Root directory input is valid!
+2026-11-29T12:21:33.4270673Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:33.5628655Z (node:7395) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:33.6683710Z Uploaded bytes 4223238
+2026-11-29T12:21:33.6839123Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:33.6839682Z SHA256 digest of uploaded artifact zip is e71641b3feef2c7da699cae60a005fd5570d26180eb9b25e622dad08d033da1c
+2026-11-29T12:21:33.6840260Z Finalizing artifact upload
+2026-11-29T12:21:33.9851610Z Artifact homepage-yongning-v16-live-evidence.zip successfully finalized. Artifact ID 15310397481
+2026-11-29T12:21:33.9852427Z Artifact homepage-yongning-v16-live-evidence has been successfully uploaded! Final size is 4223238 bytes. Artifact ID is 15310397481
+2026-11-29T12:21:33.9858505Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15310397481
+2026-11-29T12:21:33.9986414Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:33.9986776Z with:
+2026-11-29T12:21:33.9987047Z   name: core-r17-live-evidence
+2026-11-29T12:21:33.9987457Z   path: artifacts/live-core-r17-browser/
+artifacts/live-http.json
+
+2026-11-29T12:21:33.9987889Z   retention-days: 30
+2026-11-29T12:21:33.9988156Z   if-no-files-found: warn
+2026-11-29T12:21:33.9988447Z   compression-level: 6
+2026-11-29T12:21:33.9988729Z   overwrite: false
+2026-11-29T12:21:33.9989020Z   include-hidden-files: false
+2026-11-29T12:21:33.9989337Z env:
+2026-11-29T12:21:33.9989648Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.9990193Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:33.9990699Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.9991144Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.9991597Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:33.9992104Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:33.9992465Z ##[endgroup]
+2026-11-29T12:21:34.1237987Z (node:7407) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:34.1238703Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:34.1309716Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T12:21:34.1311491Z The least common ancestor is /home/runner/work/luoyang-city/luoyang-city/artifacts. This will be the root directory of the artifact
+2026-11-29T12:21:34.1312246Z With the provided path, there will be 20 files uploaded
+2026-11-29T12:21:34.1315227Z Artifact name is valid!
+2026-11-29T12:21:34.1315901Z Root directory input is valid!
+2026-11-29T12:21:34.3293009Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:34.5288855Z (node:7407) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:34.6411623Z Uploaded bytes 6477483
+2026-11-29T12:21:34.6567214Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:34.6568000Z SHA256 digest of uploaded artifact zip is debfae300c59e64f778070c9c005c0c3620cacfe4c8f184a1f82b008c4d0e97c
+2026-11-29T12:21:34.6568595Z Finalizing artifact upload
+2026-11-29T12:21:34.9939835Z Artifact core-r17-live-evidence.zip successfully finalized. Artifact ID 15310636671
+2026-11-29T12:21:34.9940561Z Artifact core-r17-live-evidence has been successfully uploaded! Final size is 6477483 bytes. Artifact ID is 15310636671
+2026-11-29T12:21:34.9947557Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15310636671
+2026-11-29T12:21:35.0065270Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T12:21:35.0066166Z with:
+2026-11-29T12:21:35.0066373Z   name: homepage-plan-r18-live-evidence
+2026-11-29T12:21:35.0066713Z   path: artifacts/live-homepage-plan-r18-browser/
+artifacts/live-http.json
+
+2026-11-29T12:21:35.0067042Z   retention-days: 30
+2026-11-29T12:21:35.0067249Z   if-no-files-found: warn
+2026-11-29T12:21:35.0067454Z   compression-level: 6
+2026-11-29T12:21:35.0067649Z   overwrite: false
+2026-11-29T12:21:35.0067844Z   include-hidden-files: false
+2026-11-29T12:21:35.0068052Z env:
+2026-11-29T12:21:35.0068274Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:35.0068623Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T12:21:35.0068968Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:35.0069282Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:35.0069739Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T12:21:35.0070053Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T12:21:35.0070315Z ##[endgroup]
+2026-11-29T12:21:35.1292969Z (node:7419) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:35.1293789Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:35.1364816Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T12:21:35.1366699Z The least common ancestor is /home/runner/work/luoyang-city/luoyang-city/artifacts. This will be the root directory of the artifact
+2026-11-29T12:21:35.1367431Z With the provided path, there will be 18 files uploaded
+2026-11-29T12:21:35.1371007Z Artifact name is valid!
+2026-11-29T12:21:35.1371315Z Root directory input is valid!
+2026-11-29T12:21:35.3177974Z Beginning upload of artifact content to blob storage
+2026-11-29T12:21:35.4834683Z (node:7419) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T12:21:35.5821678Z Uploaded bytes 4052520
+2026-11-29T12:21:35.5988725Z Finished uploading artifact content to blob storage!
+2026-11-29T12:21:35.5989316Z SHA256 digest of uploaded artifact zip is 7a5f1e10021c053816234b38bc8f4fb28fad3362fbe4750322311c4edce57b37
+2026-11-29T12:21:35.5990809Z Finalizing artifact upload
+2026-11-29T12:21:35.9107335Z Artifact homepage-plan-r18-live-evidence.zip successfully finalized. Artifact ID 15310312796
+2026-11-29T12:21:35.9108179Z Artifact homepage-plan-r18-live-evidence has been successfully uploaded! Final size is 4052520 bytes. Artifact ID is 15310312796
+2026-11-29T12:21:35.9113252Z Artifact download URL: https://github.com/mechgouki/luoyang-city/actions/runs/46259280753/artifacts/15310312796
+2026-11-29T12:21:35.9251965Z Post job cleanup.
+2026-11-29T12:21:36.0168704Z (node:7431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T12:21:36.0169459Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T12:21:36.0259184Z Post job cleanup.
+2026-11-29T12:21:36.0943158Z [command]/usr/bin/git version
+2026-11-29T12:21:36.0976632Z git version 2.56.1
+2026-11-29T12:21:36.0998031Z Temporarily overriding HOME='/home/runner/work/_temp/48eeaa75-12b1-45b6-8b29-b619abcd010b' before making global git config changes
+2026-11-29T12:21:36.0999027Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T12:21:36.1001004Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/luoyang-city/luoyang-city
+2026-11-29T12:21:36.1031241Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T12:21:36.1055271Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T12:21:36.1216172Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T12:21:36.1245765Z http.https://github.com/.extraheader
+2026-11-29T12:21:36.1266463Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T12:21:36.1310443Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T12:21:36.1504189Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T12:21:36.1547668Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T12:21:36.1867769Z Cleaning up orphan processes
+2026-11-29T12:21:36.2098344Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
