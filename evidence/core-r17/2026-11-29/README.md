@@ -2,11 +2,19 @@
 
 本目录保存“太极殿组—宫门序列—御道—永宁寺”R17 的实际验收结果。原始 GitHub Actions 附件有到期日；本目录保存其全部专项成员、逐文件校验、工作流元数据和日志。存档分支为 `evidence/core-r17-20261129`，与生产源码分开，以免归档本身触发重复部署。
 
-## 最新状态：R17.1正式验收已补齐
+## 最新接续：R17.2 已合并，正式验收进行中
+
+R17.2 的 [PR #91](https://github.com/mechgouki/luoyang-city/pull/91) 已通过 [46221746298](https://github.com/mechgouki/luoyang-city/actions/runs/46221746298) 并合并到 `main`，正式源为 `664f3423b592389af73f697978bd3a8d39368928`。对应生产运行 [46222717603](https://github.com/mechgouki/luoyang-city/actions/runs/46222717603) 正在执行；当前不得称新版正式站验收完成。
+
+- `r17-2/local-review/`：五页图册目检和18项专项测试原件；本地构建标识与最终CI提交分别说明。
+- `r17-2/pr/`：PR专项附件、真实浏览器下载、桌面/手机报告及完整元数据；产物源为合并预览 `e54e0a213d5da6a92a3fb0a178b7f2e1483e42d0`，研究分支head为 `46d2d02c3724f22a30eee810f79302a53e62566c`。
+- 源码检查点：E2 `a51a909`、G2 `2b71339`、W2 `46d2d02`，每项均已推送。
+
+## 已核实的上一正式版：R17.1
 
 正式生产源 `3e124f860cb340d753002e1bf93dd29d82f3b6cf`，运行 [46216704330](https://github.com/mechgouki/luoyang-city/actions/runs/46216704330) 的 build、deploy、verify-live 均 success。`r17-1/` 保存全部生产R17专项构建/线上解包成员、运行与附件元数据、逐文件校验及说明。原 `pr/` 和 `local-review/` 原样保留。
 
-正在制作的R17.2石包塔座修订必须由自己的运行验收；此处R17.1通过结果不为其背书。最新发布后状态见 `verified-state.json`。
+R17.2石包塔座修订必须由自己的运行验收；此处R17.1通过结果不为其背书。最新发布后状态见 `verified-state.json`。
 
 ## 原PR检查点（后续生产结果见上方）
 
