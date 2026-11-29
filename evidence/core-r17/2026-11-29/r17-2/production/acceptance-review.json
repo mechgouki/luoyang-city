@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "scope": "final production CI, official artifact integrity, desktop/mobile/no-JavaScript/retained downloads/offline package and published manifest cross-check",
+  "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "run_id": 46222717603,
+  "run_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
+  "event": "push",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "workflow_updated_at": "2026-11-29T04:27:31Z",
+  "jobs": [
+    {
+      "id": 141220825397,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T04:14:29Z"
+    },
+    {
+      "id": 141224567069,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T04:14:55Z"
+    },
+    {
+      "id": 141224667859,
+      "name": "verify-live",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T04:27:30Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "core-r17-build-evidence",
+      "artifact_id": 15295435220,
+      "size_in_bytes": 6409995,
+      "sha256": "2035f1953320fefb8abede6f5855642cf38c546e11978f984aadb7bd95bed64d",
+      "extracted_file_count": 22,
+      "official_digest_matched": true,
+      "run_head_sha": "664f3423b592389af73f697978bd3a8d39368928"
+    },
+    {
+      "name": "core-r17-live-evidence",
+      "artifact_id": 15294914954,
+      "size_in_bytes": 6473693,
+      "sha256": "db9c24e10b317230fe13bad6fd2537a7de66a11506576b20a3be17c21f9764b9",
+      "extracted_file_count": 20,
+      "official_digest_matched": true,
+      "run_head_sha": "664f3423b592389af73f697978bd3a8d39368928"
+    }
+  ],
+  "public_resource_counts": {
+    "build_info_manifest_entries": 1064,
+    "actual_http_verified_unique_files": 1063,
+    "excluded_build_controls": [
+      ".nojekyll"
+    ],
+    "all_checked_paths_equal_manifest_except_exclusions": true,
+    "all_checked_hashes_equal_manifest": true,
+    "http_retries": 0,
+    "live_log_line": "2026-11-29T04:15:54.8988728Z LIVE PASS: 1063 public assets verified, including B1-B8, H1 and prosperity P1-P3; HTTP retries: 0"
+  },
+  "focused_build_review": "build-acceptance-review.json",
+  "focused_live_review": "live-acceptance-review.json",
+  "specialized_tests": 18,
+  "desktop_and_mobile_status": "passed",
+  "verified_live_screenshots": 11,
+  "verified_live_retained_downloads": 5,
+  "live_downloads_equal_build_downloads": 5,
+  "pdf_pages": 5,
+  "material_rows": 14,
+  "rendered_material_rows": 11,
+  "card_only_material_rows": 3,
+  "offline_manifest_files_verified_against_public_sha256": 25,
+  "published_build_info": {
+    "path": "published-build-info.json",
+    "bytes": 846212,
+    "sha256": "64345f732fb9c3bf497fbca9627970610f8feef94c44a592edcc34b9971ed38e",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "version": "core-r17.2"
+  },
+  "logs": {
+    "deploy-job-141224567069.log": {
+      "bytes": 4593,
+      "sha256": "b86bf81f65c045bbf0feb90388f1b81641f00a55160a18f67bda73abac7096af",
+      "lines": 71
+    },
+    "build-job-141220825397.log": {
+      "bytes": 319315,
+      "sha256": "77e8b2fca547dd7b0a751b20a4b525f575db46979d574c7532c690958e6b2616",
+      "lines": 3336
+    },
+    "verify-live-job-141224667859.log": {
+      "bytes": 77004,
+      "sha256": "ff1d2966fbbefb9b812d17ed6eb356dd2124cd3d6b2014dc9e339150d00f4d99",
+      "lines": 789
+    }
+  },
+  "final_metadata_files": [
+    "run.json",
+    "jobs.json",
+    "artifacts.json"
+  ],
+  "build_stage_metadata_files": [
+    "run-build-stage.json",
+    "jobs-build-stage.json",
+    "artifacts-build-stage.json"
+  ],
+  "note": "Build-stage snapshots intentionally preserve the earlier in-progress state; final acceptance is based on final run.json/jobs.json/artifacts.json and the completed successful workflow. PR head/merge-preview identifiers are not used as production source.",
+  "finalized_at": "2026-11-29T04:30:15.360542+00:00"
+}

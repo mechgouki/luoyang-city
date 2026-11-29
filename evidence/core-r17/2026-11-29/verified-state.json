@@ -1,39 +1,84 @@
 {
+  "schema": "luoyang-core-r17-verified-state-v1",
   "research_version": "R17",
-  "implementation_version": "core-r17.1",
-  "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
-  "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46216704330",
+  "implementation_version": "core-r17.2",
+  "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
   "jobs": {
     "build": "success",
     "deploy": "success",
     "verify-live": "success"
   },
+  "job_ids": {
+    "build": 141220825397,
+    "deploy": 141224567069,
+    "verify-live": 141224667859
+  },
   "publication_status": "published_and_live_verified",
-  "evidence_path": "evidence/core-r17/2026-11-29/r17-1",
+  "verified_at_beijing": "2026-11-29T12:31:37+08:00",
+  "production_completed_at_beijing": "2026-11-29T12:27:30+08:00",
+  "topic_url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
+  "source_branch": "main",
+  "evidence_branch": "evidence/core-r17-20261129",
+  "evidence_path": "evidence/core-r17/2026-11-29/r17-2/production",
+  "public_resource_counts": {
+    "build_info_manifest_entries": 1064,
+    "actual_http_verified_unique_files": 1063,
+    "excluded_build_controls": [
+      ".nojekyll"
+    ],
+    "all_checked_paths_equal_manifest_except_exclusions": true,
+    "all_checked_hashes_equal_manifest": true,
+    "http_retries": 0,
+    "live_log_line": "2026-11-29T04:15:54.8988728Z LIVE PASS: 1063 public assets verified, including B1-B8, H1 and prosperity P1-P3; HTTP retries: 0"
+  },
+  "published_build_info": {
+    "path": "published-build-info.json",
+    "bytes": 846212,
+    "sha256": "64345f732fb9c3bf497fbca9627970610f8feef94c44a592edcc34b9971ed38e",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "version": "core-r17.2"
+  },
+  "specialized_tests": 18,
+  "desktop_check_groups": 8,
+  "mobile_check_groups": 7,
+  "native_downloads_verified": 5,
+  "offline_manifest_files_verified": 25,
+  "pdf_pages": 5,
+  "material_rows": 14,
+  "rendered_materials": 11,
+  "card_only_materials": 3,
+  "pdf_sha256": "06da4d4db656b3c71c770c2de7fa4f90a263e00ca2944bfa9d40b668b82b7272",
+  "local_and_final_pdf_visual_review": "passed; final five rendered pages byte-identical to previously reviewed pages",
+  "manual_live_review": "r17-2/live-manual-review.json",
+  "final_pdf_review": "r17-2/final-pdf-review/review.json",
+  "pr_review": "r17-2/pr/acceptance-review.json",
+  "source_checkpoints": {
+    "E2": "a51a90926ec73f213129e0b824bccc887c5eb283",
+    "G2": "2b71339baa4129fcd4c837fbe04eb6e7f5bea793",
+    "W2": "46d2d02c3724f22a30eee810f79302a53e62566c"
+  },
+  "pull_request": 91,
+  "pr_workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46221746298",
+  "pr_tested_merge_preview_sha": "e54e0a213d5da6a92a3fb0a178b7f2e1483e42d0",
   "homepage": "panorama-yongning-v16",
   "historical_field_registration_verified": false,
   "new_verified_ancient_coordinates": 0,
   "new_verified_historical_heights": 0,
   "structural_feasibility": "not_established",
-  "next_source_checkpoint": "research/core-r17-2-20261129",
-  "next_checkpoint_status": "R17.2_deployed_full_live_acceptance_pending",
-  "pending_release": {
+  "previous_verified_release": {
     "research_version": "R17",
-    "implementation_version": "core-r17.2",
-    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
-    "pr_number": 91,
-    "pr_head_sha": "46d2d02c3724f22a30eee810f79302a53e62566c",
-    "tested_merge_preview_sha": "e54e0a213d5da6a92a3fb0a178b7f2e1483e42d0",
-    "pr_workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46221746298",
-    "pr_result": "success",
-    "production_workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
-    "publication_status": "deployed_awaiting_full_verify_live",
+    "implementation_version": "core-r17.1",
+    "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46216704330",
     "jobs": {
       "build": "success",
       "deploy": "success",
-      "verify-live": "in_progress"
+      "verify-live": "success"
     },
-    "live_manual_review": "r17-2/live-manual-review.json",
-    "production_evidence": "r17-2/production"
-  }
+    "publication_status": "published_and_live_verified",
+    "evidence_path": "evidence/core-r17/2026-11-29/r17-1"
+  },
+  "resume_note": "本文件与#52最新交接记录正式发布后的状态。源码中的验收中字段及build-stage历史快照保留当时状态，不覆盖为后来的成功；续接须核对远端main和公开build-info。",
+  "workflow_run_id": 46222717603
 }

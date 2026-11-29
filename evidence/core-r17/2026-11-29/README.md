@@ -1,17 +1,31 @@
 # R17 核心区：永久验收证据
 
-本目录保存“太极殿组—宫门序列—御道—永宁寺”R17 的实际验收结果。原始 GitHub Actions 附件有到期日；本目录保存其全部专项成员、逐文件校验、工作流元数据和日志。存档分支为 `evidence/core-r17-20261129`，与生产源码分开，以免归档本身触发重复部署。
+本目录保存“太极殿组—宫门序列—御道—永宁寺”R17的实际验收结果。原始GitHub Actions附件有到期日；本目录保存其全部专项成员、逐文件校验、工作流元数据和日志。存档分支为`evidence/core-r17-20261129`，与生产源码分开。
 
-## 最新接续：R17.2 已部署，线上完整验收进行中
+## 最新状态：R17.2 已完成正式验收
 
-R17.2 的 [PR #91](https://github.com/mechgouki/luoyang-city/pull/91) 已通过 [46221746298](https://github.com/mechgouki/luoyang-city/actions/runs/46221746298) 并合并到 `main`，正式源为 `664f3423b592389af73f697978bd3a8d39368928`。对应生产运行 [46222717603](https://github.com/mechgouki/luoyang-city/actions/runs/46222717603) 的 build、deploy 已 success；公开资源与哈希检查通过，verify-live 的全版本浏览器回归仍在执行。当前不得称新版完整正式站验收完成。
+正式源为`664f3423b592389af73f697978bd3a8d39368928`，实现版本`core-r17.2`，研究版本R17。[PR #91](https://github.com/mechgouki/luoyang-city/pull/91)已经合并；生产运行[46222717603](https://github.com/mechgouki/luoyang-city/actions/runs/46222717603)的build、deploy、verify-live全部success，最终线上任务于北京时间2026-11-29 12:27:30完成。
 
-- `r17-2/local-review/`：五页图册目检和18项专项测试原件；本地构建标识与最终CI提交分别说明。
-- `r17-2/pr/`：PR专项附件、真实浏览器下载、桌面/手机报告及完整元数据；产物源为合并预览 `e54e0a213d5da6a92a3fb0a178b7f2e1483e42d0`，研究分支head为 `46d2d02c3724f22a30eee810f79302a53e62566c`。
-- 源码检查点：E2 `a51a909`、G2 `2b71339`、W2 `46d2d02`，每项均已推送。
-- `r17-2/production/`：正式664f342构建的全部专项原件和构建阶段历史元数据；最终线上原件另补，不能把build阶段快照改写成最终结果。
-- `r17-2/live-manual-review.json`：正式网页首页入口、三视图、未定位北门刷新恢复、塔材料卡、距离说明与真实PDF下载的实际操作记录；该项不替代完整verify-live。
-- `r17-2/final-pdf-review/`：正式664f342的五页PDF重新渲染并逐页目检通过，五张120dpi渲染图与先前已审版逐字节相同；PDF元数据与精确哈希独立记录。
+公开`build-info.json`原字节已另存，来源和版本与上述提交一致。其1,064个清单项排除唯一构建控制文件`.nojekyll`，严格等于实际HTTPS核验的1,063个不重复公开文件；全部SHA-256逐项相符，HTTP重试为0。清单条数与实际抓取数分别记录。
+
+专项18项测试通过。正式桌面1440×960的8组、手机390×844的7组检查通过，包含无JavaScript阅读；11张截图和5个真实下载逐项核准。正式下载与本次build原件逐字节相同，离线包25项清单文件与公开SHA一致且本地打开交互通过。最终五页PDF重新渲染逐页目检通过，五张渲染图与本地已审版逐字节相同；PDF来源为正式664f342。根节点另实点首页入口、三视图、未定位北门的深链接恢复、距离说明和PDF下载。
+
+### 归档入口
+
+| 路径 | 内容 |
+| --- | --- |
+| `verified-state.json` | 最新正式状态及精确源提交、工作流、计数、研究限制 |
+| `r17-2/production/acceptance-review.json` | 正式build/deploy/verify-live完整验收摘要 |
+| `r17-2/production/` | 两个专项artifact全部42个解包原件、阶段和终态元数据、三个完整job日志、正式build-info、逐文件清单 |
+| `r17-2/final-pdf-review/` | 正式PDF的五页渲染图、目检与精确哈希 |
+| `r17-2/live-manual-review.json` | 正式页面实际操作复核，保留其操作时完整线上回归尚未结束的历史状态 |
+| `r17-2/pr/` | PR91全部专项原件；实际测试合并预览e54e0a2与head46d2d02分开记录 |
+| `r17-2/local-review/`、`r17-2/ui-review.md` | 本地构建/图册审看和PR截图针对性界面复核 |
+| `r17-1/` | 补齐的上一正式版生产验收 |
+
+源码检查点E2 `a51a909`、G2 `2b71339`、W2 `46d2d02`均在阶段完成后推送。正式源为后续main合并提交`664f342`。PR成功不能代替生产验收，最终结果以本目录正式记录为准；构建阶段in_progress快照和原PR快照保留原字节，不追改为后来状态。
+
+机器恢复入口为`verified-state.json`，交接入口为[#52](https://github.com/mechgouki/luoyang-city/issues/52)。技术发布通过没有新增实测古代坐标、实测古高或共同现场控制，也没有把结构可行性、完整立面和精确历史色值升级为已证。
 
 ## 已核实的上一正式版：R17.1
 

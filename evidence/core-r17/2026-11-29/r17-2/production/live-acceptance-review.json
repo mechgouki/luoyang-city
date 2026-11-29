@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "scope": "final production workflow and focused live acceptance evidence",
+  "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "run_id": 46222717603,
+  "run_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
+  "event": "push",
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "jobs": [
+    {
+      "id": 141220825397,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T04:14:29Z"
+    },
+    {
+      "id": 141224567069,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T04:14:55Z"
+    },
+    {
+      "id": 141224667859,
+      "name": "verify-live",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-29T04:27:30Z"
+    }
+  ],
+  "artifact_id": 15294914954,
+  "archive_sha256": "db9c24e10b317230fe13bad6fd2537a7de66a11506576b20a3be17c21f9764b9",
+  "http_actual_verified_public_files": 1063,
+  "http_file_records_verified": 1063,
+  "http_excluded_build_controls": [
+    ".nojekyll"
+  ],
+  "http_retries": 0,
+  "http_log_correspondence": "2026-11-29T04:15:54.8988728Z LIVE PASS: 1063 public assets verified, including B1-B8, H1 and prosperity P1-P3; HTTP retries: 0",
+  "http_report_checked_at": "2026-11-29T04:15:46Z",
+  "manifest_total_entries": 1064,
+  "manifest_total_entries_note": "Direct published build-info.json: 1064 manifest entries; exactly .nojekyll is excluded from the 1063 unique public files actually HTTP-verified.",
+  "publication_checks": {
+    "status": "passed",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "version": "core-r17.2",
+    "page": "luoyang-core-r17.html",
+    "objects": 15,
+    "materials": 14,
+    "views": [
+      "plan",
+      "massing",
+      "tinted"
+    ],
+    "new_public_files": 31,
+    "pdf_pages": 5,
+    "protected_public_files": 1029,
+    "homepage_edits_exactly_reversible": true,
+    "offline_files_match_publication": true,
+    "new_ancient_coordinates": 0,
+    "historical_ground_truth_upgraded": false
+  },
+  "devices": {
+    "desktop": {
+      "status": "passed",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "checks": [
+        "Real homepage entry opens the R17 page with all published object choices and one evidence card",
+        "All views and every object, including unlocated entries, are selectable without changing SVG geometry",
+        "Direct URLs survive reload, tabs support arrow keys, and an SVG object opens its evidence through the keyboard",
+        "Display enlargement is contained in the map scroller and leaves the geometric viewBox unchanged",
+        "Both detailed PNGs decode and the complete material table is available on the current viewport",
+        "Native SVG/CSV/PDF/ZIP downloads retain parseable bytes matching the current published hashes; the PDF has five readable A3 vector sheets",
+        "Without JavaScript, all three diagrams, every evidence card, material rows and downloads remain available",
+        "The actual downloaded ZIP opens from local files with functioning tabs and direct object selection"
+      ],
+      "download_count": 4,
+      "screenshot_count": 6,
+      "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+      "layout_checks": 5
+    },
+    "mobile": {
+      "status": "passed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "Real homepage entry opens the R17 page with all published object choices and one evidence card",
+        "All views and every object, including unlocated entries, are selectable without changing SVG geometry",
+        "Direct URLs survive reload, tabs support arrow keys, and an SVG object opens its evidence through the keyboard",
+        "Display enlargement is contained in the map scroller and leaves the geometric viewBox unchanged",
+        "Both detailed PNGs decode and the complete material table is available on the current viewport",
+        "Native SVG/CSV/PDF/ZIP downloads retain parseable bytes matching the current published hashes; the PDF has five readable A3 vector sheets",
+        "Without JavaScript, all three diagrams, every evidence card, material rows and downloads remain available"
+      ],
+      "download_count": 1,
+      "screenshot_count": 5,
+      "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+      "layout_checks": 4
+    }
+  },
+  "verified_screenshots": 11,
+  "verified_retained_downloads": 5,
+  "downloads_equal_production_build": 5,
+  "downloads_match_public_http_sha256": true,
+  "material_rows": 14,
+  "material_rendering_counts": {
+    "已绘制（rendered）": 11,
+    "仅材料卡（card_only）": 3
+  },
+  "pdf_pages": 5,
+  "pdf_cjk_characters_per_page": [
+    540,
+    548,
+    549,
+    453,
+    494
+  ],
+  "offline_manifest_files_verified": 25,
+  "offline_files_match_public_http_sha256": true,
+  "download_sha256": {
+    "core-r17/tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "core-r17/materials.csv": "9160ef3217bf907b2d3bb40ac9fe92d9a728951990345844048874ce84ddb9f4",
+    "core-r17/core-r17-atlas.pdf": "06da4d4db656b3c71c770c2de7fa4f90a263e00ca2944bfa9d40b668b82b7272",
+    "core-r17/core-r17-offline.zip": "2b4a91172ba1d6a011bd87133f2050ba6c88661278645983a3205b7fc7f8dadb"
+  },
+  "job_logs": {
+    "deploy-job-141224567069.log": {
+      "bytes": 4593,
+      "sha256": "b86bf81f65c045bbf0feb90388f1b81641f00a55160a18f67bda73abac7096af",
+      "lines": 71
+    },
+    "build-job-141220825397.log": {
+      "bytes": 319315,
+      "sha256": "77e8b2fca547dd7b0a751b20a4b525f575db46979d574c7532c690958e6b2616",
+      "lines": 3336
+    },
+    "verify-live-job-141224667859.log": {
+      "bytes": 77004,
+      "sha256": "ff1d2966fbbefb9b812d17ed6eb356dd2124cd3d6b2014dc9e339150d00f4d99",
+      "lines": 789
+    }
+  },
+  "inspected_files_sha256": {
+    "live-core-r17-browser/desktop-download-core-r17-atlas.pdf": "06da4d4db656b3c71c770c2de7fa4f90a263e00ca2944bfa9d40b668b82b7272",
+    "live-core-r17-browser/desktop-download-core-r17-offline.zip": "2b4a91172ba1d6a011bd87133f2050ba6c88661278645983a3205b7fc7f8dadb",
+    "live-core-r17-browser/desktop-download-materials.csv": "9160ef3217bf907b2d3bb40ac9fe92d9a728951990345844048874ce84ddb9f4",
+    "live-core-r17-browser/desktop-download-tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "live-core-r17-browser/desktop-materials.png": "975c2b33d8480581af256256a8a6cff8a0169dd6ceb996db7716885cb5a1cf95",
+    "live-core-r17-browser/desktop-no-js.png": "7f60e399d955e67537323612f4672c38da37f405941c5c2494e047783287b6cf",
+    "live-core-r17-browser/desktop-offline-package.png": "c721a1ce2f3a93c5c03ec7516c9c472724ff13b5a4fd6fb7eadff96ad77a8b20",
+    "live-core-r17-browser/desktop-opening.png": "c721a1ce2f3a93c5c03ec7516c9c472724ff13b5a4fd6fb7eadff96ad77a8b20",
+    "live-core-r17-browser/desktop-report.json": "a7faa1fd79cf490dc2a7f5afbef7810042184c3bead42d4e7a5f06b6d6e837bb",
+    "live-core-r17-browser/desktop-selected-tower.png": "ce343f7f5140dd8af592f124528a4ed35f00efa772e7badcf2f9ef0eb0baf795",
+    "live-core-r17-browser/desktop-tinted-workbench.png": "ce343f7f5140dd8af592f124528a4ed35f00efa772e7badcf2f9ef0eb0baf795",
+    "live-core-r17-browser/mobile-download-tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "live-core-r17-browser/mobile-materials.png": "de8105c5d3039a270d176babe99f84c9099fc5db7930c05f6bcc4d35987eb339",
+    "live-core-r17-browser/mobile-no-js.png": "b07c745dff4323f321f248bf40965e1c46bb71829d6838d8ce8550c5d7eb97df",
+    "live-core-r17-browser/mobile-opening.png": "b07c745dff4323f321f248bf40965e1c46bb71829d6838d8ce8550c5d7eb97df",
+    "live-core-r17-browser/mobile-report.json": "b710940a115ee3afbcc6f128c5a2bcbc749730872f97aae26e414ffef360d89d",
+    "live-core-r17-browser/mobile-selected-tower.png": "06d2d301055b47a381acf596d1d7681981aa055d82dad8627da8e7ae19c2ffb4",
+    "live-core-r17-browser/mobile-tinted-workbench.png": "06d2d301055b47a381acf596d1d7681981aa055d82dad8627da8e7ae19c2ffb4",
+    "live-core-r17-browser/summary.json": "3c1bf6cbf9bce364925d626df46731c87a5325830ed19881b2059cc312b55691",
+    "live-http.json": "c8b2d222a6c099645ca48e42a2d309e957821740986c746fb1d1f55da8185db1"
+  },
+  "published_build_info": {
+    "path": "published-build-info.json",
+    "bytes": 846212,
+    "sha256": "64345f732fb9c3bf497fbca9627970610f8feef94c44a592edcc34b9971ed38e",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "version": "core-r17.2"
+  },
+  "manifest_and_http_paths_match_except_build_controls": true,
+  "all_1063_http_hashes_equal_manifest": true,
+  "review_finalized_at": "2026-11-29T04:30:15.360542+00:00"
+}
