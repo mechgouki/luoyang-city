@@ -6,43 +6,41 @@
     528
   ],
   "research": {
-    "version": "R17",
-    "implementation_version": "core-r17.2",
-    "title": "太极殿组—宫门序列—御道—永宁寺可回查复原",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
-    "publication_status": "r17_1_verified_r17_2_material_update_under_validation",
-    "structural_feasibility": "not_established",
-    "evidence_checkpoint_commit": "99e983706547d3587315a31d1154d1aff4c6fdde",
-    "baseline_source_commit": "6b06b815e3e2afd2d8612c761ffbaf1fdee9af6a",
-    "homepage_replacement": false,
-    "publication_status_label": "R17.1已上线；R17.2材料落实修订验收中",
-    "scene_checkpoint_commit": "1c246f636b0e4311cec73bfdfbaa752b4ef076c6",
-    "material_checkpoint_commit": "a51a90926ec73f213129e0b824bccc887c5eb283"
+    "version": "R18",
+    "implementation_version": "homepage-plan-r18.1",
+    "title": "首页全城平面与核心区同源放大",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-homepage-plan-r18.html",
+    "publication_status": "stage_1_pushed_homepage_integration_under_validation",
+    "publication_status_label": "首阶段图稿已push；首页接入与正式发布验收中",
+    "baseline_source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "draft_checkpoint_commit": "09b810b1394f9bcab5c61f5123ec8fc2760a7f1b",
+    "new_ancient_coordinates": 0,
+    "city_wide_metric_registration": false
   },
   "homepage": {
-    "revision": "panorama-yongning-v16",
-    "label": "结合原图空间环境修订的全幅图",
-    "approval_scope": "用户要求修正V15空间环境；新图像实施审查不冒充用户对最终像素的单独批准",
+    "revision": "homepage-plan-r18.1",
+    "label": "全城共同平面与核心区同源放大",
+    "approval_scope": "用户2026-11-29授权先做首页全城平面并按阶段commit、push；后续鸟瞰沿用同一布局。",
     "url": "https://mechgouki.github.io/luoyang-city/",
-    "review_status": "implementation_spatial_review_and_production_verified_historical_calibration_pending",
-    "review_status_label": "V16发布验收已通过；历史空间校准继续推进",
+    "review_status": "draft_review_passed_website_acceptance_pending",
+    "review_status_label": "图稿审查通过；首页接入验收中，V16艺术图保留",
     "user_final_pixels_approved": false,
-    "reviewed_source_png_sha256": "06334a3728da4e5408debac7fea66b6dc5d58e44c52ecaf397331128a1547244",
-    "visual_review_file": "research/homepage-yongning-v16-20261128/visual-review.md"
+    "visual_review_file": "research/homepage-plan-r18/review.json",
+    "retained_artwork_revision": "panorama-yongning-v16"
   },
   "geometry_baseline": "v2.4",
   "historical_research_series": "B1—B8",
   "last_verified_release": {
-    "source_commit": "3e124f860cb340d753002e1bf93dd29d82f3b6cf",
-    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46216704330",
-    "acceptance_url": "https://github.com/mechgouki/luoyang-city/tree/evidence/core-r17-20261129/evidence/core-r17/2026-11-29/r17-1",
-    "status": "R17.1 build, deploy and verify-live passed; R17.2 requires its own acceptance",
-    "verified_at_beijing": "2026-11-29 11:04:20",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
+    "acceptance_url": "https://github.com/mechgouki/luoyang-city/tree/8e0e1883631bf5dc4679f9aaaa1661bcaa5a07ff/evidence/core-r17/2026-11-29",
+    "status": "R17.2 build, deploy and verify-live passed; R18 requires its own acceptance",
+    "verified_at_beijing": "2026-11-29 12:27:30",
     "visual_status": "source_geometry_and_conditional_massing_reviewed_not_full_historical_reconstruction"
   },
   "handoff_url": "https://github.com/mechgouki/luoyang-city/issues/52",
   "research_log_url": "https://github.com/mechgouki/luoyang-city/issues/47",
-  "meaning": "R17.1已由3e124f8发布并通过正式验收；当前源码接续R17.2，补石包台壁、材料实际应用状态和统一示意明暗。此字段是构建时快照，最新发布验收以#52和evidence/core-r17-20261129分支的verified-state.json为准。首页保持V16；历史共同现场控制、完整立面与结构可行性未因技术发布获得证明。",
+  "meaning": "R17.2已由664f342正式发布并验收。当前接续R18首页全城平面，第一阶段图稿已push，沿用237项R11图元并按原ID接入34项R17核心地面。此登记是构建时快照，R18最终发布状态以#52及对应永久验收记录为准。候选接入、未定位对象、古高与水岸边界不因首页展示而升级。",
   "homepage_candidate": {
     "revision": "panorama-candidate-v14",
     "status": "needs_revision",
@@ -69,12 +67,40 @@
     "original_image_record_sha256": "295cd309c701f03e0663da45ba853a7556851a4341e3cdbe4825fd0528e29847"
   },
   "research_previous": {
-    "version": "V6",
-    "implementation_version": "homepage-yongning-v16",
-    "title": "永宁寺塔高度、结构与色彩专题",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-yongning-v6.html",
-    "publication_status": "v6_study_and_v16_homepage_published_and_verified",
+    "version": "R17",
+    "implementation_version": "core-r17.2",
+    "title": "太极殿组—宫门序列—御道—永宁寺可回查复原",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
+    "publication_status": "published_and_live_verified",
     "structural_feasibility": "not_established",
-    "research_source_commit": "d6e1754fa5b9dd6f3bb79ac3d152ccb6e104eac0"
+    "evidence_checkpoint_commit": "99e983706547d3587315a31d1154d1aff4c6fdde",
+    "baseline_source_commit": "6b06b815e3e2afd2d8612c761ffbaf1fdee9af6a",
+    "homepage_replacement": false,
+    "publication_status_label": "R17.2已上线并通过正式验收",
+    "scene_checkpoint_commit": "1c246f636b0e4311cec73bfdfbaa752b4ef076c6",
+    "material_checkpoint_commit": "a51a90926ec73f213129e0b824bccc887c5eb283",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928"
+  },
+  "research_history": [
+    {
+      "version": "V6",
+      "implementation_version": "homepage-yongning-v16",
+      "title": "永宁寺塔高度、结构与色彩专题",
+      "url": "https://mechgouki.github.io/luoyang-city/luoyang-yongning-v6.html",
+      "publication_status": "v6_study_and_v16_homepage_published_and_verified",
+      "structural_feasibility": "not_established",
+      "research_source_commit": "d6e1754fa5b9dd6f3bb79ac3d152ccb6e104eac0"
+    }
+  ],
+  "homepage_artwork_v16": {
+    "revision": "panorama-yongning-v16",
+    "label": "结合原图空间环境修订的全幅图",
+    "approval_scope": "用户要求修正V15空间环境；新图像实施审查不冒充用户对最终像素的单独批准",
+    "url": "https://mechgouki.github.io/luoyang-city/",
+    "review_status": "implementation_spatial_review_and_production_verified_historical_calibration_pending",
+    "review_status_label": "V16发布验收已通过；历史空间校准继续推进",
+    "user_final_pixels_approved": false,
+    "reviewed_source_png_sha256": "06334a3728da4e5408debac7fea66b6dc5d58e44c52ecaf397331128a1547244",
+    "visual_review_file": "research/homepage-yongning-v16-20261128/visual-review.md"
   }
 }

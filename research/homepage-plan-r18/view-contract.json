@@ -1,0 +1,723 @@
+{
+  "schema": "luoyang-homepage-plan-r18-view-contract-v1",
+  "frame": {
+    "id": "r11-xian1980-source-local-aeqd",
+    "title": "西安1980来源图的共同复原绘图母框",
+    "source_crs": "EPSG:4610",
+    "datum": "Xi'an 1980",
+    "projection_pipeline": "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=aeqd +lat_0=34.7333333333 +lon_0=112.6166666667 +a=6378140 +rf=298.257",
+    "units": "m",
+    "axis_order": [
+      "east",
+      "north"
+    ],
+    "x_direction": "east",
+    "y_direction": "north",
+    "origin_longitude_latitude": [
+      112.6166666667,
+      34.7333333333
+    ],
+    "datum_transformation_performed": false,
+    "is_wgs84": false,
+    "new_field_coordinates": 0,
+    "verified_shared_controls": 0,
+    "source_bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "note": "统一绘图坐标使现有材料可联读；候选平移与转角不构成新测地配准。"
+  },
+  "source_baseline_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "r17_to_r11_ground_transform": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "publication_views": [
+    {
+      "id": "all",
+      "title": "全城格局与核心区",
+      "svg": "homepage-plan.svg",
+      "png": "homepage-plan.png",
+      "description": "来源几何不变；独立排版标签，统一等比取景。",
+      "world_bounds": [
+        -5762.80227396036,
+        -7175.461255737377,
+        6973.666023298469,
+        2491.9785361578793
+      ],
+      "world_bounds_xy_m": [
+        -5762.80227396036,
+        -7175.461255737377,
+        6973.666023298469,
+        2491.9785361578793
+      ],
+      "viewport_matrices": [
+        {
+          "id": "all-city",
+          "world_bounds_xy_m": [
+            -5762.80227396036,
+            -7175.461255737377,
+            6973.666023298469,
+            2491.9785361578793
+          ],
+          "screen_box_px": [
+            80,
+            290,
+            1660,
+            1260
+          ],
+          "world_xy_to_svg_matrix": [
+            [
+              0.13033440363976478,
+              0,
+              831.091397670504
+            ],
+            [
+              0,
+              -0.13033440363976478,
+              614.7905363932312
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "path_y_is_negated": true,
+          "path_group_transform": "translate(831.091397670504 614.790536393231) scale(0.130334403640)",
+          "uniform_scale": 0.13033440363976478,
+          "per_object_transforms": false,
+          "drawn_feature_ids": [
+            "geo-outer-city-related-remains",
+            "r11-candidate-component-R07-P04-water",
+            "r11-candidate-group-four-foreign-lodgings",
+            "r11-candidate-group-four-foreign-wards",
+            "r11-candidate-group-jianchun-three-offices",
+            "r11-candidate-group-market-east-wards",
+            "r11-candidate-group-market-north-wards",
+            "r11-candidate-group-market-south-wards",
+            "r11-candidate-group-market-west-wards",
+            "r11-candidate-object-bridge_eaststone",
+            "r11-candidate-object-bridge_jianchun",
+            "r11-candidate-object-bridge_qili",
+            "r11-candidate-object-bridge_yong",
+            "r11-candidate-object-gate_changhe_west",
+            "r11-candidate-object-gate_chengming",
+            "r11-candidate-object-gate_sanmen",
+            "r11-candidate-object-gate_xuanyang",
+            "r11-candidate-object-ic_baiguo",
+            "r11-candidate-object-ic_bajiao_well",
+            "r11-candidate-object-ic_changqiu",
+            "r11-candidate-object-ic_chenghuang",
+            "r11-candidate-object-ic_daoguan",
+            "r11-candidate-object-ic_diquan",
+            "r11-candidate-object-ic_donggong_reserved",
+            "r11-candidate-object-ic_dongyang_avenue",
+            "r11-candidate-object-ic_gaozhao_house",
+            "r11-candidate-object-ic_guozixue",
+            "r11-candidate-object-ic_henan_yin",
+            "r11-candidate-object-ic_henge",
+            "r11-candidate-object-ic_hualin",
+            "r11-candidate-object-ic_hualin_ice",
+            "r11-candidate-object-ic_hujun",
+            "r11-candidate-object-ic_hutong",
+            "r11-candidate-object-ic_jiafu",
+            "r11-candidate-object-ic_jianchun_avenue",
+            "r11-candidate-object-ic_jiangzuo",
+            "r11-candidate-object-ic_jingle",
+            "r11-candidate-object-ic_jingyang_hill",
+            "r11-candidate-object-ic_jiuji",
+            "r11-candidate-object-ic_jiulong",
+            "r11-candidate-object-ic_liangfeng_guan",
+            "r11-candidate-object-ic_lingyin",
+            "r11-candidate-object-ic_lingyun_platform",
+            "r11-candidate-object-ic_lingzhi",
+            "r11-candidate-object-ic_linjian",
+            "r11-candidate-object-ic_linwei",
+            "r11-candidate-object-ic_liuteng_house",
+            "r11-candidate-object-ic_mengfan_pool",
+            "r11-candidate-object-ic_palace_avenue",
+            "r11-candidate-object-ic_qianqiu_road",
+            "r11-candidate-object-ic_qingshu",
+            "r11-candidate-object-ic_qingyang_avenue",
+            "r11-candidate-object-ic_sinong",
+            "r11-candidate-object-ic_situ",
+            "r11-candidate-object-ic_songming",
+            "r11-candidate-object-ic_taicang_wei",
+            "r11-candidate-object-ic_taimiao",
+            "r11-candidate-object-ic_taipu",
+            "r11-candidate-object-ic_taishe",
+            "r11-candidate-object-ic_taiwei",
+            "r11-candidate-object-ic_tianyuan",
+            "r11-candidate-object-ic_wuku",
+            "r11-candidate-object-ic_xihe",
+            "r11-candidate-object-ic_xiufan",
+            "r11-candidate-object-ic_xiyang_avenue",
+            "r11-candidate-object-ic_xiyou_garden",
+            "r11-candidate-object-ic_xuanci",
+            "r11-candidate-object-ic_xuanguang",
+            "r11-candidate-object-ic_xuanwu_pool",
+            "r11-candidate-object-ic_yannian",
+            "r11-candidate-object-ic_yaoguang",
+            "r11-candidate-object-ic_yiguan",
+            "r11-candidate-object-ic_yijing",
+            "r11-candidate-object-ic_yijing_well",
+            "r11-candidate-object-ic_yishou",
+            "r11-candidate-object-ic_yonghe",
+            "r11-candidate-object-ic_yonghe_pool_north",
+            "r11-candidate-object-ic_yonghe_pool_south",
+            "r11-candidate-object-ic_yongkang",
+            "r11-candidate-object-ic_youwei",
+            "r11-candidate-object-ic_yuanhui",
+            "r11-candidate-object-ic_yushi",
+            "r11-candidate-object-ic_zhaoxuan",
+            "r11-candidate-object-ic_zhaoyi",
+            "r11-candidate-object-ic_zhaoyi_pool",
+            "r11-candidate-object-ic_zongzheng",
+            "r11-candidate-object-ic_zuowei",
+            "r11-candidate-object-li_chongyi",
+            "r11-candidate-object-li_dongan",
+            "r11-candidate-object-li_huiwen",
+            "r11-candidate-object-li_jianyang",
+            "r11-candidate-object-li_jingning",
+            "r11-candidate-object-li_jingyi",
+            "r11-candidate-object-li_suimin",
+            "r11-candidate-object-li_xiaojing",
+            "r11-candidate-object-li_xiaoyi",
+            "r11-candidate-object-li_zhaode",
+            "r11-candidate-object-li_zhihuo",
+            "r11-candidate-object-market_small",
+            "r11-candidate-object-n_chanxu",
+            "r11-candidate-object-n_guangfeng",
+            "r11-candidate-object-n_ningxuan",
+            "r11-candidate-object-n_yongping",
+            "r11-candidate-object-road_changhe_west",
+            "r11-candidate-object-road_daxia",
+            "r11-candidate-object-road_dongyang",
+            "r11-candidate-object-road_eaststone_north",
+            "r11-candidate-object-road_guangmo",
+            "r11-candidate-object-road_jianchun",
+            "r11-candidate-object-road_qingyang",
+            "r11-candidate-object-road_siyi",
+            "r11-candidate-object-road_ximing",
+            "r11-candidate-object-road_xiyang",
+            "r11-candidate-object-road_xuanyang",
+            "r11-candidate-object-v2_changmancang",
+            "r11-candidate-object-v2_jingning",
+            "r11-candidate-object-v2_longhua",
+            "r11-candidate-object-v2_mingxuan",
+            "r11-candidate-object-v2_pingdeng",
+            "r11-candidate-object-v2_qintaishangjun",
+            "r11-candidate-object-v2_weichang",
+            "r11-candidate-object-v2_yingluo",
+            "r11-candidate-object-v2_zhengshi",
+            "r11-candidate-object-v2_zhuangyan",
+            "r11-candidate-object-v3_datong",
+            "r11-candidate-object-v3_jingming",
+            "r11-candidate-object-v3_qintaigong_e",
+            "r11-candidate-object-v3_qintaigong_w",
+            "r11-candidate-object-v3_zhaofu",
+            "r11-candidate-object-w_baima_xiyang",
+            "r11-candidate-object-w_baoguang",
+            "r11-candidate-object-w_changfenqiao",
+            "r11-candidate-object-w_chongjue",
+            "r11-candidate-object-w_dajue",
+            "r11-candidate-object-w_dashi",
+            "r11-candidate-object-w_fayun",
+            "r11-candidate-object-w_heyang",
+            "r11-candidate-object-w_hougang",
+            "r11-candidate-object-w_huangnv",
+            "r11-candidate-object-w_linhuaizhai",
+            "r11-candidate-object-w_qianjin",
+            "r11-candidate-object-w_rongjue",
+            "r11-candidate-object-w_shouqiu",
+            "r11-candidate-object-w_tushan_yuchi",
+            "r11-candidate-object-w_wangdianyu",
+            "r11-candidate-object-w_xuanzhong",
+            "r11-candidate-object-w_yinian",
+            "r11-candidate-object-w_yongming",
+            "r11-candidate-object-water_yangqu",
+            "geo-changhe-palace-gate",
+            "geo-daxia-gate",
+            "geo-dongyang-gate",
+            "geo-guangmo-gate",
+            "geo-inner-wall-aboveground",
+            "geo-inner-wall-underground",
+            "geo-jianchun-gate",
+            "geo-jinyong-bing-reference",
+            "geo-jinyong-bing-wall",
+            "geo-palace-walls",
+            "geo-qianqiu-gate",
+            "geo-qingyang-gate",
+            "geo-road-east-west-middle",
+            "geo-road-east-west-north",
+            "geo-road-east-west-south",
+            "geo-road-north-south-east",
+            "geo-road-north-south-mid-east",
+            "geo-road-north-south-west",
+            "geo-taiji-hall-reference",
+            "geo-tongtuo-avenue",
+            "geo-tongtuo-cross-street",
+            "geo-ximing-gate",
+            "geo-xiyang-gate",
+            "geo-yongning-pagoda-reference",
+            "geo-yongning-temple-walls",
+            "geo-yunlong-gate",
+            "r11-changhe-gate-east-link",
+            "r11-changhe-gate-east-que",
+            "r11-changhe-gate-east-underground",
+            "r11-changhe-gate-main-base",
+            "r11-changhe-gate-passage-central",
+            "r11-changhe-gate-passage-east",
+            "r11-changhe-gate-passage-west",
+            "r11-changhe-gate-west-link",
+            "r11-changhe-gate-west-que",
+            "r11-changhe-gate-west-underground",
+            "r11-gate2-scale",
+            "r11-gate3-surviving-scale",
+            "r11-jianchun-scale",
+            "r11-taiji-scale",
+            "r11-yongning-YN11-BUDDHA-HALL",
+            "r11-yongning-YN11-CORNER-SW",
+            "r11-yongning-YN11-DITCH-E-E",
+            "r11-yongning-YN11-DITCH-E-W",
+            "r11-yongning-YN11-GATE-E-MARK",
+            "r11-yongning-YN11-GATE-S",
+            "r11-yongning-YN11-GATE-W",
+            "r11-yongning-YN11-ROAD-JINYANG-E",
+            "r11-yongning-YN11-ROAD-JINYANG-W",
+            "r11-yongning-YN11-ROAD-LANE-E",
+            "r11-yongning-YN11-TOWER-ACCESS-E",
+            "r11-yongning-YN11-TOWER-ACCESS-N",
+            "r11-yongning-YN11-TOWER-ACCESS-S",
+            "r11-yongning-YN11-TOWER-ACCESS-W",
+            "r11-yongning-YN11-TOWER-FOUNDATION",
+            "r11-yongning-YN11-TOWER-PLINTH",
+            "r11-yongning-YN11-WALL-E-N",
+            "r11-yongning-YN11-WALL-E-S",
+            "r11-yongning-YN11-WALL-N",
+            "r11-yongning-YN11-WALL-S-E",
+            "r11-yongning-YN11-WALL-S-W",
+            "r11-yongning-YN11-WALL-W-N",
+            "r11-yongning-YN11-WALL-W-S"
+          ],
+          "core_only": false
+        },
+        {
+          "id": "all-core",
+          "world_bounds_xy_m": [
+            -105.0,
+            -1830.735294117647,
+            1035.0,
+            -154.26470588235293
+          ],
+          "screen_box_px": [
+            1825,
+            300,
+            680,
+            1000
+          ],
+          "world_xy_to_svg_matrix": [
+            [
+              0.5964912280701754,
+              0,
+              1887.6315789473683
+            ],
+            [
+              0,
+              -0.5964912280701754,
+              207.9824561403509
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "path_y_is_negated": true,
+          "path_group_transform": "translate(1887.631578947368 207.982456140351) scale(0.596491228070)",
+          "uniform_scale": 0.5964912280701754,
+          "per_object_transforms": false,
+          "drawn_feature_ids": [
+            "geo-palace-walls",
+            "geo-taiji-hall-reference",
+            "geo-tongtuo-avenue",
+            "geo-tongtuo-cross-street",
+            "r11-changhe-gate-east-link",
+            "r11-changhe-gate-east-que",
+            "r11-changhe-gate-east-underground",
+            "r11-changhe-gate-main-base",
+            "r11-changhe-gate-passage-central",
+            "r11-changhe-gate-passage-east",
+            "r11-changhe-gate-passage-west",
+            "r11-changhe-gate-west-link",
+            "r11-changhe-gate-west-que",
+            "r11-changhe-gate-west-underground",
+            "r11-gate2-scale",
+            "r11-gate3-surviving-scale",
+            "r11-taiji-scale",
+            "r11-yongning-YN11-BUDDHA-HALL",
+            "r11-yongning-YN11-GATE-E-MARK",
+            "r11-yongning-YN11-GATE-S",
+            "r11-yongning-YN11-GATE-W",
+            "r11-yongning-YN11-TOWER-ACCESS-E",
+            "r11-yongning-YN11-TOWER-ACCESS-N",
+            "r11-yongning-YN11-TOWER-ACCESS-S",
+            "r11-yongning-YN11-TOWER-ACCESS-W",
+            "r11-yongning-YN11-TOWER-FOUNDATION",
+            "r11-yongning-YN11-TOWER-PLINTH",
+            "r11-yongning-YN11-WALL-E-N",
+            "r11-yongning-YN11-WALL-E-S",
+            "r11-yongning-YN11-WALL-N",
+            "r11-yongning-YN11-WALL-S-E",
+            "r11-yongning-YN11-WALL-S-W",
+            "r11-yongning-YN11-WALL-W-N",
+            "r11-yongning-YN11-WALL-W-S"
+          ],
+          "core_only": true
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "title": "核心区同源放大",
+      "svg": "core-plan.svg",
+      "png": "core-plan.png",
+      "description": "来源几何不变；独立排版标签，统一等比取景。",
+      "world_bounds": [
+        -369.89361702127655,
+        -1810.0,
+        1299.8936170212764,
+        -175.0
+      ],
+      "world_bounds_xy_m": [
+        -369.89361702127655,
+        -1810.0,
+        1299.8936170212764,
+        -175.0
+      ],
+      "viewport_matrices": [
+        {
+          "id": "core-detail",
+          "world_bounds_xy_m": [
+            -369.89361702127655,
+            -1810.0,
+            1299.8936170212764,
+            -175.0
+          ],
+          "screen_box_px": [
+            75,
+            260,
+            1200,
+            1175
+          ],
+          "world_xy_to_svg_matrix": [
+            [
+              0.7186544342507647,
+              0,
+              340.82568807339453
+            ],
+            [
+              0,
+              -0.7186544342507647,
+              134.2354740061162
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "path_y_is_negated": true,
+          "path_group_transform": "translate(340.825688073395 134.235474006116) scale(0.718654434251)",
+          "uniform_scale": 0.7186544342507647,
+          "per_object_transforms": false,
+          "drawn_feature_ids": [
+            "geo-palace-walls",
+            "geo-taiji-hall-reference",
+            "geo-tongtuo-avenue",
+            "geo-tongtuo-cross-street",
+            "r11-changhe-gate-east-link",
+            "r11-changhe-gate-east-que",
+            "r11-changhe-gate-east-underground",
+            "r11-changhe-gate-main-base",
+            "r11-changhe-gate-passage-central",
+            "r11-changhe-gate-passage-east",
+            "r11-changhe-gate-passage-west",
+            "r11-changhe-gate-west-link",
+            "r11-changhe-gate-west-que",
+            "r11-changhe-gate-west-underground",
+            "r11-gate2-scale",
+            "r11-gate3-surviving-scale",
+            "r11-taiji-scale",
+            "r11-yongning-YN11-BUDDHA-HALL",
+            "r11-yongning-YN11-GATE-E-MARK",
+            "r11-yongning-YN11-GATE-S",
+            "r11-yongning-YN11-GATE-W",
+            "r11-yongning-YN11-TOWER-ACCESS-E",
+            "r11-yongning-YN11-TOWER-ACCESS-N",
+            "r11-yongning-YN11-TOWER-ACCESS-S",
+            "r11-yongning-YN11-TOWER-ACCESS-W",
+            "r11-yongning-YN11-TOWER-FOUNDATION",
+            "r11-yongning-YN11-TOWER-PLINTH",
+            "r11-yongning-YN11-WALL-E-N",
+            "r11-yongning-YN11-WALL-E-S",
+            "r11-yongning-YN11-WALL-N",
+            "r11-yongning-YN11-WALL-S-E",
+            "r11-yongning-YN11-WALL-S-W",
+            "r11-yongning-YN11-WALL-W-N",
+            "r11-yongning-YN11-WALL-W-S"
+          ],
+          "core_only": true
+        }
+      ]
+    }
+  ],
+  "presentation_contract": {
+    "ground_geometry_changed": false,
+    "new_geographic_coordinates": 0,
+    "r17_ground_transform": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "source_frame_is_survey_registration": false,
+    "unplaced_objects_have_new_footprints": false,
+    "colours_are_historical_measurements": false,
+    "modern_river_used_as_historical_shoreline": false,
+    "missing_walls_completed": false,
+    "r17_elevations_used_as_metric_heights": false,
+    "future_panorama_ground_file": "plan.json",
+    "future_panorama_height_contract": "independent_evidence_or_explicit_display_assumption",
+    "unmapped_area_meaning": "资料未定，不代表历史空地。",
+    "hidden_features_preserved": [
+      "geo-palace-layout-envelope",
+      "r11-palace2013-P13-WALL-W-N",
+      "r11-palace2013-P13-WALL-W-M",
+      "r11-palace2013-P13-WALL-W-S",
+      "r11-palace2013-P13-WALL-E-N",
+      "r11-palace2013-P13-WALL-E-M",
+      "r11-palace2013-P13-WALL-E-S",
+      "r11-palace2013-P13-PARTITION-NW",
+      "r11-palace2013-P13-PARTITION-MID",
+      "r11-palace2013-P13-PARTITION-CHAOTANG",
+      "r11-palace2013-P13-RAMMED-N",
+      "r11-palace2013-P13-RAMMED-TAIJI",
+      "r11-palace2013-P13-RAMMED-XIYOU-S",
+      "r11-palace2013-P13-RAMMED-TAIJI-SW",
+      "r11-palace2013-P13-RAMMED-ZHAOYANG",
+      "r11-palace2013-P13-RAMMED-CHAOTANG-S",
+      "r11-palace2013-P13-ROAD-CROSS-N",
+      "r11-palace2013-P13-ROAD-TAIJI-N",
+      "r11-palace2013-P13-ROAD-INTERNAL-NS",
+      "r11-palace2013-P13-ROAD-CROSS-S",
+      "r11-palace2013-P13-ROAD-HUALIN-S",
+      "r11-palace2013-P13-MARK-GATE1",
+      "r11-palace2013-P13-MARK-GATE2",
+      "r11-palace2013-P13-MARK-GATE3",
+      "r11-palace2013-P13-MARK-SW5"
+    ],
+    "rendered_colour_meaning": "阅读层次，不是历史屋顶、地面、立面测色。",
+    "old_and_new_temple_wall_sources_merged": false
+  },
+  "palette": {
+    "paper": "#f7f5ee",
+    "ink": "#233f3a",
+    "green": "#42685d",
+    "muted": "#768078",
+    "line": "#d9ded4",
+    "core": "#a25e43",
+    "candidate": "#9b8258",
+    "scale": "#b27c43",
+    "pale": "#eee7d8"
+  },
+  "display_labels": {
+    "all": [
+      [
+        "geo-jinyong-bing-reference",
+        "金墉城",
+        -48,
+        -25
+      ],
+      [
+        "geo-guangmo-gate",
+        "广莫门",
+        25,
+        -20
+      ],
+      [
+        "geo-taiji-hall-reference",
+        "太极殿",
+        -55,
+        -15
+      ],
+      [
+        "geo-changhe-palace-gate",
+        "阊阖门",
+        38,
+        -12
+      ],
+      [
+        "geo-yongning-pagoda-reference",
+        "永宁寺",
+        -50,
+        7
+      ],
+      [
+        "geo-jianchun-gate",
+        "建春门",
+        38,
+        7
+      ],
+      [
+        "geo-dongyang-gate",
+        "东阳门",
+        38,
+        8
+      ],
+      [
+        "geo-ximing-gate",
+        "西明门",
+        -44,
+        5
+      ],
+      [
+        "geo-qingyang-gate",
+        "青阳门",
+        45,
+        8
+      ],
+      [
+        "r11-candidate-object-w_baima_xiyang",
+        "白马寺〔西阳门外〕",
+        -36,
+        -4
+      ],
+      [
+        "r11-candidate-object-w_dashi",
+        "洛阳大市",
+        -40,
+        36
+      ],
+      [
+        "r11-candidate-object-ic_hualin",
+        "华林园",
+        20,
+        -10
+      ],
+      [
+        "r11-candidate-object-li_suimin",
+        "绥民里",
+        28,
+        -15
+      ],
+      [
+        "r11-candidate-object-v2_longhua",
+        "龙华寺",
+        35,
+        -6
+      ],
+      [
+        "r11-candidate-object-v2_jingning",
+        "景宁寺",
+        55,
+        45
+      ],
+      [
+        "r11-candidate-object-v3_jingming",
+        "景明寺",
+        30,
+        15
+      ],
+      [
+        "r11-candidate-object-bridge_yong",
+        "永桥〔浮桥，候选点〕",
+        38,
+        -20
+      ]
+    ],
+    "core": [
+      [
+        "r11-taiji-scale",
+        "太极主殿 · 尺度片",
+        68,
+        7
+      ],
+      [
+        "r11-gate3-surviving-scale",
+        "三号宫门 · 残部",
+        70,
+        4
+      ],
+      [
+        "r11-gate2-scale",
+        "二号宫门 · 尺度片",
+        72,
+        5
+      ],
+      [
+        "r11-changhe-gate-main-base",
+        "阊阖门",
+        80,
+        8
+      ],
+      [
+        "geo-tongtuo-avenue",
+        "御道来源残段",
+        72,
+        13
+      ],
+      [
+        "r11-yongning-YN11-BUDDHA-HALL",
+        "塔北佛殿",
+        -34,
+        -24
+      ],
+      [
+        "r11-yongning-YN11-TOWER-PLINTH",
+        "永宁寺塔座",
+        -42,
+        14
+      ],
+      [
+        "r11-yongning-YN11-GATE-S",
+        "寺南门",
+        -30,
+        35
+      ]
+    ]
+  }
+}

@@ -105,6 +105,10 @@ SITE = [
         ('python', 'tools/core_r17_validate.py'),
         ('python', 'tools/core_r17.py'),
     ]),
+    ('R18 shared city plan and homepage presentation', [
+        ('node', '--check', 'web/homepage-plan-r18.js'),
+        ('python', 'tools/homepage_plan_r18.py'),
+    ]),
 ]
 
 

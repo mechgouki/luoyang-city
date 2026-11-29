@@ -123,6 +123,8 @@ def add_home(raw):
 
 
 def strip_home(raw):
+    from homepage_plan_r18 import strip_home as strip_r18_home
+    raw = strip_r18_home(raw)
     if b'id="home-core-r17"' not in raw:
         return raw
     assert raw.count(HOME_ENTRY) == 1, 'R17 homepage entry differs from its reviewed bytes'
@@ -139,6 +141,8 @@ def current_release(previous):
 
 
 def restore_v16_context(info, reader):
+    from homepage_plan_r18 import restore_core_r17_context
+    info, reader = restore_core_r17_context(info, reader)
     if KEY not in info:
         return info, reader
     get = lru_cache(maxsize=None)(reader)
@@ -408,6 +412,8 @@ def build():
 
 def verify(info, reader):
     from city_nodes_r7_verify import verify_links
+    from homepage_plan_r18 import restore_core_r17_context
+    info, reader = restore_core_r17_context(info, reader)
     get = lru_cache(maxsize=None)(reader)
     assert KEY in info, 'R17 missing from current build'
     old, prior = restore_v16_context(info, get)
