@@ -57,11 +57,17 @@ class Elements(HTMLParser):
 class HomepageYongningV15Acceptance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.info = json.loads((SITE / "build-info.json").read_bytes())
+        from core_r17 import restore_v16_context
+        current_info = json.loads((SITE / "build-info.json").read_bytes())
+        current_reader = lru_cache(maxsize=None)(lambda path: (SITE / path).read_bytes())
+        # A later additive study has its own acceptance tests. Keep every V16
+        # mutation test running against the exact archived V16 publication,
+        # after validating that the new layer reversibly preserves it.
+        cls.info, predecessor_reader = restore_v16_context(current_info, current_reader)
         if publisher.KEY not in cls.info:
             raise AssertionError("Build the actual current publication before running its acceptance tests")
         cls.meta = cls.info[publisher.KEY]
-        cls.read = staticmethod(lru_cache(maxsize=None)(lambda path: (SITE / path).read_bytes()))
+        cls.read = staticmethod(lru_cache(maxsize=None)(predecessor_reader))
         cls.previous = json.loads(cls.read(cls.meta["previous_build_info"]))
         # Establish a passing real baseline before attributing failures to mutations.
         cls.baseline = publisher.verify(cls.info, cls.read)

@@ -124,6 +124,8 @@ def add_home(raw, hero):
 
 
 def restore_home(raw):
+    from core_r17 import strip_home
+    raw = strip_home(raw)
     markers = (b'data-hero-revision="' + REVISION.encode() + b'"', b'id="home-yongning"', b'id="nav-yongning-v6"')
     if not any(marker in raw for marker in markers):
         return raw
@@ -152,6 +154,8 @@ def current_release(previous):
 
 def restore_v14_context(info, reader):
     """Validate the current layer before exposing the exact V14 predecessor."""
+    from core_r17 import restore_v16_context
+    info, reader = restore_v16_context(info, reader)
     if KEY not in info:
         return info, reader
     get = lru_cache(maxsize=None)(reader)
@@ -353,6 +357,8 @@ def verify_current_art(get, hashes):
 
 def verify(info, reader):
     from city_nodes_r7_verify import Document, verify_links
+    from core_r17 import restore_v16_context
+    info, reader = restore_v16_context(info, reader)
     get = lru_cache(maxsize=None)(reader)
     assert KEY in info, "Current homepage and V6 study are missing"
     old, prior = restore_v14_context(info, get)

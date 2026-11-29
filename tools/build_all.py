@@ -100,6 +100,11 @@ SITE = [
     ('Unchanged V6 Yongning study with V16 spatially revised homepage', [
         ('python', 'tools/homepage_yongning_v15.py'),
     ]),
+    ('R17 auditable core scene, material evidence and reversible website entry', [
+        ('node', '--check', 'web/core-r17.js'),
+        ('python', 'tools/core_r17_validate.py'),
+        ('python', 'tools/core_r17.py'),
+    ]),
 ]
 
 

@@ -16,6 +16,7 @@ def summary(data, source_link):
     return '\n'.join([
         START,
         f"当前状态（{data['updated_at_beijing']}）：研究 **{research['version']} / {research['implementation_version']}**（{research['title']}）；"
+        + (f"研究进度 **{research['publication_status_label']}**；" if research.get('publication_status_label') else '') +
         f"首页修订为 **{home['label']} `{home['revision']}`**（{home['review_status_label']}）；几何封存基线 **{data['geometry_baseline']}**。研究时段为 **{years} 年**。",
         '',
         f"[正式首页]({home['url']}) · [现行研究入口]({research['url']}) · "
