@@ -1,0 +1,781 @@
+{
+  "schema": "luoyang-roads-water-r21-renderer-audit-v1",
+  "version": "roads-water-r21.1",
+  "audit_date": "2026-11-29",
+  "audit_id": "R21-WATER-RENDER-001",
+  "baseline_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
+  "purpose": "独立核对既有两条永宁寺东水沟源图线在R18至R20的线型、投影和显示集合；不新增古岸或历史定位。",
+  "new_historical_source_discovery": false,
+  "new_rendering_diagnostic": true,
+  "input_files_sha256": {
+    "research/homepage-plan-r18/plan.json": "1b28a29f0220d7d9e6253d79f39209f4c38cef57c2e697aa3130c0aa307a20b7",
+    "research/homepage-plan-r18/view-contract.json": "5ef8a31a1ad79b6b54beb9bfe67e2232f541f2856e803c3773ace44d76dac55f",
+    "research/homepage-plan-r18/homepage-plan.svg": "ced8aae57384c59b2d98da7811fb29261ecee403d6aad10eadccb6f0ff7abbc1",
+    "tools/homepage_plan_r18_scene.py": "f2c806061fe72fd099bb1fd0e94586dd5214c30c6ea4193fda9660c1982e9d8d",
+    "tools/city_massing_r19_scene.py": "7b9274768e091e9656104201f17f90aa4ddcef36b189693215492f2272b42b49",
+    "research/city-panorama-r20/scene.json": "dfaad05a12768cfd376000f39011d077fc6ace6ee4a7334a944ed1e9c2064475",
+    "research/city-panorama-r20/camera.json": "0894dd473df2d989b46b9addab18eb7aca26c48579281932aa27464d9e118f6d",
+    "research/city-panorama-r20/city-panorama.svg": "c81aa59955d18153fd6a3bf28538ad50fe1e6982e1ad6ace2d561dc33813afcd",
+    "research/city-panorama-r20/core-panorama.svg": "a0a7ebc88fa5274b4ca535c2418fa2a6cb260b2e574f0e54286315126ba06056",
+    "research/city-panorama-r20/core-render.svg": "ab46dab6700a5be369fd35678ce832679bff5c31abc7c9f67c5867bfc4cff342",
+    "research/city-plan-r11/yongning-published-plan.json": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+    "research/city-plan-r11/frame-bindings.json": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+  },
+  "method": {
+    "implementation": "Python标准库json/math/xml.etree.ElementTree读取封存数据与SVG；没有导入或调用项目渲染器，未重建地面。",
+    "projection_formula": "p_svg[i] = uniform_scale * sum(raw_projection_matrix[i][j] * [x,y,0][j], j=0..2) + translation_px[i]",
+    "second_projection_check": "用同一归档相机的world_xyz_to_svg_matrix左乘[x,y,0,1]，与上述分步计算交叉校验。",
+    "svg_match": "仅在同一data-projection-view祖先内按feature_id匹配实际polyline；直接解析points属性；检查父级无额外transform。",
+    "point_error": "每个对应顶点的二维欧氏距离；容差1e-6px仅覆盖SVG六位小数舍入，不是考古误差或地理精度。",
+    "spacing_formula": "端点偏移=||B_i-A_i||；垂直线距=abs(cross(A_1-A_0,B_i-A_0))/||A_1-A_0||。",
+    "r18_dash_conversion": "从实际path读取stroke-dasharray，再乘其视图uniform_scale；不只根据代码猜测输出。",
+    "no_access_bypass": true
+  },
+  "features": [
+    {
+      "feature_id": "r11-yongning-YN11-DITCH-E-W",
+      "label": "寺东水沟西侧图示线",
+      "r18_feature_pointer": "/features/62",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            295.465155,
+            -1431.851609
+          ],
+          [
+            256.889081,
+            -1753.432889
+          ]
+        ]
+      },
+      "geometry_sha256": "7e0baf6270a4cf44169ae4fe69fcd56c2c07d570f1e4687a4b2b261b055b3158",
+      "r18_r20_geometry_identical": true,
+      "geometry_role": "published_watercourse_edge",
+      "placement_status": "candidate_source_symbol_attachment",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "双点划线的西线",
+        "all_boundaries_excavated": false
+      },
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-DITCH-E-W",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/20",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；寺东水沟西侧图示线",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "source_limits": [
+        "图中标水沟，只保留双线中这一侧；未证明与东阳渠、阳渠或其他城内水系的全程连接。",
+        "像素间距仅为图示线间距，不能自动认定沟槽实测净宽。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "source_binding_id": "bind-yongning-published-plan",
+      "field_registration_verified": false,
+      "r18_observed_style": [
+        {
+          "svg_file": "research/homepage-plan-r18/homepage-plan.svg",
+          "view_id": "all-city",
+          "source_path_d": "M295.465155,1431.851609L256.889081,1753.432889",
+          "actual_svg_style": {
+            "stroke": "#42685d",
+            "stroke-width": "16.11239965315876",
+            "stroke-dasharray": "53.70799884386253 23.0177137902268 7.672571263408933 23.0177137902268",
+            "stroke-dashoffset": null,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            "fill": "none",
+            "opacity": "1",
+            "style": null
+          },
+          "ancestor_transform_attributes": [
+            "translate(831.091397670504 614.790536393231) scale(0.130334403640)"
+          ],
+          "uniform_scale": 0.13033440363976478,
+          "effective_screen_dash_pattern_px": [
+            7.0,
+            3.0,
+            1.0,
+            3.0
+          ],
+          "effective_screen_stroke_width_px": 2.1,
+          "note": "原SVG路径用母图坐标且y取反；线宽和点划节距再经父级统一scale换成显示像素。"
+        }
+      ],
+      "r20_view_results": [
+        {
+          "view_id": "city",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/city-panorama.svg",
+          "rendered": true,
+          "listed_in_camera_drawn_feature_ids": true,
+          "excluded_by_requested_core_geometry_ids": false,
+          "absence_reason": null,
+          "actual_svg_style": {
+            "stroke": "#888888",
+            "stroke-width": "1.5",
+            "stroke-dasharray": null,
+            "stroke-dashoffset": null,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            "fill": "none",
+            "opacity": null,
+            "style": null
+          },
+          "actual_points_attribute": "1133.758540,959.753098 1117.277293,983.339711",
+          "actual_points_px": [
+            [
+              1133.75854,
+              959.753098
+            ],
+            [
+              1117.277293,
+              983.339711
+            ]
+          ],
+          "actual_world_vertices_attribute": [
+            [
+              295.465155,
+              -1431.851609,
+              0
+            ],
+            [
+              256.889081,
+              -1753.432889,
+              0
+            ]
+          ],
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              1133.7585400592177,
+              959.7530981225902
+            ],
+            [
+              1117.2772925543413,
+              983.3397105632018
+            ]
+          ],
+          "expected_points_status": "与实际绘制点比较",
+          "per_vertex_match_error_px": [
+            1.3614364939305757e-07,
+            6.240227140040811e-07
+          ],
+          "max_point_match_error_px": 6.240227140040811e-07,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": true,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 28.774290707862928,
+          "source_dash_semantics_lost_in_rendered_view": true
+        },
+        {
+          "view_id": "city-core-axon",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/city-panorama.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              2552.1191316860386,
+              1112.5186767222813
+            ],
+            [
+              2494.414964956666,
+              1195.1001570654078
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 2.2737367544323206e-13,
+          "projected_line_length_px": 100.74458672104124,
+          "source_dash_semantics_lost_in_rendered_view": false
+        },
+        {
+          "view_id": "core-plan",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/core-panorama.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              698.8660388990826,
+              1330.962570079511
+            ],
+            [
+              672.4408383608562,
+              1551.2506640244649
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 221.86738281547008,
+          "source_dash_semantics_lost_in_rendered_view": false
+        },
+        {
+          "view_id": "core-axon",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/core-panorama.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              2110.1831231164247,
+              1209.6973876325242
+            ],
+            [
+              2008.2127462932865,
+              1355.6290446772275
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 178.02810530156665,
+          "source_dash_semantics_lost_in_rendered_view": false
+        },
+        {
+          "view_id": "core-render",
+          "view_class": "reference",
+          "svg_file": "research/city-panorama-r20/core-render.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              864.9748222522853,
+              1286.4418944202753
+            ],
+            [
+              684.7481097276689,
+              1544.367613848123
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 1.1368683772161603e-13,
+          "projected_line_length_px": 314.6543256492807,
+          "source_dash_semantics_lost_in_rendered_view": false
+        }
+      ]
+    },
+    {
+      "feature_id": "r11-yongning-YN11-DITCH-E-E",
+      "label": "寺东水沟东侧图示线",
+      "r18_feature_pointer": "/features/63",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            297.361702,
+            -1432.084791
+          ],
+          [
+            258.785628,
+            -1753.666071
+          ]
+        ]
+      },
+      "geometry_sha256": "fab6ca9b43f8fe93a21670121e29539574b1895ef61e22a243235c485c394416",
+      "r18_r20_geometry_identical": true,
+      "geometry_role": "published_watercourse_edge",
+      "placement_status": "candidate_source_symbol_attachment",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "双点划线的东线",
+        "all_boundaries_excavated": false
+      },
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-DITCH-E-E",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/21",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；寺东水沟东侧图示线",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "source_limits": [
+        "图中标水沟，只保留双线中这一侧；未证明与东阳渠、阳渠或其他城内水系的全程连接。",
+        "像素间距仅为图示线间距，不能自动认定沟槽实测净宽。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "source_binding_id": "bind-yongning-published-plan",
+      "field_registration_verified": false,
+      "r18_observed_style": [
+        {
+          "svg_file": "research/homepage-plan-r18/homepage-plan.svg",
+          "view_id": "all-city",
+          "source_path_d": "M297.361702,1432.084791L258.785628,1753.666071",
+          "actual_svg_style": {
+            "stroke": "#42685d",
+            "stroke-width": "16.11239965315876",
+            "stroke-dasharray": "53.70799884386253 23.0177137902268 7.672571263408933 23.0177137902268",
+            "stroke-dashoffset": null,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            "fill": "none",
+            "opacity": "1",
+            "style": null
+          },
+          "ancestor_transform_attributes": [
+            "translate(831.091397670504 614.790536393231) scale(0.130334403640)"
+          ],
+          "uniform_scale": 0.13033440363976478,
+          "effective_screen_dash_pattern_px": [
+            7.0,
+            3.0,
+            1.0,
+            3.0
+          ],
+          "effective_screen_stroke_width_px": 2.1,
+          "note": "原SVG路径用母图坐标且y取反；线宽和点划节距再经父级统一scale换成显示像素。"
+        }
+      ],
+      "r20_view_results": [
+        {
+          "view_id": "city",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/city-panorama.svg",
+          "rendered": true,
+          "listed_in_camera_drawn_feature_ids": true,
+          "excluded_by_requested_core_geometry_ids": false,
+          "absence_reason": null,
+          "actual_svg_style": {
+            "stroke": "#888888",
+            "stroke-width": "1.5",
+            "stroke-dasharray": null,
+            "stroke-dashoffset": null,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            "fill": "none",
+            "opacity": null,
+            "style": null
+          },
+          "actual_points_attribute": "1134.000859,959.809280 1117.519611,983.395892",
+          "actual_points_px": [
+            [
+              1134.000859,
+              959.80928
+            ],
+            [
+              1117.519611,
+              983.395892
+            ]
+          ],
+          "actual_world_vertices_attribute": [
+            [
+              297.361702,
+              -1432.084791,
+              0
+            ],
+            [
+              258.785628,
+              -1753.666071,
+              0
+            ]
+          ],
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              1134.0008588368241,
+              959.8092795388321
+            ],
+            [
+              1117.5196113319478,
+              983.3958919794438
+            ]
+          ],
+          "expected_points_status": "与实际绘制点比较",
+          "per_vertex_match_error_px": [
+            4.891851523772983e-07,
+            3.325837018076504e-07
+          ],
+          "max_point_match_error_px": 4.891851523772983e-07,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": true,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 28.77429070786302,
+          "source_dash_semantics_lost_in_rendered_view": true
+        },
+        {
+          "view_id": "city-core-axon",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/city-panorama.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              2552.9675385278465,
+              1112.7153791751116
+            ],
+            [
+              2495.2633717984736,
+              1195.2968595182383
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 100.7445867210417,
+          "source_dash_semantics_lost_in_rendered_view": false
+        },
+        {
+          "view_id": "core-plan",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/core-panorama.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              700.1652025932722,
+              1331.1223033149847
+            ],
+            [
+              673.7400020550458,
+              1551.410397259939
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 221.8673828154703,
+          "source_dash_semantics_lost_in_rendered_view": false
+        },
+        {
+          "view_id": "core-axon",
+          "view_class": "formal",
+          "svg_file": "research/city-panorama-r20/core-panorama.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              2111.682362604003,
+              1210.044985117663
+            ],
+            [
+              2009.7119857808648,
+              1355.9766421623663
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 178.0281053015668,
+          "source_dash_semantics_lost_in_rendered_view": false
+        },
+        {
+          "view_id": "core-render",
+          "view_class": "reference",
+          "svg_file": "research/city-panorama-r20/core-render.svg",
+          "rendered": false,
+          "listed_in_camera_drawn_feature_ids": false,
+          "excluded_by_requested_core_geometry_ids": true,
+          "absence_reason": "核心视图的requested_core_geometry_ids未纳入此水沟；此项是显示集合选择，不是已绘图元的坐标丢失。",
+          "actual_svg_style": null,
+          "actual_points_attribute": null,
+          "actual_points_px": null,
+          "actual_world_vertices_attribute": null,
+          "ancestor_transform_attributes": [],
+          "expected_points_px_from_archived_camera": [
+            [
+              867.6246408814934,
+              1287.056252766102
+            ],
+            [
+              687.397928356877,
+              1544.9819721939498
+            ]
+          ],
+          "expected_points_status": "仅计算若该特征被选择绘制时的位置；未冒充当前实际输出",
+          "per_vertex_match_error_px": null,
+          "max_point_match_error_px": null,
+          "match_tolerance_px": 1e-06,
+          "point_match_pass": null,
+          "raw_matrix_vs_composed_matrix_max_error_px": 0.0,
+          "projected_line_length_px": 314.6543256492807,
+          "source_dash_semantics_lost_in_rendered_view": false
+        }
+      ]
+    }
+  ],
+  "paired_screen_measurements": [
+    {
+      "view_id": "city",
+      "both_edges_rendered": true,
+      "measurement_basis": "原相机投影，两条源图线的屏幕几何；显示像素，不是古代沟宽",
+      "corresponding_endpoint_offset_px": [
+        0.24874633969492763,
+        0.2487463396949533
+      ],
+      "perpendicular_line_separation_px": [
+        0.2308108647462865,
+        0.2308108647463512
+      ],
+      "actual_stroke_widths_px": [
+        1.5,
+        1.5
+      ],
+      "rendered_strokes_overlap_geometrically": true,
+      "actual_render_measurement": true,
+      "note": "当前两条粗实线的覆盖范围重叠；本检查不代替PNG视觉审阅。"
+    },
+    {
+      "view_id": "city-core-axon",
+      "both_edges_rendered": false,
+      "measurement_basis": "原相机投影，两条源图线的屏幕几何；显示像素，不是古代沟宽",
+      "corresponding_endpoint_offset_px": [
+        0.8709110311483723,
+        0.8709110311479807
+      ],
+      "perpendicular_line_separation_px": [
+        0.8081153212664564,
+        0.8081153212662205
+      ],
+      "actual_stroke_widths_px": null,
+      "rendered_strokes_overlap_geometrically": null,
+      "actual_render_measurement": false,
+      "note": "核心视图未绘出时，本项只报告可复算的假设投影；不称实际显示间距。"
+    },
+    {
+      "view_id": "core-plan",
+      "both_edges_rendered": false,
+      "measurement_basis": "原相机投影，两条源图线的屏幕几何；显示像素，不是古代沟宽",
+      "corresponding_endpoint_offset_px": [
+        1.3089465271031022,
+        1.30894652710313
+      ],
+      "perpendicular_line_separation_px": [
+        1.3089408321774978,
+        1.3089408321775269
+      ],
+      "actual_stroke_widths_px": null,
+      "rendered_strokes_overlap_geometrically": null,
+      "actual_render_measurement": false,
+      "note": "核心视图未绘出时，本项只报告可复算的假设投影；不称实际显示间距。"
+    },
+    {
+      "view_id": "core-axon",
+      "both_edges_rendered": false,
+      "measurement_basis": "原相机投影，两条源图线的屏幕几何；显示像素，不是古代沟宽",
+      "corresponding_endpoint_offset_px": [
+        1.5390071646322658,
+        1.5390071646320442
+      ],
+      "perpendicular_line_separation_px": [
+        1.4280394033341408,
+        1.4280394033339534
+      ],
+      "actual_stroke_widths_px": null,
+      "rendered_strokes_overlap_geometrically": null,
+      "actual_render_measurement": false,
+      "note": "核心视图未绘出时，本项只报告可复算的假设投影；不称实际显示间距。"
+    },
+    {
+      "view_id": "core-render",
+      "both_edges_rendered": false,
+      "measurement_basis": "原相机投影，两条源图线的屏幕几何；显示像素，不是古代沟宽",
+      "corresponding_endpoint_offset_px": [
+        2.7201056863263977,
+        2.7201056863263977
+      ],
+      "perpendicular_line_separation_px": [
+        2.523976619846104,
+        2.5239766198461036
+      ],
+      "actual_stroke_widths_px": null,
+      "rendered_strokes_overlap_geometrically": null,
+      "actual_render_measurement": false,
+      "note": "核心视图未绘出时，本项只报告可复算的假设投影；不称实际显示间距。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "status": "verified",
+      "statement": "R18 plan.features与R20 scene.source_geometry_features完整相等；两条水沟坐标没有发生变化。"
+    },
+    {
+      "id": "F02",
+      "status": "verified",
+      "statement": "R18 all-city实际SVG保留点划线，屏幕节距为7 3 1 3像素；此模式是既有显示约定，不代表原出版图的精确点划节距。"
+    },
+    {
+      "id": "F03",
+      "status": "verified",
+      "statement": "R20 city的两条水沟均为#888888、1.5px、fill=none的实线；无stroke-dasharray。投影点误差小于1e-6px，问题为线型语义丢失而非几何位移。"
+    },
+    {
+      "id": "F04",
+      "status": "verified",
+      "statement": "另4个R20视图未选择这两条水沟；不得把未绘制的假设投影写成实际输出。"
+    },
+    {
+      "id": "F05",
+      "status": "verified_code_and_output",
+      "statement": "R18绘图器识别中文点划线；R19 add_view仅对英文dashed/dash设置相应点划线，未处理这组中文来源图例；R20沿用后继承实线。",
+      "code_locations": [
+        {
+          "path": "tools/homepage_plan_r18_scene.py",
+          "function": "render_view",
+          "locator": "判读source_legend.outline_line_style的“点划线”分支；实际函数名以源码为准"
+        },
+        {
+          "path": "tools/city_massing_r19_scene.py",
+          "function": "add_view",
+          "locator": "line_style in {dashed,dash} 分支"
+        }
+      ]
+    }
+  ],
+  "recommended_fix": {
+    "scope": "显示层识别published_watercourse_edge及来源点划线语义，恢复断续线并赋统一低饱和水系颜色。",
+    "preserve_source_literal": "逐项保留source_legend中的“双点划线的西线／东线”；不从这个名称推定工程构造或精确原图节距。",
+    "dash_cadence_policy": "可沿用R18屏幕点划节距7 3 1 3作为可见度约定；任何节距调整须明记为显示参数，不称实测节距。",
+    "core_view_policy": "如需在核心放大图展示，显式将这两个既有ID加入显示集合并记录变更；不移动相机、坐标或其他地面。",
+    "avoid_fill": "不把两条线间填成实测净宽水面，不加岸坡、水深、入出水口或外接渠。",
+    "style_change_implemented_in_this_audit": false
+  },
+  "invariants": {
+    "source_geometry_modified": false,
+    "camera_modified": false,
+    "existing_svg_modified": false,
+    "new_shoreline_geometries": 0,
+    "new_field_coordinates": 0,
+    "evidence_grade_upgrades": 0,
+    "target_phase_independently_verified": false,
+    "field_registration_verified": false,
+    "screen_spacing_is_archaeological_channel_width": false,
+    "connection_to_yangqu_or_palace_water_system_inferred": false,
+    "published_double_lines_asserted_as_excavated_bank_pair": false
+  },
+  "summary": {
+    "features_checked": 2,
+    "r20_views_checked_per_feature": 5,
+    "rendered_feature_view_pairs": 2,
+    "unrendered_feature_view_pairs": 8,
+    "max_actual_projection_error_px": 6.240227140040811e-07,
+    "audit_status": "passed_geometry_checks_confirmed_style_regression",
+    "raster_visual_review_performed": false
+  },
+  "reproduction_python": [
+    "import json, math, xml.etree.ElementTree as E",
+    "from pathlib import Path",
+    "root=Path(\".\"); a=json.loads((root/\"research/roads-water-r21/renderer-audit.json\").read_text())",
+    "camera=json.loads((root/\"research/city-panorama-r20/camera.json\").read_text()); views={v[\"id\"]:v for v in camera[\"views\"]+camera.get(\"reference_views\",[])}",
+    "for f in a[\"features\"]:",
+    " for result in f[\"r20_view_results\"]:",
+    "  v=views[result[\"view_id\"]]; expected=[[v[\"uniform_scale\"]*sum(row[j]*[*xy,0][j] for j in range(3))+v[\"translation_px\"][i] for i,row in enumerate(v[\"raw_projection_matrix\"])] for xy in f[\"geometry\"][\"coordinates\"]]",
+    "  tree=E.parse(root/result[\"svg_file\"]); nodes=[n for n in tree.iter() if n.tag.endswith(\"polyline\") and n.get(\"data-feature-id\")==f[\"feature_id\"] and n.get(\"data-projection-view\")==v[\"id\"]]",
+    "  assert bool(nodes)==result[\"rendered\"]",
+    "  if nodes:",
+    "   points=[[float(x) for x in p.split(\",\")] for p in nodes[0].get(\"points\").split()]; error=max(math.dist(x,y) for x,y in zip(points,expected)); assert error<=1e-6",
+    "   assert nodes[0].get(\"stroke-dasharray\")==result[\"actual_svg_style\"][\"stroke-dasharray\"]"
+  ]
+}

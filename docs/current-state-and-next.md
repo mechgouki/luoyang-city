@@ -1,12 +1,22 @@
 # 洛阳城复原：当前状态与续接顺序
 
 <!-- current-state:start -->
-当前状态（2026-11-29）：研究 **R18 / homepage-plan-r18.1**（首页全城平面与核心区同源放大）；研究进度 **首阶段图稿已push；首页接入与正式发布验收中**；首页修订为 **全城共同平面与核心区同源放大 `homepage-plan-r18.1`**（图稿审查通过；首页接入验收中，V16艺术图保留）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
+当前状态（2026-11-30）：研究 **R21 / roads-water-r21.1**（道路与水系证据接入鸟瞰）；研究进度 **R21图件与数据已形成；发布验收中**；首页修订为 **全城路水证据鸟瞰与核心区对照 `roads-water-r21.1`**（R21图件与首页路水入口验收中，V16艺术图保留）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-homepage-plan-r18.html) · [上一已验收发布 `664f342`](https://github.com/mechgouki/luoyang-city/actions/runs/46222717603) · [长期验收证据](https://github.com/mechgouki/luoyang-city/tree/8e0e1883631bf5dc4679f9aaaa1661bcaa5a07ff/evidence/core-r17/2026-11-29) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r21.html) · [上一已验收发布 `de21a7d`](https://github.com/mechgouki/luoyang-city/actions/runs/46259280753) · [长期验收证据](https://github.com/mechgouki/luoyang-city/pull/94) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
 
 以上摘要由[当前状态登记](../research/current-state.json)生成。首页、研究批次和封存底图的版本分别理解；旧批次中的 V9／V11 与旧进度仅为历史记录。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。
 <!-- current-state:end -->
+
+## 2026-11-30　R21 道路与水系证据接入鸟瞰
+
+当前任务继续服务于516—528年道路、河流和水系复原，再改进首页全城鸟瞰。R20的主分支工作流46259280753已核实build、deploy、verify-live均为success；这次R21须完成自己的正式验收。
+
+R21沿用237项共同母图、230个体量表面和四个原相机，三个核心阅读窗各加入五项既有永宁寺路沟线，恢复两条水沟的来源点划线，突出八项源图道路。84条道路记录、34条水系索引逐项标明绘制资格；这些数量不代表完整复原的独立道路或水体。详见[本批研究与交付说明](roads-water-r21-research.md)。
+
+下一研究优先查明洛水古槽—南垣—宣阳门—永桥、东阳渠—鸿池陂、外郭道路末测点与过水节点。1973报告新官方附件入口失效；1993完整附图、2011原刊和2020南部大道联测图仍未取得。2022渠道报告继续延期。已查资料与实际接入成果分别登记，不能用重复综述或理想方格填补地面。正式发布状态以#52、对应PR及生产验收记录为准。
+
+## R12 历史接续记录（以下保留原文，非现行工作断点）
 
 本批为 **R12.1 共同透视底稿与试绘审查**，见[透视方法](panorama-r12-projection.md)及[图像状态与发布合同](panorama-v14.md)。共同地面透视总览、永宁寺局部底稿、计层示意和逐项依据／偏差档案已形成；**V14 全景空间校正尚未完成，主显示第五次试绘仍为 `needs_revision / rejected_needs_revision`**。追加试绘另列独立附录，按各自实际审查记录判断，不覆盖第五次的图像与偏差档案。首页继续使用已批准的 V12，V13 二修保留原图与原审查。本轮审查页的技术验收另行完成，不能将发布失败试绘的档案当作图像通过或首页替换批准。
 
