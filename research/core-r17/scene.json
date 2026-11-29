@@ -1,0 +1,5220 @@
+{
+  "schema": "luoyang-core-r17-scene-v1",
+  "version": "core-r17",
+  "frame_id": "r11-xian1980-source-local-aeqd",
+  "frame": {
+    "id": "r11-xian1980-source-local-aeqd",
+    "title": "西安1980来源图的共同复原绘图母框",
+    "source_crs": "EPSG:4610",
+    "datum": "Xi'an 1980",
+    "projection_pipeline": "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=aeqd +lat_0=34.7333333333 +lon_0=112.6166666667 +a=6378140 +rf=298.257",
+    "units": "m",
+    "axis_order": [
+      "east",
+      "north"
+    ],
+    "x_direction": "east",
+    "y_direction": "north",
+    "origin_longitude_latitude": [
+      112.6166666667,
+      34.7333333333
+    ],
+    "datum_transformation_performed": false,
+    "is_wgs84": false,
+    "new_field_coordinates": 0,
+    "verified_shared_controls": 0,
+    "source_bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "note": "统一绘图坐标使现有材料可联读；候选平移与转角不构成新测地配准。"
+  },
+  "source_inputs_sha256": {
+    "research/city-plan-r11/frame-bindings.json": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107",
+    "research/city-plan-r11/palace-2013-published-plan.json": "1c541fa221638c8687736210896d40442eb5c8adf91b25082dd5a70af794943b",
+    "research/city-plan-r11/yongning-published-plan.json": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+    "research/core-r17/evidence-contract.json": "99ba15a13d30c17deec08cb689f66ecce9d2ded84db8659132be787228fae2bf",
+    "research/core-r17/materials.json": "482cd87f3b0118744f17e03aca07cc76720e20fc8f0c6beca6a2b6501a1be6fd",
+    "research/core-r17/sources.json": "430cfa7ed6c765055f5788143afed2aa7ae75b140b120539b45b4786ba456964",
+    "research/panorama-r12/projection.json": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+    "research/prosperity-v1/building-dimensions.json": "ca9a5cf39563408142ab306a435bce3687ab9ce65088975f57c107a1dcbaee87",
+    "research/prosperity-v1/geographic-evidence.json": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79",
+    "research/prosperity-v3/gate-plan.json": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+    "research/prosperity-v4/axis-measurements.json": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c",
+    "research/prosperity-v4/city-distribution-p451.json": "8749bac2e6f56f017b99790b11d757edb165a4903749665a30b67c5430f932f9",
+    "research/prosperity-v4/primary-source-audit.json": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78",
+    "research/yongning-structure-colour-v6-20261128/design-parameters.json": "39e899ee513bc0200fefc2255052f7d4d09e81395341ccac6b5fa078a50621ee",
+    "tools/city_plan_r11_geometry.py": "1a930b9360a1d7259328e279283c78ae048d36af178d708a53d9537b468848b1",
+    "tools/core_r17_scene.py": "40bce0376b3bb0b90dd94b4995b9306e0b234b66ab8587aa59e011cd02e98652",
+    "tools/prosperity_gate_geometry.py": "18b381629e2bc4c3fb490fa35c771627007d083305e6bbf972e5bf1813d3112e",
+    "tools/prosperity_maps.py": "b4a41e3787a9d60d639170ce238e65916fb3f4c0df9ad1f9654cf2153ebe1d23"
+  },
+  "source_geometry_features": [
+    {
+      "id": "geo-palace-walls",
+      "component_id": "geo-palace-walls",
+      "entity_ids": [],
+      "label": "宫城西、南、东墙遗存",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              360.3175085926872,
+              520.2922323823523
+            ],
+            [
+              358.6705250210383,
+              483.72771697322315
+            ]
+          ],
+          [
+            [
+              355.2484500716674,
+              406.904525262492
+            ],
+            [
+              343.1426137818453,
+              135.57729460660127
+            ],
+            [
+              339.6315207749519,
+              -17.824806944143415
+            ],
+            [
+              339.6706430026937,
+              -85.30701834677221
+            ],
+            [
+              339.3291780233036,
+              -511.8326218075605
+            ],
+            [
+              336.27092993575644,
+              -784.8231703326607
+            ]
+          ],
+          [
+            [
+              335.83269443448694,
+              -823.2845657237655
+            ],
+            [
+              335.42186497626443,
+              -859.8822396473661
+            ],
+            [
+              371.96705173450044,
+              -860.0250526729978
+            ]
+          ],
+          [
+            [
+              449.80189584809614,
+              -860.4098553414718
+            ],
+            [
+              484.56104543320384,
+              -860.5855893803904
+            ],
+            [
+              699.9491804732046,
+              -867.5606840200733
+            ],
+            [
+              877.7569885377051,
+              -870.0858819920579
+            ]
+          ],
+          [
+            [
+              916.6561815097675,
+              -870.6478646906098
+            ],
+            [
+              953.2106183070129,
+              -871.1655518169687
+            ],
+            [
+              955.5241065702836,
+              -834.6231212944053
+            ]
+          ],
+          [
+            [
+              959.9499266259523,
+              -765.3655526708924
+            ],
+            [
+              962.3456608790775,
+              -727.5584399045165
+            ],
+            [
+              969.8229595361261,
+              -586.8579772111327
+            ],
+            [
+              975.44997033662,
+              -446.30189158134436
+            ],
+            [
+              979.721339021502,
+              -305.8346660591575
+            ],
+            [
+              983.1499991435804,
+              -165.41187356490113
+            ],
+            [
+              986.2122217923564,
+              -25.011276934726148
+            ],
+            [
+              989.4117212662728,
+              115.41155185778243
+            ],
+            [
+              993.233862513236,
+              255.92322678371735
+            ],
+            [
+              998.1823026240671,
+              396.53489683877365
+            ],
+            [
+              999.5228683028519,
+              448.6083173622493
+            ]
+          ],
+          [
+            [
+              1000.3982573684452,
+              483.2980463697956
+            ],
+            [
+              1001.3192238354978,
+              519.8736914552281
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "source_remains_line",
+      "placement_status": "source_frame_reuse",
+      "source_refs": [
+        {
+          "id": "source06a-geo-palace-walls",
+          "path": "research/prosperity-v1/geographic-evidence.json",
+          "pointer": "/features/2",
+          "sha256": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79",
+          "locator": "2012管理规划图06a；PDF第3457页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=3457"
+        }
+      ],
+      "limits": [
+        "附表仅列西、南、东三段宫墙；几何不含实证北墙。宫城北侧不得按这条U形线自动闭合成已核验墙。",
+        "附表所记时期：魏晋至北魏。可作为北魏盛时地理布局的遗存参照；该年代跨度本身不证明516—528每年都具有同样完整的上部建筑或运行状态。",
+        "原图经纬网转换只建立同一来源框；不增加考古实体的定位精度。"
+      ],
+      "source_feature_id": "geo-palace-walls",
+      "source_frame_id": "frame-06a",
+      "source_layer": "site_remains",
+      "period": "魏晋至北魏",
+      "default_visible": true,
+      "field_registration_verified": false,
+      "source_geometry_preserved": true,
+      "source_rendering": {
+        "stroke": true,
+        "line_style": "dashed",
+        "fill": false,
+        "close_path": false
+      }
+    },
+    {
+      "id": "geo-taiji-hall-reference",
+      "component_id": "geo-taiji-hall-reference",
+      "entity_ids": [],
+      "label": "太极殿遗址位置参考",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          513.8658448991448,
+          -285.22730432814836
+        ]
+      },
+      "geometry_role": "source_symbol",
+      "placement_status": "source_frame_reuse",
+      "source_refs": [
+        {
+          "id": "source06a-geo-taiji-hall-reference",
+          "path": "research/prosperity-v1/geographic-evidence.json",
+          "pointer": "/features/9",
+          "sha256": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79",
+          "locator": "2012管理规划图06a；PDF第3457页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=3457"
+        }
+      ],
+      "limits": [
+        "取来源图太极殿标绘的中心；用作中轴参照，图符边角不是实测建筑平面。",
+        "附表所记时期：魏晋至北魏。可作为北魏盛时地理布局的遗存参照；该年代跨度本身不证明516—528每年都具有同样完整的上部建筑或运行状态。",
+        "原图经纬网转换只建立同一来源框；不增加考古实体的定位精度。"
+      ],
+      "source_feature_id": "geo-taiji-hall-reference",
+      "source_frame_id": "frame-06a",
+      "source_layer": "site_remains",
+      "period": "魏晋至北魏",
+      "default_visible": true,
+      "field_registration_verified": false,
+      "source_geometry_preserved": true
+    },
+    {
+      "id": "geo-tongtuo-avenue",
+      "component_id": "geo-tongtuo-avenue",
+      "entity_ids": [],
+      "label": "铜驼大道图示残段",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              504.8651549560535,
+              -827.3149084237517
+            ],
+            [
+              503.9244309771354,
+              -876.1155357319856
+            ]
+          ],
+          [
+            [
+              502.93799154268874,
+              -926.5801959069727
+            ],
+            [
+              499.6863589999577,
+              -1093.6826462324525
+            ],
+            [
+              491.2300287163768,
+              -1568.1543771932604
+            ],
+            [
+              480.74805615078213,
+              -2036.3913020855643
+            ],
+            [
+              474.9874123750329,
+              -2415.5909377735243
+            ]
+          ],
+          [
+            [
+              474.59480028433825,
+              -2440.8287507877862
+            ],
+            [
+              473.8552869885486,
+              -2489.618154370846
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "source_remains_line",
+      "placement_status": "source_frame_reuse",
+      "source_refs": [
+        {
+          "id": "source06a-geo-tongtuo-avenue",
+          "path": "research/prosperity-v1/geographic-evidence.json",
+          "pointer": "/features/10",
+          "sha256": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79",
+          "locator": "2012管理规划图06a；PDF第3457页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=3457"
+        }
+      ],
+      "limits": [
+        "按来源图纵向道路位置提取。现存段在表中长1650m、宽40–65m；线本身没有道路宽度，不能把源图线宽当实际路宽。南端不赋名宣阳门。",
+        "附表所记时期：魏晋至北魏。可作为北魏盛时地理布局的遗存参照；该年代跨度本身不证明516—528每年都具有同样完整的上部建筑或运行状态。",
+        "原图经纬网转换只建立同一来源框；不增加考古实体的定位精度。"
+      ],
+      "source_feature_id": "geo-tongtuo-avenue",
+      "source_frame_id": "frame-06a",
+      "source_layer": "site_remains",
+      "period": "魏晋至北魏",
+      "default_visible": true,
+      "field_registration_verified": false,
+      "source_geometry_preserved": true
+    },
+    {
+      "id": "geo-tongtuo-cross-street",
+      "component_id": "geo-tongtuo-cross-street",
+      "entity_ids": [],
+      "label": "宫城南侧横街图示线路",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              2269.8377261793216,
+              -947.891237044994
+            ],
+            [
+              2221.1465779047758,
+              -946.1946983941037
+            ]
+          ],
+          [
+            [
+              2172.2448182566372,
+              -944.6421683184441
+            ],
+            [
+              1688.4216897650704,
+              -930.4994269604698
+            ],
+            [
+              1468.7906431492247,
+              -923.8365561222388
+            ],
+            [
+              1249.1417215541142,
+              -918.0892164482184
+            ],
+            [
+              1029.4748406840795,
+              -913.0910032575116
+            ],
+            [
+              809.7990932914547,
+              -908.6976981690777
+            ],
+            [
+              590.1144244928327,
+              -904.7318035812177
+            ],
+            [
+              370.4207981231331,
+              -901.0601961239903
+            ],
+            [
+              150.72734902926254,
+              -897.4942844733832
+            ],
+            [
+              -68.965929686282,
+              -893.912039464731
+            ],
+            [
+              -443.5778282694076,
+              -883.7731963739653
+            ]
+          ],
+          [
+            [
+              -468.0329032021678,
+              -883.0952790534157
+            ],
+            [
+              -516.7415414136971,
+              -881.7725416155761
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "source_remains_line",
+      "placement_status": "source_frame_reuse",
+      "source_refs": [
+        {
+          "id": "source06a-geo-tongtuo-cross-street",
+          "path": "research/prosperity-v1/geographic-evidence.json",
+          "pointer": "/features/11",
+          "sha256": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79",
+          "locator": "2012管理规划图06a；PDF第3457页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=3457"
+        }
+      ],
+      "limits": [
+        "与铜驼纵道构成来源说明中的T形道路关系；道路宽度和每一坊的出入口不由此推定。",
+        "附表所记时期：魏晋至北魏。可作为北魏盛时地理布局的遗存参照；该年代跨度本身不证明516—528每年都具有同样完整的上部建筑或运行状态。",
+        "原图经纬网转换只建立同一来源框；不增加考古实体的定位精度。"
+      ],
+      "source_feature_id": "geo-tongtuo-cross-street",
+      "source_frame_id": "frame-06a",
+      "source_layer": "site_remains",
+      "period": "魏晋至北魏",
+      "default_visible": true,
+      "field_registration_verified": false,
+      "source_geometry_preserved": true
+    },
+    {
+      "id": "r11-changhe-gate-main-base",
+      "component_id": "gate-main-base",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "主门基主体边缘",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              481.162343,
+              -844.358716
+            ],
+            [
+              526.42104,
+              -848.324295
+            ],
+            [
+              524.447149,
+              -873.680879
+            ],
+            [
+              478.204566,
+              -869.629092
+            ],
+            [
+              481.162343,
+              -844.358716
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-main-base",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/0",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "量读主体四边的简化折线；南北突出漫道和左右连接部分另列，不是整个门阙群外轮廓。每点按原生图约 ±2 像素量读，不提取柱网。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "observed_solid_trace",
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -21.680718,
+              14.215119
+            ],
+            [
+              23.647327,
+              11.142031
+            ],
+            [
+              22.173414,
+              -14.248522
+            ],
+            [
+              -24.140024,
+              -11.108628
+            ],
+            [
+              -21.680718,
+              14.215119
+            ]
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.49382716049382713,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-passage-west",
+      "component_id": "gate-passage-west",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "西门道可辨段",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              488.878801,
+              -852.470621
+            ],
+            [
+              494.536138,
+              -852.966319
+            ],
+            [
+              493.71716,
+              -862.313224
+            ],
+            [
+              488.059823,
+              -861.817527
+            ],
+            [
+              488.878801,
+              -852.470621
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-passage-west",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/1",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "门道两旁夯土基座之间可辨的中段；端部取相邻基座端线，不表示封闭墙，也不将全进深都算作门道。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "observed_passage_limits",
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -13.805931,
+              6.256824
+            ],
+            [
+              -8.139925,
+              5.872688
+            ],
+            [
+              -8.774584,
+              -3.488539
+            ],
+            [
+              -14.44059,
+              -3.104403
+            ],
+            [
+              -13.805931,
+              6.256824
+            ]
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.49382716049382713,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-passage-central",
+      "component_id": "gate-passage-central",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "中门道可辨段",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              501.17736,
+              -853.548225
+            ],
+            [
+              506.096785,
+              -853.979266
+            ],
+            [
+              505.277806,
+              -863.326171
+            ],
+            [
+              500.358382,
+              -862.895129
+            ],
+            [
+              501.17736,
+              -853.548225
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-passage-central",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/2",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "只圈出原图中门道的可辨中段；南北廊、漫道不并入这个长度。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "observed_passage_limits",
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.488527,
+              5.421745
+            ],
+            [
+              3.438435,
+              5.087714
+            ],
+            [
+              2.803775,
+              -4.273513
+            ],
+            [
+              -2.123186,
+              -3.939481
+            ],
+            [
+              -1.488527,
+              5.421745
+            ]
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.49382716049382713,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-passage-east",
+      "component_id": "gate-passage-east",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "东门道可辨段",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              512.983978,
+              -854.582724
+            ],
+            [
+              517.65743,
+              -854.992212
+            ],
+            [
+              516.838452,
+              -864.339118
+            ],
+            [
+              512.164999,
+              -863.929629
+            ],
+            [
+              512.983978,
+              -854.582724
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-passage-east",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/3",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "只圈出原图东门道的可辨中段；宽度来自小图读数，不能用作精确通行宽度。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "observed_passage_limits",
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.336181,
+              4.62007
+            ],
+            [
+              15.016794,
+              4.302741
+            ],
+            [
+              14.382135,
+              -5.058486
+            ],
+            [
+              9.701521,
+              -4.741157
+            ],
+            [
+              10.336181,
+              4.62007
+            ]
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.49382716049382713,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-west-que",
+      "component_id": "gate-west-que",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "西阙基可见边缘",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            444.268464,
+            -903.338821
+          ],
+          [
+            446.482204,
+            -903.532789
+          ],
+          [
+            446.180475,
+            -906.976386
+          ],
+          [
+            453.067668,
+            -907.579843
+          ],
+          [
+            453.676269,
+            -909.120327
+          ],
+          [
+            474.829792,
+            -910.973804
+          ],
+          [
+            477.326075,
+            -888.141587
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-west-que",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/4",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "保留南、东侧可辨实线；北部受到黑色探方边框截断，未闭合成完整阙基，也不把探方框认作建筑边。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "observed_solid_trace",
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -57.405364,
+            -45.480448
+          ],
+          [
+            -55.188232,
+            -45.630762
+          ],
+          [
+            -55.422054,
+            -49.079635
+          ],
+          [
+            -48.524308,
+            -49.547278
+          ],
+          [
+            -47.885473,
+            -51.075472
+          ],
+          [
+            -26.699538,
+            -52.511806
+          ],
+          [
+            -24.653597,
+            -29.634838
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.49382716049382713,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-east-que",
+      "component_id": "gate-east-que",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "东阙基可见边缘",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            521.37647,
+            -891.753435
+          ],
+          [
+            519.104605,
+            -914.853175
+          ],
+          [
+            541.242012,
+            -916.79286
+          ],
+          [
+            541.638848,
+            -915.092614
+          ],
+          [
+            547.788128,
+            -915.631416
+          ],
+          [
+            548.378932,
+            -911.717428
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-east-que",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/5",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "保留西、南侧可辨实线与折角；没有用黑色探方边框补齐东北轮廓。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "observed_solid_trace",
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            19.45941,
+            -32.37807
+          ],
+          [
+            17.643115,
+            -55.518088
+          ],
+          [
+            39.814442,
+            -57.021228
+          ],
+          [
+            40.177701,
+            -55.313494
+          ],
+          [
+            46.336403,
+            -55.731033
+          ],
+          [
+            46.849976,
+            -51.806165
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.49382716049382713,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-west-underground",
+      "component_id": "gate-west-underground",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "西阙地下基础示意边缘",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            443.979388,
+            -903.80921
+          ],
+          [
+            443.323928,
+            -908.461111
+          ],
+          [
+            447.151706,
+            -910.0358
+          ],
+          [
+            446.763769,
+            -914.463282
+          ],
+          [
+            480.707793,
+            -917.437466
+          ],
+          [
+            483.453804,
+            -888.92636
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-west-underground",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/6",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "跟读原图“地下基础夯土”外缘虚线；保留虚线语义及开放端，不把它混为地上建筑外墙。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "source_dashed_extent",
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -57.685116,
+            -45.956442
+          ],
+          [
+            -58.248793,
+            -50.620354
+          ],
+          [
+            -54.390732,
+            -52.119319
+          ],
+          [
+            -54.69136,
+            -56.553585
+          ],
+          [
+            -20.695326,
+            -58.858401
+          ],
+          [
+            -18.511596,
+            -30.298725
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.7407407407407407,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-east-underground",
+      "component_id": "gate-east-underground",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "东阙地下基础示意边缘",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            516.211076,
+            -891.300841
+          ],
+          [
+            513.378857,
+            -920.795832
+          ],
+          [
+            547.098462,
+            -923.502493
+          ],
+          [
+            548.150757,
+            -917.150346
+          ],
+          [
+            550.666227,
+            -913.900718
+          ],
+          [
+            553.393462,
+            -913.89182
+          ],
+          [
+            553.790297,
+            -912.191573
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-east-underground",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/7",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "原图“地下基础夯土”下侧和西侧可辨虚线；局部模糊，量读取 ±3 像素，不补未识别的外缘。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "source_dashed_extent",
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.286101,
+            -32.027337
+          ],
+          [
+            12.035565,
+            -61.572405
+          ],
+          [
+            45.801953,
+            -63.614171
+          ],
+          [
+            46.728889,
+            -57.242524
+          ],
+          [
+            49.179844,
+            -53.943965
+          ],
+          [
+            51.906374,
+            -53.881334
+          ],
+          [
+            52.269633,
+            -52.173599
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.7407407407407407,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-west-link",
+      "component_id": "gate-west-link",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "门基至西阙连接路径",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            479.838768,
+            -856.635723
+          ],
+          [
+            474.673373,
+            -856.18313
+          ],
+          [
+            472.475063,
+            -881.272191
+          ],
+          [
+            475.918659,
+            -881.57392
+          ],
+          [
+            477.22207,
+            -883.671002
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_direction_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-west-link",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/8",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "按图中黄色连接基址的连续路径取中心示意线，只表达连接走向；线宽无尺寸含义，不证明屋顶、廊高或北端与西阙的完整接口。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "schematic_centerline_from_visible_foundation",
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -22.762145,
+            1.914417
+          ],
+          [
+            -27.935454,
+            2.26515
+          ],
+          [
+            -29.639014,
+            -22.862354
+          ],
+          [
+            -26.190141,
+            -23.096176
+          ],
+          [
+            -24.845665,
+            -25.16717
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.7407407407407407,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-changhe-gate-east-link",
+      "component_id": "gate-east-link",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "label": "门基至东阙连接路径",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            525.343438,
+            -860.622855
+          ],
+          [
+            530.754804,
+            -861.097
+          ],
+          [
+            528.62115,
+            -885.448147
+          ],
+          [
+            523.947698,
+            -885.038659
+          ],
+          [
+            523.154027,
+            -888.439151
+          ]
+        ]
+      },
+      "geometry_role": "local_plan_direction_trace",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-changhe-s37",
+      "source_refs": [
+        {
+          "id": "S37-gate-east-link",
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components/9",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+          "locator": "宫城阊阖门平剖图；附录37，PDF第1962页",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962"
+        }
+      ],
+      "limits": [
+        "按可辨连接基址取中心示意线；过探方间缺口至东阙只保存拓扑关系，不跨缺口补出实测边线。",
+        "原图局部轮廓与尺度保留；母图平移、朝向为候选工作绑定。",
+        "图示原点与06a门符是否同一物理中心未证；两阙开放边不补闭合。"
+      ],
+      "evidence_status": "schematic_centerline_from_visible_foundation",
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            22.812249,
+            -1.175373
+          ],
+          [
+            28.231907,
+            -1.542807
+          ],
+          [
+            26.578452,
+            -25.931266
+          ],
+          [
+            21.897839,
+            -25.613937
+          ],
+          [
+            21.171321,
+            -29.029407
+          ]
+        ]
+      },
+      "trace_tolerance_m_nominal": 0.7407407407407407,
+      "period": "魏晋至北魏叠压遗存；局部线不自动代表516—528每年的完整建成状态",
+      "region_ids": [
+        "R03",
+        "R07"
+      ],
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-taiji-scale",
+      "component_id": "taiji-main-base-scale",
+      "entity_ids": [],
+      "label": "太极殿遗址约100×60米尺度片",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              463.284468,
+              -314.236342
+            ],
+            [
+              563.265056,
+              -316.206619
+            ],
+            [
+              564.447222,
+              -256.218266
+            ],
+            [
+              464.466634,
+              -254.24799
+            ],
+            [
+              463.284468,
+              -314.236342
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "scale_template",
+      "placement_status": "candidate_dimension_template",
+      "binding_id": "bind-taiji-scale",
+      "source_refs": [
+        {
+          "id": "taiji-main-base-scale",
+          "path": "research/prosperity-v1/building-dimensions.json",
+          "pointer": "/massing_items/2",
+          "sha256": "ca9a5cf39563408142ab306a435bce3687ab9ce65088975f57c107a1dcbaee87",
+          "locator": "申遗附表M03／太极殿；PDF第1930—1931页，约100×60米基址尺度",
+          "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1930"
+        }
+      ],
+      "limits": [
+        "表列100×60米仅为基址约数；P4.2另列北边102.3、南边98.4、南北58—61.5米。",
+        "没有把这些边长拼成新的实测梯形；原图符中心和宫轴朝向均为候选工作参照。"
+      ],
+      "period": "魏晋至北魏遗址尺度约数；不是上部殿身足迹",
+      "region_ids": [
+        "R03"
+      ],
+      "dimensions_m": {
+        "east_west": 100.0,
+        "north_south": 60.0
+      },
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-gate2-scale",
+      "component_id": "palace-gate2-base-scale",
+      "entity_ids": [],
+      "label": "二号宫门约44.5×24米尺度片",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              481.948424,
+              -775.575971
+            ],
+            [
+              526.439786,
+              -776.452744
+            ],
+            [
+              526.912652,
+              -752.457403
+            ],
+            [
+              482.42129,
+              -751.58063
+            ],
+            [
+              481.948424,
+              -775.575971
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "scale_template",
+      "placement_status": "candidate_dimension_template",
+      "binding_id": "bind-gate2-scale",
+      "source_refs": [
+        {
+          "id": "palace-gate2-base-scale",
+          "path": "research/prosperity-v4/axis-measurements.json",
+          "pointer": "/second_gate",
+          "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c",
+          "locator": "钱国祥2012中日合作考古报告，印刷第28—30页二号宫门段；23／24米异报另见primary-source-audit",
+          "url": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf"
+        }
+      ],
+      "limits": [
+        "95米为阊阖门以北的报告约距，量测基点未定；本图将其临时作为模板参照点间距。",
+        "早报南北23米与后报24米分开保留；三通道不据数量补柱网或门阙。"
+      ],
+      "period": "魏晋始建、北魏修补沿用；后期改造不合并复原",
+      "region_ids": [
+        "R03"
+      ],
+      "dimensions_m": {
+        "east_west": 44.5,
+        "north_south": 24.0
+      },
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-gate3-surviving-scale",
+      "component_id": "palace-gate3-south-remnant-scale",
+      "entity_ids": [],
+      "label": "三号宫门早期南半残存约40×10米",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              485.912128,
+              -688.63719
+            ],
+            [
+              525.904363,
+              -689.425301
+            ],
+            [
+              526.10139,
+              -679.427242
+            ],
+            [
+              486.109155,
+              -678.639131
+            ],
+            [
+              485.912128,
+              -688.63719
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "partial_surviving_scale_template",
+      "placement_status": "candidate_dimension_template",
+      "binding_id": "bind-gate3-surviving-scale",
+      "source_refs": [
+        {
+          "id": "palace-gate3-south-remnant-scale",
+          "path": "research/prosperity-v4/axis-measurements.json",
+          "pointer": "/third_gate/early",
+          "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c",
+          "locator": "钱国祥2012中日合作考古报告，印刷第28—30页三号宫门早期南部残存段",
+          "url": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf"
+        }
+      ],
+      "limits": [
+        "40×10米只表达早期残存南半部尺度，不代表完整门基。",
+        "80米北向约距端点未定；残存尺度片参照点只用于候选布置。",
+        "中期55×45米夯土与北朝晚期柱网不并入516—528盛时图。"
+      ],
+      "period": "魏晋至北魏早期遗存（分期范围）",
+      "region_ids": [
+        "R03"
+      ],
+      "dimensions_m": {
+        "east_west": 40.0,
+        "north_south": 10.0
+      },
+      "default_visible": true,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-N",
+      "component_id": "YN11-WALL-N",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "北寺墙图示段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            45.895655,
+            -1413.039005
+          ],
+          [
+            257.554945,
+            -1437.458341
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-N",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/0",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；北寺墙图示段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "本图北墙没有可辨北门基址；不得自动切出或绘制北门。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -92.62377204183798,
+            182.2511555365246
+          ],
+          [
+            119.03551856121575,
+            157.8318195599565
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-W-N",
+      "component_id": "YN11-WALL-W-N",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "西寺墙北段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            45.895655,
+            -1413.039005
+          ],
+          [
+            28.360369,
+            -1571.317757
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-W-N",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/1",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；西寺墙北段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -92.62377204183798,
+            182.2511555365246
+          ],
+          [
+            -110.15905754734601,
+            23.97240383269992
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-W-S",
+      "component_id": "YN11-WALL-W-S",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "西寺墙南段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.805731,
+            -1597.314957
+          ],
+          [
+            15.056041,
+            -1692.574981
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-W-S",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/2",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；西寺墙南段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -112.71369577258697,
+            -2.0247969300464734
+          ],
+          [
+            -123.46338542423486,
+            -97.28482089296223
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-E-N",
+      "component_id": "YN11-WALL-E-N",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "东寺墙北段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            257.554945,
+            -1437.458341
+          ],
+          [
+            239.921205,
+            -1586.098904
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-E-N",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/3",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；东寺墙北段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "东门文字及标位使图线中断；中断长度不是测得的门宽。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            119.03551856121575,
+            157.8318195599565
+          ],
+          [
+            101.40177843850778,
+            9.191256697811726
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-E-S",
+      "component_id": "YN11-WALL-E-S",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "东寺墙南段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            235.257565,
+            -1624.02984
+          ],
+          [
+            222.282283,
+            -1732.171874
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-E-S",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/4",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；东寺墙南段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "东门文字及标位使图线中断；中断长度不是测得的门宽。",
+        "原图该墙线比南墙交点略向南伸出；按图保留，不据此增造建筑。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            96.73813867640459,
+            -28.739680033960965
+          ],
+          [
+            83.76285649384188,
+            -136.88171338419735
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-S-W",
+      "component_id": "YN11-WALL-S-W",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "南寺墙西段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            19.224817,
+            -1703.034489
+          ],
+          [
+            102.118423,
+            -1712.584587
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-S-W",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/5",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；南寺墙西段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "不跨接南门基址。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -119.29460965911038,
+            -107.74432851496813
+          ],
+          [
+            -36.40100379870495,
+            -117.2944263833639
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-WALL-S-E",
+      "component_id": "YN11-WALL-S-E",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "南寺墙东段",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            147.635547,
+            -1718.180954
+          ],
+          [
+            222.549147,
+            -1727.391643
+          ]
+        ]
+      },
+      "geometry_role": "published_wall_centerline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-WALL-S-E",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/6",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；南寺墙东段",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只追摹刊载寺墙双线的中线，不以两条印刷线间距反推墙厚。",
+        "线形按原图保留；未用212×301 m表值分别拉伸X/Y。",
+        "不跨接南门基址。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线（原图断续双线的中线；不推定实测/复原分类）",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.116120279422281,
+            -122.89079409788773
+          ],
+          [
+            84.02972032467335,
+            -132.10148262804157
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-TOWER-FOUNDATION",
+      "component_id": "YN11-TOWER-FOUNDATION",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "木塔地基图示范围",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.203098,
+              -1542.390235
+            ],
+            [
+              193.875535,
+              -1553.484516
+            ],
+            [
+              183.835755,
+              -1648.190085
+            ],
+            [
+              82.847227,
+              -1637.056941
+            ],
+            [
+              93.203098,
+              -1542.390235
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_foundation_outline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-TOWER-FOUNDATION",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/7",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；木塔地基图示范围",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "图中原标签为木塔地基；不把大方框当成塔身、塔檐或完整塔院。",
+        "原图为点划线框；此图没有解释其边界测绘分类。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "点划线闭合框",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -45.3163284772589,
+              52.899924912634496
+            ],
+            [
+              55.35610852067551,
+              41.80564410078677
+            ],
+            [
+              45.3163284772589,
+              -52.899924912634496
+            ],
+            [
+              -55.67219966010695,
+              -41.76678043610257
+            ],
+            [
+              -45.3163284772589,
+              52.899924912634496
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-TOWER-PLINTH",
+      "component_id": "YN11-TOWER-PLINTH",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "木塔基座主体图示轮廓",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.431073,
+              -1573.776531
+            ],
+            [
+              160.033056,
+              -1578.201807
+            ],
+            [
+              155.60778,
+              -1616.80379
+            ],
+            [
+              116.689706,
+              -1612.33965
+            ],
+            [
+              121.431073,
+              -1573.776531
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_plinth_outline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-TOWER-PLINTH",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/8",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；木塔基座主体图示轮廓",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只描基座主体外框；不把内部发掘/复原柱础自动连成上部建筑、墙体或每层塔身。",
+        "局部原点取主体外框包围盒图示中心；不是现场测量点。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "主体外框实线；框内发掘/复原点状符号混合但本轮未逐点提取",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -17.088353361639808,
+              21.51362931367996
+            ],
+            [
+              21.51362931367996,
+              17.088353361639808
+            ],
+            [
+              17.088353361639808,
+              -21.51362931367996
+            ],
+            [
+              -21.829720453111396,
+              -17.049489696955614
+            ],
+            [
+              -17.088353361639808,
+              21.51362931367996
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-TOWER-ACCESS-N",
+      "component_id": "YN11-TOWER-ACCESS-N",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "塔基座北侧凸出部分",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              138.85495,
+              -1575.597941
+            ],
+            [
+              139.321314,
+              -1571.804848
+            ],
+            [
+              143.430499,
+              -1572.310075
+            ],
+            [
+              142.964135,
+              -1576.103169
+            ],
+            [
+              138.85495,
+              -1575.597941
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_plinth_projection",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-TOWER-ACCESS-N",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/9",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；塔基座北侧凸出部分",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "图示凸出部分按平面保留；未推定踏步级数、坡度、栏杆或上部形式。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "刊载图示线；未推定遗迹实测/复原分类",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.33552297177353557,
+              19.692218895480764
+            ],
+            [
+              0.8018869479838556,
+              23.485312568658028
+            ],
+            [
+              4.911071760592565,
+              22.980084927763517
+            ],
+            [
+              4.444707784382245,
+              19.18699125458625
+            ],
+            [
+              0.33552297177353557,
+              19.692218895480764
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-TOWER-ACCESS-E",
+      "component_id": "YN11-TOWER-ACCESS-E",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "塔基座东侧凸出部分",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              158.211646,
+              -1595.625683
+            ],
+            [
+              163.94015,
+              -1596.009138
+            ],
+            [
+              166.036197,
+              -1597.229457
+            ],
+            [
+              165.64756,
+              -1600.390369
+            ],
+            [
+              157.706418,
+              -1599.734868
+            ],
+            [
+              158.211646,
+              -1595.625683
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_plinth_projection",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-TOWER-ACCESS-E",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/10",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；塔基座东侧凸出部分",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "图示凸出部分按平面保留；未推定踏步级数、坡度、栏杆或上部形式。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "刊载图示线；未推定遗迹实测/复原分类",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.692218895480764,
+              -0.33552297177353557
+            ],
+            [
+              25.42072306993086,
+              -0.7189777966575769
+            ],
+            [
+              27.51677005189835,
+              -1.9392968677412477
+            ],
+            [
+              27.12813340505642,
+              -5.100208262055639
+            ],
+            [
+              19.18699125458625,
+              -4.444707784382245
+            ],
+            [
+              19.692218895480764,
+              -0.33552297177353557
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-TOWER-ACCESS-S",
+      "component_id": "YN11-TOWER-ACCESS-S",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "塔基座南侧凸出部分",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.655175,
+              -1614.67147
+            ],
+            [
+              139.448268,
+              -1615.137834
+            ],
+            [
+              138.981904,
+              -1618.930928
+            ],
+            [
+              135.188811,
+              -1618.464564
+            ],
+            [
+              135.655175,
+              -1614.67147
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_plinth_projection",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-TOWER-ACCESS-S",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/11",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；塔基座南侧凸出部分",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "图示凸出部分按平面保留；未推定踏步级数、坡度、栏杆或上部形式。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "刊载图示线；未推定遗迹实测/复原分类",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2.8642520872250485,
+              -19.381309578007215
+            ],
+            [
+              0.928841585952221,
+              -19.847673554217536
+            ],
+            [
+              0.46247760974190094,
+              -23.640767227394804
+            ],
+            [
+              -3.3306160634353685,
+              -23.174403251184483
+            ],
+            [
+              -2.8642520872250485,
+              -19.381309578007215
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-TOWER-ACCESS-W",
+      "component_id": "YN11-TOWER-ACCESS-W",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "塔基座西侧凸出部分",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.254708,
+              -1591.477635
+            ],
+            [
+              115.777706,
+              -1591.050135
+            ],
+            [
+              115.311342,
+              -1594.843228
+            ],
+            [
+              118.788344,
+              -1595.270729
+            ],
+            [
+              119.254708,
+              -1591.477635
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_plinth_projection",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-TOWER-ACCESS-W",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/12",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；塔基座西侧凸出部分",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "图示凸出部分按平面保留；未推定踏步级数、坡度、栏杆或上部形式。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "刊载图示线；未推定遗迹实测/复原分类",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -19.264718583954636,
+              3.812525505519366
+            ],
+            [
+              -22.741721117700468,
+              4.240025817045493
+            ],
+            [
+              -23.20808509391079,
+              0.44693214386822344
+            ],
+            [
+              -19.731082560164957,
+              0.019431832342096635
+            ],
+            [
+              -19.264718583954636,
+              3.812525505519366
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-BUDDHA-HALL",
+      "component_id": "YN11-BUDDHA-HALL",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "佛殿基址图示框",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              123.589302,
+              -1488.369742
+            ],
+            [
+              177.047568,
+              -1494.62161
+            ],
+            [
+              174.648385,
+              -1519.354446
+            ],
+            [
+              120.519073,
+              -1513.340942
+            ],
+            [
+              123.589302,
+              -1488.369742
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_site_box",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-BUDDHA-HALL",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/13",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；佛殿基址图示框",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只接受此刊载图标为佛殿基址的方框；不是新取得的佛殿完整发掘平面。",
+        "不得套用太极殿尺寸、柱网、廊庑或屋顶形式。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "刊载图中的闭合矩形图示框",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -14.930124516177608,
+              106.92041882366323
+            ],
+            [
+              38.528141712419796,
+              100.66855063146599
+            ],
+            [
+              36.12895814591559,
+              75.93571442644536
+            ],
+            [
+              -18.00035402622888,
+              81.94921880857953
+            ],
+            [
+              -14.930124516177608,
+              106.92041882366323
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-GATE-S",
+      "component_id": "YN11-GATE-S",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "南门基址图示轮廓",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              103.245469,
+              -1703.417944
+            ],
+            [
+              148.840321,
+              -1708.382129
+            ],
+            [
+              146.19241,
+              -1727.308734
+            ],
+            [
+              100.952513,
+              -1722.067321
+            ],
+            [
+              103.245469,
+              -1703.417944
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_gate_foundation_outline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-GATE-S",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/14",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；南门基址图示轮廓",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "基址外框含实线和虚线段；未把每段判为同等实测精度。",
+        "只追摹基址边界，未从柱点推断门道数，也未引入三重楼观的立面。",
+        "长边可确定为图内大体东西方向；来源北针未外部注册，不能称测地真方位。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "实线/虚线混合闭合边界，内部发掘与复原柱础等符号混合",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -35.27395752286334,
+              -108.12778333985216
+            ],
+            [
+              10.320893884632275,
+              -113.09196877551312
+            ],
+            [
+              7.672982864149238,
+              -132.0185734767153
+            ],
+            [
+              -37.56691373923074,
+              -126.77716056630707
+            ],
+            [
+              -35.27395752286334,
+              -108.12778333985216
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-GATE-W",
+      "component_id": "YN11-GATE-W",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "西门基址图示轮廓",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.74105,
+              -1571.439529
+            ],
+            [
+              34.327237,
+              -1572.372257
+            ],
+            [
+              34.638147,
+              -1569.843528
+            ],
+            [
+              45.108018,
+              -1570.809938
+            ],
+            [
+              41.454833,
+              -1600.522505
+            ],
+            [
+              31.062689,
+              -1598.923913
+            ],
+            [
+              31.334735,
+              -1596.711275
+            ],
+            [
+              23.748548,
+              -1595.778547
+            ],
+            [
+              26.74105,
+              -1571.439529
+            ]
+          ]
+        ]
+      },
+      "geometry_role": "published_gate_foundation_outline",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-GATE-W",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/15",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；西门基址图示轮廓",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R",
+            "NARA1995-YN-TEXT"
+          ]
+        },
+        {
+          "id": "NARA1995-YN-TEXT",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/supporting_source_refs/0",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "奈良国立文化財研究所年報1995，印页2—3；永宁寺西门调查文字，原图版留白",
+          "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/5227/1/AN00181387_1995_2_3.pdf",
+          "source_role": "中日联合调查参与者发表的原始调查说明；仅取得文字，图版留白"
+        }
+      ],
+      "limits": [
+        "不把该轮廓等同于完整西门上部建筑。",
+        "实线/虚线混合，图例未独立解释门基边界分类。",
+        "奈良1995文字报告的西门地业及18.4 m东西长可作对读，不按其文字尺寸拉伸本图。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "实线/虚线混合，东缘及部分南北缘为虚线",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -111.7783769091874,
+              23.85063101668945
+            ],
+            [
+              -104.19218956283285,
+              22.91790306426881
+            ],
+            [
+              -103.88128024535929,
+              25.44663217972032
+            ],
+            [
+              -93.41140897943762,
+              24.48022238457338
+            ],
+            [
+              -97.0645934597518,
+              -5.232344721981895
+            ],
+            [
+              -107.45673739630507,
+              -3.6337526479720763
+            ],
+            [
+              -107.18469174351573,
+              -1.4211146719520036
+            ],
+            [
+              -114.77087908987028,
+              -0.4883867195313629
+            ],
+            [
+              -111.7783769091874,
+              23.85063101668945
+            ]
+          ]
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    },
+    {
+      "id": "r11-yongning-YN11-GATE-E-MARK",
+      "component_id": "YN11-GATE-E-MARK",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "label": "东门图示标位",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          235.801657,
+          -1619.604564
+        ]
+      },
+      "geometry_role": "published_symbol_location",
+      "placement_status": "candidate_source_symbol_attachment",
+      "binding_id": "bind-yongning-published-plan",
+      "source_refs": [
+        {
+          "id": "yongning-published-YN11-GATE-E-MARK",
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/16",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+          "locator": "杭侃《洛阳伽蓝记》慧嶷故事四论，《故宫博物院院刊》2025年第11期，印页061图二右图／PDF第9页；重刊1996年永宁寺考古报告总平面；东门图示标位",
+          "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf",
+          "published_source_ids": [
+            "DPM2025-HK-P61-F2R"
+          ]
+        }
+      ],
+      "limits": [
+        "只记录东门字样下的图示小符号位置；不得把符号长宽当完整东门基址或门道净宽。",
+        "相邻寺墙图线中断包含文字覆盖区，其长度不得转换为门宽。",
+        "刊载平面描线按同一图尺等比转换；不与06a寺墙残段强制拟合。",
+        "塔座图示中心向06a广义塔符候选绑定；同一物理中心及外部真北均未验证。"
+      ],
+      "evidence_status": "published_plan_trace",
+      "source_legend": {
+        "symbol_legend_ref": "source_legend",
+        "outline_line_style": "刊载图示线；未推定遗迹实测/复原分类",
+        "all_boundaries_excavated": false
+      },
+      "period": "北魏永宁寺遗址；此图未分绘营建阶段",
+      "source_phase": {
+        "source_phase": "北魏永宁寺遗址；此图未分绘营建阶段",
+        "historical_site_use_years_ce": [
+          516,
+          534
+        ],
+        "project_target_years_ce": [
+          516,
+          528
+        ],
+        "target_phase_independently_verified": false,
+        "note": "遗址使用期与项目盛时综合范围相交；不可把刊载图中每条线确认为516—528某一年的同层遗迹。"
+      },
+      "region_ids": [
+        "R07"
+      ],
+      "local_geometry_m": {
+        "type": "Point",
+        "coordinates": [
+          97.28222998198329,
+          -24.31440408192082
+        ]
+      },
+      "default_visible": true,
+      "field_registration_verified": false,
+      "trace_tolerance_m_nominal": 0.6369426751592356
+    }
+  ],
+  "objects": [
+    {
+      "id": "r17-taiji-main",
+      "label": "太极主殿",
+      "r11_geometry_ids": [
+        "geo-taiji-hall-reference",
+        "r11-taiji-scale"
+      ],
+      "source_roles": {
+        "geo-taiji-hall-reference": "source_symbol",
+        "r11-taiji-scale": "scale_template"
+      },
+      "render_mode": "conditional_upper_massing",
+      "model_parts": [
+        {
+          "object_id": "r17-taiji-main",
+          "geometry_id": "r11-taiji-scale",
+          "kind": "stack",
+          "storeys": 1,
+          "body_height_display_units": 11,
+          "roof_rise_display_units": 9,
+          "storey_advance_display_units": 20,
+          "body_inside_base_ratio": 0.82,
+          "linear_taper_per_storey": 0,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "One body is a visual placeholder; number of storeys/roof form is not established.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "scale_template",
+          "source_placement_status": "candidate_dimension_template",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  463.284468,
+                  -314.236342
+                ],
+                [
+                  563.265056,
+                  -316.206619
+                ],
+                [
+                  564.447222,
+                  -256.218266
+                ],
+                [
+                  464.466634,
+                  -254.24799
+                ],
+                [
+                  463.284468,
+                  -314.236342
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              463.284468,
+              -314.236342
+            ],
+            [
+              563.265056,
+              -316.206619
+            ],
+            [
+              564.447222,
+              -256.218266
+            ],
+            [
+              464.466634,
+              -254.24799
+            ]
+          ],
+          "material_bindings": {
+            "roof": "mat-roof-comparison",
+            "wall": "mat-unknown-neutral",
+            "exposed_edge": "mat-wood-hypothesis",
+            "painted_first_storey": null,
+            "finial": null,
+            "chains": null,
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-taiji-east",
+      "label": "太极东堂",
+      "r11_geometry_ids": [],
+      "source_roles": {},
+      "render_mode": "unlocated_relation_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-taiji-west",
+      "label": "太极西堂",
+      "r11_geometry_ids": [],
+      "source_roles": {},
+      "render_mode": "unlocated_relation_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-gate3",
+      "label": "三号宫门",
+      "r11_geometry_ids": [
+        "r11-gate3-surviving-scale"
+      ],
+      "source_roles": {
+        "r11-gate3-surviving-scale": "partial_surviving_scale_template"
+      },
+      "render_mode": "ground_source_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-gate2",
+      "label": "二号宫门",
+      "r11_geometry_ids": [
+        "r11-gate2-scale"
+      ],
+      "source_roles": {
+        "r11-gate2-scale": "scale_template"
+      },
+      "render_mode": "transparent_scale_volume_no_roof",
+      "model_parts": [
+        {
+          "object_id": "r17-gate2",
+          "geometry_id": "r11-gate2-scale",
+          "kind": "scale_box",
+          "storeys": 1,
+          "body_height_display_units": 8,
+          "roof_rise_display_units": 0,
+          "storey_advance_display_units": 8,
+          "body_inside_base_ratio": 0.86,
+          "linear_taper_per_storey": 0,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "Low transparent box denotes a scale patch, not a recovered gate elevation.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "scale_template",
+          "source_placement_status": "candidate_dimension_template",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  481.948424,
+                  -775.575971
+                ],
+                [
+                  526.439786,
+                  -776.452744
+                ],
+                [
+                  526.912652,
+                  -752.457403
+                ],
+                [
+                  482.42129,
+                  -751.58063
+                ],
+                [
+                  481.948424,
+                  -775.575971
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              481.948424,
+              -775.575971
+            ],
+            [
+              526.439786,
+              -776.452744
+            ],
+            [
+              526.912652,
+              -752.457403
+            ],
+            [
+              482.42129,
+              -751.58063
+            ]
+          ],
+          "material_bindings": {
+            "roof": null,
+            "wall": "mat-unknown-neutral",
+            "exposed_edge": null,
+            "painted_first_storey": null,
+            "finial": null,
+            "chains": null,
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-changhe-main",
+      "label": "阊阖门",
+      "r11_geometry_ids": [
+        "r11-changhe-gate-main-base",
+        "r11-changhe-gate-passage-central",
+        "r11-changhe-gate-passage-east",
+        "r11-changhe-gate-passage-west"
+      ],
+      "source_roles": {
+        "r11-changhe-gate-main-base": "local_plan_trace",
+        "r11-changhe-gate-passage-central": "local_plan_trace",
+        "r11-changhe-gate-passage-east": "local_plan_trace",
+        "r11-changhe-gate-passage-west": "local_plan_trace"
+      },
+      "render_mode": "conditional_upper_massing",
+      "model_parts": [
+        {
+          "object_id": "r17-changhe-main",
+          "geometry_id": "r11-changhe-gate-main-base",
+          "kind": "stack",
+          "storeys": 3,
+          "body_height_display_units": 6,
+          "roof_rise_display_units": 3.5,
+          "storey_advance_display_units": 8.7,
+          "body_inside_base_ratio": 0.86,
+          "linear_taper_per_storey": 0.035,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "Qian 2018 text links the base to a three-storey Changhe gate; heights and roof geometry remain conditional.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "local_plan_trace",
+          "source_placement_status": "candidate_source_symbol_attachment",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  481.162343,
+                  -844.358716
+                ],
+                [
+                  526.42104,
+                  -848.324295
+                ],
+                [
+                  524.447149,
+                  -873.680879
+                ],
+                [
+                  478.204566,
+                  -869.629092
+                ],
+                [
+                  481.162343,
+                  -844.358716
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              481.162343,
+              -844.358716
+            ],
+            [
+              526.42104,
+              -848.324295
+            ],
+            [
+              524.447149,
+              -873.680879
+            ],
+            [
+              478.204566,
+              -869.629092
+            ]
+          ],
+          "material_bindings": {
+            "roof": "mat-roof-comparison",
+            "wall": "mat-unknown-neutral",
+            "exposed_edge": "mat-wood-hypothesis",
+            "painted_first_storey": null,
+            "finial": null,
+            "chains": null,
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-changhe-que-pair",
+      "label": "阊阖门两阙",
+      "r11_geometry_ids": [
+        "r11-changhe-gate-east-link",
+        "r11-changhe-gate-east-que",
+        "r11-changhe-gate-east-underground",
+        "r11-changhe-gate-west-link",
+        "r11-changhe-gate-west-que",
+        "r11-changhe-gate-west-underground"
+      ],
+      "source_roles": {
+        "r11-changhe-gate-east-link": "local_plan_direction_trace",
+        "r11-changhe-gate-east-que": "local_plan_trace",
+        "r11-changhe-gate-east-underground": "local_plan_trace",
+        "r11-changhe-gate-west-link": "local_plan_direction_trace",
+        "r11-changhe-gate-west-que": "local_plan_trace",
+        "r11-changhe-gate-west-underground": "local_plan_trace"
+      },
+      "render_mode": "ground_source_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-palace-walls",
+      "label": "宫墙来源线",
+      "r11_geometry_ids": [
+        "geo-palace-walls"
+      ],
+      "source_roles": {
+        "geo-palace-walls": "source_remains_line"
+      },
+      "render_mode": "ground_source_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-imperial-road",
+      "label": "御道 / 铜驼街",
+      "r11_geometry_ids": [
+        "geo-tongtuo-avenue",
+        "geo-tongtuo-cross-street"
+      ],
+      "source_roles": {
+        "geo-tongtuo-avenue": "source_remains_line",
+        "geo-tongtuo-cross-street": "source_remains_line"
+      },
+      "render_mode": "ground_source_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-yongning-tower",
+      "label": "永宁寺九层塔",
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-TOWER-ACCESS-E",
+        "r11-yongning-YN11-TOWER-ACCESS-N",
+        "r11-yongning-YN11-TOWER-ACCESS-S",
+        "r11-yongning-YN11-TOWER-ACCESS-W",
+        "r11-yongning-YN11-TOWER-FOUNDATION",
+        "r11-yongning-YN11-TOWER-PLINTH"
+      ],
+      "source_roles": {
+        "r11-yongning-YN11-TOWER-ACCESS-E": "published_plinth_projection",
+        "r11-yongning-YN11-TOWER-ACCESS-N": "published_plinth_projection",
+        "r11-yongning-YN11-TOWER-ACCESS-S": "published_plinth_projection",
+        "r11-yongning-YN11-TOWER-ACCESS-W": "published_plinth_projection",
+        "r11-yongning-YN11-TOWER-FOUNDATION": "published_foundation_outline",
+        "r11-yongning-YN11-TOWER-PLINTH": "published_plinth_outline"
+      },
+      "render_mode": "conditional_upper_massing",
+      "model_parts": [
+        {
+          "object_id": "r17-yongning-tower",
+          "geometry_id": "r11-yongning-YN11-TOWER-PLINTH",
+          "kind": "stack",
+          "storeys": 9,
+          "body_height_display_units": 8.8,
+          "roof_rise_display_units": 3.8,
+          "storey_advance_display_units": 12,
+          "body_inside_base_ratio": 0.82,
+          "linear_taper_per_storey": 0.055,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "Luoyang Qielanji records nine storeys. No storey heights or taper are measured.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "published_plinth_outline",
+          "source_placement_status": "candidate_source_symbol_attachment",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  121.431073,
+                  -1573.776531
+                ],
+                [
+                  160.033056,
+                  -1578.201807
+                ],
+                [
+                  155.60778,
+                  -1616.80379
+                ],
+                [
+                  116.689706,
+                  -1612.33965
+                ],
+                [
+                  121.431073,
+                  -1573.776531
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              121.431073,
+              -1573.776531
+            ],
+            [
+              160.033056,
+              -1578.201807
+            ],
+            [
+              155.60778,
+              -1616.80379
+            ],
+            [
+              116.689706,
+              -1612.33965
+            ]
+          ],
+          "material_bindings": {
+            "roof": "mat-roof-grey",
+            "wall": "mat-upperwall-hypothesis",
+            "exposed_edge": "mat-wood-hypothesis",
+            "painted_first_storey": "mat-vermillion",
+            "finial": "mat-gold",
+            "chains": "mat-iron",
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-yongning-hall",
+      "label": "塔北佛殿",
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-BUDDHA-HALL"
+      ],
+      "source_roles": {
+        "r11-yongning-YN11-BUDDHA-HALL": "published_site_box"
+      },
+      "render_mode": "conditional_upper_massing",
+      "model_parts": [
+        {
+          "object_id": "r17-yongning-hall",
+          "geometry_id": "r11-yongning-YN11-BUDDHA-HALL",
+          "kind": "stack",
+          "storeys": 1,
+          "body_height_display_units": 9,
+          "roof_rise_display_units": 6,
+          "storey_advance_display_units": 15,
+          "body_inside_base_ratio": 0.85,
+          "linear_taper_per_storey": 0,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "One body is a visual placeholder over a published site box, not a recovered hall elevation.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "published_site_box",
+          "source_placement_status": "candidate_source_symbol_attachment",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  123.589302,
+                  -1488.369742
+                ],
+                [
+                  177.047568,
+                  -1494.62161
+                ],
+                [
+                  174.648385,
+                  -1519.354446
+                ],
+                [
+                  120.519073,
+                  -1513.340942
+                ],
+                [
+                  123.589302,
+                  -1488.369742
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              123.589302,
+              -1488.369742
+            ],
+            [
+              177.047568,
+              -1494.62161
+            ],
+            [
+              174.648385,
+              -1519.354446
+            ],
+            [
+              120.519073,
+              -1513.340942
+            ]
+          ],
+          "material_bindings": {
+            "roof": "mat-roof-grey",
+            "wall": "mat-unknown-neutral",
+            "exposed_edge": "mat-wood-hypothesis",
+            "painted_first_storey": null,
+            "finial": null,
+            "chains": null,
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-yongning-gate-s",
+      "label": "永宁寺南门",
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-GATE-S"
+      ],
+      "source_roles": {
+        "r11-yongning-YN11-GATE-S": "published_gate_foundation_outline"
+      },
+      "render_mode": "conditional_upper_massing",
+      "model_parts": [
+        {
+          "object_id": "r17-yongning-gate-s",
+          "geometry_id": "r11-yongning-YN11-GATE-S",
+          "kind": "stack",
+          "storeys": 3,
+          "body_height_display_units": 5.5,
+          "roof_rise_display_units": 3.4,
+          "storey_advance_display_units": 8.5,
+          "body_inside_base_ratio": 0.86,
+          "linear_taper_per_storey": 0.025,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "Luoyang Qielanji records south gate three storeys; full elevation remains conditional.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "published_gate_foundation_outline",
+          "source_placement_status": "candidate_source_symbol_attachment",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  103.245469,
+                  -1703.417944
+                ],
+                [
+                  148.840321,
+                  -1708.382129
+                ],
+                [
+                  146.19241,
+                  -1727.308734
+                ],
+                [
+                  100.952513,
+                  -1722.067321
+                ],
+                [
+                  103.245469,
+                  -1703.417944
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              103.245469,
+              -1703.417944
+            ],
+            [
+              148.840321,
+              -1708.382129
+            ],
+            [
+              146.19241,
+              -1727.308734
+            ],
+            [
+              100.952513,
+              -1722.067321
+            ]
+          ],
+          "material_bindings": {
+            "roof": "mat-roof-grey",
+            "wall": "mat-unknown-neutral",
+            "exposed_edge": "mat-wood-hypothesis",
+            "painted_first_storey": null,
+            "finial": null,
+            "chains": null,
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-yongning-gates-ew",
+      "label": "永宁寺东西门",
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-GATE-E-MARK",
+        "r11-yongning-YN11-GATE-W"
+      ],
+      "source_roles": {
+        "r11-yongning-YN11-GATE-E-MARK": "published_symbol_location",
+        "r11-yongning-YN11-GATE-W": "published_gate_foundation_outline"
+      },
+      "render_mode": "west_conditional_massing_east_source_point_only",
+      "model_parts": [
+        {
+          "object_id": "r17-yongning-gates-ew",
+          "geometry_id": "r11-yongning-YN11-GATE-W",
+          "kind": "stack",
+          "storeys": 2,
+          "body_height_display_units": 5.5,
+          "roof_rise_display_units": 3.2,
+          "storey_advance_display_units": 8.2,
+          "body_inside_base_ratio": 0.84,
+          "linear_taper_per_storey": 0.02,
+          "eave_overhang_body_ratio": 1.1,
+          "storey_count_basis": "West gate has a published base and the text records two storeys. East point is NOT extruded.",
+          "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
+          "z_unit": "display_unit_not_metre",
+          "historical_height_m": null,
+          "upper_footprint_method": "uniform_centred_ratio_of_source_quad_or_minimum_area_bbox",
+          "source_geometry_role": "published_gate_foundation_outline",
+          "source_placement_status": "candidate_source_symbol_attachment",
+          "ground_source_geometry_unchanged": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  26.74105,
+                  -1571.439529
+                ],
+                [
+                  34.327237,
+                  -1572.372257
+                ],
+                [
+                  34.638147,
+                  -1569.843528
+                ],
+                [
+                  45.108018,
+                  -1570.809938
+                ],
+                [
+                  41.454833,
+                  -1600.522505
+                ],
+                [
+                  31.062689,
+                  -1598.923913
+                ],
+                [
+                  31.334735,
+                  -1596.711275
+                ],
+                [
+                  23.748548,
+                  -1595.778547
+                ],
+                [
+                  26.74105,
+                  -1571.439529
+                ]
+              ]
+            ]
+          },
+          "upper_proxy_quad_xy_m": [
+            [
+              27.090823028028183,
+              -1568.5947087869306
+            ],
+            [
+              23.437638028028204,
+              -1598.3072757869304
+            ],
+            [
+              41.45483299999998,
+              -1600.522505
+            ],
+            [
+              45.10801799999996,
+              -1570.809938
+            ]
+          ],
+          "material_bindings": {
+            "roof": "mat-roof-grey",
+            "wall": "mat-unknown-neutral",
+            "exposed_edge": "mat-wood-hypothesis",
+            "painted_first_storey": null,
+            "finial": null,
+            "chains": null,
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+          }
+        }
+      ],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-yongning-gate-n",
+      "label": "永宁寺北门",
+      "r11_geometry_ids": [],
+      "source_roles": {},
+      "render_mode": "unlocated_relation_only",
+      "model_parts": [],
+      "conditional_wall_planes": [],
+      "material_bindings": [],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    },
+    {
+      "id": "r17-yongning-walls",
+      "label": "永宁寺院墙",
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-WALL-E-N",
+        "r11-yongning-YN11-WALL-E-S",
+        "r11-yongning-YN11-WALL-N",
+        "r11-yongning-YN11-WALL-S-E",
+        "r11-yongning-YN11-WALL-S-W",
+        "r11-yongning-YN11-WALL-W-N",
+        "r11-yongning-YN11-WALL-W-S"
+      ],
+      "source_roles": {
+        "r11-yongning-YN11-WALL-E-N": "published_wall_centerline",
+        "r11-yongning-YN11-WALL-E-S": "published_wall_centerline",
+        "r11-yongning-YN11-WALL-N": "published_wall_centerline",
+        "r11-yongning-YN11-WALL-S-E": "published_wall_centerline",
+        "r11-yongning-YN11-WALL-S-W": "published_wall_centerline",
+        "r11-yongning-YN11-WALL-W-N": "published_wall_centerline",
+        "r11-yongning-YN11-WALL-W-S": "published_wall_centerline"
+      },
+      "render_mode": "conditional_wall_planes",
+      "model_parts": [],
+      "conditional_wall_planes": [
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-E-N",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        },
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-E-S",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        },
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-N",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        },
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-S-E",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        },
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-S-W",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        },
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-W-N",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        },
+        {
+          "geometry_id": "r11-yongning-YN11-WALL-W-S",
+          "source_geometry_role": "published_wall_centerline",
+          "height_display_units": 4.8,
+          "assigned_thickness_m": null,
+          "historical_height_m": null,
+          "z_unit": "display_unit_not_metre",
+          "source_line_not_closed": true
+        }
+      ],
+      "material_bindings": [
+        {
+          "source_geometry_ids": [
+            "r11-yongning-YN11-WALL-W-N",
+            "r11-yongning-YN11-WALL-W-S"
+          ],
+          "material_id": "mat-westwall-white",
+          "scope": "west_wall_only"
+        },
+        {
+          "source_geometry_ids": [
+            "r11-yongning-YN11-WALL-E-N",
+            "r11-yongning-YN11-WALL-E-S",
+            "r11-yongning-YN11-WALL-N",
+            "r11-yongning-YN11-WALL-S-E",
+            "r11-yongning-YN11-WALL-S-W"
+          ],
+          "material_id": "mat-earth",
+          "scope": "neutral_display_hypothesis_not_proven_paint"
+        }
+      ],
+      "historical_height_m": null,
+      "field_registration_verified": false
+    }
+  ],
+  "camera_ref": "research/core-r17/camera.json",
+  "display_parameters_ref": "research/core-r17/display-parameters.json",
+  "unknown_relations": [
+    {
+      "object_ids": [
+        "r17-taiji-west",
+        "r17-taiji-main",
+        "r17-taiji-east"
+      ],
+      "relation": "west_main_east_parallel",
+      "mapped": false,
+      "reason": "东堂南北偏移与西堂完整尺度未定；不补对称图形。"
+    },
+    {
+      "object_ids": [
+        "r17-yongning-gate-n"
+      ],
+      "relation": "northern_gate_unroofed",
+      "mapped": false,
+      "reason": "文本支持不施屋，但当前刊图无明确门基轮廓与图内定位。"
+    }
+  ],
+  "outputs": {
+    "plan": {
+      "svg": "research/core-r17/plan.svg",
+      "svg_sha256": "f9bdc25bf75870d20f44937d6bba137e23948e9bb37876ea784c28fd06c9df3d",
+      "png": "research/core-r17/plan.png",
+      "canvas_px": [
+        1800,
+        1320
+      ],
+      "raster_px": [
+        2700,
+        1980
+      ],
+      "png_sha256": "dd84e59ea4fe764c90a972ea042dbab80b72213c3385cf0f3a1d4f46cdff4e9b"
+    },
+    "massing": {
+      "svg": "research/core-r17/massing.svg",
+      "svg_sha256": "a22a32ad7c7d3ce7b04c1ed88913ae8ae2b6c8b99afa380fd88f4f760edf9bc1",
+      "png": "research/core-r17/massing.png",
+      "canvas_px": [
+        1800,
+        1320
+      ],
+      "raster_px": [
+        2700,
+        1980
+      ],
+      "png_sha256": "59fb4da5fefddcfb8a28be52daa2670c5c29cdea452b1be611e6f8b9e446e403"
+    },
+    "tinted": {
+      "svg": "research/core-r17/tinted.svg",
+      "svg_sha256": "aa98a346a0c5072475c1c11919cc2668c8df80e338ac752e1170bcb26fb08876",
+      "png": "research/core-r17/tinted.png",
+      "canvas_px": [
+        1800,
+        1320
+      ],
+      "raster_px": [
+        2700,
+        1980
+      ],
+      "png_sha256": "0e70774d46a9df24c75835078e53baf25dca1f7adabee500eb9e20f27261ef36"
+    },
+    "temple-detail": {
+      "svg": "research/core-r17/temple-detail.svg",
+      "svg_sha256": "efb070793a737b1ff76b78e1e60f75f251ae4a98cf43b8933ac28c3fb6c44006",
+      "png": "research/core-r17/temple-detail.png",
+      "canvas_px": [
+        1800,
+        1320
+      ],
+      "raster_px": [
+        2700,
+        1980
+      ],
+      "png_sha256": "7f174dda7c8134227de3890c76383e8991749d4b87edbc852ff35ff30701809f"
+    },
+    "palace-detail": {
+      "svg": "research/core-r17/palace-detail.svg",
+      "svg_sha256": "6acf415dd622b215ab565cda3ffa00556fe3b7991c07e3d725ecea89dc8f8b37",
+      "png": "research/core-r17/palace-detail.png",
+      "canvas_px": [
+        1800,
+        1320
+      ],
+      "raster_px": [
+        2700,
+        1980
+      ],
+      "png_sha256": "6d6bad9ec1e50969f873db54f1b1a7691a9d413fa6dcc6dca19ddb08c3645954"
+    }
+  },
+  "storey_audit": {
+    "plan": {},
+    "massing": {
+      "r11-taiji-scale": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            513.865845,
+            -285.22730425000003
+          ],
+          "centre_z_display_units": 7.300000000000001,
+          "screen_centre_px": [
+            908.1837949823738,
+            351.826430181169
+          ]
+        }
+      ],
+      "r11-gate2-scale": [],
+      "r11-changhe-gate-main-base": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 4.8,
+          "screen_centre_px": [
+            770.965561800366,
+            625.7530731300133
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 13.5,
+          "screen_centre_px": [
+            770.965561800366,
+            619.6191242239581
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 22.2,
+          "screen_centre_px": [
+            770.965561800366,
+            613.485175317903
+          ]
+        }
+      ],
+      "r11-yongning-YN11-BUDDHA-HALL": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            148.951082,
+            -1503.921685
+          ],
+          "centre_z_display_units": 6.300000000000001,
+          "screen_centre_px": [
+            333.3145598851659,
+            887.0520712926563
+          ]
+        }
+      ],
+      "r11-yongning-YN11-TOWER-PLINTH": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 6.200000000000001,
+          "screen_centre_px": [
+            304.224381296921,
+            929.3449755898878
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 18.200000000000003,
+          "screen_centre_px": [
+            304.224381296921,
+            920.884356409122
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 30.200000000000003,
+          "screen_centre_px": [
+            304.224381296921,
+            912.4237372283563
+          ]
+        },
+        {
+          "storey": 4,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 42.199999999999996,
+          "screen_centre_px": [
+            304.224381296921,
+            903.9631180475907
+          ]
+        },
+        {
+          "storey": 5,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 54.199999999999996,
+          "screen_centre_px": [
+            304.224381296921,
+            895.502498866825
+          ]
+        },
+        {
+          "storey": 6,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 66.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            887.0418796860592
+          ]
+        },
+        {
+          "storey": 7,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 78.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            878.5812605052937
+          ]
+        },
+        {
+          "storey": 8,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 90.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            870.120641324528
+          ]
+        },
+        {
+          "storey": 9,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 102.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            861.6600221437624
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-S": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            266.1552156701303,
+            985.9961512145139
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 13.05,
+          "screen_centre_px": [
+            266.1552156701303,
+            980.0032126281382
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 21.55,
+          "screen_centre_px": [
+            266.1552156701303,
+            974.0102740417625
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-W": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            219.41242207154875,
+            911.9894065265346
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 12.75,
+          "screen_centre_px": [
+            219.41242207154875,
+            906.207983419678
+          ]
+        }
+      ]
+    },
+    "tinted": {
+      "r11-taiji-scale": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            513.865845,
+            -285.22730425000003
+          ],
+          "centre_z_display_units": 7.300000000000001,
+          "screen_centre_px": [
+            908.1837949823738,
+            351.826430181169
+          ]
+        }
+      ],
+      "r11-gate2-scale": [],
+      "r11-changhe-gate-main-base": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 4.8,
+          "screen_centre_px": [
+            770.965561800366,
+            625.7530731300133
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 13.5,
+          "screen_centre_px": [
+            770.965561800366,
+            619.6191242239581
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 22.2,
+          "screen_centre_px": [
+            770.965561800366,
+            613.485175317903
+          ]
+        }
+      ],
+      "r11-yongning-YN11-BUDDHA-HALL": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            148.951082,
+            -1503.921685
+          ],
+          "centre_z_display_units": 6.300000000000001,
+          "screen_centre_px": [
+            333.3145598851659,
+            887.0520712926563
+          ]
+        }
+      ],
+      "r11-yongning-YN11-TOWER-PLINTH": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 6.200000000000001,
+          "screen_centre_px": [
+            304.224381296921,
+            929.3449755898878
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 18.200000000000003,
+          "screen_centre_px": [
+            304.224381296921,
+            920.884356409122
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 30.200000000000003,
+          "screen_centre_px": [
+            304.224381296921,
+            912.4237372283563
+          ]
+        },
+        {
+          "storey": 4,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 42.199999999999996,
+          "screen_centre_px": [
+            304.224381296921,
+            903.9631180475907
+          ]
+        },
+        {
+          "storey": 5,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 54.199999999999996,
+          "screen_centre_px": [
+            304.224381296921,
+            895.502498866825
+          ]
+        },
+        {
+          "storey": 6,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 66.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            887.0418796860592
+          ]
+        },
+        {
+          "storey": 7,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 78.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            878.5812605052937
+          ]
+        },
+        {
+          "storey": 8,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 90.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            870.120641324528
+          ]
+        },
+        {
+          "storey": 9,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 102.19999999999999,
+          "screen_centre_px": [
+            304.224381296921,
+            861.6600221437624
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-S": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            266.1552156701303,
+            985.9961512145139
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 13.05,
+          "screen_centre_px": [
+            266.1552156701303,
+            980.0032126281382
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 21.55,
+          "screen_centre_px": [
+            266.1552156701303,
+            974.0102740417625
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-W": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            219.41242207154875,
+            911.9894065265346
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 12.75,
+          "screen_centre_px": [
+            219.41242207154875,
+            906.207983419678
+          ]
+        }
+      ]
+    },
+    "temple-detail": {
+      "r11-taiji-scale": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            513.865845,
+            -285.22730425000003
+          ],
+          "centre_z_display_units": 7.300000000000001,
+          "screen_centre_px": [
+            2462.658967701449,
+            -964.5171933602644
+          ]
+        }
+      ],
+      "r11-gate2-scale": [],
+      "r11-changhe-gate-main-base": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 4.8,
+          "screen_centre_px": [
+            2066.4636643582066,
+            -173.59861876413242
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 13.5,
+          "screen_centre_px": [
+            2066.4636643582066,
+            -191.3093973623595
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 22.2,
+          "screen_centre_px": [
+            2066.4636643582066,
+            -209.02017596058658
+          ]
+        }
+      ],
+      "r11-yongning-YN11-BUDDHA-HALL": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            148.951082,
+            -1503.921685
+          ],
+          "centre_z_display_units": 6.300000000000001,
+          "screen_centre_px": [
+            802.8176645421834,
+            580.85968782998
+          ]
+        }
+      ],
+      "r11-yongning-YN11-TOWER-PLINTH": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 6.200000000000001,
+          "screen_centre_px": [
+            718.8245109880828,
+            702.973561902988
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 18.200000000000003,
+          "screen_centre_px": [
+            718.8245109880828,
+            678.5449017675019
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 30.200000000000003,
+          "screen_centre_px": [
+            718.8245109880828,
+            654.1162416320162
+          ]
+        },
+        {
+          "storey": 4,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 42.199999999999996,
+          "screen_centre_px": [
+            718.8245109880828,
+            629.6875814965301
+          ]
+        },
+        {
+          "storey": 5,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 54.199999999999996,
+          "screen_centre_px": [
+            718.8245109880828,
+            605.2589213610445
+          ]
+        },
+        {
+          "storey": 6,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 66.19999999999999,
+          "screen_centre_px": [
+            718.8245109880828,
+            580.8302612255584
+          ]
+        },
+        {
+          "storey": 7,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 78.19999999999999,
+          "screen_centre_px": [
+            718.8245109880828,
+            556.4016010900732
+          ]
+        },
+        {
+          "storey": 8,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 90.19999999999999,
+          "screen_centre_px": [
+            718.8245109880828,
+            531.9729409545871
+          ]
+        },
+        {
+          "storey": 9,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 102.19999999999999,
+          "screen_centre_px": [
+            718.8245109880828,
+            507.54428081910123
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-S": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            608.9059945215106,
+            866.5446062960373
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 13.05,
+          "screen_centre_px": [
+            608.9059945215106,
+            849.2409720334017
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 21.55,
+          "screen_centre_px": [
+            608.9059945215106,
+            831.9373377707657
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-W": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            473.9437897222664,
+            652.8621824580337
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 12.75,
+          "screen_centre_px": [
+            473.9437897222664,
+            636.1692646987849
+          ]
+        }
+      ]
+    },
+    "palace-detail": {
+      "r11-taiji-scale": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            513.865845,
+            -285.22730425000003
+          ],
+          "centre_z_display_units": 7.300000000000001,
+          "screen_centre_px": [
+            902.1003834074945,
+            330.5725155997957
+          ]
+        }
+      ],
+      "r11-gate2-scale": [],
+      "r11-changhe-gate-main-base": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 4.8,
+          "screen_centre_px": [
+            555.6266090237058,
+            1022.232768657266
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 13.5,
+          "screen_centre_px": [
+            555.6266090237058,
+            1006.7446488930414
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            502.5587744999999,
+            -858.9982455
+          ],
+          "centre_z_display_units": 22.2,
+          "screen_centre_px": [
+            555.6266090237058,
+            991.256529128817
+          ]
+        }
+      ],
+      "r11-yongning-YN11-BUDDHA-HALL": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            148.951082,
+            -1503.921685
+          ],
+          "centre_z_display_units": 6.300000000000001,
+          "screen_centre_px": [
+            -549.4349486140189,
+            1682.008427013319
+          ]
+        }
+      ],
+      "r11-yongning-YN11-TOWER-PLINTH": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 6.200000000000001,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1788.7973124384632
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 18.200000000000003,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1767.4343886257398
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 30.200000000000003,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1746.071464813016
+          ]
+        },
+        {
+          "storey": 4,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 42.199999999999996,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1724.7085410002926
+          ]
+        },
+        {
+          "storey": 5,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 54.199999999999996,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1703.3456171875691
+          ]
+        },
+        {
+          "storey": 6,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 66.19999999999999,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1681.9826933748454
+          ]
+        },
+        {
+          "storey": 7,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 78.19999999999999,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1660.6197695621222
+          ]
+        },
+        {
+          "storey": 8,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 90.19999999999999,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1639.2568457493987
+          ]
+        },
+        {
+          "storey": 9,
+          "centre_xy_m": [
+            138.44040374999997,
+            -1595.2804445
+          ],
+          "centre_z_display_units": 102.19999999999999,
+          "screen_centre_px": [
+            -622.8871694978048,
+            1617.893921936675
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-S": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            -719.0111844810065,
+            1931.8405960224177
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 13.05,
+          "screen_centre_px": [
+            -719.0111844810065,
+            1916.7085249884049
+          ]
+        },
+        {
+          "storey": 3,
+          "centre_xy_m": [
+            124.80767825,
+            -1715.2940320000002
+          ],
+          "centre_z_display_units": 21.55,
+          "screen_centre_px": [
+            -719.0111844810065,
+            1901.5764539543925
+          ]
+        }
+      ],
+      "r11-yongning-YN11-GATE-W": [
+        {
+          "storey": 1,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 4.55,
+          "screen_centre_px": [
+            -837.0359669591595,
+            1744.974786958322
+          ]
+        },
+        {
+          "storey": 2,
+          "centre_xy_m": [
+            33.551907125,
+            -1584.5501865
+          ],
+          "centre_z_display_units": 12.75,
+          "screen_centre_px": [
+            -837.0359669591595,
+            1730.3767890196277
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "source_geometry_exactly_equal_to_r11": true,
+    "matches_frozen_r12_ground_input": true,
+    "source_features_selected": 34,
+    "objects": 15,
+    "new_ancient_coordinates": 0,
+    "new_verified_heights": 0,
+    "new_verified_shared_controls": 0,
+    "unknown_points_extruded": false,
+    "remnants_completed": false,
+    "all_new_upper_shapes_are_conditionally_declared": true
+  },
+  "limits": [
+    "场景复用的是来源框中的候选接入，不是独立现场共同控制。",
+    "地面原图角色全部保留；源图点、尺度片、部分残存片与完整轮廓不互相替代。",
+    "所有上部体量、层高、收分、屋顶和构件细节均是显式显示方案，不提供历史测量高度。",
+    "灰黑瓦、局部朱色、西墙浅色、金与铁按证据部位区分；其余色值保留显示假设。",
+    "本图不补全宫城北墙、寺院北门、太极东西堂、完整三号门，也不恢复古河岸和完整街坊。",
+    "平面正射视图与轴测鸟瞰共用世界几何；放大细图保持轴测方向，仅改变统一取景比例。"
+  ]
+}

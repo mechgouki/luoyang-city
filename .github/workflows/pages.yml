@@ -96,6 +96,8 @@ jobs:
           node --check web/city-layout-r10.js
           node --check web/city-plan-r11.js
           python -m py_compile tools/city_layout_r10.py tools/city_layout_r10_contract.py tools/city_layout_r10_maps.py tools/city_layout_r10_pdf.py tools/city_layout_r10_page.py tools/city_layout_r10_verify.py tests/test_city_layout_r10.py tests/browser_city_layout_r10.py
+          node --check web/core-r17.js
+          python -m py_compile tools/core_r17.py tools/core_r17_scene.py tools/core_r17_validate.py tests/test_core_r17.py tests/browser_core_r17.py
       - name: Check all spatial, temporal, terrain and dual-map semantics
         shell: bash
         run: |
@@ -138,6 +140,9 @@ jobs:
           python tools/yongning_study.py --verify | tee artifacts/yongning-study-verify.json
           python -m unittest discover -s tests -p 'test_homepage_yongning_v15.py' -v 2>&1 | tee artifacts/homepage-yongning-v16-tests.txt
           python tools/homepage_yongning_v15.py --verify | tee artifacts/homepage-yongning-v16-verify.json
+          python tools/core_r17_validate.py | tee artifacts/core-r17-source-verify.json
+          python -m unittest discover -s tests -p 'test_core_r17.py' -v 2>&1 | tee artifacts/core-r17-tests.txt
+          python tools/core_r17.py --verify | tee artifacts/core-r17-publication-verify.json
       - name: Fetch pinned browser runtime with preinstalled dependencies
         timeout-minutes: 6
         run: |
@@ -191,6 +196,7 @@ jobs:
               python tests/browser_homepage_v1.py
               python tests/browser_homepage_approved_v9.py
               python tests/browser_homepage_yongning_v15.py
+              python tests/browser_core_r17.py
               python tests/browser_prosperity_city_distribution_p451.py
               python tests/browser_prosperity_road_functions_p452.py
               python tests/browser_prosperity_street_clusters_p453.py
@@ -229,6 +235,17 @@ jobs:
             artifacts/homepage-yongning-v16-verify.json
             artifacts/homepage-yongning-v16-browser/
           retention-days: 30
+      - name: Preserve focused R17 core reconstruction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-r17-build-evidence
+          path: |
+            artifacts/core-r17-source-verify.json
+            artifacts/core-r17-tests.txt
+            artifacts/core-r17-publication-verify.json
+            artifacts/core-r17-browser/
+          retention-days: 30
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
@@ -258,8 +275,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install pinned image verification dependency
-        run: python -m pip install pillow==11.2.1
+      - name: Install pinned image and PDF verification dependencies
+        run: python -m pip install pillow==11.2.1 pypdf==5.9.0
       - name: Check actual HTTPS resources and hashes
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}
@@ -319,6 +336,7 @@ jobs:
               python tests/browser_homepage_v1.py --base-url "$SITE_URL" --output artifacts/live-homepage-v1-browser
               python tests/browser_homepage_approved_v9.py --base-url "$SITE_URL" --output artifacts/live-homepage-approved-v9-browser
               python tests/browser_homepage_yongning_v15.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-yongning-v16-browser
+              python tests/browser_core_r17.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-core-r17-browser
               python tests/browser_prosperity_city_distribution_p451.py --base-url "$SITE_URL" --output artifacts/live-prosperity-city-distribution-p451-browser
               python tests/browser_prosperity_road_functions_p452.py --base-url "$SITE_URL" --output artifacts/live-prosperity-road-functions-p452-browser
               python tests/browser_prosperity_street_clusters_p453.py --base-url "$SITE_URL" --output artifacts/live-prosperity-street-clusters-p453-browser
@@ -347,4 +365,13 @@ jobs:
         with:
           name: homepage-yongning-v16-live-evidence
           path: artifacts/live-homepage-yongning-v16-browser/
+          retention-days: 30
+      - name: Preserve focused R17 core reconstruction live evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-r17-live-evidence
+          path: |
+            artifacts/live-core-r17-browser/
+            artifacts/live-http.json
           retention-days: 30

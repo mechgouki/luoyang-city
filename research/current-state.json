@@ -1,26 +1,30 @@
 {
   "schema": "luoyang-current-state-v1",
-  "updated_at_beijing": "2026-11-28",
+  "updated_at_beijing": "2026-11-29",
   "target_years": [
     516,
     528
   ],
   "research": {
-    "version": "V6",
-    "implementation_version": "homepage-yongning-v16",
-    "title": "永宁寺塔高度、结构与色彩专题",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-yongning-v6.html",
-    "publication_status": "v6_study_published_v16_scene_revision_pending_build_deploy_and_live_verification",
+    "version": "R17",
+    "implementation_version": "core-r17.1",
+    "title": "太极殿组—宫门序列—御道—永宁寺可回查复原",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
+    "publication_status": "implementation_under_validation_pending_build_deploy_and_live_verification",
     "structural_feasibility": "not_established",
-    "research_source_commit": "d6e1754fa5b9dd6f3bb79ac3d152ccb6e104eac0"
+    "evidence_checkpoint_commit": "99e983706547d3587315a31d1154d1aff4c6fdde",
+    "baseline_source_commit": "6b06b815e3e2afd2d8612c761ffbaf1fdee9af6a",
+    "homepage_replacement": false,
+    "publication_status_label": "实施与验收中，尚未声明上线",
+    "scene_checkpoint_commit": "1c246f636b0e4311cec73bfdfbaa752b4ef076c6"
   },
   "homepage": {
     "revision": "panorama-yongning-v16",
     "label": "结合原图空间环境修订的全幅图",
     "approval_scope": "用户要求修正V15空间环境；新图像实施审查不冒充用户对最终像素的单独批准",
     "url": "https://mechgouki.github.io/luoyang-city/",
-    "review_status": "implementation_visual_review_passed_pending_production_verification",
-    "review_status_label": "空间视觉复核通过，待对应提交的正式发布验收",
+    "review_status": "implementation_spatial_review_and_production_verified_historical_calibration_pending",
+    "review_status_label": "V16发布验收已通过；历史空间校准继续推进",
     "user_final_pixels_approved": false,
     "reviewed_source_png_sha256": "06334a3728da4e5408debac7fea66b6dc5d58e44c52ecaf397331128a1547244",
     "visual_review_file": "research/homepage-yongning-v16-20261128/visual-review.md"
@@ -28,16 +32,16 @@
   "geometry_baseline": "v2.4",
   "historical_research_series": "B1—B8",
   "last_verified_release": {
-    "source_commit": "148436edc7707bc4e002d634d6f74b8e3c2ac22c",
-    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46138856161",
-    "acceptance_url": "https://github.com/mechgouki/luoyang-city/tree/a5e0e67d1a6ac30025611599fbeb6d617ca599f2/evidence/homepage-yongning-v15/2026-11-28",
-    "status": "build, deploy and verify-live passed; subsequent user visual rejection is retained separately",
-    "verified_at_beijing": "2026-11-28 19:38:44",
-    "visual_status": "rejected_by_user"
+    "source_commit": "6b06b815e3e2afd2d8612c761ffbaf1fdee9af6a",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46145496695",
+    "acceptance_url": "https://github.com/mechgouki/luoyang-city/tree/cadc6abcee799f8be9b09ec6147f443d974c355d/evidence/homepage-yongning-v16/2026-11-28",
+    "status": "build, deploy and verify-live passed; historical calibration remains distinct from production acceptance",
+    "verified_at_beijing": "2026-11-28 21:02:58",
+    "visual_status": "implementation_visual_review_passed_user_final_pixels_approved_false"
   },
   "handoff_url": "https://github.com/mechgouki/luoyang-city/issues/52",
   "research_log_url": "https://github.com/mechgouki/luoyang-city/issues/47",
-  "meaning": "研究专题、当前图像修订、封存底图与上一技术验收发布分别登记。V15技术门禁通过后被用户视觉否定；V16须完成图像审查和对应提交的生产验收才称为上线。",
+  "meaning": "当前研究推进R17核心区可回查复原，处于构建与上线验收阶段；首页保持已发布验收的V16。V15技术通过后的用户视觉否定、R12/V14未通过候选与原冻结底图继续分别保存。研究与网站完成不表示历史未知或结构可行性已解决。",
   "homepage_candidate": {
     "revision": "panorama-candidate-v14",
     "status": "needs_revision",
@@ -62,5 +66,14 @@
     "evidence_commit": "a5e0e67d1a6ac30025611599fbeb6d617ca599f2",
     "evidence_path": "evidence/homepage-yongning-v15/2026-11-28",
     "original_image_record_sha256": "295cd309c701f03e0663da45ba853a7556851a4341e3cdbe4825fd0528e29847"
+  },
+  "research_previous": {
+    "version": "V6",
+    "implementation_version": "homepage-yongning-v16",
+    "title": "永宁寺塔高度、结构与色彩专题",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-yongning-v6.html",
+    "publication_status": "v6_study_and_v16_homepage_published_and_verified",
+    "structural_feasibility": "not_established",
+    "research_source_commit": "d6e1754fa5b9dd6f3bb79ac3d152ccb6e104eac0"
   }
 }
