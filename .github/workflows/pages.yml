@@ -98,6 +98,8 @@ jobs:
           python -m py_compile tools/city_layout_r10.py tools/city_layout_r10_contract.py tools/city_layout_r10_maps.py tools/city_layout_r10_pdf.py tools/city_layout_r10_page.py tools/city_layout_r10_verify.py tests/test_city_layout_r10.py tests/browser_city_layout_r10.py
           node --check web/core-r17.js
           python -m py_compile tools/core_r17.py tools/core_r17_scene.py tools/core_r17_validate.py tests/test_core_r17.py tests/browser_core_r17.py
+          node --check web/homepage-plan-r18.js
+          python -m py_compile tools/homepage_plan_r18.py tools/homepage_plan_r18_scene.py tests/test_homepage_plan_r18.py tests/browser_homepage_plan_r18.py
       - name: Check all spatial, temporal, terrain and dual-map semantics
         shell: bash
         run: |
@@ -143,6 +145,8 @@ jobs:
           python tools/core_r17_validate.py | tee artifacts/core-r17-source-verify.json
           python -m unittest discover -s tests -p 'test_core_r17.py' -v 2>&1 | tee artifacts/core-r17-tests.txt
           python tools/core_r17.py --verify | tee artifacts/core-r17-publication-verify.json
+          python -m unittest discover -s tests -p 'test_homepage_plan_r18.py' -v 2>&1 | tee artifacts/homepage-plan-r18-tests.txt
+          python tools/homepage_plan_r18.py --verify | tee artifacts/homepage-plan-r18-publication-verify.json
       - name: Fetch pinned browser runtime with preinstalled dependencies
         timeout-minutes: 6
         run: |
@@ -197,6 +201,7 @@ jobs:
               python tests/browser_homepage_approved_v9.py
               python tests/browser_homepage_yongning_v15.py
               python tests/browser_core_r17.py
+              python tests/browser_homepage_plan_r18.py
               python tests/browser_prosperity_city_distribution_p451.py
               python tests/browser_prosperity_road_functions_p452.py
               python tests/browser_prosperity_street_clusters_p453.py
@@ -245,6 +250,16 @@ jobs:
             artifacts/core-r17-tests.txt
             artifacts/core-r17-publication-verify.json
             artifacts/core-r17-browser/
+          retention-days: 30
+      - name: Preserve focused R18 homepage plan evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-plan-r18-build-evidence
+          path: |
+            artifacts/homepage-plan-r18-tests.txt
+            artifacts/homepage-plan-r18-publication-verify.json
+            artifacts/homepage-plan-r18-browser/
           retention-days: 30
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -337,6 +352,7 @@ jobs:
               python tests/browser_homepage_approved_v9.py --base-url "$SITE_URL" --output artifacts/live-homepage-approved-v9-browser
               python tests/browser_homepage_yongning_v15.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-yongning-v16-browser
               python tests/browser_core_r17.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-core-r17-browser
+              python tests/browser_homepage_plan_r18.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-plan-r18-browser
               python tests/browser_prosperity_city_distribution_p451.py --base-url "$SITE_URL" --output artifacts/live-prosperity-city-distribution-p451-browser
               python tests/browser_prosperity_road_functions_p452.py --base-url "$SITE_URL" --output artifacts/live-prosperity-road-functions-p452-browser
               python tests/browser_prosperity_street_clusters_p453.py --base-url "$SITE_URL" --output artifacts/live-prosperity-street-clusters-p453-browser
@@ -373,5 +389,14 @@ jobs:
           name: core-r17-live-evidence
           path: |
             artifacts/live-core-r17-browser/
+            artifacts/live-http.json
+          retention-days: 30
+      - name: Preserve focused R18 homepage plan live evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-plan-r18-live-evidence
+          path: |
+            artifacts/live-homepage-plan-r18-browser/
             artifacts/live-http.json
           retention-days: 30
