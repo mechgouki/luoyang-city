@@ -9,6 +9,10 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'research/core-r17'
+TOWER_PLINTH = 'r11-yongning-YN11-TOWER-PLINTH'
+MATERIAL_PARTS = {'roof', 'wall', 'body-top', 'exposed-edge', 'finial', 'iron-chain',
+                  'wall-plane', 'wall-top-edge', 'plinth-side', 'plinth-top',
+                  'scale-box-side', 'scale-box-top'}
 
 
 def read(path):
@@ -87,6 +91,12 @@ def validate_evidence(root=ROOT):
         assert set(mat['source_ids']) <= refs.keys(), mat['id']
         assert mat['display']['meaning'] == 'screen_display_parameter_not_measured_historic_colour'
         assert mat['limits'], mat['id']
+        rendering = mat['rendering']
+        assert rendering['status'] in {'rendered', 'card_only'}, mat['id']
+        assert rendering['reason'].strip(), mat['id']
+        assert set(rendering['parts']) <= MATERIAL_PARTS, mat['id']
+        assert len(rendering['parts']) == len(set(rendering['parts'])), mat['id']
+        assert bool(rendering['parts']) == (rendering['status'] == 'rendered'), mat['id']
     with (folder / 'materials.csv').open(encoding='utf-8-sig', newline='') as stream:
         rows = list(csv.DictReader(stream))
     key = 'id' if 'id' in rows[0] else 'material_id'
@@ -135,6 +145,63 @@ def projected(points, camera):
                   for axis, row in enumerate(matrix)) for point in points]
 
 
+def projected_at_height(points, height, camera):
+    matrix = camera['raw_matrix_xy_zdisplay_to_uv']
+    scale, shift = camera['uniform_display_scale'], camera['translation_px']
+    return [tuple(scale * (row[0] * point[0] + row[1] * point[1] + row[2] * height)
+                  + shift[axis] for axis, row in enumerate(matrix)) for point in points]
+
+
+def shaded_hex(colour, factor):
+    return '#' + ''.join(f'{min(255, max(0, round(int(colour[i:i + 2], 16) * factor))):02x}'
+                         for i in (1, 3, 5))
+
+
+def validate_rendered_plinth(tower_group, model, feature, view, camera, palette):
+    """Verify the stone sides and the first wall base from source XYZ, not tags alone."""
+    plinth = model['plinth']
+    ring = feature['geometry']['coordinates'][0]
+    if ring[0] == ring[-1]:
+        ring = ring[:-1]
+    sides = [e for e in tower_group.iter() if e.attrib.get('data-part') == 'plinth-side']
+    tops = [e for e in tower_group.iter() if e.attrib.get('data-part') == 'plinth-top']
+    assert len(sides) == len(ring) == 4 and len(tops) == 1, ('Incomplete plinth surfaces', view)
+    ground = projected(ring, camera)
+    order = sorted(range(len(ring)), key=lambda i: (ground[i][1] + ground[(i + 1) % len(ring)][1]) / 2)
+    assert [int(e.attrib['data-face-index']) for e in sides] == order
+    stone = '#d6dbd3' if view == 'massing' else palette['mat-stone-plinth']
+    cap = '#d6dbd3' if view == 'massing' else palette['mat-unknown-neutral']
+    for draw_index, side in enumerate(sides):
+        index = int(side.attrib['data-face-index'])
+        a, b = ring[index], ring[(index + 1) % len(ring)]
+        expected = (projected_at_height([a, b], 0, camera)
+                    + projected_at_height([b, a], 1.8, camera))
+        close_points(svg_points(side), expected, (view, 'stone-plinth-side', index))
+        assert side.attrib['data-material-id'] == 'mat-stone-plinth'
+        assert side.attrib['data-z-unit'] == 'display_unit_not_metre'
+        assert float(side.attrib['data-z-bottom']) == 0 and float(side.attrib['data-z-top']) == 1.8
+        assert side.attrib['fill'] == shaded_hex(stone, [.90, 1.03, .94, 1.10][draw_index])
+    top = tops[0]
+    assert top.attrib['data-material-id'] == 'mat-unknown-neutral', 'Stone was extended to the top surface'
+    assert top.attrib['fill'] == shaded_hex(cap, 1.12)
+    close_points(svg_points(top), projected_at_height(ring, 1.8, camera), (view, 'plinth-top'))
+    assert float(top.attrib['data-z-top']) == model['base_elevation_display_units'] == plinth['top_z_display_units']
+    first = next(e for e in tower_group.iter() if e.attrib.get('data-storey') == '1')
+    walls = [e for e in first.iter() if e.attrib.get('data-part') == 'wall']
+    assert len(walls) == 4
+    proxy = model['upper_proxy_quad_xy_m']
+    middle = [sum(p[k] for p in proxy) / len(proxy) for k in (0, 1)]
+    body = [[middle[k] + model['body_inside_base_ratio'] * (p[k] - middle[k]) for k in (0, 1)]
+            for p in proxy]
+    for wall in walls:
+        i = int(wall.attrib['data-face-index'])
+        a, b = body[i], body[(i + 1) % len(body)]
+        z1 = 1.8 + model['body_height_display_units']
+        expected = projected_at_height([a, b], 1.8, camera) + projected_at_height([b, a], z1, camera)
+        close_points(svg_points(wall), expected, (view, 'tower-first-storey-contact', i))
+        assert float(wall.attrib['data-z-bottom']) == plinth['top_z_display_units']
+
+
 def validate_scene(root=ROOT):
     """Check saved geometry and actual SVG vertices independently of the renderer."""
     folder = root / 'research/core-r17'
@@ -174,6 +241,7 @@ def validate_scene(root=ROOT):
         assert model['source_placement_status'] == source['placement_status']
         assert model['historical_height_m'] is None
         assert model['z_unit'] == 'display_unit_not_metre'
+        assert model['base_elevation_display_units'] == (0 if model['kind'] == 'scale_box' else 1.8)
         assert model['upper_geometry_status'] == 'conditional_display_not_archaeologically_recovered'
         assert 0 < model['body_inside_base_ratio'] <= 1 and 0 <= model['linear_taper_per_storey'] < 0.1
         for part, material_id in model['material_bindings'].items():
@@ -184,6 +252,20 @@ def validate_scene(root=ROOT):
             assert obj['id'] in material['object_ids'], ('Material outside supported object', obj['id'], material_id)
             if material.get('geometry_ids'):
                 assert model['geometry_id'] in material['geometry_ids']
+    assert [model['geometry_id'] for model in models if 'plinth' in model] == [TOWER_PLINTH]
+    tower_model = models_by_id[TOWER_PLINTH]
+    plinth = tower_model['plinth']
+    assert plinth['geometry_id'] == TOWER_PLINTH
+    assert plinth['ground_ring_status'] == 'unaltered_published_plinth_outline'
+    assert plinth['bottom_z_display_units'] == 0
+    assert plinth['top_z_display_units'] == plinth['height_display_units'] == tower_model['base_elevation_display_units'] == 1.8
+    assert plinth['historical_height_m'] is None and plinth['z_unit'] == 'display_unit_not_metre'
+    assert plinth['source_reported_height_m'] == 2.2 and plinth['source_id'] == 'SRC-QIAN2017'
+    assert plinth['source_height_used_as_display_height'] is False
+    assert plinth['subsurface_foundation_extruded'] is False
+    assert plinth['side_material_id'] == tower_model['material_bindings']['plinth_side'] == 'mat-stone-plinth'
+    assert plinth['top_material_id'] == tower_model['material_bindings']['plinth_top'] == 'mat-unknown-neutral'
+    assert plinth['top_material_status'] == 'unknown_surface_display_not_stone_paving'
     fixed = {'r11-yongning-YN11-TOWER-PLINTH': 9, 'r11-yongning-YN11-GATE-S': 3,
              'r11-yongning-YN11-GATE-W': 2, 'r11-changhe-gate-main-base': 3}
     for ident, count in fixed.items():
@@ -212,6 +294,13 @@ def validate_scene(root=ROOT):
             assert set(binding['source_geometry_ids']) <= set(material['geometry_ids'])
     assert display['palette_is_measured_historic_colour'] is False
     assert display['material_confidence_encoded_in_object_colour'] is False
+    shading = display['surface_shading']
+    assert shading['mode'] == 'uniform_schematic_shading'
+    assert shading['prism_side_factors_back_to_front'] == [.90, 1.03, .94, 1.10]
+    assert shading['prism_top_factor'] == 1.12
+    assert shading['roof_face_factors_by_ring_edge'] == [.99, .88, 1.12, .94]
+    for key in ('physical_sun', 'cast_shadows', 'season_reconstructed', 'weather_reconstructed', 'colour_temperature_filter'):
+        assert shading[key] is False, ('Undeclared environmental reconstruction', key)
     for ident, colour in display['palette_display_parameters'].items():
         assert colour == mats[ident]['display']['base_color_hex']
     assert display['road_surface_width_m'] is None
@@ -232,6 +321,7 @@ def validate_scene(root=ROOT):
     assert display['tower_finial']['drawn_disks'] == 11
     assert display['tower_finial']['disk_count_status'] == 'textual_variant_choice_not_unique_confirmed_count'
     groups_by_view, checked_points = {}, 0
+    rendered_material_parts = {ident: set() for ident in mats}
     for name, output in scene['outputs'].items():
         for kind in ('svg', 'png'):
             assert digest(root / output[kind]) == output[kind + '_sha256'], (name, kind, 'Output changed')
@@ -247,6 +337,7 @@ def validate_scene(root=ROOT):
         for ident, group in ground.items():
             assert all('transform' not in e.attrib for e in group.iter()), 'Independent object transform'
             assert ident in objects[group.attrib['data-object-id']]['r11_geometry_ids']
+            assert not any('data-material-id' in e.attrib for e in group.iter()), ('Material applied to source diagram', ident)
             feature = features[ident]
             geom = feature['geometry']
             coordinates = geom['coordinates']
@@ -269,13 +360,38 @@ def validate_scene(root=ROOT):
             assert not upper
             continue
         assert set(upper) == set(models_by_id)
+        for group in groups:
+            if not group.attrib['id'].endswith(('-upper', '-surface')):
+                continue
+            ident, owner = group.attrib['data-geometry-id'], group.attrib['data-object-id']
+            for element in group.iter():
+                if not svg_points(element):
+                    continue
+                mid, part = element.attrib.get('data-material-id'), element.attrib.get('data-part')
+                assert mid in mats and part in MATERIAL_PARTS, ('Unregistered rendered surface', name, ident, part, mid)
+                assert mid in contracts[owner]['material_ids'] and owner in mats[mid]['object_ids']
+                if mats[mid].get('geometry_ids'):
+                    assert ident in mats[mid]['geometry_ids']
+                assert mats[mid]['rendering']['status'] == 'rendered'
+                assert part in mats[mid]['rendering']['parts'], ('Rendered part outside declaration', name, mid, part)
+                if mid == 'mat-stone-plinth':
+                    assert ident == TOWER_PLINTH and part == 'plinth-side', 'Stone material escaped above-ground plinth sides'
+                if part == 'plinth-top':
+                    assert ident == TOWER_PLINTH and mid == 'mat-unknown-neutral'
+                rendered_material_parts[mid].add(part)
         for ident, group in upper.items():
             storeys = [int(e.attrib['data-storey']) for e in group.iter() if 'data-storey' in e.attrib]
             expected = [] if ident == 'r11-gate2-scale' else list(range(1, models_by_id[ident]['storeys'] + 1))
             assert storeys == expected, ('Rendered storey count changed', name, ident)
         tower = upper['r11-yongning-YN11-TOWER-PLINTH']
+        validate_rendered_plinth(tower, tower_model, features[TOWER_PLINTH], name,
+                                 camera['views'][name], display['palette_display_parameters'])
         assert [int(e.attrib['data-chain-index']) for e in tower.iter() if 'data-chain-index' in e.attrib] == [1, 2, 3, 4]
         assert [int(e.attrib['data-finial-disc']) for e in tower.iter() if 'data-finial-disc' in e.attrib] == list(range(1, 12))
+    for ident, material in mats.items():
+        declared = material['rendering']
+        assert rendered_material_parts[ident] == set(declared['parts']), ('Material inventory and actual surfaces differ', ident)
+        assert bool(rendered_material_parts[ident]) == (declared['status'] == 'rendered'), ident
     base_groups = groups_by_view['massing']
     detail_vertices = 0
     for name in ('tinted', 'temple-detail', 'palace-detail'):
@@ -299,7 +415,12 @@ def validate_scene(root=ROOT):
             'ground_vertices_checked': checked_points, 'shared_camera_vertices_checked': detail_vertices,
             'tower_storeys': 9, 'south_gate_storeys': 3, 'west_gate_storeys': 2,
             'new_verified_coordinates': 0, 'new_verified_heights': 0,
-            'material_scope_checked': True, 'partial_geometry_completed': False}
+            'material_scope_checked': True, 'partial_geometry_completed': False,
+            'stone_plinth_sides_checked': True, 'plinth_top_material_unknown': True,
+            'plinth_first_storey_contact_checked': True,
+            'rendered_material_count': sum(bool(parts) for parts in rendered_material_parts.values()),
+            'card_only_material_count': sum(not parts for parts in rendered_material_parts.values()),
+            'schematic_shading_declared': True}
 
 
 def main():
