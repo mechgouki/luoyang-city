@@ -1,0 +1,418 @@
+{
+  "schema": "luoyang-city-panorama-r20-sources-v1",
+  "version": "city-panorama-r20.1",
+  "baseline_commit": "db18dec6f8b9f8b04c3f9a0f1fec321cc84b60a0",
+  "source_inputs_sha256": {
+    "research/homepage-plan-r18/plan.json": "1b28a29f0220d7d9e6253d79f39209f4c38cef57c2e697aa3130c0aa307a20b7",
+    "research/city-massing-r19/scene.json": "8ae632ecc0015813dac69391348a1df7e1459e1427b75e2f1cf31a9e77c87209",
+    "research/city-massing-r19/camera.json": "a126e4ba9914f18ece2304f417a5745d24d139a7324ac7a30aab6ceee6d2b79d",
+    "research/city-massing-r19/display-parameters.json": "c925ba4b8d9d80b9c8caaf9e6ec54e08f2e372223884bd4606b9120c7eb34778",
+    "research/city-massing-r19/city-massing.svg": "70695e95d366ebef8f9eeb24a1110dd2955f54e1feb90b724e89d3260202fd67",
+    "research/city-massing-r19/core-comparison.svg": "1a8c0cfe5e5f614c5e5b9944c9724ffd8b16cb62ee257d6011b98f07aeb7b20e",
+    "research/core-r17/materials.json": "37c12b8ef9e13b883326aa5893656e36e1a626730596cf1dd048052bf6c1238f",
+    "research/core-r17/display-parameters.json": "d30d09f1a9f417484081322136b66172bd0f06f735d2238462c8d00c06754dea",
+    "research/core-r17/sources.json": "430cfa7ed6c765055f5788143afed2aa7ae75b140b120539b45b4786ba456964",
+    "tools/city_panorama_r20_scene.py": "76997826e30f2668637b0dc7a4b4370daa4f0b413d307dd8e585db5ac60cc422"
+  },
+  "ground_authority": {
+    "path": "research/homepage-plan-r18/plan.json",
+    "sha256": "1b28a29f0220d7d9e6253d79f39209f4c38cef57c2e697aa3130c0aa307a20b7",
+    "fields": [
+      "frame",
+      "features"
+    ],
+    "sole_ground_authority": true
+  },
+  "geometry_authority": {
+    "path": "research/city-massing-r19/scene.json",
+    "fields": [
+      "surface_meshes",
+      "models",
+      "conditional_wall_planes"
+    ]
+  },
+  "camera_authority": {
+    "path": "research/city-massing-r19/camera.json",
+    "formal_view_transforms_unchanged": true
+  },
+  "material_authority": {
+    "path": "research/core-r17/materials.json",
+    "binding_source": "research/core-r17/display-parameters.json"
+  },
+  "r17_sources": {
+    "schema": "luoyang-core-r17-sources-v1",
+    "checked_at_beijing": "2026-11-29",
+    "title": "核心区依据来源及实际取得状态",
+    "sources": [
+      {
+        "id": "SRC-LGLJ",
+        "title": "杨衒之《洛阳伽蓝记》卷一·永宁寺",
+        "url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷一",
+        "locator": "永宁寺条：塔、佛殿僧房、四门三段",
+        "kind": "ancient_text",
+        "source_family": "LUOYANG-QIELANJI",
+        "access_status": "text_opened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+            "pointer": "/sources/0",
+            "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+          }
+        ],
+        "limits": [
+          "现代数字转录；不等同原刻本影印。",
+          "九层与门楼层数是文字约束，丈尺、金属用语及装饰语不自动转成现代工程值。"
+        ]
+      },
+      {
+        "id": "SRC-ZHOU",
+        "title": "周祖谟《洛阳伽蓝记校释》卷一",
+        "url": "https://deerpark.app/cbeta/B0077/1",
+        "locator": "永宁寺条三户六窗、金铃/金钉等校读",
+        "kind": "ancient_text",
+        "source_family": "LUOYANG-QIELANJI",
+        "access_status": "prior_collation_reused_not_reopened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+            "pointer": "/sources/1",
+            "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+          }
+        ],
+        "limits": [
+          "本轮保留V6已登记异文，不宣称重新完成版本校勘。"
+        ]
+      },
+      {
+        "id": "SRC-FAN",
+        "title": "范祥雍《洛阳伽蓝记校注》卷一",
+        "url": "https://deerpark.app/cbeta/B0078/1",
+        "locator": "永宁寺条门扉与塔刹盘数校读",
+        "kind": "ancient_text",
+        "source_family": "LUOYANG-QIELANJI",
+        "access_status": "prior_collation_reused_not_reopened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+            "pointer": "/sources/2",
+            "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+          }
+        ],
+        "limits": []
+      },
+      {
+        "id": "SRC-QIAN2017",
+        "title": "钱国祥《北朝佛寺木塔的比较研究》",
+        "url": "https://www.sohu.com/a/198920371_199807",
+        "locator": "《中原文物》2017（4）43—54；第三节永宁寺，初层前檐墙与地面段",
+        "kind": "archaeologist_research",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "author_institution_republication_opened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+            "pointer": "/sources/3",
+            "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+          }
+        ],
+        "limits": [
+          "考古所中国考古网公开转载；并非本轮新取得完整1996发掘报告。",
+          "同一遗址研究链，不能与早期发掘报道重复计为独立实测。"
+        ]
+      },
+      {
+        "id": "SRC-NARA1995",
+        "title": "玉田芳英、次山淳《北魏洛陽城永寧寺址の調査》",
+        "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/5227/1/AN00181387_1995_2_3.pdf",
+        "locator": "奈良国立文化财研究所年报1995，2—3页；西院墙段，数据库发行日1996-03-15",
+        "kind": "excavation_participant_report",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "pdf_text_opened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/city-plan-r11/yongning-published-plan.json",
+            "pointer": "/supporting_source_refs/0",
+            "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+          }
+        ],
+        "limits": [
+          "白土表层与赤彩记录限于西院墙观察；非全院完整色彩记录。",
+          "本轮不从图版留白或不可辨处补绘西门轮廓。"
+        ]
+      },
+      {
+        "id": "SRC-ZHU2010",
+        "title": "朱岩石《北朝の造瓦技術（北朝制瓦技术的考古学研究）》",
+        "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/988/1/BB04047812_16_40.pdf",
+        "locator": "2010，16—40页；21—23页北魏洛阳及永宁寺瓦的材质与色泽，27/38页磨研技术",
+        "kind": "archaeological_material_research",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "pdf_relevant_text_opened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [],
+        "limits": [
+          "瓦色与工艺描述不能确定每片屋顶的全部铺装、精确色值或塔层分配。",
+          "抛光/磨研光泽不能直接解释为施釉。"
+        ]
+      },
+      {
+        "id": "SRC-UNESCO06A",
+        "title": "汉魏洛阳故城保护管理规划图06a",
+        "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=3457",
+        "locator": "2012申遗资料PDF第3457页；1997航摄/1999测绘来源底图",
+        "kind": "registered_source_plan",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_registered_trace_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/prosperity-v1/geographic-evidence.json",
+            "pointer": "/features",
+            "sha256": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79"
+          },
+          {
+            "path": "research/city-plan-r11/frame-bindings.json",
+            "pointer": "",
+            "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+          }
+        ],
+        "limits": [
+          "来源框为西安1980派生局部AEQD，不是WGS84或新的现场测量。",
+          "同名图符对应只作候选绑定，共享实地控制点未验证。"
+        ]
+      },
+      {
+        "id": "SRC-S37",
+        "title": "宫城阊阖门平剖图及门基表值",
+        "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962",
+        "locator": "PDF1962页/附件37；门基表值见PDF1927页/附件2",
+        "kind": "registered_source_plan",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_registered_trace_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/prosperity-v3/gate-plan.json",
+            "pointer": "/sources",
+            "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d"
+          },
+          {
+            "path": "research/prosperity-v3/gate-plan.json",
+            "pointer": "/components",
+            "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d"
+          }
+        ],
+        "limits": [
+          "555×434原生图20米尺的既有等比量读；开口与开放边不补齐。",
+          "表列44.5×24.4米不反向拉伸刊图。"
+        ]
+      },
+      {
+        "id": "SRC-DPM2025",
+        "title": "杭侃《〈洛阳伽蓝记〉慧嶷故事四论》图二右",
+        "url": "https://img.dpm.org.cn/Uploads/file/2026/03/03/1772531673ogEopWUYs218985.pdf#page=9",
+        "locator": "《故宫博物院院刊》2025年第11期，61页图二右；重刊1996报告第7页总平面",
+        "kind": "registered_source_plan",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_registered_trace_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/city-plan-r11/yongning-published-plan.json",
+            "pointer": "/source_refs/0",
+            "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+          },
+          {
+            "path": "research/city-plan-r11/yongning-published-plan.json",
+            "pointer": "/components",
+            "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+          }
+        ],
+        "limits": [
+          "取得的是官方期刊重刊，非本轮新取得1996原书；原书图号仍未核。",
+          "2026为上传路径日期，不是论文出版年；同页左侧模式图不进入事实轮廓。",
+          "全图不能证明每条线均为516—528同层实测遗迹。"
+        ]
+      },
+      {
+        "id": "SRC-QIAN2012",
+        "title": "钱国祥《汉魏洛阳故城北魏宫城中枢区南部的合作勘察》",
+        "url": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf",
+        "locator": "2012年中日合作考古会议公开稿，中文印刷28—30页",
+        "kind": "archaeologist_report",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_extracted_data_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/prosperity-v4/axis-measurements.json",
+            "pointer": "/sources/0",
+            "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+          },
+          {
+            "path": "research/prosperity-v4/axis-measurements.json",
+            "pointer": "/second_gate",
+            "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+          },
+          {
+            "path": "research/prosperity-v4/axis-measurements.json",
+            "pointer": "/third_gate",
+            "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+          }
+        ],
+        "limits": [
+          "95/80/300米报道端点未给定；不是三个已测中心距。",
+          "三号门40×10米是早期南部残存，不是完整门基。"
+        ]
+      },
+      {
+        "id": "SRC-NARA2011",
+        "title": "城仓正祥《漢魏洛陽城—北魏宮城西南隅の発掘調査》",
+        "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/1974/1/BA67898227_2011_006_007.pdf",
+        "locator": "奈文研紀要2011 pp.6–7；三号门距太极殿约200米",
+        "kind": "excavation_summary",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_extracted_data_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/prosperity-v4/primary-source-audit.json",
+            "pointer": "/alternatives/0",
+            "sha256": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78"
+          },
+          {
+            "path": "research/prosperity-v4/primary-source-audit.json",
+            "pointer": "/sources/2",
+            "sha256": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78"
+          }
+        ],
+        "limits": [
+          "与2012约300米版本并列，不以绘图位移消除。"
+        ]
+      },
+      {
+        "id": "SRC-JLU2016",
+        "title": "《汉魏洛阳城太极殿遗址发掘获重要成果》",
+        "url": "https://bjkg.jlu.edu.cn/info/1048/1613.htm",
+        "locator": "吉林大学边疆考古研究中心2016-11-01转载；中心殿基、太极东堂及连接遗迹段",
+        "kind": "institutional_republication_of_excavation_report",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "full_text_opened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/prosperity-v4/taiji-court-relations.json",
+            "pointer": "/sources/0",
+            "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+          },
+          {
+            "path": "research/prosperity-v4/taiji-court-relations.json",
+            "pointer": "/main_hall",
+            "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+          },
+          {
+            "path": "research/prosperity-v4/taiji-court-relations.json",
+            "pointer": "/east_hall",
+            "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+          }
+        ],
+        "limits": [
+          "主殿台基晚期改建、东堂多期墙皮须保留，不能把现存表面全部指定为目标年。",
+          "同东西向排列为关系；本批未取得与R11绑定的逐角点控制。"
+        ]
+      },
+      {
+        "id": "SRC-XU2020",
+        "title": "徐龙国《两汉魏晋南北朝都城建筑的发展演变》",
+        "url": "https://hrczh.cass.cn/sxqy/kgx/202502/W020250228392257504164.pdf",
+        "locator": "《中原文物》2020年第3期，图三及太极殿与东堂描述",
+        "kind": "archaeological_research",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_extracted_data_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/prosperity-v4/taiji-court-relations.json",
+            "pointer": "/sources/1",
+            "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+          },
+          {
+            "path": "research/prosperity-v4/axis-measurements.json",
+            "pointer": "/taiji",
+            "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+          }
+        ],
+        "limits": [
+          "48×23米、间距14米与2016版分开记录，不平均或拼成单个实测值。"
+        ]
+      },
+      {
+        "id": "SRC-QIAN2018",
+        "title": "钱国祥《汉魏洛阳故城居中宫城制度考》",
+        "url": "https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html",
+        "locator": "2018-07-04；阊阖门四特点、宫城三门与太极三殿段",
+        "kind": "archaeologist_research",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "full_text_opened_this_stage",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [],
+        "limits": [
+          "阊阖门三重楼有研究引文支持；具体层高、屋顶与双阙立面仍无本轮实测依据。"
+        ]
+      },
+      {
+        "id": "SRC-NARA2013",
+        "title": "今井晃树《漢魏洛陽城—北魏宮城西南隅の調査成果—》",
+        "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/6157/1/BA67898227_2013_052_053.pdf",
+        "locator": "奈良文化财研究所纪要2013，52页图69、53页分期描述",
+        "kind": "registered_source_plan",
+        "source_family": "CASS-NARA-LUOYANG",
+        "access_status": "existing_registered_trace_reused",
+        "checked_at_beijing": "2026-11-29",
+        "source_records": [
+          {
+            "path": "research/city-plan-r11/palace-2013-published-plan.json",
+            "pointer": "/source_refs",
+            "sha256": "1c541fa221638c8687736210896d40442eb5c8adf91b25082dd5a70af794943b"
+          }
+        ],
+        "limits": [
+          "图示版筑范围、调查标块和道路必须按角色区分；不能全部变成建筑。",
+          "与06a的轴线长度差异保留，不混成一份实测总图。"
+        ]
+      }
+    ],
+    "source_independence_note": "多份公开材料可能来自同一考古队及同一发掘资料链；不按转载数量累加独立证据。",
+    "unobtained_items": [
+      {
+        "title": "1996年永宁寺1979—1994完整发掘报告原书及可核原图",
+        "status": "not_obtained_as_full_original_this_stage",
+        "use": "现有官方重刊只承担已登记局部图线；不宣称原书全读。"
+      },
+      {
+        "title": "赵春燕《北魏洛阳永宁寺遗址出土影塑像残片彩绘颜料的初步分析》",
+        "status": "official_toc_verified_prior_review_full_text_not_obtained",
+        "url": "https://www.ecsponline.com/goods.php?id=223491",
+        "locator": "科技考古第七辑，2023，第19—26页",
+        "use": "尚无正文结论进入材料表；即使取得也须区分造像与建筑。"
+      },
+      {
+        "title": "二、三号门完整带尺原始发掘平面及局部—母图共享控制",
+        "status": "not_independently_obtained",
+        "use": "保留尺度片与残部，不补成精确完整建筑。"
+      },
+      {
+        "title": "太极东、西堂共同坐标与目标期细分图",
+        "status": "not_obtained_for_r11_attachment",
+        "use": "用关系侧栏说明，不生成未证足迹。"
+      }
+    ]
+  },
+  "historical_coordinate_additions": 0,
+  "note": "Current-source continuation only; no new historical-source claim or evidence-grade upgrade."
+}
