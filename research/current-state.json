@@ -1,46 +1,46 @@
 {
   "schema": "luoyang-current-state-v1",
-  "updated_at_beijing": "2026-11-29",
+  "updated_at_beijing": "2026-11-30",
   "target_years": [
     516,
     528
   ],
   "research": {
-    "version": "R18",
-    "implementation_version": "homepage-plan-r18.1",
-    "title": "首页全城平面与核心区同源放大",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-homepage-plan-r18.html",
-    "publication_status": "stage_1_pushed_homepage_integration_under_validation",
-    "publication_status_label": "首阶段图稿已push；首页接入与正式发布验收中",
-    "baseline_source_commit": "664f3423b592389af73f697978bd3a8d39368928",
-    "draft_checkpoint_commit": "09b810b1394f9bcab5c61f5123ec8fc2760a7f1b",
+    "version": "R21",
+    "implementation_version": "roads-water-r21.1",
+    "title": "道路纠错、水流接续与全城骨架鸟瞰",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r21.html",
+    "publication_status": "research_and_website_implementation_under_validation",
+    "publication_status_label": "研究与图稿已落实；正式发布状态以本版验收记录为准",
+    "baseline_source_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
     "new_ancient_coordinates": 0,
-    "city_wide_metric_registration": false
+    "city_wide_metric_registration": false,
+    "full_city_roads_and_waters_reconstructed": false
   },
   "homepage": {
-    "revision": "homepage-plan-r18.1",
-    "label": "全城共同平面与核心区同源放大",
-    "approval_scope": "用户2026-11-29授权先做首页全城平面并按阶段commit、push；后续鸟瞰沿用同一布局。",
+    "revision": "roads-water-r21.1",
+    "label": "道路水系骨架鸟瞰与关系总图",
+    "approval_scope": "用户2026-11-29要求道路、河流与水系优先，再改善首页全市鸟瞰；既有里程碑自动发布授权沿用。",
     "url": "https://mechgouki.github.io/luoyang-city/",
-    "review_status": "draft_review_passed_website_acceptance_pending",
-    "review_status_label": "图稿审查通过；首页接入验收中，V16艺术图保留",
+    "review_status": "implementation_review_pending_production_acceptance",
+    "review_status_label": "本轮加入骨架对照；V16艺术全景保留，古岸与桥头校准继续研究",
     "user_final_pixels_approved": false,
-    "visual_review_file": "research/homepage-plan-r18/review.json",
+    "visual_review_file": "research/roads-water-r21/review.json",
     "retained_artwork_revision": "panorama-yongning-v16"
   },
   "geometry_baseline": "v2.4",
   "historical_research_series": "B1—B8",
   "last_verified_release": {
-    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
-    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
-    "acceptance_url": "https://github.com/mechgouki/luoyang-city/tree/8e0e1883631bf5dc4679f9aaaa1661bcaa5a07ff/evidence/core-r17/2026-11-29",
-    "status": "R17.2 build, deploy and verify-live passed; R18 requires its own acceptance",
-    "verified_at_beijing": "2026-11-29 12:27:30",
-    "visual_status": "source_geometry_and_conditional_massing_reviewed_not_full_historical_reconstruction"
+    "source_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46259280753",
+    "acceptance_url": "https://github.com/mechgouki/luoyang-city/tree/e37724351800849f72ca89d67755274848ab0786/evidence/city-panorama-r20/2026-11-29",
+    "status": "R20 build, deploy and verify-live passed; R21 requires its own acceptance",
+    "verified_at_beijing": "2026-11-29 20:21:37",
+    "visual_status": "same_ground_massing_camera_and_scoped_pale_materials_not_full_historical_city"
   },
   "handoff_url": "https://github.com/mechgouki/luoyang-city/issues/52",
   "research_log_url": "https://github.com/mechgouki/luoyang-city/issues/47",
-  "meaning": "R17.2已由664f342正式发布并验收。当前接续R18首页全城平面，第一阶段图稿已push，沿用237项R11图元并按原ID接入34项R17核心地面。此登记是构建时快照，R18最终发布状态以#52及对应永久验收记录为准。候选接入、未定位对象、古高与水岸边界不因首页展示而升级。",
+  "meaning": "本轮恢复道路、河流与水系为优先任务，先核宫内道路纠错、水流分支和未定接口，再推进可定位段及首页鸟瞰。R20已正式验收；R21此登记为构建时快照，不提前声明全城水陆网络已准确复原。",
   "homepage_candidate": {
     "revision": "panorama-candidate-v14",
     "status": "needs_revision",
@@ -67,19 +67,12 @@
     "original_image_record_sha256": "295cd309c701f03e0663da45ba853a7556851a4341e3cdbe4825fd0528e29847"
   },
   "research_previous": {
-    "version": "R17",
-    "implementation_version": "core-r17.2",
-    "title": "太极殿组—宫门序列—御道—永宁寺可回查复原",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
+    "version": "R20",
+    "implementation_version": "city-panorama-r20.1",
+    "title": "淡彩鸟瞰全景与核心区同源对照",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-city-panorama-r20.html",
     "publication_status": "published_and_live_verified",
-    "structural_feasibility": "not_established",
-    "evidence_checkpoint_commit": "99e983706547d3587315a31d1154d1aff4c6fdde",
-    "baseline_source_commit": "6b06b815e3e2afd2d8612c761ffbaf1fdee9af6a",
-    "homepage_replacement": false,
-    "publication_status_label": "R17.2已上线并通过正式验收",
-    "scene_checkpoint_commit": "1c246f636b0e4311cec73bfdfbaa752b4ef076c6",
-    "material_checkpoint_commit": "a51a90926ec73f213129e0b824bccc887c5eb283",
-    "source_commit": "664f3423b592389af73f697978bd3a8d39368928"
+    "source_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5"
   },
   "research_history": [
     {
