@@ -99,7 +99,8 @@ def restore_city_panorama_r20_context(info, reader):
         return info, reader
     get = lru_cache(maxsize=None)(reader)
     meta, hashes = info[KEY], info['files_sha256']
-    assert meta == json.loads(get(META)) and digest(get(META)) == hashes[META]
+    assert digest(get(META)) == hashes[META]
+    assert meta == json.loads(get(META))
     assert meta['version'] == VERSION and meta['source_commit'] == info['source_commit']
     previous_raw = get(PREVIOUS_INFO)
     assert digest(previous_raw) == meta['previous_build_info_sha256'] == hashes[PREVIOUS_INFO]
@@ -127,8 +128,8 @@ def restore_city_panorama_r20_context(info, reader):
         assert after.index(b'id="home-roads-water-r21"') < after.index(b'id="home-plan-r18"')
         overrides[page] = before
     assert digest(overrides['release.json']) == old['files_sha256']['release.json']
-    assert json.loads(get('release.json')) == current_release(json.loads(overrides['release.json']))
     assert digest(get('release.json')) == hashes['release.json']
+    assert json.loads(get('release.json')) == current_release(json.loads(overrides['release.json']))
     expected = copy.deepcopy(old)
     expected[KEY], expected['files_sha256'] = meta, hashes
     assert info == expected
