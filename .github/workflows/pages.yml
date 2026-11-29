@@ -161,6 +161,9 @@ jobs:
             --workdir /work mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_homepage_plan_r18.py
+              python tests/browser_core_r17.py
+              python tests/browser_homepage_yongning_v15.py
               python tests/browser_city_common_p470.py
               python tests/browser_city_north_p471.py
               python tests/browser_city_west_p472.py
@@ -199,9 +202,6 @@ jobs:
               python tests/browser_city_b8.py
               python tests/browser_homepage_v1.py
               python tests/browser_homepage_approved_v9.py
-              python tests/browser_homepage_yongning_v15.py
-              python tests/browser_core_r17.py
-              python tests/browser_homepage_plan_r18.py
               python tests/browser_prosperity_city_distribution_p451.py
               python tests/browser_prosperity_road_functions_p452.py
               python tests/browser_prosperity_street_clusters_p453.py
@@ -314,6 +314,9 @@ jobs:
             mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_homepage_plan_r18.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-plan-r18-browser
+              python tests/browser_core_r17.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-core-r17-browser
+              python tests/browser_homepage_yongning_v15.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-yongning-v16-browser
               python tests/browser_city_common_p470.py --base-url "$SITE_URL" --output artifacts/live-city-common-p470-browser
               python tests/browser_city_north_p471.py --base-url "$SITE_URL" --output artifacts/live-city-north-p471-browser
               python tests/browser_city_west_p472.py --base-url "$SITE_URL" --output artifacts/live-city-west-p472-browser
@@ -350,9 +353,6 @@ jobs:
               python tests/browser_city_b8.py --base-url "$SITE_URL" --output artifacts/live-city-b8-browser
               python tests/browser_homepage_v1.py --base-url "$SITE_URL" --output artifacts/live-homepage-v1-browser
               python tests/browser_homepage_approved_v9.py --base-url "$SITE_URL" --output artifacts/live-homepage-approved-v9-browser
-              python tests/browser_homepage_yongning_v15.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-yongning-v16-browser
-              python tests/browser_core_r17.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-core-r17-browser
-              python tests/browser_homepage_plan_r18.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-plan-r18-browser
               python tests/browser_prosperity_city_distribution_p451.py --base-url "$SITE_URL" --output artifacts/live-prosperity-city-distribution-p451-browser
               python tests/browser_prosperity_road_functions_p452.py --base-url "$SITE_URL" --output artifacts/live-prosperity-road-functions-p452-browser
               python tests/browser_prosperity_street_clusters_p453.py --base-url "$SITE_URL" --output artifacts/live-prosperity-street-clusters-p453-browser

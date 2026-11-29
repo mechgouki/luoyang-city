@@ -199,6 +199,23 @@ class PublicationAcceptance(unittest.TestCase):
             self.assertEqual(self.info['files_sha256'][path], previous_info['files_sha256'][path])
             self.assertEqual(self.read(path), previous_read(path))
 
+    def test_homepage_dependencies_remain_fingerprinted(self):
+        from city_nodes_r7_verify import Document
+        meta = self.info[publisher.KEY]
+        stylesheet = meta['homepage_stylesheet']
+        expected = self.read(publisher.FOLDER + '/topic.css')
+        self.assertEqual(stylesheet, publisher.style_asset(expected))
+        self.assertEqual(self.read(stylesheet), expected)
+        self.assertEqual(self.info['files_sha256'][stylesheet], hashlib.sha256(expected).hexdigest())
+        for page in publisher.PAGES:
+            document = Document(self.read(page))
+            dependencies = [attrs.get('src') or attrs.get('href') for tag, attrs in document.elements
+                            if tag == 'script' and attrs.get('src')
+                            or tag == 'link' and attrs.get('rel') == 'stylesheet']
+            self.assertTrue(dependencies)
+            self.assertTrue(all(path.startswith('./_assets/') for path in dependencies), (page, dependencies))
+            self.assertEqual(dependencies.count('./' + stylesheet), 1)
+
     def test_pdf_and_offline_bundle_contain_the_published_drawings(self):
         meta = self.info[publisher.KEY]
         pdf = PdfReader(io.BytesIO(self.read(publisher.PDF)))

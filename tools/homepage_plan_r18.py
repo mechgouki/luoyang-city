@@ -35,7 +35,7 @@ MILESTONE = 'R18 首页全城平面：共同布局、核心区放大与逐项回
 REQUIRED_SOURCE = ('homepage-plan.svg', 'homepage-plan.png', 'core-plan.svg', 'core-plan.png',
                    'plan.json', 'view-contract.json', 'sources.json', 'review.json')
 SOURCE_PDF = 'homepage-plan-r18-atlas.pdf'
-STYLE_TAG = b'<link rel="stylesheet" href="./homepage-plan-r18/topic.css">\n'
+STYLE_TAG_PATTERN = re.compile(rb'<link rel="stylesheet" href="\./(_assets/[0-9a-f]{20}-homepage-plan-r18\.css)">\n')
 HOME_ENTRY = '''
 <section id="home-plan-r18" aria-labelledby="home-plan-r18-title">
   <div class="r18-home-heading"><div><p class="r18-home-kicker">516—528 · 全城平面</p><h2 id="home-plan-r18-title">从一张平面，读懂洛阳。</h2></div><p class="r18-home-intro">沿着太极殿、宫门、御道与永宁寺，先看全城格局，再进入建筑与史料。全城与核心区共用一套来源几何。</p></div>
@@ -47,6 +47,17 @@ HOME_ENTRY = '''
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def style_asset(raw=None):
+    stylesheet = (ROOT / 'web/homepage-plan-r18.css').read_bytes() if raw is None else raw
+    return '_assets/' + digest(stylesheet)[:20] + '-homepage-plan-r18.css'
+
+
+def style_tag(asset=None):
+    name = style_asset() if asset is None else asset
+    assert re.fullmatch(r'_assets/[0-9a-f]{20}-homepage-plan-r18\.css', name)
+    return ('<link rel="stylesheet" href="./' + name + '">\n').encode('utf-8')
 
 
 def load(path):
@@ -86,15 +97,15 @@ def add_home(raw):
     anchor = b'  <section id="home-hero"'
     assert raw.count(anchor) == 1, 'Missing exact existing homepage hero anchor'
     assert raw.count(b'</head>') == 1
-    return raw.replace(b'</head>', STYLE_TAG + b'</head>', 1).replace(anchor, HOME_ENTRY + anchor, 1)
+    return raw.replace(b'</head>', style_tag() + b'</head>', 1).replace(anchor, HOME_ENTRY + anchor, 1)
 
 
 def strip_home(raw):
-    markers = (b'id="home-plan-r18"', STYLE_TAG)
-    if not any(marker in raw for marker in markers):
+    styles = list(STYLE_TAG_PATTERN.finditer(raw))
+    if b'id="home-plan-r18"' not in raw and not styles:
         return raw
-    assert raw.count(HOME_ENTRY) == 1 and raw.count(STYLE_TAG) == 1, 'Incomplete or changed R18 homepage layer'
-    return raw.replace(HOME_ENTRY, b'', 1).replace(STYLE_TAG, b'', 1)
+    assert raw.count(HOME_ENTRY) == 1 and len(styles) == 1, 'Incomplete or changed R18 homepage layer'
+    return raw.replace(HOME_ENTRY, b'', 1).replace(styles[0].group(0), b'', 1)
 
 
 def current_release(previous):
@@ -126,7 +137,11 @@ def restore_core_r17_context(info, reader):
     additions = set(meta['files_sha256'])
     assert set(hashes) == set(old['files_sha256']) | additions | {META}
     assert additions == set(hashes) - set(old['files_sha256']) - {META}
-    assert all(path.startswith(FOLDER + '/') or path == PAGE for path in additions)
+    stylesheet = meta['homepage_stylesheet']
+    assert stylesheet == style_asset(get(FOLDER + '/topic.css'))
+    assert get(stylesheet) == get(FOLDER + '/topic.css')
+    assert meta['homepage_stylesheet_sha256'] == hashes[stylesheet] == digest(get(stylesheet))
+    assert all(path.startswith(FOLDER + '/') or path in {PAGE, stylesheet} for path in additions)
     protected = set(old['files_sha256']) - MUTABLE
     assert len(protected) == meta['protected_public_file_count']
     assert all(hashes[path] == old['files_sha256'][path] for path in protected)
@@ -136,6 +151,7 @@ def restore_core_r17_context(info, reader):
         assert digest(before) == old['files_sha256'][page] == meta['homepage_before_sha256'][page]
         assert digest(after) == hashes[page] == meta['homepage_after_sha256'][page]
         assert after.count(HOME_ENTRY) == 1 and strip_home(after) == before
+        assert after.count(style_tag(stylesheet)) == 1, 'Homepage does not use its recorded fingerprinted R18 stylesheet'
         assert after.index(b'id="home-plan-r18"') < after.index(b'id="home-hero"')
         overrides[page] = before
     assert digest(overrides['release.json']) == old['files_sha256']['release.json']
@@ -268,7 +284,9 @@ def build():
             (public / path.name).write_bytes(raw)
     (SITE / PDF).write_bytes(stamped_pdf((RESEARCH / SOURCE_PDF).read_bytes(), commit))
     pdf = pdf_metadata((SITE / PDF).read_bytes())
-    (public / 'topic.css').write_bytes((ROOT / 'web/homepage-plan-r18.css').read_bytes())
+    stylesheet_raw = (ROOT / 'web/homepage-plan-r18.css').read_bytes()
+    (public / 'topic.css').write_bytes(stylesheet_raw)
+    (SITE / style_asset(stylesheet_raw)).write_bytes(stylesheet_raw)
     (public / 'topic.js').write_bytes((ROOT / 'web/homepage-plan-r18.js').read_bytes())
     for name in ('homepage-plan-r18-handoff.md', 'homepage-plan-r18-release-notes.md'):
         path = ROOT / 'docs' / name
@@ -300,6 +318,7 @@ def build():
             'source_commit': commit, 'page': PAGE, 'metadata': META, 'manifest': MANIFEST, 'bundle': BUNDLE,
             'plan': FOLDER + '/plan.json', 'view_contract': FOLDER + '/view-contract.json',
             'sources': FOLDER + '/sources.json', 'review': FOLDER + '/review.json',
+            'homepage_stylesheet': style_asset(stylesheet_raw), 'homepage_stylesheet_sha256': digest(stylesheet_raw),
             'view_ids': ['all', 'core'], 'object_ids': [obj['id'] for obj in objects],
             'core_object_count': len(objects), 'pdf': pdf,
             'new_ancient_coordinates': 0, 'source_geometry_changed': False,
@@ -348,6 +367,7 @@ def verify(info, reader):
     assert info['source_commit'] in str((atlas.metadata or {}).get('/Keywords', ''))
     assert get(PAGE) == make_page(info['source_commit'], plan), 'Page is not derived from the published plan'
     assert get(FOLDER + '/topic.css') == (ROOT / 'web/homepage-plan-r18.css').read_bytes()
+    assert meta['homepage_stylesheet'] == style_asset()
     assert get(FOLDER + '/topic.js') == (ROOT / 'web/homepage-plan-r18.js').read_bytes()
     page = verify_links(get(PAGE), hashes, current=PAGE)
     assert len(page.ids) == len(set(page.ids)), 'Duplicate page identifiers'
@@ -360,7 +380,7 @@ def verify(info, reader):
         assert 'home-hero' in document.ids
         assert any(tag == 'a' and attrs.get('href') == '#home' and attrs.get('data-home-nav') == 'home'
                    for tag, attrs in document.elements), 'Existing homepage route is missing'
-        entry = verify_links(HOME_ENTRY + STYLE_TAG, hashes, current=homepage,
+        entry = verify_links(HOME_ENTRY + style_tag(meta['homepage_stylesheet']), hashes, current=homepage,
                              document_ids=set(document.ids) | {'home'})
         for tag, attrs in entry.elements:
             if 'data-home-scroll' in attrs:
