@@ -1,0 +1,104 @@
+{
+  "schema": "luoyang-core-r17-2-local-pdf-review-v1",
+  "status": "passed",
+  "reviewed_by": "/root/r17_audit",
+  "scope": "Local targeted acceptance and visual review only; not production deployment acceptance",
+  "publication_source_commit": "a51a90926ec73f213129e0b824bccc887c5eb283",
+  "publication_version": "core-r17.2",
+  "runtime": "Python 3.11 with CI-pinned dependencies",
+  "tests": {
+    "command": "python -m unittest discover -s tests -p test_core_r17.py -v",
+    "count": 18,
+    "status": "passed",
+    "raw_log": "test-and-publication-verify.txt"
+  },
+  "publication_verify": {
+    "command": "python tools/core_r17.py --verify",
+    "status": "passed",
+    "objects": 15,
+    "materials": 14,
+    "pdf_pages": 5,
+    "protected_public_files": 1029,
+    "offline_files_match_publication": true
+  },
+  "render_command": "pdftoppm -png -r 120 _site/core-r17/core-r17-atlas.pdf /workspace/scratch/1c9fdef1d177/r17-2-pdf-review/page",
+  "visual_method": "Every page rendered with Poppler and visually inspected as a full image; no conclusions based only on extraction.",
+  "pages": [
+    {
+      "page": 1,
+      "visual_status": "passed",
+      "notes": "共同平面：中文、图注、未定位侧栏完整；原来源图线和尺度片角色保持。",
+      "width_pt": 1190.55118,
+      "height_pt": 841.889764,
+      "cjk_character_count": 540,
+      "rendered_image": "page-1.png",
+      "rendered_image_sha256": "0609274b4b72341a1651006825ebaabbab134726119befb216b98c0a54009ae7"
+    },
+    {
+      "page": 2,
+      "visual_status": "passed",
+      "notes": "受控体量：九层塔与三重门清楚；灰模台壁承接塔首层；未补充未知门楼。",
+      "width_pt": 1190.55118,
+      "height_pt": 841.889764,
+      "cjk_character_count": 548,
+      "rendered_image": "page-2.png",
+      "rendered_image_sha256": "a64c2a5a62c889e77b7c9f3ffebe04975cadae6568b4dc2787e7a6f399939b34"
+    },
+    {
+      "page": 3,
+      "visual_status": "passed",
+      "notes": "淡彩候选：材质部位与灰模一致；朱色限初层，西墙浅色不扩展其他墙。",
+      "width_pt": 1190.55118,
+      "height_pt": 841.889764,
+      "cjk_character_count": 549,
+      "rendered_image": "page-3.png",
+      "rendered_image_sha256": "540d6773e5a0e191e321903795aaa01f72d55364e18d81322e7edc2ccf0703b5"
+    },
+    {
+      "page": 4,
+      "visual_status": "passed",
+      "notes": "永宁寺细图：新增窄台壁可见、台面中性；塔首层与台顶接触，没有悬空；地下大框仍为线。",
+      "width_pt": 1190.55118,
+      "height_pt": 841.889764,
+      "cjk_character_count": 453,
+      "rendered_image": "page-4.png",
+      "rendered_image_sha256": "ab3e5abd14095822a50be08501df9746b06afe7280a0f088b5ddb1b0f19127c2"
+    },
+    {
+      "page": 5,
+      "visual_status": "passed",
+      "notes": "宫门序列细图：残存三号门、透明二号门、阊阖门三重与开放双阙可读；太极主殿标注使用白描边，字形完整。",
+      "width_pt": 1190.55118,
+      "height_pt": 841.889764,
+      "cjk_character_count": 494,
+      "rendered_image": "page-5.png",
+      "rendered_image_sha256": "95324741fb12e10b3ebe6a168c0b2e74e303ad519dfdef7205ec7a895f867a0d"
+    }
+  ],
+  "reviewed_files_sha256": {
+    "_site/core-r17/core-r17-atlas.pdf": "b65cd670341b1ec880e4407a6b356253a6e88f3854a8995306e47d2c09556351",
+    "_site/build-info.json": "7834a8b9c366af6f96ce47988a912d563e0448e0fc191ff152da4ad7a75df264",
+    "research/core-r17/scene.json": "cc3c0d24e8d7e72c7a3ee6ece9fd4d0b16bef7ceae32d52670373c437aa05b9a",
+    "research/core-r17/display-parameters.json": "d30d09f1a9f417484081322136b66172bd0f06f735d2238462c8d00c06754dea",
+    "research/core-r17/materials.json": "37c12b8ef9e13b883326aa5893656e36e1a626730596cf1dd048052bf6c1238f",
+    "tools/core_r17_scene.py": "9f305ab856a35dbd377e0b5cd2a5998e6cff2cfd80bf7d3ebaec58a4528688db",
+    "tools/core_r17_validate.py": "6193a8902ac8df49009e3bcb2b188bd47191e57ee316bb863324d94877b66507",
+    "tests/test_core_r17.py": "02354b04d09fbecf1eed2a7125e0d6a696f0aedd9bfc317acba4eda30a81f57c",
+    "research/core-r17/plan.svg": "ed0a26084cfbb4be888bfaf6fc8397864e9a28ef36cacda74e5a0c52e1464027",
+    "research/core-r17/plan.png": "dd84e59ea4fe764c90a972ea042dbab80b72213c3385cf0f3a1d4f46cdff4e9b",
+    "research/core-r17/massing.svg": "570d85eeb84bf7ed563bbb5c99b3d6e1b7f34ce12947285d8752696bac2202f9",
+    "research/core-r17/massing.png": "9cc128a8b104d117f2b3a50d30c6971c455e7bb3bfdd7f4c9f3ad372389ed44b",
+    "research/core-r17/tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "research/core-r17/tinted.png": "47ddb7c51a65070b3ad1722a25e949f8b10739e9bd8a669ce17f90b876d935ef",
+    "research/core-r17/temple-detail.svg": "2f35ab50d6814674eafd20d2d86840642e17bbb20cb01f5b820cda7b21dbf064",
+    "research/core-r17/temple-detail.png": "94b9947ceb73e0f0d717ab800e83f6e1a49ed58c28c16f776aef8e0063ee5a31",
+    "research/core-r17/palace-detail.svg": "50d2c21211e731cb61f993447433fd324d4782b1722fb5af01fd17a59af9d725",
+    "research/core-r17/palace-detail.png": "6d6bad9ec1e50969f873db54f1b1a7691a9d413fa6dcc6dca19ddb08c3645954"
+  },
+  "limitations": [
+    "本检查未运行全套旧站回归、桌面手机浏览器或正式站验收。",
+    "上部体量、Z显示单位、屋顶和色值继续是条件显示，未升级历史精度。"
+  ],
+  "source_code_changed_during_review": false,
+  "commit_or_push_performed": false
+}
