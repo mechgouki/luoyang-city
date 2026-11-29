@@ -101,6 +101,8 @@ def add_home(raw):
 
 
 def strip_home(raw):
+    from city_massing_r19 import strip_home as strip_r19_home
+    raw = strip_r19_home(raw)
     styles = list(STYLE_TAG_PATTERN.finditer(raw))
     if b'id="home-plan-r18"' not in raw and not styles:
         return raw
@@ -120,6 +122,8 @@ def current_release(previous):
 
 def restore_core_r17_context(info, reader):
     """Validate this layer, then expose exact R17 bytes to older validators."""
+    from city_massing_r19 import restore_homepage_plan_r18_context
+    info, reader = restore_homepage_plan_r18_context(info, reader)
     if KEY not in info:
         return info, reader
     get = lru_cache(maxsize=None)(reader)
@@ -341,6 +345,8 @@ def build():
 def verify(info, reader):
     from city_nodes_r7_verify import Document, verify_links
     from pypdf import PdfReader
+    from city_massing_r19 import restore_homepage_plan_r18_context
+    info, reader = restore_homepage_plan_r18_context(info, reader)
     get = lru_cache(maxsize=None)(reader)
     source_review = validate_review()
     assert KEY in info, 'R18 missing from the current build'

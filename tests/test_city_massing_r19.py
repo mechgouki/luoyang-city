@@ -462,5 +462,60 @@ class ProjectionAcceptance(unittest.TestCase):
                 self.assertEqual(Counter(paths), Counter(canonical(path) for path in expected), f'{view_id}/{ident}')
 
 
+class PublicationAcceptance(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import city_massing_r19
+        cls.publisher = city_massing_r19
+        cls.info = read_json(SITE / 'build-info.json')
+        cls.read = staticmethod(lru_cache(maxsize=None)(lambda name: (SITE / name).read_bytes()))
+        if cls.publisher.KEY not in cls.info:
+            raise AssertionError('Build the actual R19 publication before PublicationAcceptance')
+        cls.report = cls.publisher.verify(cls.info, cls.read)
+
+    def test_published_resources_restore_the_previous_release_without_mutating_sources(self):
+        p = self.publisher
+        self.assertEqual(self.report['status'], 'passed')
+        previous_info, previous_read = p.restore_homepage_plan_r18_context(self.info, self.read)
+        self.assertIn('homepage_plan_r18', previous_info)
+        self.assertNotIn(p.KEY, previous_info)
+        for path in ('homepage-plan-r18/plan.json', 'core-r17/scene.json', 'core-r17/display-parameters.json'):
+            self.assertEqual(self.read(path), previous_read(path), path)
+            self.assertEqual(self.info['files_sha256'][path], previous_info['files_sha256'][path], path)
+        for path in p.PAGES:
+            self.assertEqual(p.strip_home(self.read(path)), previous_read(path), path)
+
+    def test_offline_bundle_contains_actual_published_drawings_and_every_manifest_byte(self):
+        p = self.publisher
+        with ZipFile(io.BytesIO(self.read(p.BUNDLE))) as archive:
+            manifest = json.loads(archive.read(p.MANIFEST))
+            self.assertEqual(manifest['source_commit'], self.info['source_commit'])
+            self.assertEqual(set(archive.namelist()), set(manifest['files_sha256']) | {p.MANIFEST})
+            for name, digest in manifest['files_sha256'].items():
+                self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), digest, name)
+                self.assertEqual(archive.read(name), self.read(name), name)
+            for name in (*DRAWINGS, 'city-massing.png', 'core-comparison.png', 'scene.json', 'camera.json',
+                         'display-parameters.json', 'sources.json', 'review.json', 'city-massing-r19-atlas.pdf'):
+                self.assertIn(p.FOLDER + '/' + name, archive.namelist())
+
+    def test_corrupt_resource_or_incomplete_manifest_cannot_pass_publication(self):
+        p = self.publisher
+        for mutation in ('changed_svg', 'old_geometry', 'missing_drawing'):
+            info = copy.deepcopy(self.info)
+            path = 'homepage-plan-r18/plan.json' if mutation == 'old_geometry' else p.FOLDER + '/core-comparison.svg'
+            replacement = self.read(path) + b'\n'
+            if mutation == 'old_geometry':
+                info['files_sha256'][path] = hashlib.sha256(replacement).hexdigest()
+            elif mutation == 'missing_drawing':
+                del info['files_sha256'][path]
+
+            def read(name):
+                return replacement if name == path and mutation != 'missing_drawing' else self.read(name)
+
+            with self.subTest(mutation=mutation), self.assertRaises(AssertionError):
+                p.verify(info, read)
+
+
 if __name__ == '__main__':
     unittest.main()
