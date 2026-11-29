@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "scope": "production build artifact; final workflow acceptance pending",
+  "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "run_id": 46222717603,
+  "artifact_id": 15295435220,
+  "archive_sha256": "2035f1953320fefb8abede6f5855642cf38c546e11978f984aadb7bd95bed64d",
+  "source_checks": {
+    "evidence": {
+      "status": "passed",
+      "objects": 15,
+      "materials": 14,
+      "sources": 15,
+      "resolved_source_pointers": 84,
+      "frozen_input_files": 12,
+      "referenced_source_geometries": 34,
+      "historical_precision_upgraded": false
+    },
+    "scene": {
+      "status": "passed",
+      "source_geometries": 34,
+      "objects": 15,
+      "conditional_models": 7,
+      "conditional_wall_segments": 7,
+      "views": 5,
+      "ground_vertices_checked": 960,
+      "shared_camera_vertices_checked": 3429,
+      "tower_storeys": 9,
+      "south_gate_storeys": 3,
+      "west_gate_storeys": 2,
+      "new_verified_coordinates": 0,
+      "new_verified_heights": 0,
+      "material_scope_checked": true,
+      "partial_geometry_completed": false,
+      "stone_plinth_sides_checked": true,
+      "plinth_top_material_unknown": true,
+      "plinth_first_storey_contact_checked": true,
+      "rendered_material_count": 11,
+      "card_only_material_count": 3,
+      "schematic_shading_declared": true
+    }
+  },
+  "publication_checks": {
+    "status": "passed",
+    "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+    "version": "core-r17.2",
+    "page": "luoyang-core-r17.html",
+    "objects": 15,
+    "materials": 14,
+    "views": [
+      "plan",
+      "massing",
+      "tinted"
+    ],
+    "new_public_files": 31,
+    "pdf_pages": 5,
+    "protected_public_files": 1029,
+    "homepage_edits_exactly_reversible": true,
+    "offline_files_match_publication": true,
+    "new_ancient_coordinates": 0,
+    "historical_ground_truth_upgraded": false
+  },
+  "specialized_tests": 18,
+  "devices": {
+    "desktop": {
+      "status": "passed",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "checks": [
+        "Real homepage entry opens the R17 page with all published object choices and one evidence card",
+        "All views and every object, including unlocated entries, are selectable without changing SVG geometry",
+        "Direct URLs survive reload, tabs support arrow keys, and an SVG object opens its evidence through the keyboard",
+        "Display enlargement is contained in the map scroller and leaves the geometric viewBox unchanged",
+        "Both detailed PNGs decode and the complete material table is available on the current viewport",
+        "Native SVG/CSV/PDF/ZIP downloads retain parseable bytes matching the current published hashes; the PDF has five readable A3 vector sheets",
+        "Without JavaScript, all three diagrams, every evidence card, material rows and downloads remain available",
+        "The actual downloaded ZIP opens from local files with functioning tabs and direct object selection"
+      ],
+      "download_count": 4,
+      "screenshot_count": 6,
+      "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+      "layout_checks": 5
+    },
+    "mobile": {
+      "status": "passed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "Real homepage entry opens the R17 page with all published object choices and one evidence card",
+        "All views and every object, including unlocated entries, are selectable without changing SVG geometry",
+        "Direct URLs survive reload, tabs support arrow keys, and an SVG object opens its evidence through the keyboard",
+        "Display enlargement is contained in the map scroller and leaves the geometric viewBox unchanged",
+        "Both detailed PNGs decode and the complete material table is available on the current viewport",
+        "Native SVG/CSV/PDF/ZIP downloads retain parseable bytes matching the current published hashes; the PDF has five readable A3 vector sheets",
+        "Without JavaScript, all three diagrams, every evidence card, material rows and downloads remain available"
+      ],
+      "download_count": 1,
+      "screenshot_count": 5,
+      "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+      "layout_checks": 4
+    }
+  },
+  "verified_screenshots": 11,
+  "verified_retained_downloads": 5,
+  "material_rows": 14,
+  "material_rendering_counts": {
+    "已绘制（rendered）": 11,
+    "仅材料卡（card_only）": 3
+  },
+  "pdf_pages": 5,
+  "pdf_cjk_characters_per_page": [
+    540,
+    548,
+    549,
+    453,
+    494
+  ],
+  "offline_manifest_files_verified": 25,
+  "download_sha256": {
+    "core-r17/tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "core-r17/materials.csv": "9160ef3217bf907b2d3bb40ac9fe92d9a728951990345844048874ce84ddb9f4",
+    "core-r17/core-r17-atlas.pdf": "06da4d4db656b3c71c770c2de7fa4f90a263e00ca2944bfa9d40b668b82b7272",
+    "core-r17/core-r17-offline.zip": "2b4a91172ba1d6a011bd87133f2050ba6c88661278645983a3205b7fc7f8dadb"
+  },
+  "inspected_files_sha256": {
+    "core-r17-browser/desktop-download-core-r17-atlas.pdf": "06da4d4db656b3c71c770c2de7fa4f90a263e00ca2944bfa9d40b668b82b7272",
+    "core-r17-browser/desktop-download-core-r17-offline.zip": "2b4a91172ba1d6a011bd87133f2050ba6c88661278645983a3205b7fc7f8dadb",
+    "core-r17-browser/desktop-download-materials.csv": "9160ef3217bf907b2d3bb40ac9fe92d9a728951990345844048874ce84ddb9f4",
+    "core-r17-browser/desktop-download-tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "core-r17-browser/desktop-materials.png": "975c2b33d8480581af256256a8a6cff8a0169dd6ceb996db7716885cb5a1cf95",
+    "core-r17-browser/desktop-no-js.png": "7f60e399d955e67537323612f4672c38da37f405941c5c2494e047783287b6cf",
+    "core-r17-browser/desktop-offline-package.png": "c721a1ce2f3a93c5c03ec7516c9c472724ff13b5a4fd6fb7eadff96ad77a8b20",
+    "core-r17-browser/desktop-opening.png": "c721a1ce2f3a93c5c03ec7516c9c472724ff13b5a4fd6fb7eadff96ad77a8b20",
+    "core-r17-browser/desktop-report.json": "611915fa110937432bab2916442796e783be670e63458f40a99dba7d6662714e",
+    "core-r17-browser/desktop-selected-tower.png": "ce343f7f5140dd8af592f124528a4ed35f00efa772e7badcf2f9ef0eb0baf795",
+    "core-r17-browser/desktop-tinted-workbench.png": "ce343f7f5140dd8af592f124528a4ed35f00efa772e7badcf2f9ef0eb0baf795",
+    "core-r17-browser/mobile-download-tinted.svg": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
+    "core-r17-browser/mobile-materials.png": "de8105c5d3039a270d176babe99f84c9099fc5db7930c05f6bcc4d35987eb339",
+    "core-r17-browser/mobile-no-js.png": "b07c745dff4323f321f248bf40965e1c46bb71829d6838d8ce8550c5d7eb97df",
+    "core-r17-browser/mobile-opening.png": "b07c745dff4323f321f248bf40965e1c46bb71829d6838d8ce8550c5d7eb97df",
+    "core-r17-browser/mobile-report.json": "f31f4ae5632520b4b5079fbd6b9af566b19b21ec8a054c8833f1d392e7445ba0",
+    "core-r17-browser/mobile-selected-tower.png": "06d2d301055b47a381acf596d1d7681981aa055d82dad8627da8e7ae19c2ffb4",
+    "core-r17-browser/mobile-tinted-workbench.png": "06d2d301055b47a381acf596d1d7681981aa055d82dad8627da8e7ae19c2ffb4",
+    "core-r17-browser/summary.json": "f37d8c2738c0bfcefa5d6f786b351ccc97a4abbfbe8b6a87dacf05734dddb36e",
+    "core-r17-publication-verify.json": "61f7aaaf082d11de3e69ee74eec51e7bcce988768ce6cc54814c526378689886",
+    "core-r17-source-verify.json": "bcf7853b9cb08f101e1f696c42b48132fb2f22847feac34c686089a5413af29c",
+    "core-r17-tests.txt": "0b6d35c52407110657e3888fd37bd96809f9cf4450525b257d06dd068ef47823"
+  }
+}

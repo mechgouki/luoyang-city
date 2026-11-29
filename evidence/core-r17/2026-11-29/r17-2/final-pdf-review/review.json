@@ -1,0 +1,118 @@
+{
+  "schema": "luoyang-core-r17-2-final-pdf-visual-review-v1",
+  "review_date_utc": "2026-11-29",
+  "reviewed_by": "/root/materials_evidence",
+  "status": "passed",
+  "must_fix_issues": [],
+  "scope": "最终 main 构建 PDF 的针对性布局与材料显示目视确认；不替代正式站部署或在线验收。",
+  "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "source_commit_verified_from": "PDF Keywords metadata read with pdfinfo",
+  "pdf": {
+    "source_path": "/workspace/scratch/1c9fdef1d177/r17-2-production-acceptance/build/core-r17-browser/desktop-download-core-r17-atlas.pdf",
+    "retained_path": "../production/build/core-r17-browser/desktop-download-core-r17-atlas.pdf",
+    "sha256": "06da4d4db656b3c71c770c2de7fa4f90a263e00ca2944bfa9d40b668b82b7272",
+    "bytes": 691913,
+    "retained_copy_matches": true,
+    "pages": 5,
+    "page_size": "A3 landscape",
+    "page_size_pts_as_reported_by_pdfinfo": [
+      1190.55,
+      841.89
+    ],
+    "encrypted": false
+  },
+  "render": {
+    "tool": "Poppler pdftoppm",
+    "dpi": 120,
+    "command": "pdftoppm -png -r 120 /workspace/scratch/1c9fdef1d177/r17-2-production-acceptance/build/core-r17-browser/desktop-download-core-r17-atlas.pdf /workspace/scratch/1c9fdef1d177/r17-2-final-pdf-review/page"
+  },
+  "visual_method": "五页分别从正式 PDF 重新渲染，并逐张完整目视检查中文、页面边界、图注与材料显示；提取的元信息只用于来源确认。",
+  "pages": [
+    {
+      "page": 1,
+      "title": "共同平面",
+      "visual_status": "passed",
+      "notes": "中文标题、图注、对象标签与关系侧栏完整；道路保留线位表达，塔地下大框仍是虚线范围。页边界与底部限制说明未裁切。",
+      "rendered_image": "page-1.png",
+      "dimensions_px": [
+        1985,
+        1404
+      ],
+      "rendered_image_sha256": "0609274b4b72341a1651006825ebaabbab134726119befb216b98c0a54009ae7",
+      "matches_prior_png_bytes": true,
+      "matches_prior_pixels": true
+    },
+    {
+      "page": 2,
+      "title": "受控体量",
+      "visual_status": "passed",
+      "notes": "九层塔、三重南门及阊阖门条件体量可辨；塔下台壁与首层衔接。图注、侧栏及页边距正常，未见乱码或严重重叠。",
+      "rendered_image": "page-2.png",
+      "dimensions_px": [
+        1985,
+        1404
+      ],
+      "rendered_image_sha256": "a64c2a5a62c889e77b7c9f3ffebe04975cadae6568b4dc2787e7a6f399939b34",
+      "matches_prior_png_bytes": true,
+      "matches_prior_pixels": true
+    },
+    {
+      "page": 3,
+      "title": "淡彩候选图",
+      "visual_status": "passed",
+      "notes": "淡彩与灰模构图一致；初层朱色、上层未定表面及灰瓦可区分，西墙浅色未蔓延为整院铺装。全区比例下台壁较窄，细部应查看第四页。",
+      "rendered_image": "page-3.png",
+      "dimensions_px": [
+        1985,
+        1404
+      ],
+      "rendered_image_sha256": "540d6773e5a0e191e321903795aaa01f72d55364e18d81322e7edc2ccf0703b5",
+      "matches_prior_png_bytes": true,
+      "matches_prior_pixels": true
+    },
+    {
+      "page": 4,
+      "title": "永宁寺计层细图",
+      "visual_status": "passed",
+      "notes": "塔一至九层和门一至三层的标注清楚；新增窄台壁可见，台面中性色与朱色初层分开，塔身没有悬空。地下大框仍为虚线，院地未铺白；标签与侧栏未遮挡。",
+      "rendered_image": "page-4.png",
+      "dimensions_px": [
+        1985,
+        1404
+      ],
+      "rendered_image_sha256": "ab3e5abd14095822a50be08501df9746b06afe7280a0f088b5ddb1b0f19127c2",
+      "matches_prior_png_bytes": true,
+      "matches_prior_pixels": true
+    },
+    {
+      "page": 5,
+      "title": "宫门序列与太极殿细图",
+      "visual_status": "passed",
+      "notes": "太极主殿标签白描边清楚，三号宫门仅保留残存片，二号宫门透明尺度体与阊阖门三重可辨；东西阙开放边界及注释完整，无裁切或严重重叠。",
+      "rendered_image": "page-5.png",
+      "dimensions_px": [
+        1985,
+        1404
+      ],
+      "rendered_image_sha256": "95324741fb12e10b3ebe6a168c0b2e74e303ad519dfdef7205ec7a895f867a0d",
+      "matches_prior_png_bytes": true,
+      "matches_prior_pixels": true
+    }
+  ],
+  "comparison": {
+    "prior_directory": "/workspace/scratch/1c9fdef1d177/r17-2-pdf-review",
+    "prior_review_record": "../local-review/review.json",
+    "all_five_png_files_byte_identical": true,
+    "all_five_rendered_pages_pixel_identical": true,
+    "meaning": "最终 PDF 元数据中的来源已更新为 main 664f342；120 dpi 五页渲染与已批准版逐字节相同，本次未观察到页面内容或布局变化。"
+  },
+  "limitations": [
+    "仅完成最终构建 PDF 的视觉复核，没有执行全站测试或浏览器操作。",
+    "本记录不是最终正式站截图或部署成功证明。",
+    "图中台壁高度、上部体量、屋顶和颜色仍是受控显示方案；目视通过不提升考古证据精度。",
+    "全区图的台壁较窄；材料适用范围应结合第四页细图及材料表阅读。"
+  ],
+  "source_code_changed_during_review": false,
+  "other_archives_changed_during_review": false,
+  "commit_or_push_performed": false
+}

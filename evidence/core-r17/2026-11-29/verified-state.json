@@ -16,7 +16,7 @@
   "new_verified_historical_heights": 0,
   "structural_feasibility": "not_established",
   "next_source_checkpoint": "research/core-r17-2-20261129",
-  "next_checkpoint_status": "R17.2_merged_production_acceptance_pending",
+  "next_checkpoint_status": "R17.2_deployed_full_live_acceptance_pending",
   "pending_release": {
     "research_version": "R17",
     "implementation_version": "core-r17.2",
@@ -27,6 +27,13 @@
     "pr_workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46221746298",
     "pr_result": "success",
     "production_workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46222717603",
-    "publication_status": "merged_awaiting_build_deploy_verify_live"
+    "publication_status": "deployed_awaiting_full_verify_live",
+    "jobs": {
+      "build": "success",
+      "deploy": "success",
+      "verify-live": "in_progress"
+    },
+    "live_manual_review": "r17-2/live-manual-review.json",
+    "production_evidence": "r17-2/production"
   }
 }

@@ -1,0 +1,38 @@
+{
+  "schema": "luoyang-core-r17-live-manual-review-v1",
+  "recorded_at_beijing": "2026-11-29T12:19:21+08:00",
+  "status": "passed",
+  "scope": "正式页面桌面实点与可见状态复核；不替代整条生产流水线和全部文件哈希验收",
+  "source_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "source_observation": [
+    "首页公开界面显示已核对在线发布 · 664f342",
+    "专题页显示核心区复原 · R17.2 2026.11.29",
+    "材料应用复核链接使用完整664f3423b592389af73f697978bd3a8d39368928提交路径"
+  ],
+  "homepage_url": "https://mechgouki.github.io/luoyang-city/",
+  "topic_url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html",
+  "checks": [
+    "从真实首页点击核心区入口，进入专题",
+    "共同平面、受控体量、淡彩候选三项标签均实际选择并检查选中状态",
+    "选择永宁寺北门（不定位），URL保留view=plan与object=r17-yongning-gate-n；刷新后仍恢复平面与北门证据卡",
+    "回到淡彩并选择永宁寺九层塔与塔座，证据卡显示台壁、未知台面、朱色残皮约0.4米及完整墙面条件延伸的限制",
+    "展开共同控制说明，看到约573.9、501.7、460米及端点口径尚未统一、不能当作测绘误差或据此拉伸的文字",
+    "点击五页矢量图册PDF，原生download事件完成，浏览器确认下载文件可用",
+    "目视正式专题工作台，未见严重文字重叠或页面整体溢出；图面细字按设计可用放大和局部图阅读"
+  ],
+  "pdf_download": {
+    "url": "https://mechgouki.github.io/luoyang-city/core-r17/core-r17-atlas.pdf",
+    "native_download_completed": true,
+    "browser_file_available": true,
+    "independent_hash_check_in_this_manual_review": false,
+    "hash_evidence": "精确字节/哈希由对应正式构建及verify-live的原生下载报告另存，不把本次下载事件本身写成哈希验证"
+  },
+  "automation_note": "跨来源说明的summary由AX暴露为button，初次DOM角色定位未匹配；重新读取当前AX后点击实际元素，内容正常展开。此为定位方式差异，未修改网站或跳过交互。",
+  "final_visible_url": "https://mechgouki.github.io/luoyang-city/luoyang-core-r17.html#view=tinted&object=r17-yongning-tower",
+  "tab_marked_for_review": true,
+  "production_pipeline_at_review": "build/deploy已success；verify-live全版本浏览器回归仍进行中",
+  "limitations": [
+    "本次云浏览器实点为桌面复核，手机、无JS和离线包的完整检查引用固定浏览器环境中的各自报告",
+    "工程验收没有新增共同现场控制点、古代坐标、实测古高、精确历史色值或结构可行性结论"
+  ]
+}
