@@ -1,0 +1,1463 @@
+{
+  "schema": "luoyang-core-r17-evidence-contract-v1",
+  "version": "R17.0",
+  "title": "太极殿组—宫门序列—御道—永宁寺：对象与材料约束",
+  "created_at_beijing": "2026-11-29",
+  "status": "evidence_contract_ready_for_scene_validation",
+  "sources_file": "research/core-r17/sources.json",
+  "materials_file": "research/core-r17/materials.json",
+  "baseline": {
+    "source_commit": "6b06b815e3e2afd2d8612c761ffbaf1fdee9af6a",
+    "geometry_frame": "r11-xian1980-source-local-aeqd",
+    "frozen_projection_reference": "r12-shared-ground-homography-v1",
+    "use_existing_r11_ground_geometry": true,
+    "ground_and_projection_files_modified": false,
+    "verified_shared_field_controls": 0,
+    "new_ancient_coordinates": 0,
+    "new_ancient_bank_geometries": 0
+  },
+  "target_window_ce": [
+    516,
+    528
+  ],
+  "source_inputs_sha256": {
+    "research/panorama-r12/projection.json": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+    "research/city-plan-r11/frame-bindings.json": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107",
+    "research/city-plan-r11/yongning-published-plan.json": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
+    "research/prosperity-v3/gate-plan.json": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d",
+    "research/prosperity-v4/axis-measurements.json": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c",
+    "research/prosperity-v4/primary-source-audit.json": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78",
+    "research/prosperity-v4/taiji-court-relations.json": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545",
+    "research/yongning-structure-colour-v6-20261128/colour-evidence.json": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a",
+    "research/yongning-structure-colour-v6-20261128/design-parameters.json": "39e899ee513bc0200fefc2255052f7d4d09e81395341ccac6b5fa078a50621ee",
+    "research/prosperity-v1/geographic-evidence.json": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79",
+    "research/prosperity-v1/building-dimensions.json": "ca9a5cf39563408142ab306a435bce3687ab9ce65088975f57c107a1dcbaee87",
+    "research/city-plan-r11/palace-2013-published-plan.json": "1c541fa221638c8687736210896d40442eb5c8adf91b25082dd5a70af794943b"
+  },
+  "objects": [
+    {
+      "id": "r17-taiji-main",
+      "label": "太极主殿",
+      "entity_ids": [],
+      "r11_geometry_ids": [
+        "r11-taiji-scale",
+        "geo-taiji-hall-reference"
+      ],
+      "source_ids": [
+        "SRC-UNESCO06A",
+        "SRC-JLU2016",
+        "SRC-XU2020",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/38",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "太极殿遗址约100×60米尺度片"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/9",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "太极殿遗址位置参考"
+        },
+        {
+          "path": "research/prosperity-v4/taiji-court-relations.json",
+          "pointer": "/main_hall",
+          "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+        },
+        {
+          "path": "research/city-plan-r11/frame-bindings.json",
+          "pointer": "/bindings/1",
+          "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "R11的约100×60米仅为遗址尺度片，非完整殿身或屋顶。",
+        "中心殿与东西堂为东西并列殿组；具体角点与来源相接仍为候选。",
+        "残存北侧台基有局部白灰墙皮和红条带记录，适用时相未逐片锁定。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-taiji-scale",
+            "geo-taiji-hall-reference"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "真实上部殿身轮廓、柱网、层高、屋顶和完整彩画",
+        "现存台基各部分与516—528年的逐段对应",
+        "与东西堂的精确共同坐标"
+      ],
+      "material_ids": [
+        "mat-earth",
+        "mat-roof-comparison",
+        "mat-wood-hypothesis",
+        "mat-taiji-plaster-observed"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "reported_dimensions_m": {
+        "r11_template": [
+          100,
+          60
+        ],
+        "north_width": 102.3,
+        "south_width_prior_record": 98.4,
+        "north_south_reported_ranges": [
+          [
+            58,
+            61
+          ],
+          [
+            58,
+            61.5
+          ]
+        ],
+        "do_not_average": true
+      }
+    },
+    {
+      "id": "r17-taiji-east",
+      "label": "太极东堂",
+      "entity_ids": [],
+      "r11_geometry_ids": [],
+      "source_ids": [
+        "SRC-JLU2016",
+        "SRC-XU2020",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/prosperity-v4/taiji-court-relations.json",
+          "pointer": "/east_hall",
+          "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "位于太极主殿东侧；既有两版长宽及间距分别保留。",
+        "2016文称三殿大致同东西轴，不能替代本批未取得的精确南北偏移及共控角点。",
+        "有多期抹白灰墙皮记录，不能无分期地外推整殿颜色。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "relation_only",
+          "geometry_ids": [],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "relation_panel_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "与R11母图相接的完整地面轮廓和精确南北偏移",
+        "各层抹面属于哪一营建期",
+        "原始层高与屋顶"
+      ],
+      "material_ids": [
+        "mat-earth",
+        "mat-taiji-plaster-observed",
+        "mat-roof-comparison"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "reported_dimensions_m": {
+        "variants": [
+          {
+            "source_id": "SRC-JLU2016",
+            "east_west": 47.9,
+            "north_south": 21.3,
+            "gap_from_main_east": 13
+          },
+          {
+            "source_id": "SRC-XU2020",
+            "east_west": 48,
+            "north_south": 23,
+            "gap_from_main_east": 14
+          }
+        ],
+        "ground_coordinate_assignment_allowed": false
+      }
+    },
+    {
+      "id": "r17-taiji-west",
+      "label": "太极西堂",
+      "entity_ids": [],
+      "r11_geometry_ids": [],
+      "source_ids": [
+        "SRC-JLU2016",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/prosperity-v4/axis-measurements.json",
+          "pointer": "/taiji/west_hall",
+          "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "三殿格局中的西堂存在及在主殿西侧的关系有依据。",
+        "不得镜像东堂尺寸或任取对称距离生成西堂足迹。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "relation_only",
+          "geometry_ids": [],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "relation_panel_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "本批可核的长宽与逐角点轮廓",
+        "精确落位、立面、屋顶和色序"
+      ],
+      "material_ids": [
+        "mat-unknown-neutral"
+      ],
+      "source_grade_is_not_material_colour": true
+    },
+    {
+      "id": "r17-gate3",
+      "label": "三号宫门早期残部",
+      "entity_ids": [],
+      "r11_geometry_ids": [
+        "r11-gate3-surviving-scale"
+      ],
+      "source_ids": [
+        "SRC-QIAN2012",
+        "SRC-NARA2011"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/40",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "三号宫门早期南半残存约40×10米"
+        },
+        {
+          "path": "research/prosperity-v4/axis-measurements.json",
+          "pointer": "/third_gate",
+          "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+        },
+        {
+          "path": "research/prosperity-v4/primary-source-audit.json",
+          "pointer": "/alternatives",
+          "sha256": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78"
+        },
+        {
+          "path": "research/city-plan-r11/frame-bindings.json",
+          "pointer": "/bindings/3",
+          "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "约40×10米仅为早期南部残存尺度片。",
+        "与二号门约80米的报道端点未明；R11以候选参照点解释。",
+        "中期55×45米夯土及北朝晚期柱网不得拼作516—528完整门楼。",
+        "至太极殿200/300米读法并列，不择漂亮构图消解。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-gate3-surviving-scale"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "partial_ground_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "完整门基北半部、门楼高度及目标年份结构",
+        "距离各端点的测量定义",
+        "完整立面及配色"
+      ],
+      "material_ids": [
+        "mat-earth"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "reported_surviving_dimensions_m": [
+        40,
+        10
+      ],
+      "complete_building_massing_allowed": false
+    },
+    {
+      "id": "r17-gate2",
+      "label": "二号宫门尺度片",
+      "entity_ids": [],
+      "r11_geometry_ids": [
+        "r11-gate2-scale"
+      ],
+      "source_ids": [
+        "SRC-QIAN2012",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/39",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "二号宫门约44.5×24米尺度片"
+        },
+        {
+          "path": "research/prosperity-v4/axis-measurements.json",
+          "pointer": "/second_gate",
+          "sha256": "8b054867c5e8755dba0fb9fe1b4127237f06ed78d3f4427f6ad4b62d6201ef5c"
+        },
+        {
+          "path": "research/city-plan-r11/frame-bindings.json",
+          "pointer": "/bindings/2",
+          "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "约44.5×24米为报告尺度片，早期23米进深异记保留。",
+        "位于阊阖门以北，报道约95米端点未明；无双阙，不从阊阖门复制阙台。",
+        "局部铺砖路7.9—8.1米是该门附近记录，不等于整条御道宽度。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-gate2-scale"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "transparent_scale_volume_no_roof",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "完整可量读门址原平面与城市共控",
+        "原始层数、高度、屋顶及具体彩画"
+      ],
+      "material_ids": [
+        "mat-earth",
+        "mat-unknown-neutral"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "reported_dimensions_m": [
+        44.5,
+        24
+      ],
+      "historical_storeys": null
+    },
+    {
+      "id": "r17-changhe-main",
+      "label": "阊阖门主门基与三重楼约束",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "r11_geometry_ids": [
+        "r11-changhe-gate-main-base",
+        "r11-changhe-gate-passage-west",
+        "r11-changhe-gate-passage-central",
+        "r11-changhe-gate-passage-east"
+      ],
+      "source_ids": [
+        "SRC-S37",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/28",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "主门基主体边缘"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/29",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "西门道可辨段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/30",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "中门道可辨段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/31",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "东门道可辨段"
+        },
+        {
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/calibration",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d"
+        },
+        {
+          "path": "research/city-plan-r11/frame-bindings.json",
+          "pointer": "/bindings/0",
+          "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "主门后坐于宫墙，保留门前双阙关系。",
+        "三条通道只使用源图可辨中段，不能补成精确全门道。",
+        "三重楼由研究引述文字支持；主门基44.5×24.4米表值不反向改动原图量读。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-changhe-gate-main-base",
+            "r11-changhe-gate-passage-west",
+            "r11-changhe-gate-passage-central",
+            "r11-changhe-gate-passage-east"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": 3,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "完整柱网在本轮图上的精确落点",
+        "三层层高、收分、斗栱、屋顶及原色",
+        "局部北针与现场真实轴向的独立校准"
+      ],
+      "material_ids": [
+        "mat-earth",
+        "mat-roof-comparison",
+        "mat-wood-hypothesis"
+      ],
+      "source_grade_is_not_material_colour": true
+    },
+    {
+      "id": "r17-changhe-que-pair",
+      "label": "阊阖门东西子母阙基",
+      "entity_ids": [
+        "ic_changhe_palace"
+      ],
+      "r11_geometry_ids": [
+        "r11-changhe-gate-west-que",
+        "r11-changhe-gate-east-que",
+        "r11-changhe-gate-west-underground",
+        "r11-changhe-gate-east-underground",
+        "r11-changhe-gate-west-link",
+        "r11-changhe-gate-east-link"
+      ],
+      "source_ids": [
+        "SRC-S37",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/32",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "西阙基可见边缘"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/33",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "东阙基可见边缘"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/34",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "西阙地下基础示意边缘"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/35",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "东阙地下基础示意边缘"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/36",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "门基至西阙连接路径"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/37",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "门基至东阙连接路径"
+        },
+        {
+          "path": "research/prosperity-v3/gate-plan.json",
+          "pointer": "/components",
+          "sha256": "c9e93585cd7895530705a93169141a030072504039cc7fce4494e58684d4235d"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "两阙位于宫门前左右，曲尺形子母阙关系有依据。",
+        "开放可见边线不补闭，地下线不画作地上墙。",
+        "门基至阙的连接只按来源方向，不扩成有实测廊宽的完整建筑。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-changhe-gate-west-que",
+            "r11-changhe-gate-east-que",
+            "r11-changhe-gate-west-underground",
+            "r11-changhe-gate-east-underground",
+            "r11-changhe-gate-west-link",
+            "r11-changhe-gate-east-link"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "source_lines_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "完整阙台边界、立面、高度和屋顶",
+        "地上墙面及完整装饰材料"
+      ],
+      "material_ids": [
+        "mat-earth",
+        "mat-unknown-neutral"
+      ],
+      "source_grade_is_not_material_colour": true
+    },
+    {
+      "id": "r17-palace-walls",
+      "label": "宫城墙遗存线",
+      "entity_ids": [],
+      "r11_geometry_ids": [
+        "geo-palace-walls"
+      ],
+      "source_ids": [
+        "SRC-UNESCO06A",
+        "SRC-NARA2013"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/2",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "宫城西、南、东墙遗存"
+        },
+        {
+          "path": "research/city-plan-r11/frame-bindings.json",
+          "pointer": "/bindings/6",
+          "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "沿用06a可见西、南、东墙线，缺口与折点不补。",
+        "2013图另作对照，不静默与06a合成同一墙网。",
+        "旧北侧显示闭合边不作为已证宫墙。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "geo-palace-walls"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "source_lines_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "古墙完整高度、外观及目标期每段边界",
+        "来源图间的实测共同控制"
+      ],
+      "material_ids": [
+        "mat-earth"
+      ],
+      "source_grade_is_not_material_colour": true
+    },
+    {
+      "id": "r17-imperial-road",
+      "label": "御道／铜驼大道来源残段",
+      "entity_ids": [],
+      "r11_geometry_ids": [
+        "geo-tongtuo-avenue",
+        "geo-tongtuo-cross-street"
+      ],
+      "source_ids": [
+        "SRC-UNESCO06A",
+        "SRC-LGLJ",
+        "SRC-QIAN2018"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/10",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "铜驼大道图示残段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/11",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "宫城南侧横街图示线路"
+        },
+        {
+          "path": "research/prosperity-v1/geographic-evidence.json",
+          "pointer": "/features",
+          "sha256": "80a2e5457789d0056bafe5cb5eb5df73bea23fb2e9d733a784ed0068562ead79"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "只沿用来源大道残段与宫前横街图示线，缺失部分不补成测量道路。",
+        "永宁寺位于御道西侧；寺西津阳门大道与御道不凭名称相近直接合并。",
+        "本次没有全段已证净宽；二号门局部铺砖路宽不传播到全城。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "geo-tongtuo-avenue",
+            "geo-tongtuo-cross-street"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "source_lines_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "整条道路的边界、净宽与统一铺装",
+        "目标年份的连续地面与支路接合"
+      ],
+      "material_ids": [
+        "mat-earth"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "historical_road_width_m": null,
+      "render_width_semantics": "screen_stroke_only_not_historical_metres"
+    },
+    {
+      "id": "r17-yongning-tower",
+      "label": "永宁寺九层塔与塔座",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-TOWER-FOUNDATION",
+        "r11-yongning-YN11-TOWER-PLINTH",
+        "r11-yongning-YN11-TOWER-ACCESS-N",
+        "r11-yongning-YN11-TOWER-ACCESS-E",
+        "r11-yongning-YN11-TOWER-ACCESS-S",
+        "r11-yongning-YN11-TOWER-ACCESS-W"
+      ],
+      "source_ids": [
+        "SRC-DPM2025",
+        "SRC-LGLJ",
+        "SRC-ZHOU",
+        "SRC-FAN",
+        "SRC-QIAN2017",
+        "SRC-ZHU2010"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/49",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "木塔地基图示范围"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/50",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "木塔基座主体图示轮廓"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/51",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "塔基座北侧凸出部分"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/52",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "塔基座东侧凸出部分"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/53",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "塔基座南侧凸出部分"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/54",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "塔基座西侧凸出部分"
+        },
+        {
+          "path": "research/yongning-structure-colour-v6-20261128/design-parameters.json",
+          "pointer": "",
+          "sha256": "39e899ee513bc0200fefc2255052f7d4d09e81395341ccac6b5fa078a50621ee"
+        },
+        {
+          "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+          "pointer": "/items",
+          "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+        },
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/measurements",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "九层木塔的层数固定；塔刹不计为第十层。",
+        "地基大框为地下基础，不可当塔身、塔座或塔院。",
+        "塔座、四侧凸出部分沿刊图几何；未描柱点不自动补成确定柱网。",
+        "门扉朱色、初层外檐墙朱色、铁索与金饰的材质分别绑定。",
+        "147米是V6条件方案，本轮不得称作原塔实测高度。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-yongning-YN11-TOWER-FOUNDATION",
+            "r11-yongning-YN11-TOWER-PLINTH",
+            "r11-yongning-YN11-TOWER-ACCESS-N",
+            "r11-yongning-YN11-TOWER-ACCESS-E",
+            "r11-yongning-YN11-TOWER-ACCESS-S",
+            "r11-yongning-YN11-TOWER-ACCESS-W"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": 9,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "原塔总高、上层结构、层高、收分、檐口及栏杆",
+        "完整上层红白色序、塔瓦的逐层分配",
+        "地基、塔心与构件的工程连接和整体可建性"
+      ],
+      "material_ids": [
+        "mat-roof-grey",
+        "mat-vermillion",
+        "mat-upperwall-hypothesis",
+        "mat-wood-hypothesis",
+        "mat-gold",
+        "mat-iron",
+        "mat-stone-plinth",
+        "mat-lime-floor-local"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "massing_ground_geometry_id": "r11-yongning-YN11-TOWER-PLINTH",
+      "subsurface_geometry_ids": [
+        "r11-yongning-YN11-TOWER-FOUNDATION"
+      ],
+      "conditional_height_reference": {
+        "source_path": "research/yongning-structure-colour-v6-20261128/design-parameters.json",
+        "value_m": 147,
+        "status": "optional_display_scenario_not_historical_fact"
+      }
+    },
+    {
+      "id": "r17-yongning-hall",
+      "label": "永宁寺塔北佛殿",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-BUDDHA-HALL"
+      ],
+      "source_ids": [
+        "SRC-DPM2025",
+        "SRC-LGLJ",
+        "SRC-QIAN2017"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/55",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "佛殿基址图示框"
+        },
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/components/13",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "佛殿位于塔北；刊图矩形框只表示基址图示。",
+        "形如太极殿是文献关系，不能复制太极殿尺寸和柱网。",
+        "金像等语描述殿中供像，不证明屋顶或外墙镀金。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-yongning-YN11-BUDDHA-HALL"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "完整殿身、柱网、层数与屋顶",
+        "原立面、彩画及墙面材料分布"
+      ],
+      "material_ids": [
+        "mat-roof-grey",
+        "mat-unknown-neutral",
+        "mat-wood-hypothesis"
+      ],
+      "source_grade_is_not_material_colour": true
+    },
+    {
+      "id": "r17-yongning-gate-s",
+      "label": "永宁寺三重南门",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-GATE-S"
+      ],
+      "source_ids": [
+        "SRC-DPM2025",
+        "SRC-LGLJ",
+        "SRC-QIAN2017"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/56",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "南门基址图示轮廓"
+        },
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/measurements",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        },
+        {
+          "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+          "pointer": "/items/10",
+          "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "南门楼三重；源图南门基约45.7×19.0米图读，表列45.5×19.1米独立保留。",
+        "统一平面中南门长边与塔座有各自来源尺度，不为画面效果单独缩放。",
+        "三阁道/三道措辞与门道考古复原分开，不能仅以三阁道三字生成精确门洞。",
+        "彩绘、青琐及门洞守护形象装饰有文献语境，完整图案未定。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-yongning-YN11-GATE-S"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": 3,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "层高、屋顶、柱网、门道净宽及完整雕塑布局",
+        "彩画纹样、材料配方与精确色值"
+      ],
+      "material_ids": [
+        "mat-roof-grey",
+        "mat-wood-hypothesis",
+        "mat-gate-polychromy-hypothesis"
+      ],
+      "source_grade_is_not_material_colour": true
+    },
+    {
+      "id": "r17-yongning-gates-ew",
+      "label": "永宁寺东西两重门",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-GATE-W",
+        "r11-yongning-YN11-GATE-E-MARK"
+      ],
+      "source_ids": [
+        "SRC-DPM2025",
+        "SRC-LGLJ",
+        "SRC-NARA1995"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/57",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "西门基址图示轮廓"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/58",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "东门图示标位"
+        },
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/measurements/west_gate_source_outline_m",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "东西门两重是文献约束。",
+        "西门有刊图基址轮廓；东门只有标位点，不扩为完整门基。",
+        "西门长短边保持刊图，不复制南门或对称镜像到东门。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-yongning-YN11-GATE-W",
+            "r11-yongning-YN11-GATE-E-MARK"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": 2,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "东门完整轮廓、宽度与立面",
+        "两门的层高、屋顶及完整装饰色序"
+      ],
+      "material_ids": [
+        "mat-roof-grey",
+        "mat-wood-hypothesis",
+        "mat-gate-polychromy-hypothesis"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "component_rendering": {
+        "r11-yongning-YN11-GATE-W": "conditional_two_storey_placeholder",
+        "r11-yongning-YN11-GATE-E-MARK": "point_only_with_two_storey_relationship_note"
+      }
+    },
+    {
+      "id": "r17-yongning-gate-n",
+      "label": "永宁寺北门（不定位）",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "r11_geometry_ids": [],
+      "source_ids": [
+        "SRC-LGLJ",
+        "SRC-DPM2025"
+      ],
+      "source_records": [
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/untraced_or_unresolved/0",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "北门一道、上不施屋；有文献存在关系。",
+        "本次刊图无可辨基址，不把北墙中点变成已知门址。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "relation_only",
+          "geometry_ids": [],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "relation_panel_only",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "北门确切地面位置、门宽与立柱形制"
+      ],
+      "material_ids": [
+        "mat-unknown-neutral"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "roof_allowed": false,
+      "located_footprint_allowed": false
+    },
+    {
+      "id": "r17-yongning-walls",
+      "label": "永宁寺院墙与普通院地",
+      "entity_ids": [
+        "ic_yongning"
+      ],
+      "r11_geometry_ids": [
+        "r11-yongning-YN11-WALL-N",
+        "r11-yongning-YN11-WALL-W-N",
+        "r11-yongning-YN11-WALL-W-S",
+        "r11-yongning-YN11-WALL-E-N",
+        "r11-yongning-YN11-WALL-E-S",
+        "r11-yongning-YN11-WALL-S-W",
+        "r11-yongning-YN11-WALL-S-E"
+      ],
+      "source_ids": [
+        "SRC-DPM2025",
+        "SRC-LGLJ",
+        "SRC-NARA1995",
+        "SRC-QIAN2017"
+      ],
+      "source_records": [
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/42",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "北寺墙图示段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/43",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "西寺墙北段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/44",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "西寺墙南段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/45",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "东寺墙北段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/46",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "东寺墙南段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/47",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "南寺墙西段"
+        },
+        {
+          "path": "research/panorama-r12/projection.json",
+          "pointer": "/features/48",
+          "sha256": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
+          "label": "南寺墙东段"
+        },
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/measurements",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        },
+        {
+          "path": "research/yongning-structure-colour-v6-20261128/colour-evidence.json",
+          "pointer": "/items/11",
+          "sha256": "97a1b80e4750533efba6b2c6c2d9343183aaf788e1b6a4630056c4ada0cf180a"
+        }
+      ],
+      "period": {
+        "target_window_ce": [
+          516,
+          528
+        ],
+        "window_type": "prosperity_literary_composite_not_single_year_snapshot",
+        "every_drawn_component_phase_verified": false
+      },
+      "historical_constraints": [
+        "七段墙线按原刊图保留缺口；本图读深约292米与表值301米不强拟合。",
+        "文献支持墙顶短椽覆瓦，但没有完整墙高与覆瓦细部测量。",
+        "白土表层与局部赤彩仅限西墙直接记录；不得画成全寺统一白墙。",
+        "塔初层局部白灰硬面不扩大到整个庭院；普通院地采用土色显示选择。"
+      ],
+      "render_contract": {
+        "plan": {
+          "mode": "source_geometry",
+          "geometry_ids": [
+            "r11-yongning-YN11-WALL-N",
+            "r11-yongning-YN11-WALL-W-N",
+            "r11-yongning-YN11-WALL-W-S",
+            "r11-yongning-YN11-WALL-E-N",
+            "r11-yongning-YN11-WALL-E-S",
+            "r11-yongning-YN11-WALL-S-W",
+            "r11-yongning-YN11-WALL-S-E"
+          ],
+          "complete_missing_footprint": false,
+          "independent_xy_stretch_allowed": false
+        },
+        "massing": {
+          "mode": "conditional_placeholder",
+          "fixed_storeys": null,
+          "historical_height_m": null,
+          "height_semantics": "display_parameter_only_unless_independent_evidence_supplied",
+          "roof_shape_historically_verified": false,
+          "structural_feasibility_established": false
+        }
+      },
+      "unknowns": [
+        "全部墙面的红白分布及图案",
+        "墙高、墙顶构造、院内铺装范围和未见院内道路",
+        "目标期各墙段的准确同层关系"
+      ],
+      "material_ids": [
+        "mat-westwall-white",
+        "mat-earth",
+        "mat-roof-grey"
+      ],
+      "source_grade_is_not_material_colour": true,
+      "white_surface_geometry_ids": [
+        "r11-yongning-YN11-WALL-W-N",
+        "r11-yongning-YN11-WALL-W-S"
+      ],
+      "courtyard_continuous_lime_paving_allowed": false
+    }
+  ],
+  "relations": [
+    {
+      "id": "r17-rel-palace-sequence",
+      "objects": [
+        "r17-changhe-main",
+        "r17-gate2",
+        "r17-gate3",
+        "r17-taiji-main"
+      ],
+      "relation": "south_to_north_sequence",
+      "source_ids": [
+        "SRC-QIAN2012",
+        "SRC-QIAN2018"
+      ],
+      "lengths_m": [
+        95,
+        80,
+        null
+      ],
+      "length_endpoint_definition_verified": false,
+      "allows_continuous_road_polygon": false
+    },
+    {
+      "id": "r17-rel-taiji-triple",
+      "objects": [
+        "r17-taiji-west",
+        "r17-taiji-main",
+        "r17-taiji-east"
+      ],
+      "relation": "west_to_east_group",
+      "source_ids": [
+        "SRC-JLU2016",
+        "SRC-QIAN2018"
+      ],
+      "exact_common_footprints_verified": false,
+      "draw_in_relation_panel": true
+    },
+    {
+      "id": "r17-rel-temple-road",
+      "objects": [
+        "r17-yongning-tower",
+        "r17-imperial-road"
+      ],
+      "relation": "temple_west_of_imperial_road",
+      "source_ids": [
+        "SRC-LGLJ"
+      ],
+      "does_not_determine_exact_distance": true
+    },
+    {
+      "id": "r17-rel-temple-axis",
+      "objects": [
+        "r17-yongning-gate-s",
+        "r17-yongning-tower",
+        "r17-yongning-hall"
+      ],
+      "relation": "south_to_north_sequence",
+      "source_ids": [
+        "SRC-LGLJ",
+        "SRC-DPM2025"
+      ],
+      "ground_geometry_from_one_source": true
+    },
+    {
+      "id": "r17-rel-que-gate",
+      "objects": [
+        "r17-changhe-que-pair",
+        "r17-changhe-main"
+      ],
+      "relation": "paired_que_in_front_gate_sits_back",
+      "source_ids": [
+        "SRC-S37",
+        "SRC-QIAN2018"
+      ],
+      "complete_que_volume_verified": false
+    }
+  ],
+  "unresolved_conflicts": [
+    {
+      "id": "palace-axis-distance",
+      "description": "三号门—太极殿200/300米异记、来源总图两符间距与文字总距各留本义；未确认同端点，不平均。",
+      "source_ids": [
+        "SRC-QIAN2012",
+        "SRC-NARA2011",
+        "SRC-UNESCO06A",
+        "SRC-NARA2013"
+      ],
+      "source_records": [
+        {
+          "path": "research/prosperity-v4/primary-source-audit.json",
+          "pointer": "/alternatives",
+          "sha256": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78"
+        },
+        {
+          "path": "research/city-plan-r11/frame-bindings.json",
+          "pointer": "/unresolved_conflicts/0",
+          "sha256": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107"
+        }
+      ]
+    },
+    {
+      "id": "yongning-wall-depth",
+      "description": "刊图读约292米、文字表值301米及早期305米，不拉伸成一个精确院界。",
+      "source_ids": [
+        "SRC-DPM2025",
+        "SRC-QIAN2017",
+        "SRC-NARA1995"
+      ],
+      "source_records": [
+        {
+          "path": "research/city-plan-r11/yongning-published-plan.json",
+          "pointer": "/measurements",
+          "sha256": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629"
+        }
+      ]
+    },
+    {
+      "id": "taiji-east-dimensions",
+      "description": "东堂47.9×21.3/48×23米与13/14米间距分版本保留；西堂不可对称复制。",
+      "source_ids": [
+        "SRC-JLU2016",
+        "SRC-XU2020"
+      ],
+      "source_records": [
+        {
+          "path": "research/prosperity-v4/taiji-court-relations.json",
+          "pointer": "/east_hall",
+          "sha256": "fa5fb3b894fa1945caf94c358f9b8c7710b18f57a7c2d850a5390191bb9d4545"
+        }
+      ]
+    }
+  ],
+  "rendering_rules": [
+    "既有实体ID、构件ID和源几何角色保留；r17对象ID仅为本专题工作卡，不新增古代实体。",
+    "共同平面、体量和淡彩图共用同一地面几何；源线、图示框、尺寸片与关系签可区分。",
+    "所有垂直高度、屋顶形状、层间比例和立面细节均为明确登记的显示参数；层数约束与高度证据分开。",
+    "三号门残存尺度片不建完整门楼；东门点符不建精确体量；北门和太极东西堂留在非定位关系侧栏。",
+    "源线缺口不闭合，地下地基不变成地上院落，旧图2013版筑范围不变成殿身。",
+    "屏幕色号与证据等级分开；不以真实材质颜色表达证据可靠性。",
+    "西墙白土只限西墙；塔初层白灰地面不扩全院；147米不能记成实测历史塔高。",
+    "516—528为盛时文献综合窗口，不宣称同年所有遗迹同时存在；北周晚期结构不并入。",
+    "完整河岸、南部城市密度及2022渠道报告不在本批新增研究范围。"
+  ],
+  "completion_scope": "完成对象约束和材料表不等于模型、历史立面或正式站验收已完成。"
+}
