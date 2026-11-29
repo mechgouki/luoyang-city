@@ -33,7 +33,14 @@
       "limits": [
         "不等于玻璃釉；不能证明黄绿蓝釉瓦。",
         "色号、粗糙度及每座建筑瓦种均非实测复原。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "roof"
+        ],
+        "reason": "用于永宁寺塔九层、塔北佛殿、南门三重及西门两重的条件屋面；将出土瓦样分配到这些屋面仍是复原判断。东门点符与寺墙不因适用对象列表而新增屋面。"
+      }
     },
     {
       "id": "mat-roof-comparison",
@@ -54,7 +61,14 @@
       ],
       "limits": [
         "不可把永宁寺同址瓦证据当作每座宫殿独立出土证据。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "roof"
+        ],
+        "reason": "用于太极主殿及阊阖门的条件屋面，属于比较显示；太极东堂未定位，当前没有可绑定的屋面。"
+      }
     },
     {
       "id": "mat-vermillion",
@@ -76,8 +90,16 @@
       ],
       "limits": [
         "不得推广成九层全部墙面涂朱。",
-        "不能据朱色断定HgS配方或精确历史RGB。"
-      ]
+        "不能据朱色断定HgS配方或精确历史RGB。",
+        "环绕回廊的前檐墙残高约0.4米；图中初层外侧立面全高涂朱为条件延伸，不是完整涂层高度的实测，也不将前檐墙误限为南墙。"
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "wall"
+        ],
+        "reason": "用于塔初层环塔心回廊外侧立面的朱色示意；前檐墙指环绕殿堂的外侧檐墙，不限定为南墙。残存墙皮约0.4米高，图中完整全高的着色是条件延伸；几何顶盖另用未知中性色。"
+      }
     },
     {
       "id": "mat-westwall-white",
@@ -101,7 +123,15 @@
       "geometry_ids": [
         "r11-yongning-YN11-WALL-W-N",
         "r11-yongning-YN11-WALL-W-S"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "wall-plane",
+          "wall-top-edge"
+        ],
+        "reason": "仅用于r11-yongning-YN11-WALL-W-N和r11-yongning-YN11-WALL-W-S两段西墙面；同色顶部边线只是描边，不表示墙顶构造或瓦面已复原。"
+      }
     },
     {
       "id": "mat-earth",
@@ -132,7 +162,15 @@
         "地下土体不必等于盛时裸露外墙。",
         "本色不能替代抹面、砖石铺装和木构材质分界。",
         "道路线宽只为屏幕表达，非历史净宽。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "wall-plane",
+          "wall-top-edge"
+        ],
+        "reason": "用于永宁寺东、南、北五段墙面的未定表面显示及其描边；土色不证明这些盛时墙面裸露夯土，也不表示院地、御道或宫殿台基已完成材料映射。"
+      }
     },
     {
       "id": "mat-gold",
@@ -154,7 +192,14 @@
       "limits": [
         "不证明纯金、鎏金、包金或全部构件材质相同。",
         "不得由金像描写把佛殿屋顶涂金。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "finial"
+        ],
+        "reason": "用于塔刹中轴、盘和宝瓶的局部金色显示；未在未建模的门饰或其他屋面上扩展，金属具体材质与工艺仍未定。"
+      }
     },
     {
       "id": "mat-iron",
@@ -174,7 +219,14 @@
       "limits": [
         "非金链；截面、合金、连接点和实际涂层未定。",
         "不能把暗色直接解释为初建时严重锈蚀。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "iron-chain"
+        ],
+        "reason": "用于四道牵刹铁索的示意线；数量依文字约束，截面、连接点、实际表面处理及线形仍为显示方案。"
+      }
     },
     {
       "id": "mat-stone-plinth",
@@ -193,8 +245,16 @@
       ],
       "limits": [
         "色值和风化程度不是原色测量。",
-        "地基大框不使用地上石台表达。"
-      ]
+        "地基大框不使用地上石台表达。",
+        "只绑定地上塔座侧壁；台面不自动设为石铺面，慢道与地下基础不随之改色。"
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "plinth-side"
+        ],
+        "reason": "仅用于r11-yongning-YN11-TOWER-PLINTH地上塔座四周包壁的侧面；不覆盖台面、慢道或百米级地下基础。台面另用未知中性色，台壁显示高度不转称实测米数。"
+      }
     },
     {
       "id": "mat-lime-floor-local",
@@ -214,7 +274,12 @@
       "limits": [
         "不能铺满整个寺院庭院。",
         "没有范围几何时仅在材料说明或局部剖解表达，不生成精确铺装面。"
-      ]
+      ],
+      "rendering": {
+        "status": "card_only",
+        "parts": [],
+        "reason": "保留塔初层殿堂内外及门道局部白灰硬面的材料证据；尚无可绑定的铺装边界几何，当前不绘制精确铺装面，也不把白灰铺满寺院。"
+      }
     },
     {
       "id": "mat-wood-hypothesis",
@@ -240,7 +305,14 @@
       "limits": [
         "不是所有构件裸木、朱漆或同一红褐色的证据。",
         "具体彩画、斗栱和柱梁色序未定。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "exposed-edge"
+        ],
+        "reason": "用于太极主殿、阊阖门、塔、佛殿、寺南门与西门条件体量的外露构架边线；红褐色是显示占位，不证明各部位裸木、朱漆或统一彩画。"
+      }
     },
     {
       "id": "mat-upperwall-hypothesis",
@@ -261,7 +333,14 @@
       "limits": [
         "不称塔上层白墙已证。",
         "僧房粉壁不能移作塔上层的直接证据。"
-      ]
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "wall"
+        ],
+        "reason": "仅用于塔第二至第九层未定立面的显示占位，与初层朱色区分；不表示这些上层已证白墙，体块几何顶盖另用未知中性色。"
+      }
     },
     {
       "id": "mat-gate-polychromy-hypothesis",
@@ -281,7 +360,12 @@
       ],
       "limits": [
         "不能还原唯一纹样、比例和色值；不能使北门获得有屋建筑。"
-      ]
+      ],
+      "rendering": {
+        "status": "card_only",
+        "parts": [],
+        "reason": "文字支持寺南门及东西门存在彩饰，但具体纹样、部位边界与色序尚未确定，当前不绘制彩饰图案。未显示不表示历史上没有彩饰。"
+      }
     },
     {
       "id": "mat-taiji-plaster-observed",
@@ -302,7 +386,12 @@
       "limits": [
         "本批未逐片确认516—528时相；仅作为材料证据卡，不自动铺满受控场景。",
         "主殿北侧条带不能推广到四面、屋顶或东堂全墙。"
-      ]
+      ],
+      "rendering": {
+        "status": "card_only",
+        "parts": [],
+        "reason": "主殿北侧白灰红带及东堂局部多期抹面已有遗存观察，但尚未逐片核定与516—528年目标时相的对应，暂不映射到场景。未显示不表示北魏宫殿没有抹面或彩饰。"
+      }
     },
     {
       "id": "mat-unknown-neutral",
@@ -311,7 +400,7 @@
         "base_color_hex": "#C6C7C2",
         "meaning": "screen_display_parameter_not_measured_historic_colour"
       },
-      "supported_scope": "用于低透明尺度体块、未定材质的条件上部墙面或非定位关系图，显式表达材质未定。",
+      "supported_scope": "用于低透明尺度体块、未定材质的条件上部墙面、体块几何顶盖、塔座台面或非定位关系图，显式表达材质未定。",
       "object_ids": [
         "r17-taiji-west",
         "r17-gate2",
@@ -321,14 +410,27 @@
         "r17-taiji-main",
         "r17-changhe-main",
         "r17-yongning-gate-s",
-        "r17-yongning-gates-ew"
+        "r17-yongning-gates-ew",
+        "r17-yongning-tower"
       ],
       "evidence_level": "U_display_only",
       "source_ids": [],
       "limits": [
         "浅灰不代表石材、白灰墙皮或任何已知历史涂料。",
-        "不得以占位色表达高可信度。"
-      ]
+        "不得以占位色表达高可信度。",
+        "塔座台面与被屋面覆盖的几何顶盖使用本色只为占位，不证明白石、白灰地面或历史顶面涂层。"
+      ],
+      "rendering": {
+        "status": "rendered",
+        "parts": [
+          "wall",
+          "body-top",
+          "scale-box-side",
+          "scale-box-top",
+          "plinth-top"
+        ],
+        "reason": "用于太极主殿、阊阖门、佛殿、寺南门和西门的未定立面、各层被屋面覆盖的几何顶盖、二号宫门透明尺度体及塔座台面。塔座台面和几何顶盖均为显示占位，浅灰不表示考古白石、白灰铺装或已知涂料。"
+      }
     }
   ],
   "global_limits": [

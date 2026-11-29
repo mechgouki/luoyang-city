@@ -41,8 +41,8 @@
     "research/city-plan-r11/frame-bindings.json": "ad097390cf18cb7093f0d1ce4033b4c5bd98cfe8869669060376be8fc5d91107",
     "research/city-plan-r11/palace-2013-published-plan.json": "1c541fa221638c8687736210896d40442eb5c8adf91b25082dd5a70af794943b",
     "research/city-plan-r11/yongning-published-plan.json": "50ec5765675214909d5887f0f58ace2da9b812d98c4489bfd06d52fe249e5629",
-    "research/core-r17/evidence-contract.json": "99ba15a13d30c17deec08cb689f66ecce9d2ded84db8659132be787228fae2bf",
-    "research/core-r17/materials.json": "482cd87f3b0118744f17e03aca07cc76720e20fc8f0c6beca6a2b6501a1be6fd",
+    "research/core-r17/evidence-contract.json": "89114b5588c0c8ac3c1b843863b23ff2372370c7c31be87f4091af78de7504d0",
+    "research/core-r17/materials.json": "37c12b8ef9e13b883326aa5893656e36e1a626730596cf1dd048052bf6c1238f",
     "research/core-r17/sources.json": "430cfa7ed6c765055f5788143afed2aa7ae75b140b120539b45b4786ba456964",
     "research/panorama-r12/projection.json": "7c73146df4d75a5c8faea528aaf0cb25076f5c96e68ffb2ce6a3343b2db6fdb4",
     "research/prosperity-v1/building-dimensions.json": "ca9a5cf39563408142ab306a435bce3687ab9ce65088975f57c107a1dcbaee87",
@@ -53,7 +53,7 @@
     "research/prosperity-v4/primary-source-audit.json": "a7253522b17c90ec6d5bfdba9863e46efac6822c1e53697029bab9369ab92e78",
     "research/yongning-structure-colour-v6-20261128/design-parameters.json": "39e899ee513bc0200fefc2255052f7d4d09e81395341ccac6b5fa078a50621ee",
     "tools/city_plan_r11_geometry.py": "1a930b9360a1d7259328e279283c78ae048d36af178d708a53d9537b468848b1",
-    "tools/core_r17_scene.py": "40bce0376b3bb0b90dd94b4995b9306e0b234b66ab8587aa59e011cd02e98652",
+    "tools/core_r17_scene.py": "9f305ab856a35dbd377e0b5cd2a5998e6cff2cfd80bf7d3ebaec58a4528688db",
     "tools/prosperity_gate_geometry.py": "18b381629e2bc4c3fb490fa35c771627007d083305e6bbf972e5bf1813d3112e",
     "tools/prosperity_maps.py": "b4a41e3787a9d60d639170ce238e65916fb3f4c0df9ad1f9654cf2153ebe1d23"
   },
@@ -3259,6 +3259,7 @@
           "roof_rise_display_units": 9,
           "storey_advance_display_units": 20,
           "body_inside_base_ratio": 0.82,
+          "base_elevation_display_units": 1.8,
           "linear_taper_per_storey": 0,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "One body is a visual placeholder; number of storeys/roof form is not established.",
@@ -3316,6 +3317,7 @@
           "material_bindings": {
             "roof": "mat-roof-comparison",
             "wall": "mat-unknown-neutral",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": "mat-wood-hypothesis",
             "painted_first_storey": null,
             "finial": null,
@@ -3389,6 +3391,7 @@
           "roof_rise_display_units": 0,
           "storey_advance_display_units": 8,
           "body_inside_base_ratio": 0.86,
+          "base_elevation_display_units": 0,
           "linear_taper_per_storey": 0,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "Low transparent box denotes a scale patch, not a recovered gate elevation.",
@@ -3446,6 +3449,7 @@
           "material_bindings": {
             "roof": null,
             "wall": "mat-unknown-neutral",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": null,
             "painted_first_storey": null,
             "finial": null,
@@ -3485,6 +3489,7 @@
           "roof_rise_display_units": 3.5,
           "storey_advance_display_units": 8.7,
           "body_inside_base_ratio": 0.86,
+          "base_elevation_display_units": 1.8,
           "linear_taper_per_storey": 0.035,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "Qian 2018 text links the base to a three-storey Changhe gate; heights and roof geometry remain conditional.",
@@ -3542,6 +3547,7 @@
           "material_bindings": {
             "roof": "mat-roof-comparison",
             "wall": "mat-unknown-neutral",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": "mat-wood-hypothesis",
             "painted_first_storey": null,
             "finial": null,
@@ -3645,6 +3651,7 @@
           "roof_rise_display_units": 3.8,
           "storey_advance_display_units": 12,
           "body_inside_base_ratio": 0.82,
+          "base_elevation_display_units": 1.8,
           "linear_taper_per_storey": 0.055,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "Luoyang Qielanji records nine storeys. No storey heights or taper are measured.",
@@ -3702,11 +3709,31 @@
           "material_bindings": {
             "roof": "mat-roof-grey",
             "wall": "mat-upperwall-hypothesis",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": "mat-wood-hypothesis",
             "painted_first_storey": "mat-vermillion",
             "finial": "mat-gold",
             "chains": "mat-iron",
-            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence"
+            "scope": "display_material_mapping_does_not_assert_upper_surface_paint_sequence",
+            "plinth_side": "mat-stone-plinth",
+            "plinth_top": "mat-unknown-neutral"
+          },
+          "plinth": {
+            "geometry_id": "r11-yongning-YN11-TOWER-PLINTH",
+            "ground_ring_status": "unaltered_published_plinth_outline",
+            "bottom_z_display_units": 0,
+            "top_z_display_units": 1.8,
+            "height_display_units": 1.8,
+            "z_unit": "display_unit_not_metre",
+            "historical_height_m": null,
+            "source_reported_height_m": 2.2,
+            "source_id": "SRC-QIAN2017",
+            "source_height_used_as_display_height": false,
+            "height_note": "1.8为原首层起点的显示值；来源所记2.2米另列，不在本图转换或宣称实测复原。",
+            "side_material_id": "mat-stone-plinth",
+            "top_material_id": "mat-unknown-neutral",
+            "top_material_status": "unknown_surface_display_not_stone_paving",
+            "subsurface_foundation_extruded": false
           }
         }
       ],
@@ -3735,6 +3762,7 @@
           "roof_rise_display_units": 6,
           "storey_advance_display_units": 15,
           "body_inside_base_ratio": 0.85,
+          "base_elevation_display_units": 1.8,
           "linear_taper_per_storey": 0,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "One body is a visual placeholder over a published site box, not a recovered hall elevation.",
@@ -3792,6 +3820,7 @@
           "material_bindings": {
             "roof": "mat-roof-grey",
             "wall": "mat-unknown-neutral",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": "mat-wood-hypothesis",
             "painted_first_storey": null,
             "finial": null,
@@ -3825,6 +3854,7 @@
           "roof_rise_display_units": 3.4,
           "storey_advance_display_units": 8.5,
           "body_inside_base_ratio": 0.86,
+          "base_elevation_display_units": 1.8,
           "linear_taper_per_storey": 0.025,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "Luoyang Qielanji records south gate three storeys; full elevation remains conditional.",
@@ -3882,6 +3912,7 @@
           "material_bindings": {
             "roof": "mat-roof-grey",
             "wall": "mat-unknown-neutral",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": "mat-wood-hypothesis",
             "painted_first_storey": null,
             "finial": null,
@@ -3917,6 +3948,7 @@
           "roof_rise_display_units": 3.2,
           "storey_advance_display_units": 8.2,
           "body_inside_base_ratio": 0.84,
+          "base_elevation_display_units": 1.8,
           "linear_taper_per_storey": 0.02,
           "eave_overhang_body_ratio": 1.1,
           "storey_count_basis": "West gate has a published base and the text records two storeys. East point is NOT extruded.",
@@ -3990,6 +4022,7 @@
           "material_bindings": {
             "roof": "mat-roof-grey",
             "wall": "mat-unknown-neutral",
+            "body_top": "mat-unknown-neutral",
             "exposed_edge": "mat-wood-hypothesis",
             "painted_first_storey": null,
             "finial": null,
@@ -4153,7 +4186,7 @@
   "outputs": {
     "plan": {
       "svg": "research/core-r17/plan.svg",
-      "svg_sha256": "f9bdc25bf75870d20f44937d6bba137e23948e9bb37876ea784c28fd06c9df3d",
+      "svg_sha256": "ed0a26084cfbb4be888bfaf6fc8397864e9a28ef36cacda74e5a0c52e1464027",
       "png": "research/core-r17/plan.png",
       "canvas_px": [
         1800,
@@ -4167,7 +4200,7 @@
     },
     "massing": {
       "svg": "research/core-r17/massing.svg",
-      "svg_sha256": "a22a32ad7c7d3ce7b04c1ed88913ae8ae2b6c8b99afa380fd88f4f760edf9bc1",
+      "svg_sha256": "570d85eeb84bf7ed563bbb5c99b3d6e1b7f34ce12947285d8752696bac2202f9",
       "png": "research/core-r17/massing.png",
       "canvas_px": [
         1800,
@@ -4177,11 +4210,11 @@
         2700,
         1980
       ],
-      "png_sha256": "59fb4da5fefddcfb8a28be52daa2670c5c29cdea452b1be611e6f8b9e446e403"
+      "png_sha256": "9cc128a8b104d117f2b3a50d30c6971c455e7bb3bfdd7f4c9f3ad372389ed44b"
     },
     "tinted": {
       "svg": "research/core-r17/tinted.svg",
-      "svg_sha256": "aa98a346a0c5072475c1c11919cc2668c8df80e338ac752e1170bcb26fb08876",
+      "svg_sha256": "71ec69904936cbdc0abf606ebeaa756e204763d76600a550c7995d8c32589d27",
       "png": "research/core-r17/tinted.png",
       "canvas_px": [
         1800,
@@ -4191,11 +4224,11 @@
         2700,
         1980
       ],
-      "png_sha256": "0e70774d46a9df24c75835078e53baf25dca1f7adabee500eb9e20f27261ef36"
+      "png_sha256": "47ddb7c51a65070b3ad1722a25e949f8b10739e9bd8a669ce17f90b876d935ef"
     },
     "temple-detail": {
       "svg": "research/core-r17/temple-detail.svg",
-      "svg_sha256": "efb070793a737b1ff76b78e1e60f75f251ae4a98cf43b8933ac28c3fb6c44006",
+      "svg_sha256": "2f35ab50d6814674eafd20d2d86840642e17bbb20cb01f5b820cda7b21dbf064",
       "png": "research/core-r17/temple-detail.png",
       "canvas_px": [
         1800,
@@ -4205,11 +4238,11 @@
         2700,
         1980
       ],
-      "png_sha256": "7f174dda7c8134227de3890c76383e8991749d4b87edbc852ff35ff30701809f"
+      "png_sha256": "94b9947ceb73e0f0d717ab800e83f6e1a49ed58c28c16f776aef8e0063ee5a31"
     },
     "palace-detail": {
       "svg": "research/core-r17/palace-detail.svg",
-      "svg_sha256": "6acf415dd622b215ab565cda3ffa00556fe3b7991c07e3d725ecea89dc8f8b37",
+      "svg_sha256": "50d2c21211e731cb61f993447433fd324d4782b1722fb5af01fd17a59af9d725",
       "png": "research/core-r17/palace-detail.png",
       "canvas_px": [
         1800,

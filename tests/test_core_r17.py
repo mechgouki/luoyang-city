@@ -43,6 +43,79 @@ class SceneAcceptance(unittest.TestCase):
         self.assertEqual(result['source_geometries'], 34)
         self.assertGreater(result['ground_vertices_checked'], 900)
         self.assertGreater(result['shared_camera_vertices_checked'], 3000)
+        self.assertTrue(result['stone_plinth_sides_checked'])
+        self.assertTrue(result['plinth_first_storey_contact_checked'])
+        self.assertEqual(result['rendered_material_count'], 11)
+        self.assertEqual(result['card_only_material_count'], 3)
+
+    def test_stone_paving_and_report_height_promotions_are_rejected(self):
+        for mutation in ('stone_top', 'use_reported_metres_as_display_units'):
+            scene = validator.read(ROOT / 'research/core-r17/scene.json')
+            display = validator.read(ROOT / 'research/core-r17/display-parameters.json')
+            model = next(m for m in display['models'] if m['object_id'] == 'r17-yongning-tower')
+            if mutation == 'stone_top':
+                model['plinth']['top_material_id'] = 'mat-stone-plinth'
+                model['material_bindings']['plinth_top'] = 'mat-stone-plinth'
+            else:
+                model['plinth']['top_z_display_units'] = model['plinth']['source_reported_height_m']
+                model['plinth']['height_display_units'] = model['plinth']['source_reported_height_m']
+                model['plinth']['source_height_used_as_display_height'] = True
+                model['base_elevation_display_units'] = model['plinth']['source_reported_height_m']
+            next(o for o in scene['objects'] if o['id'] == 'r17-yongning-tower')['model_parts'] = [copy.deepcopy(model)]
+            with self.subTest(mutation=mutation):
+                self.assert_json_rejected({'research/core-r17/scene.json': scene,
+                                           'research/core-r17/display-parameters.json': display})
+
+    def test_missing_plinth_or_stone_on_subsurface_svg_is_rejected(self):
+        original = ET.parse
+        target = ROOT / 'research/core-r17/tinted.svg'
+        for mutation in ('remove_plinth', 'stone_on_underground_foundation', 'stone_on_top'):
+            tree = original(target)
+            tower = next(e for e in tree.iter() if e.attrib.get('id', '').endswith('TOWER-PLINTH-upper'))
+            if mutation == 'remove_plinth':
+                tower.remove(next(e for e in tower if e.attrib.get('data-model-part') == 'plinth'))
+            elif mutation == 'stone_on_top':
+                top = next(e for e in tower.iter() if e.attrib.get('data-part') == 'plinth-top')
+                top.set('data-material-id', 'mat-stone-plinth')
+            else:
+                foundation = next(e for e in tree.iter() if e.attrib.get('id') == 'tinted-r11-yongning-YN11-TOWER-FOUNDATION')
+                shape = next(e for e in foundation if 'points' in e.attrib)
+                shape.set('data-material-id', 'mat-stone-plinth')
+                shape.set('data-part', 'plinth-side')
+
+            def parse(path, *args, **kwargs):
+                return tree if Path(path) == target else original(path, *args, **kwargs)
+
+            with self.subTest(mutation=mutation), patch.object(validator.ET, 'parse', side_effect=parse):
+                with self.assertRaises(AssertionError):
+                    validator.validate_scene()
+
+    def test_plinth_contact_checks_actual_vertices_not_only_height_tags(self):
+        scene = validator.read(ROOT / 'research/core-r17/scene.json')
+        display = validator.read(ROOT / 'research/core-r17/display-parameters.json')
+        camera = validator.read(ROOT / 'research/core-r17/camera.json')
+        model = next(m for m in display['models'] if m['object_id'] == 'r17-yongning-tower')
+        feature = next(f for f in scene['source_geometry_features'] if f['id'] == validator.TOWER_PLINTH)
+        tree = ET.parse(ROOT / 'research/core-r17/tinted.svg')
+        tower = next(e for e in tree.iter() if e.attrib.get('id', '').endswith('TOWER-PLINTH-upper'))
+        first = next(e for e in tower.iter() if e.attrib.get('data-storey') == '1')
+        wall = next(e for e in first if e.attrib.get('data-part') == 'wall')
+        points = validator.svg_points(wall)
+        # All metadata still claims a contact at 1.8; the actual first two
+        # vertices now float above the platform. Check without shared-view hashes.
+        wall.set('points', ' '.join(f'{x},{y - 5 if i < 2 else y}' for i, (x, y) in enumerate(points)))
+        with self.assertRaises(AssertionError):
+            validator.validate_rendered_plinth(tower, model, feature, 'tinted', camera['views']['tinted'],
+                                               display['palette_display_parameters'])
+
+    def test_card_only_inventory_and_physical_light_claims_are_rejected(self):
+        materials = validator.read(ROOT / 'research/core-r17/materials.json')
+        lime = next(m for m in materials['materials'] if m['id'] == 'mat-lime-floor-local')
+        lime['rendering'] = {'status': 'rendered', 'parts': ['body-top'], 'reason': 'unsupported promotion'}
+        self.assert_json_rejected({'research/core-r17/materials.json': materials})
+        display = validator.read(ROOT / 'research/core-r17/display-parameters.json')
+        display['surface_shading']['physical_sun'] = True
+        self.assert_json_rejected({'research/core-r17/display-parameters.json': display})
 
     def test_shifted_source_geometry_is_rejected(self):
         scene = validator.read(ROOT / 'research/core-r17/scene.json')

@@ -49,6 +49,19 @@ MATERIAL_DEFAULTS = {
     "mat-westwall-white": "#D6CEBB", "mat-earth": "#A39174",
     "mat-gold": "#AE9053", "mat-iron": "#4B4E4A",
     "mat-wood-hypothesis": "#806C55", "mat-upperwall-hypothesis": "#C6B89A",
+    "mat-stone-plinth": "#A6A598",
+}
+SCHEMATIC_SHADING = {
+    "mode": "uniform_schematic_shading",
+    "prism_side_factors_back_to_front": [.90, 1.03, .94, 1.10],
+    "prism_top_factor": 1.12,
+    "roof_face_factors_by_ring_edge": [.99, .88, 1.12, .94],
+    "physical_sun": False,
+    "cast_shadows": False,
+    "season_reconstructed": False,
+    "weather_reconstructed": False,
+    "colour_temperature_filter": False,
+    "meaning": "统一非物理示意明暗，仅区分体块；不恢复日时、天气、季节或历史测色。",
 }
 FONT = "Noto Sans CJK SC, sans-serif"
 
@@ -160,6 +173,7 @@ def model_specs():
         return {"object_id": oid, "geometry_id": fid, "kind": kind, "storeys": n,
                 "body_height_display_units": body, "roof_rise_display_units": roof,
                 "storey_advance_display_units": advance, "body_inside_base_ratio": scale,
+                "base_elevation_display_units": 0 if kind == "scale_box" else 1.8,
                 "linear_taper_per_storey": taper, "eave_overhang_body_ratio": 1.10,
                 "storey_count_basis": floor_evidence,
                 "upper_geometry_status": "conditional_display_not_archaeologically_recovered",
@@ -231,12 +245,16 @@ class Drawing:
     def group(self, oid, fid, inner, suffix=""):
         return f'<g id="{self.prefix}-{e(fid)}{suffix}" data-object-id="{e(oid)}" data-geometry-id="{e(fid)}" role="button" tabindex="0" aria-label="{e(LABELS[oid])}"><title>{e(LABELS[oid])} · {e(fid)}</title>{inner}</g>'
 
+    @staticmethod
+    def material_attrs(material_id, part):
+        return f'data-material-id="{e(material_id)}" data-part="{e(part)}"'
+
     def ground(self):
         result=[]
         for feature in self.features:
             fid=feature["id"]; oid=self.owners[fid]; role=feature["geometry_role"]
             geom=feature["geometry"]; content=[]
-            attrs=f'data-source-role="{e(role)}"'
+            attrs=f'data-source-role="{e(role)}" data-part="source-geometry" data-display-role="diagram-ink-not-material"'
             dash="5 4" if "scale_template" in role or "foundation_outline" in role else ""
             stroke="#68756d"; width=1.2; fill="none"
             if "ROAD" in fid or "tongtuo" in fid:
@@ -266,7 +284,8 @@ class Drawing:
             result.append(self.group(oid,fid,"".join(content)))
         return "".join(result)
 
-    def prism(self, ring, z0, z1, colour, dash="", opacity=1):
+    def prism(self, ring, z0, z1, colour, dash="", opacity=1, *, material_id,
+              part="wall", top_material_id=None, top_part="body-top", top_colour=None):
         faces=[]
         for i,a in enumerate(ring):
             b=ring[(i+1)%len(ring)]
@@ -274,23 +293,32 @@ class Drawing:
             face=[self.project(a,z0),self.project(b,z0),self.project(b,z1),self.project(a,z1)]
             faces.append((depth,face,i))
         chunks=[]
-        for order,(_,face,_) in enumerate(sorted(faces)):
-            chunks.append(self.path(face,shade(colour,[.90,1.03,.94,1.10][order%4]),"#657167",.8,dash,opacity,True))
-        chunks.append(self.path([self.project(p,z1) for p in ring],shade(colour,1.12),"#657167",.8,dash,opacity,True))
+        for order,(_,face,index) in enumerate(sorted(faces)):
+            attrs=(self.material_attrs(material_id,part)+f' data-face-index="{index}"'
+                   +f' data-z-bottom="{z0}" data-z-top="{z1}" data-z-unit="display_unit_not_metre"')
+            factor=SCHEMATIC_SHADING["prism_side_factors_back_to_front"][order%4]
+            chunks.append(self.path(face,shade(colour,factor),"#657167",.8,dash,opacity,True,attrs=attrs))
+        attrs=(self.material_attrs(top_material_id or material_id,top_part)
+               +f' data-z-top="{z1}" data-z-unit="display_unit_not_metre"')
+        chunks.append(self.path([self.project(p,z1) for p in ring],
+                                shade(top_colour or colour,SCHEMATIC_SHADING["prism_top_factor"]),
+                                "#657167",.8,dash,opacity,True,attrs=attrs))
         return "".join(chunks)
 
-    def roof(self, ring, z, rise, colour):
+    def roof(self, ring, z, rise, colour, material_id):
         # Four generic hip planes: explicit display topology, not a recovered roof.
         west=[(ring[0][k]+ring[3][k])/2 for k in (0,1)]
         east=[(ring[1][k]+ring[2][k])/2 for k in (0,1)]
         a=[west[k]*.76+east[k]*.24 for k in (0,1)]
         b=[west[k]*.24+east[k]*.76 for k in (0,1)]
         p=[self.project(q,z) for q in ring];pa,pb=self.project(a,z+rise),self.project(b,z+rise)
-        faces=[([p[0],p[1],pb,pa],.99),([p[1],p[2],pb],.88),
-               ([p[2],p[3],pa,pb],1.12),([p[3],p[0],pa],.94)]
+        factors=SCHEMATIC_SHADING["roof_face_factors_by_ring_edge"]
+        faces=[([p[0],p[1],pb,pa],factors[0]),([p[1],p[2],pb],factors[1]),
+               ([p[2],p[3],pa,pb],factors[2]),([p[3],p[0],pa],factors[3])]
         faces.sort(key=lambda f:sum(q[1] for q in f[0])/len(f[0]))
-        parts=[self.path(face,shade(colour,fac),"#4d5b51",.8,close=True) for face,fac in faces]
-        parts.append(self.path([pa,pb],"none","#4d5b51",1.15))
+        attrs=self.material_attrs(material_id,"roof")
+        parts=[self.path(face,shade(colour,fac),"#4d5b51",.8,close=True,attrs=attrs) for face,fac in faces]
+        parts.append(self.path([pa,pb],"none","#4d5b51",1.15,attrs=attrs))
         return "".join(parts)
 
     def architecture(self):
@@ -310,10 +338,21 @@ class Drawing:
             # A foundation outline is not an upper body; only the specified plinth,
             # published site box or scale patch can carry a conditional model.
             if model["kind"] == "scale_box":
-                content.append(self.prism(scale_ring(ring,model["body_inside_base_ratio"]),0,8,neutral_wall,"4 3",.50))
+                content.append(self.prism(scale_ring(ring,model["body_inside_base_ratio"]),0,8,neutral_wall,"4 3",.50,
+                                          material_id=bindings["wall"],part="scale-box-side",top_part="scale-box-top"))
             else:
+                plinth=model.get("plinth")
+                if plinth:
+                    side=self.colours[plinth["side_material_id"]] if is_tinted else plain
+                    cap=self.colours[plinth["top_material_id"]] if is_tinted else plain
+                    # The original above-ground plinth ring is raised intact;
+                    # the larger subsurface foundation remains a ground outline.
+                    content.append('<g data-model-part="plinth">'+self.prism(
+                        source_ring,plinth["bottom_z_display_units"],plinth["top_z_display_units"],side,
+                        material_id=plinth["side_material_id"],part="plinth-side",
+                        top_material_id=plinth["top_material_id"],top_part="plinth-top",top_colour=cap)+'</g>')
                 for level in range(model["storeys"]):
-                    z0=level*model["storey_advance_display_units"]+1.8
+                    z0=level*model["storey_advance_display_units"]+model["base_elevation_display_units"]
                     body_z=z0+model["body_height_display_units"]
                     ratio=model["body_inside_base_ratio"]*(1-model["linear_taper_per_storey"]*level)
                     body=scale_ring(ring,ratio)
@@ -321,32 +360,38 @@ class Drawing:
                         wall=self.colours["mat-vermillion"]
                     else:
                         wall=neutral_wall
-                    level_content=self.prism(body,z0,body_z,wall)
+                    wall_material=(bindings["painted_first_storey"] if level==0 and bindings["painted_first_storey"]
+                                   else bindings["wall"])
+                    cap_colour=self.colours[bindings["body_top"]] if is_tinted else plain
+                    level_content=self.prism(body,z0,body_z,wall,material_id=wall_material,
+                                             top_material_id=bindings["body_top"],top_colour=cap_colour)
                     # Red paint is not propagated to every upper wall.  Exposed
                     # structural edges use a separate conditional wood material.
                     edge_colour=timber
                     for a in body:
-                        level_content+=self.path([self.project(a,z0),self.project(a,body_z)],"none",edge_colour,1.4)
+                        level_content+=self.path([self.project(a,z0),self.project(a,body_z)],"none",edge_colour,1.4,
+                                                 attrs=self.material_attrs(bindings["exposed_edge"],"exposed-edge"))
                     level_content+=self.roof(scale_ring(body,model["eave_overhang_body_ratio"]),body_z,
-                                             model["roof_rise_display_units"],roof_colour)
+                                             model["roof_rise_display_units"],roof_colour,bindings["roof"])
                     content.append(f'<g data-storey="{level+1}" data-upper-status="conditional_display_not_measured">{level_content}</g>')
                     level_records.append({"storey":level+1,"centre_xy_m":middle,"centre_z_display_units":(z0+body_z)/2,
                                           "screen_centre_px":self.project(middle,(z0+body_z)/2)})
                 if oid=="r17-yongning-tower":
-                    last=(model["storeys"]-1)*model["storey_advance_display_units"]+1.8+model["body_height_display_units"]+model["roof_rise_display_units"]
+                    last=(model["storeys"]-1)*model["storey_advance_display_units"]+model["base_elevation_display_units"]+model["body_height_display_units"]+model["roof_rise_display_units"]
                     top=last+13
                     gold=self.colours["mat-gold"] if is_tinted else "#8f9c90"
                     iron=self.colours["mat-iron"] if is_tinted else "#8b958c"
-                    content.append(self.path([self.project(middle,last),self.project(middle,top)],"none",gold,2.3))
+                    gold_attrs=self.material_attrs(bindings["finial"],"finial")
+                    content.append(self.path([self.project(middle,last),self.project(middle,top)],"none",gold,2.3,attrs=gold_attrs))
                     for j in range(11):
                         z=last+2+j*.7;rad=2.2-j*.08
-                        content.append(self.path([self.project([middle[0]-rad,middle[1]],z),self.project([middle[0]+rad,middle[1]],z)],"none",gold,1.05,attrs=f'data-finial-disc="{j+1}"'))
+                        content.append(self.path([self.project([middle[0]-rad,middle[1]],z),self.project([middle[0]+rad,middle[1]],z)],"none",gold,1.05,attrs=f'data-finial-disc="{j+1}" '+gold_attrs))
                     # Slender chains are generic paths, not claimed exact attachment points.
                     last_ring=scale_ring(ring,model["body_inside_base_ratio"]*(1-model["linear_taper_per_storey"]*8)*1.10)
                     for chain_index,a in enumerate(last_ring,1):
                         content.append(self.path([self.project(middle,last+7),self.project(a,last-3.8)],"none",iron,.7,opacity=.70,
-                                                 attrs=f'data-chain-index="{chain_index}"'))
-                    content.append(f'<circle cx="{self.project(middle,top)[0]:.3f}" cy="{self.project(middle,top)[1]:.3f}" r="1.7" fill="{gold}"/>')
+                                                 attrs=f'data-chain-index="{chain_index}" '+self.material_attrs(bindings["chains"],"iron-chain")))
+                    content.append(f'<circle cx="{self.project(middle,top)[0]:.3f}" cy="{self.project(middle,top)[1]:.3f}" r="1.7" fill="{gold}" {gold_attrs}/>')
             self.level_centres[fid]=level_records
             chunks.append((self.project(middle)[1],self.group(oid,fid,"".join(content),"-upper")))
         # Only source centreline segments are raised.  Missing gaps stay missing.
@@ -361,8 +406,9 @@ class Drawing:
             content=[]
             for a,b in zip(pts,pts[1:]):
                 face=[self.project(a),self.project(b),self.project(b,4.8),self.project(a,4.8)]
-                content.append(self.path(face,col,"#7f887d",.8,close=True))
-                content.append(self.path([self.project(a,4.8),self.project(b,4.8)],"none","#687166",1))
+                content.append(self.path(face,col,"#7f887d",.8,close=True,attrs=self.material_attrs(material,"wall-plane")))
+                content.append(self.path([self.project(a,4.8),self.project(b,4.8)],"none","#687166",1,
+                                         attrs=self.material_attrs(material,"wall-top-edge")))
             chunks.append((sum(self.project(p)[1] for p in pts)/len(pts),self.group("r17-yongning-walls",fid,"".join(content),"-surface")))
         return "".join(content for _,content in sorted(chunks,key=lambda x:x[0]))
 
@@ -514,12 +560,32 @@ def build(root=ROOT, render=True):
             "roof":(None if model["kind"]=="scale_box" else
                     "mat-roof-comparison" if model["object_id"] in {"r17-taiji-main","r17-changhe-main"} else "mat-roof-grey"),
             "wall":"mat-upperwall-hypothesis" if model["object_id"]=="r17-yongning-tower" else "mat-unknown-neutral",
+            "body_top":"mat-unknown-neutral",
             "exposed_edge":"mat-wood-hypothesis" if model["kind"]!="scale_box" else None,
             "painted_first_storey":"mat-vermillion" if model["object_id"]=="r17-yongning-tower" else None,
             "finial":"mat-gold" if model["object_id"]=="r17-yongning-tower" else None,
             "chains":"mat-iron" if model["object_id"]=="r17-yongning-tower" else None,
             "scope":"display_material_mapping_does_not_assert_upper_surface_paint_sequence",
         }
+        if model["object_id"]=="r17-yongning-tower":
+            model["material_bindings"].update(plinth_side="mat-stone-plinth",plinth_top="mat-unknown-neutral")
+            model["plinth"]={
+                "geometry_id":model["geometry_id"],
+                "ground_ring_status":"unaltered_published_plinth_outline",
+                "bottom_z_display_units":0,
+                "top_z_display_units":model["base_elevation_display_units"],
+                "height_display_units":model["base_elevation_display_units"],
+                "z_unit":"display_unit_not_metre",
+                "historical_height_m":None,
+                "source_reported_height_m":2.2,
+                "source_id":"SRC-QIAN2017",
+                "source_height_used_as_display_height":False,
+                "height_note":"1.8为原首层起点的显示值；来源所记2.2米另列，不在本图转换或宣称实测复原。",
+                "side_material_id":"mat-stone-plinth",
+                "top_material_id":"mat-unknown-neutral",
+                "top_material_status":"unknown_surface_display_not_stone_paving",
+                "subsurface_foundation_extruded":False,
+            }
     contract_path=out/"evidence-contract.json"
     if contract_path.exists():
         contract=json.loads(contract_path.read_text(encoding="utf-8"))
@@ -611,6 +677,7 @@ def build(root=ROOT, render=True):
                               "chain_anchors_and_occlusion":"schematic_not_recovered_engineering",
                               "gold_purity_and_technique_known":False},
              "palette_display_parameters":colours,"palette_is_measured_historic_colour":False,
+             "surface_shading":copy.deepcopy(SCHEMATIC_SHADING),
              "court_ground":{"new_paving_polygon":False,"white_court_paving_inferred":False,
                              "paper_background_is_not_ground_material":True},
              "road_surface_width_m":None,"roof_topology":"generic_four_hip_planes_display_only",
