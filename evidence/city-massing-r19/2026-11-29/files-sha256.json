@@ -1,9 +1,9 @@
 {
-  "checkpoint": "Production deployed and HTTP/UI checked; complete live browser batch pending",
+  "checkpoint": "R19 final production acceptance: build, deploy, verify-live all success; permanent evidence and next-stage handoff",
   "files": {
     "README.md": {
-      "bytes": 2385,
-      "sha256": "d07d5b437f11fa3fd92c740f4ed07923fd036d20b06f0a2e7a2497bda4279233"
+      "bytes": 3511,
+      "sha256": "b95742dca99f9436c92d20cfe358206a49fe8f6ca00e1d432a61c6c7bbaa40f5"
     },
     "browser-gates.json": {
       "bytes": 8395,
@@ -46,8 +46,8 @@
       "sha256": "89bde4b2518fd0ca2f61fabeb531e2aefaef3240f1c236b374a1d073718c684f"
     },
     "next-stage.md": {
-      "bytes": 3228,
-      "sha256": "700accea0a8ad51ee97c7edf7b65b102d25d042c8fc1538d6f017eb30f1dd8d0"
+      "bytes": 3609,
+      "sha256": "9d8d7d52c8b909bf16b642925200f4f4b0e69af439ce53691c1548a0eb469519"
     },
     "pr-46246491195/artifacts.json": {
       "bytes": 5913,
@@ -126,8 +126,8 @@
       "sha256": "24828c31412c8384f345842828388d0ff207de813d580bb0ebbc5ea9f330b89d"
     },
     "production-46248097518/artifacts.json": {
-      "bytes": 5703,
-      "sha256": "dbae4509575fb9b6a786f5c7b335f1e3b60b8d5af6196bc0fefe42f5daa06f63"
+      "bytes": 10580,
+      "sha256": "7b1767d20baeb5b44e1944764c8bbaa875caddc1eb3cb3b6312973ae49526c3d"
     },
     "production-46248097518/build-download-integrity.json": {
       "bytes": 204,
@@ -141,9 +141,17 @@
       "bytes": 4872425,
       "sha256": "014711abff3eadafbbf7a6fa3dfb180ae9570f4e041206549ff4d7b82becda28"
     },
+    "production-46248097518/city-massing-r19-live-evidence.zip": {
+      "bytes": 4938753,
+      "sha256": "8a159a113537dc2d590a2b8381f18246a6ce72667b1b6cf64523d456aa852b0e"
+    },
     "production-46248097518/deploy-job.log": {
       "bytes": 4601,
       "sha256": "241623b9a31fdcf86a22c17e4acee8538a649f37dcbe26fe307f6471b2cb0bcd"
+    },
+    "production-46248097518/download-crosscheck.json": {
+      "bytes": 4691,
+      "sha256": "7d4a851b398ac8c1b0c9947b49a83005510c379ae047bd68ec44bda7f93723f6"
     },
     "production-46248097518/downloads/city-massing-r19-atlas.pdf": {
       "bytes": 325167,
@@ -153,9 +161,21 @@
       "bytes": 1687458,
       "sha256": "fb2d6f31d3006819857a8ffa88f193fc1819c9417cd018cf028055a5af9f9923"
     },
+    "production-46248097518/final-review.md": {
+      "bytes": 2041,
+      "sha256": "41f87b4a993642702e2ff27a5eeb1120623ea12dea76123fe2e07b7e6eddf4a1"
+    },
+    "production-46248097518/focused-evidence-verification.json": {
+      "bytes": 1775,
+      "sha256": "dbd0b58a0ca9b35114567854abda8294f378cdbf792de6f66f638325f3e0a97a"
+    },
     "production-46248097518/jobs.json": {
-      "bytes": 8519,
-      "sha256": "c3dca9892c18c6a9512e2f684db3ae8a618314509bff803317180c5adb1a642b"
+      "bytes": 14782,
+      "sha256": "9f6a03ad6dec59b2e4d0d61e5d957d679ece128e26c0636863c789bec218db36"
+    },
+    "production-46248097518/live-download-integrity.json": {
+      "bytes": 203,
+      "sha256": "2dd5c8bc5d49a4af93ebdc8063b578f38e6affdde21f31e12b50e04540724d04"
     },
     "production-46248097518/reports/build/city-massing-r19-publication-verify.json": {
       "bytes": 668,
@@ -176,6 +196,22 @@
     "production-46248097518/reports/build/summary.json": {
       "bytes": 288,
       "sha256": "7f4c8c76771a7e922ce51853f13ad9c6c27bce6a5d7e64d1742f2f1bc222a97d"
+    },
+    "production-46248097518/reports/live/desktop-report.json": {
+      "bytes": 7430,
+      "sha256": "0893115768e1c66b75959aa0b0dcc5a6d1247372e71157e887e718f9f9f499c9"
+    },
+    "production-46248097518/reports/live/live-http.json": {
+      "bytes": 263666,
+      "sha256": "1b2c514017811d2f0f9580e53e552399b51bf50163943ee076a557a3a3091d95"
+    },
+    "production-46248097518/reports/live/mobile-report.json": {
+      "bytes": 3635,
+      "sha256": "58cf98760c29250acfdba584039c5e5504f693674b69cb0fa58d9c13adfb3646"
+    },
+    "production-46248097518/reports/live/summary.json": {
+      "bytes": 293,
+      "sha256": "3c1bf6cbf9bce364925d626df46731c87a5325830ed19881b2059cc312b55691"
     },
     "production-46248097518/root-browser-review.md": {
       "bytes": 1597,
@@ -202,8 +238,8 @@
       "sha256": "6b6367109beb698c9387a4e7610535a0b2ab804efde036bf78bd0187f425bad7"
     },
     "production-46248097518/run.json": {
-      "bytes": 14037,
-      "sha256": "148e1b32da65dab0918e89fb6b332da1301e7ae5c1fa8d1782687c7fe2014ba5"
+      "bytes": 14040,
+      "sha256": "c025f88f3849775be123af2f8e7c638838e3ce41c85f7b12c4d24c87c0facbff"
     },
     "production-46248097518/screenshots/build/desktop-core-comparison.png": {
       "bytes": 159866,
@@ -233,9 +269,57 @@
       "bytes": 88290,
       "sha256": "fef8b828e34da2a84d30c3d1bf7cb2c92785d7a7bda8c1dead64bedea6bc50fa"
     },
+    "production-46248097518/screenshots/live/desktop-city-massing.png": {
+      "bytes": 146668,
+      "sha256": "1135f0a739c100c0d973015eb0ba121ccd7dc92e46d69668f3b5d40325bedd0c"
+    },
+    "production-46248097518/screenshots/live/desktop-core-comparison.png": {
+      "bytes": 159866,
+      "sha256": "4b2bd2fa3a78cfce2dd386fc27604e7f33ab4c9c10116bc39561f5bc32a837d4"
+    },
+    "production-46248097518/screenshots/live/desktop-homepage-entry.png": {
+      "bytes": 33046,
+      "sha256": "eb1975584c42df8b4baf9605844eca670433694379691c54e3459fb1fbb4d08c"
+    },
+    "production-46248097518/screenshots/live/desktop-no-js.png": {
+      "bytes": 160844,
+      "sha256": "3f2f9b1c4ac850afd5f63e9370358aad21226d80ef98e774278e490e62b2c957"
+    },
+    "production-46248097518/screenshots/live/desktop-offline-package.png": {
+      "bytes": 155004,
+      "sha256": "4e5c3d14696266052b182851239064b27499b932d794783df3fe20f981336c31"
+    },
+    "production-46248097518/screenshots/live/desktop-opening.png": {
+      "bytes": 155004,
+      "sha256": "4e5c3d14696266052b182851239064b27499b932d794783df3fe20f981336c31"
+    },
+    "production-46248097518/screenshots/live/mobile-city-massing.png": {
+      "bytes": 28605,
+      "sha256": "f3b7a22c68ab17f221578f52ac9780d77b8d1e805038c75247c176727e073f5d"
+    },
+    "production-46248097518/screenshots/live/mobile-core-comparison.png": {
+      "bytes": 30190,
+      "sha256": "b66c87ac24483c6ab75a675ca10cc1d9ffe81e50dcad2d57c93bdc451d0ee825"
+    },
+    "production-46248097518/screenshots/live/mobile-homepage-entry.png": {
+      "bytes": 27400,
+      "sha256": "957b0ececfa0de86a1d1871b3701867f5fead5e7cc71933365676db0a63c22c2"
+    },
+    "production-46248097518/screenshots/live/mobile-no-js.png": {
+      "bytes": 88378,
+      "sha256": "67b501126d9b615f129c1e5dda1f8230786bca6cb274f926a24f5faadcaec338"
+    },
+    "production-46248097518/screenshots/live/mobile-opening.png": {
+      "bytes": 88290,
+      "sha256": "fef8b828e34da2a84d30c3d1bf7cb2c92785d7a7bda8c1dead64bedea6bc50fa"
+    },
+    "production-46248097518/verify-live-job.log": {
+      "bytes": 83497,
+      "sha256": "9c9fbe90cfc3a30bd7b50f1d77cc84baf95295829a220d97f2e67b94ae9ea379"
+    },
     "status.json": {
-      "bytes": 1012,
-      "sha256": "3eb804b9c4ad7b4ee3899a2b61478bcdbd4346aaad62df11b036e2e167b50a3a"
+      "bytes": 1528,
+      "sha256": "dbeac332a014a5345d570da101440eb3f1f75526e7edb589b873ff357c88f7bd"
     }
   }
 }
