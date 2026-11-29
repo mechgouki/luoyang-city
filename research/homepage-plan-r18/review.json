@@ -1,0 +1,55 @@
+{
+  "schema": "luoyang-homepage-plan-r18-review-v1",
+  "version": "homepage-plan-r18.1",
+  "source_baseline_commit": "664f3423b592389af73f697978bd3a8d39368928",
+  "stage": "stage-1-draft",
+  "geometry_checks": {
+    "r11_features": 237,
+    "r17_unchanged_ground_features": 34,
+    "catalogue_entities": 339,
+    "unplaced_entities": 165,
+    "identity_r17_integration": true,
+    "source_geometry_mutations": 0
+  },
+  "visual_review": {
+    "status": "passed_actual_png_and_pdf_render_review",
+    "reviewed_outputs": [
+      "homepage-plan.png",
+      "core-plan.png",
+      "homepage-plan-r18-atlas.pdf"
+    ],
+    "pdf_pages_reviewed": 2,
+    "pdf_page_size": "A3 landscape",
+    "source_shapes_checked": 280,
+    "global_viewports_checked": 3,
+    "changes_after_first_render": [
+      "north_arrow_moved_clear_of_palace_wall",
+      "candidate_point_legend_matches_hollow_circle",
+      "preserved_dotted_and_dash_dot_source_styles",
+      "PDF_viewBox_fit_preserves_complete_vector_content"
+    ],
+    "limitations": [
+      "Source-frame placement is not field registration.",
+      "Pale colour separates reading layers, not measured historical colours.",
+      "Full historical shorelines and missing building footprints remain undrawn."
+    ]
+  },
+  "output_sha256": {
+    "homepage-plan.png": "651c74d39a3e7ba301ef01135f239099fa8311e15a80a22b21927de5e0ca0e1a",
+    "homepage-plan-r18-atlas.pdf": "b38e523b8123453f0f81bb76c15bc52e500a9d30084500856413fee17f5c6c9a",
+    "homepage-plan.svg": "ced8aae57384c59b2d98da7811fb29261ecee403d6aad10eadccb6f0ff7abbc1",
+    "core-plan.svg": "c2dad1afecbd5becca68e4dd9aaefefbfc04b860b98d502e2231a589f92beec4",
+    "plan.json": "1b28a29f0220d7d9e6253d79f39209f4c38cef57c2e697aa3130c0aa307a20b7",
+    "core-plan.png": "4f9a6b32496306d28ad51063b26155108adce1bc9959be505838cbaccea84bd5",
+    "sources.json": "49dc9ad2aeae61d0a61d4c7248a8cf034cf6e08d8189c6e7463fd1bcba603a16",
+    "view-contract.json": "5ef8a31a1ad79b6b54beb9bfe67e2232f541f2856e803c3773ace44d76dac55f"
+  },
+  "next_stage": "接入首页与R18阅读页，完成桌面手机、下载与正式发布验收。",
+  "independent_source_review": {
+    "status": "passed",
+    "r11_feature_ids_and_geometries_equal": 237,
+    "r17_ground_features_equal": 34,
+    "default_hidden_features_remain_hidden": true,
+    "source_test_cases_passed": 4
+  }
+}
