@@ -74,22 +74,92 @@ def exercise(browser, base, device, output, expected_commit=None):
             if expected_commit:
                 assert info['source_commit'] == expected_commit
             assert meta['source_commit'] == info['source_commit']
-            report.update(source_commit=info['source_commit'], highlighted_features=len(meta['highlight_feature_ids']), source_count=meta['source_count'], gap_count=meta['gap_count'])
+            assert meta['homepage_revision'] == 'r21-home-2'
+            release_response = context.request.get(base + 'release.json')
+            assert release_response.ok
+            release = release_response.json()
+            assert release['source_commit'] == info['source_commit']
+            assert release['homepage_primary_view'] == 'roads_water_city'
+            assert release['roads_water_homepage_revision'] == meta['homepage_revision']
+            report.update(source_commit=info['source_commit'], homepage_revision=meta['homepage_revision'],
+                          highlighted_features=len(meta['highlight_feature_ids']),
+                          source_count=meta['source_count'], gap_count=meta['gap_count'])
 
             page.goto(base + 'index.html', wait_until='load')
-            home_image = page.locator('#home-plan-r18 img').first
+            home = page.locator('#home-roads-water-r21')
+            expect(home).to_have_attribute('data-homepage-revision', meta['homepage_revision'])
+            home_image = home.locator('img')
+            expect(home_image).to_have_count(1)
+            expect(home_image).to_have_attribute('src', './' + FOLDER + '/city-water-roads.png')
+            expect(home_image).to_have_attribute('loading', 'eager')
+            expect(home_image).to_have_attribute('fetchpriority', 'high')
             expect(home_image).to_be_visible()
             page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
                                    arg=home_image.element_handle())
+            expect(home_image).to_be_in_viewport()
+            rendering = home_image.evaluate('''image => {
+                const box = image.getBoundingClientRect();
+                const clipped = [];
+                for (let parent = image.parentElement; parent; parent = parent.parentElement) {
+                    const style = getComputedStyle(parent);
+                    const bounds = parent.getBoundingClientRect();
+                    const clipsX = ['hidden', 'clip'].includes(style.overflowX);
+                    const clipsY = ['hidden', 'clip'].includes(style.overflowY);
+                    if ((clipsX && (box.left < bounds.left - 1 || box.right > bounds.right + 1)) ||
+                        (clipsY && (box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1))) {
+                        clipped.push(parent.id || parent.className || parent.tagName);
+                    }
+                    if (parent.id === 'home-roads-water-r21') break;
+                }
+                return {src: image.getAttribute('src'), natural_width: image.naturalWidth,
+                    natural_height: image.naturalHeight, rendered_width: box.width,
+                    rendered_height: box.height, clipped_by_ancestor: clipped};
+            }''')
+            assert rendering['natural_width'] > 1000 and rendering['natural_height'] > 700
+            natural_ratio = rendering['natural_width'] / rendering['natural_height']
+            actual_ratio = rendering['rendered_width'] / rendering['rendered_height']
+            assert abs(actual_ratio / natural_ratio - 1) < .01, 'The full city plate must retain its aspect ratio'
+            assert not rendering['clipped_by_ancestor'], rendering
+            report['homepage_primary_image'] = rendering
             assert_loaded_viewport(page, tolerance=1, report=report)
-            assert page.locator('#home-plan-r18').evaluate('(plan) => !!(plan.compareDocumentPosition(document.getElementById("home-roads-water-r21")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+            home_sections = ['home-roads-water-r21', 'home-plan-r18', 'home-panorama-r20',
+                             'home-massing-r19', 'home-hero']
+            for ident in home_sections:
+                expect(page.locator('#' + ident)).to_have_count(1)
+            assert home.evaluate('''(entry, ids) => ids.every((id, index) => index === 0 ||
+                !!(document.getElementById(ids[index - 1]).compareDocumentPosition(
+                    document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING))''', home_sections)
+            report['homepage_section_order'] = home_sections
+            previous_image = page.locator('#home-plan-r18 img').first
+            expect(previous_image).to_be_visible()
+            page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
+                                   arg=previous_image.element_handle())
+            expect(page.locator('#home-plan-r18-open')).to_be_visible()
+            expect(page.locator('#home-panorama-r20-open')).to_be_visible()
             expect(page.locator('#home-massing-r19-open')).to_be_visible()
-            thumbnail = page.locator('#home-roads-water-r21 img')
-            thumbnail.scroll_into_view_if_needed()
-            page.wait_for_function('(image) => image.complete && image.naturalWidth > 0', arg=thumbnail.element_handle())
-            expect(thumbnail).to_be_visible()
-            assert page.locator('#home-roads-water-r21').evaluate('(entry) => !!(entry.compareDocumentPosition(document.getElementById("home-panorama-r20")) & Node.DOCUMENT_POSITION_FOLLOWING)')
-            capture(page.locator('#home-roads-water-r21'), 'homepage-entry')
+            expect(page.locator('#home-hero img').first).to_be_visible()
+            priorities = home.locator('[data-home-priority]')
+            expect(priorities).to_have_count(3)
+            assert priorities.evaluate_all('(links) => links.map(link => link.dataset.homePriority)') == ['G01', 'G02', 'G03']
+            capture(page, 'homepage-opening')
+            capture(home, 'homepage-entry')
+            report['homepage_priority_links'] = []
+            for ident in ['G01', 'G02', 'G03']:
+                priority = home.locator('[data-home-priority="' + ident + '"]')
+                destination = './' + PAGE + '#gap-' + ident
+                expect(priority).to_have_attribute('href', destination)
+                priority.click()
+                page.wait_for_url('**/' + PAGE + '#gap-' + ident)
+                expect(page.locator('body')).to_have_attribute('data-roads-water-ready', 'true')
+                target = page.locator('#gap-' + ident)
+                expect(target).to_have_attribute('data-gap-id', ident)
+                expect(target).to_be_visible()
+                expect(target).to_be_in_viewport()
+                assert_loaded_viewport(page, tolerance=1, report=report)
+                report['homepage_priority_links'].append({'id': ident, 'href': destination,
+                                                          'url': page.url, 'target_in_viewport': True})
+                page.go_back(wait_until='load')
+                expect(home).to_have_attribute('data-homepage-revision', meta['homepage_revision'])
             page.locator('#home-roads-water-r21-open').click()
             page.wait_for_url('**/' + PAGE + '#**')
             expect(page.locator('body')).to_have_attribute('data-roads-water-ready', 'true')
@@ -100,7 +170,7 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert_loaded_viewport(page, tolerance=1, report=report)
             capture(page, 'opening')
             capture(page.locator('#view-city'), 'city-water-roads')
-            report['checks'].append('The R18 plan and R19 massing remain on the homepage, and the R21 image entry opens both source road/water drawings and evidence records')
+            report['checks'].append('The uncropped R21 city plate leads the homepage, prior views remain ordered, all three research-priority links reach their visible gap cards, and the main entry opens the city study')
 
             original = image_state(page)
             for view, filename in [('core', 'core-water-roads.svg'), ('city', 'city-water-roads.svg')]:
