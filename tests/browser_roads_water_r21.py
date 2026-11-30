@@ -25,6 +25,14 @@ ROOT = Path(__file__).resolve().parents[1]
 KEY = 'roads_water_r21'
 PAGE = 'luoyang-roads-water-r21.html'
 FOLDER = 'roads-water-r21'
+ARTWORK_FULL = '_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp'
+ARTWORK_SMALL = '_assets/98459529d0a2d8210aaf-luoyang-panorama-approved-v9-small.webp'
+ARTWORK_ASSETS = {
+    ARTWORK_FULL: {'width': 1672, 'height': 941, 'bytes': 742398,
+                   'sha256': '6465657667ba740d3fc99cde2495a864d3a8a446e2086c25984c0c547eed5825'},
+    ARTWORK_SMALL: {'width': 960, 'height': 540, 'bytes': 274354,
+                    'sha256': '98459529d0a2d8210aaf2728b0c1673ca38b46df2f7b761c9064f1c21fe053b6'},
+}
 
 
 def digest(raw):
@@ -54,6 +62,13 @@ def exercise(browser, base, device, output, expected_commit=None):
         page = context.new_page()
         page.set_default_timeout(20000)
         page.on('pageerror', lambda error: report['errors'].append(str(error)))
+        artwork_responses = {}
+
+        def remember_artwork_response(response):
+            if response.url in {base + path for path in ARTWORK_ASSETS}:
+                artwork_responses[response.url] = response
+
+        page.on('response', remember_artwork_response)
 
         def capture(where, label):
             path = output / (device + '-' + label + '.png')
@@ -74,13 +89,15 @@ def exercise(browser, base, device, output, expected_commit=None):
             if expected_commit:
                 assert info['source_commit'] == expected_commit
             assert meta['source_commit'] == info['source_commit']
-            assert meta['homepage_revision'] == 'r21-home-2'
+            assert meta['homepage_revision'] == 'r21-home-3'
             release_response = context.request.get(base + 'release.json')
             assert release_response.ok
             release = release_response.json()
             assert release['source_commit'] == info['source_commit']
-            assert release['homepage_primary_view'] == 'roads_water_city'
+            assert release['homepage_primary_view'] == meta['homepage_primary_view'] == 'shengshi_luoyang_approved_v9'
             assert release['roads_water_homepage_revision'] == meta['homepage_revision']
+            for path, expected in ARTWORK_ASSETS.items():
+                assert hashes[path] == expected['sha256'], (path, 'Approved artwork identity changed')
             report.update(source_commit=info['source_commit'], homepage_revision=meta['homepage_revision'],
                           highlighted_features=len(meta['highlight_feature_ids']),
                           source_count=meta['source_count'], gap_count=meta['gap_count'])
@@ -88,40 +105,92 @@ def exercise(browser, base, device, output, expected_commit=None):
             page.goto(base + 'index.html', wait_until='load')
             home = page.locator('#home-roads-water-r21')
             expect(home).to_have_attribute('data-homepage-revision', meta['homepage_revision'])
-            home_image = home.locator('img')
+            expect(home.locator('img')).to_have_count(2)
+            art_figure = home.locator('figure.r21-home-artfigure')
+            expect(art_figure).to_have_count(1)
+            home_image = art_figure.locator('img[data-home-primary-image="shengshi-luoyang"]')
             expect(home_image).to_have_count(1)
-            expect(home_image).to_have_attribute('src', './' + FOLDER + '/city-water-roads.png')
+            expect(home_image).to_have_attribute('src', './' + ARTWORK_FULL)
+            expect(home_image).to_have_attribute('width', '1672')
+            expect(home_image).to_have_attribute('height', '941')
+            candidates = dict(candidate.strip().split() for candidate in home_image.get_attribute('srcset').split(','))
+            assert candidates == {'./' + ARTWORK_SMALL: '960w', './' + ARTWORK_FULL: '1672w'}, candidates
+            assert home_image.get_attribute('sizes'), 'Responsive artwork requires an explicit sizes declaration'
             expect(home_image).to_have_attribute('loading', 'eager')
             expect(home_image).to_have_attribute('fetchpriority', 'high')
             expect(home_image).to_be_visible()
             page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
                                    arg=home_image.element_handle())
-            expect(home_image).to_be_in_viewport()
+            expect(home_image).to_be_in_viewport(ratio=.5)
             rendering = home_image.evaluate('''image => {
                 const box = image.getBoundingClientRect();
                 const clipped = [];
-                for (let parent = image.parentElement; parent; parent = parent.parentElement) {
+                for (let parent = image; parent; parent = parent.parentElement) {
                     const style = getComputedStyle(parent);
                     const bounds = parent.getBoundingClientRect();
                     const clipsX = ['hidden', 'clip'].includes(style.overflowX);
                     const clipsY = ['hidden', 'clip'].includes(style.overflowY);
                     if ((clipsX && (box.left < bounds.left - 1 || box.right > bounds.right + 1)) ||
-                        (clipsY && (box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1))) {
+                        (clipsY && (box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1)) ||
+                        style.clipPath !== 'none' || style.maskImage !== 'none') {
                         clipped.push(parent.id || parent.className || parent.tagName);
                     }
-                    if (parent.id === 'home-roads-water-r21') break;
                 }
-                return {src: image.getAttribute('src'), natural_width: image.naturalWidth,
+                const visibleWidth = Math.max(0, Math.min(box.right, innerWidth) - Math.max(box.left, 0));
+                const visibleHeight = Math.max(0, Math.min(box.bottom, innerHeight) - Math.max(box.top, 0));
+                return {src: image.getAttribute('src'), current_src: image.currentSrc,
+                    srcset: image.getAttribute('srcset'), sizes: image.getAttribute('sizes'),
+                    natural_width: image.naturalWidth,
                     natural_height: image.naturalHeight, rendered_width: box.width,
-                    rendered_height: box.height, clipped_by_ancestor: clipped};
+                    rendered_height: box.height, device_pixel_ratio: devicePixelRatio,
+                    opening_scroll_y: scrollY, opening_visible_fraction: visibleWidth * visibleHeight / (box.width * box.height),
+                    clipped_by_ancestor: clipped};
             }''')
-            assert rendering['natural_width'] > 1000 and rendering['natural_height'] > 700
-            natural_ratio = rendering['natural_width'] / rendering['natural_height']
+            selected_path = next((path for path in ARTWORK_ASSETS if base + path == rendering['current_src']), None)
+            assert selected_path is not None, ('The browser selected an unapproved artwork', rendering)
+            expected_artwork = ARTWORK_ASSETS[selected_path]
+            loaded_response = artwork_responses.get(rendering['current_src'])
+            assert loaded_response is not None and loaded_response.ok, 'No successful browser response for the displayed artwork'
+            artwork_bytes = loaded_response.body()
+            assert len(artwork_bytes) == expected_artwork['bytes']
+            assert digest(artwork_bytes) == expected_artwork['sha256'] == hashes[selected_path]
+            # Width-descriptor srcset candidates can make naturalWidth density-corrected.
+            # Decode the selected cached URL without srcset to check its actual pixels.
+            decoded = home_image.evaluate('''image => new Promise((resolve, reject) => {
+                const probe = new Image();
+                probe.onload = () => resolve({width: probe.naturalWidth, height: probe.naturalHeight});
+                probe.onerror = () => reject(new Error('Selected approved artwork failed to decode'));
+                probe.src = image.currentSrc;
+            })''')
+            assert decoded == {key: expected_artwork[key] for key in ('width', 'height')}, decoded
+            assert decoded['width'] >= min(rendering['rendered_width'] * rendering['device_pixel_ratio'], 1672) * .95, (
+                'Responsive sizes selected an undersized artwork', rendering, decoded)
+            natural_ratio = decoded['width'] / decoded['height']
             actual_ratio = rendering['rendered_width'] / rendering['rendered_height']
-            assert abs(actual_ratio / natural_ratio - 1) < .01, 'The full city plate must retain its aspect ratio'
+            assert abs(actual_ratio / natural_ratio - 1) < .01, 'The approved artwork must retain its full aspect ratio'
+            assert rendering['opening_scroll_y'] <= 1 and rendering['opening_visible_fraction'] >= .5, rendering
             assert not rendering['clipped_by_ancestor'], rendering
+            rendering.update(asset=selected_path, asset_sha256=digest(artwork_bytes),
+                             asset_bytes=len(artwork_bytes), decoded_pixels=decoded)
             report['homepage_primary_image'] = rendering
             assert_loaded_viewport(page, tolerance=1, report=report)
+            capture(page, 'homepage-opening')
+            research_grid = home.locator('.r21-home-grid')
+            expect(research_grid).to_have_count(1)
+            assert art_figure.evaluate('''figure => !!(figure.compareDocumentPosition(
+                document.querySelector('#home-roads-water-r21 .r21-home-grid')) & Node.DOCUMENT_POSITION_FOLLOWING)''')
+            research_image = research_grid.locator('img[data-home-research-image="roads-water-r21"]')
+            expect(research_image).to_have_count(1)
+            expect(research_image).to_have_attribute('src', './' + FOLDER + '/city-water-roads.png')
+            research_image.scroll_into_view_if_needed()
+            expect(research_image).to_be_visible()
+            page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',
+                                   arg=research_image.element_handle())
+            research_rendering = research_image.evaluate('''image => ({src: image.getAttribute('src'),
+                current_src: image.currentSrc, natural_width: image.naturalWidth, natural_height: image.naturalHeight})''')
+            assert research_rendering['current_src'] == base + FOLDER + '/city-water-roads.png'
+            assert (research_rendering['natural_width'], research_rendering['natural_height']) == (3200, 2100)
+            report['homepage_retained_research_image'] = research_rendering
             home_sections = ['home-roads-water-r21', 'home-plan-r18', 'home-panorama-r20',
                              'home-massing-r19', 'home-hero']
             for ident in home_sections:
@@ -138,10 +207,10 @@ def exercise(browser, base, device, output, expected_commit=None):
             expect(page.locator('#home-panorama-r20-open')).to_be_visible()
             expect(page.locator('#home-massing-r19-open')).to_be_visible()
             expect(page.locator('#home-hero img').first).to_be_visible()
+            expect(home.locator('#home-r21-handoff')).to_have_attribute('href', './' + meta['handoff'])
             priorities = home.locator('[data-home-priority]')
             expect(priorities).to_have_count(3)
             assert priorities.evaluate_all('(links) => links.map(link => link.dataset.homePriority)') == ['G01', 'G02', 'G03']
-            capture(page, 'homepage-opening')
             capture(home, 'homepage-entry')
             report['homepage_priority_links'] = []
             for ident in ['G01', 'G02', 'G03']:
@@ -170,7 +239,7 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert_loaded_viewport(page, tolerance=1, report=report)
             capture(page, 'opening')
             capture(page.locator('#view-city'), 'city-water-roads')
-            report['checks'].append('The uncropped R21 city plate leads the homepage, prior views remain ordered, all three research-priority links reach their visible gap cards, and the main entry opens the city study')
+            report['checks'].append('The exact approved-v9 artwork leads the initial viewport without cropping, its browser-selected WebP bytes and decoded dimensions match the approved original, the R21 research image and prior views remain available, all three priority links reach visible gap cards, and the main entry opens the city study')
 
             original = image_state(page)
             for view, filename in [('core', 'core-water-roads.svg'), ('city', 'city-water-roads.svg')]:
@@ -250,7 +319,8 @@ def exercise(browser, base, device, output, expected_commit=None):
             report['checks'].append('The actual R20 panorama opens at the core view and browser Back restores the R21 reading state')
 
             downloads = [(FOLDER + '/core-water-roads.svg', '#download-view-svg', 'core'),
-                         (FOLDER + '/core-water-roads.png', '#download-view-png', 'core')]
+                         (FOLDER + '/core-water-roads.png', '#download-view-png', 'core'),
+                         (meta['handoff'], '#download-handoff', None)]
             if device == 'desktop':
                 downloads += [(FOLDER + '/city-water-roads.svg', '#download-view-svg', 'city'),
                               (FOLDER + '/city-water-roads.png', '#download-view-png', 'city'),
@@ -301,7 +371,10 @@ def exercise(browser, base, device, output, expected_commit=None):
                         assert data['highlight_feature_ids'] == meta['highlight_feature_ids']
                         assert len(data['core_geometry_ids']) == 39
                 elif path.endswith('.md'):
-                    assert len(raw.decode('utf-8')) > 100
+                    document = raw.decode('utf-8')
+                    assert len(document) > 100
+                    if path == meta['handoff']:
+                        assert '来源、使用时期、端点和连接状态' in document and '2022' in document
                 else:
                     downloaded_bundle = raw
                     with ZipFile(io.BytesIO(raw)) as archive:
@@ -313,7 +386,7 @@ def exercise(browser, base, device, output, expected_commit=None):
                             assert digest(archive.read(member)) == expected == hashes[member]
                 report['downloads'][path] = digest(raw)
                 report['retained_downloads'][path] = {'path': str(retained), 'bytes': len(raw), 'sha256': digest(raw)}
-            report['checks'].append('Native SVG/PNG/PDF/JSON/ZIP downloads have parseable content and match the exact published bytes')
+            report['checks'].append('Native SVG/PNG/PDF/JSON/Markdown/ZIP downloads, including the next-session handoff, have parseable content and match the exact published bytes')
             assert not report['errors'], report['errors']
 
             with browser.new_context(**settings, java_script_enabled=False) as nojs:

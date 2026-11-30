@@ -1,20 +1,24 @@
 # 洛阳城复原：当前状态与续接顺序
 
 <!-- current-state:start -->
-当前状态（2026-11-30）：研究 **R21 / roads-water-r21.1**（道路与水系证据接入鸟瞰）；研究进度 **R21图件与数据已形成；发布验收中**；首页修订为 **全城路水证据鸟瞰与核心区对照 `roads-water-r21.1`**（R21图件与首页路水入口验收中，V16艺术图保留）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
+当前状态（2026-11-30）：研究 **R21 / roads-water-r21.1**（道路与水系证据接入鸟瞰）；研究进度 **R21.1已随home-2通过build、deploy、verify-live；研究数据本轮沿用**；首页修订为 **盛时洛阳原图为首屏，R21研究图与交接在后 `r21-home-3`**（按用户指定采用盛时洛阳原图；本次发布验收见#52）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r21.html) · [上一已验收发布 `de21a7d`](https://github.com/mechgouki/luoyang-city/actions/runs/46259280753) · [长期验收证据](https://github.com/mechgouki/luoyang-city/pull/94) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r21.html) · [上一已验收发布 `b8e7bc3`](https://github.com/mechgouki/luoyang-city/actions/runs/46366926324) · [长期验收证据](https://github.com/mechgouki/luoyang-city/pull/97#issuecomment-7271408613) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
 
-以上摘要由[当前状态登记](../research/current-state.json)生成。首页、研究批次和封存底图的版本分别理解；旧批次中的 V9／V11 与旧进度仅为历史记录。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。
+以上摘要由[当前状态登记](../research/current-state.json)生成。研究版本、首页实现修订、所选艺术图和封存底图分别记录；重新采用旧版艺术图不代表回退研究数据。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。
 <!-- current-state:end -->
 
-## 2026-11-30　R21 道路与水系证据接入鸟瞰
+## 2026-11-30　盛时洛阳首页选图与下一 session
 
-当前任务继续服务于516—528年道路、河流和水系复原，再改进首页全城鸟瞰。R20的主分支工作流46259280753已核实build、deploy、verify-live均为success；这次R21须完成自己的正式验收。
+用户明确要求采用此前展示的“盛时洛阳”全景。本次首页实现为 `r21-home-3`，首屏使用已存在的 `panorama-approved-v9` 原图，完整画幅、不重绘；R21研究图区随后呈现。艺术图选择不改变道路、水系、桥位的证据等级，也不回退R21研究资料。
+
+**下一 session 首先交付一张可逐段回查依据的道路—水系连接图**，逐段交代来源、使用时期、端点与连接状态，再同步更新平面与研究鸟瞰，随后依据核实后的线位深化首页艺术全景。完整字段、G01—G07优先项、来源缺件与验收要求见[下一轮交接正本](roads-water-r21-handoff.md)。
+
+R21.1已随home-2主分支提交 `b8e7bc3ff8dc015031ac0e403286ac8d0b61fa7b` 通过build、deploy、verify-live；home-3的最终验收以[#52](https://github.com/mechgouki/luoyang-city/issues/52)及正式站build-info为准。
 
 R21沿用237项共同母图、230个体量表面和四个原相机，三个核心阅读窗各加入五项既有永宁寺路沟线，恢复两条水沟的来源点划线，突出八项源图道路。84条道路记录、34条水系索引逐项标明绘制资格；这些数量不代表完整复原的独立道路或水体。详见[本批研究与交付说明](roads-water-r21-research.md)。
 
-下一研究优先查明洛水古槽—南垣—宣阳门—永桥、东阳渠—鸿池陂、外郭道路末测点与过水节点。1973报告新官方附件入口失效；1993完整附图、2011原刊和2020南部大道联测图仍未取得。2022渠道报告继续延期。已查资料与实际接入成果分别登记，不能用重复综述或理想方格填补地面。正式发布状态以#52、对应PR及生产验收记录为准。
+下一研究优先查明洛水古槽—南垣—宣阳门—永桥、东阳渠—鸿池陂、外郭道路末测点与过水节点。原图缺件和来源取得情况以交接及审计记录为准；2022年渠道报告继续延期。本轮只完成首页选图与交接，不提前宣称道路—水系连接图已交付。
 
 ## R12 历史接续记录（以下保留原文，非现行工作断点）
 

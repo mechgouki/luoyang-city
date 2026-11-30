@@ -22,7 +22,20 @@ SITE = ROOT / '_site'
 RESEARCH = ROOT / 'research/roads-water-r21'
 KEY = 'roads_water_r21'
 VERSION = 'roads-water-r21.1'
-HOMEPAGE_REVISION = 'r21-home-2'
+HOMEPAGE_REVISION = 'r21-home-3'
+HOMEPAGE_PRIMARY_VIEW = 'shengshi_luoyang_approved_v9'
+HOMEPAGE_ARTWORK = {
+    'title': '盛时洛阳', 'revision': 'panorama-approved-v9',
+    'source': 'web/assets/luoyang-panorama-approved-v9.webp',
+    'path': '_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp',
+    'sha256': '6465657667ba740d3fc99cde2495a864d3a8a446e2086c25984c0c547eed5825',
+    'width': 1672, 'height': 941,
+    'small_source': 'web/assets/luoyang-panorama-approved-v9-small.webp',
+    'small_path': '_assets/98459529d0a2d8210aaf-luoyang-panorama-approved-v9-small.webp',
+    'small_sha256': '98459529d0a2d8210aaf2728b0c1673ca38b46df2f7b761c9064f1c21fe053b6',
+    'selection': 'user_requested_shengshi_luoyang_original_2026-11-30',
+    'historical_ground_truth_upgraded': False,
+}
 PAGE = 'luoyang-roads-water-r21.html'
 FOLDER = 'roads-water-r21'
 META = FOLDER + '/metadata.json'
@@ -42,10 +55,19 @@ DOCUMENT_SOURCES = ('roads-water-r21-research.md', 'roads-water-r21-handoff.md',
 SOURCE_PDF = 'luoyang-roads-water-r21-atlas.pdf'
 STYLE_TAG_PATTERN = re.compile(rb'<link rel="stylesheet" href="\./(_assets/[0-9a-f]{20}-roads-water-r21\.css)">\n')
 HOME_ENTRY = '''
-<section id="home-roads-water-r21" aria-labelledby="home-roads-water-r21-title" data-homepage-revision="r21-home-2">
+<section id="home-roads-water-r21" aria-labelledby="home-roads-water-r21-title" data-homepage-revision="r21-home-3">
+  <header class="r21-home-arthead">
+    <div><p class="r21-home-kicker">北魏 · 公元 516—528 年 · 城市复原</p><h2 id="home-roads-water-r21-title">盛时洛阳</h2></div>
+    <p>从一城全景，走进道路、河流与宫寺的历史。</p>
+  </header>
+  <figure class="r21-home-artfigure">
+    <a href="./_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp" aria-label="查看盛时洛阳全幅艺术全景"><img data-home-primary-image="shengshi-luoyang" src="./_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp" srcset="./_assets/98459529d0a2d8210aaf-luoyang-panorama-approved-v9-small.webp 960w, ./_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp 1672w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 960px) calc(100vw - 40px), (max-width: 1544px) calc(100vw - 64px), 1480px" width="1672" height="941" alt="盛时洛阳艺术全景：宫城居中、右侧寺塔与长街相望，前景河流和桥梁展开，远山环绕全城" loading="eager" fetchpriority="high" decoding="async"></a>
+    <figcaption><span>北魏洛阳艺术全景 · 道路与水系的历史线位，继续由分段证据核实。</span><a href="./_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp">查看全幅 ↗</a></figcaption>
+  </figure>
+  <div class="r21-home-grid">
   <div class="r21-home-copy">
-    <p class="r21-home-kicker">北魏洛阳 · 516—528 年 · R21</p>
-    <h2 id="home-roads-water-r21-title">沿着道路与水系，<br>看全城格局。</h2>
+    <p class="r21-home-kicker">R21 · 道路与水系研究</p>
+    <h3>道路与水系，<br>逐段回查。</h3>
     <p class="r21-home-lead">八组城市道路来源线与永宁寺周边五条路沟线，在同一布局和鸟瞰视角中呈现。放大图面，可逐项回查依据。</p>
     <p class="r21-home-boundary"><span>分段复原</span>古洛水岸线、桥头与部分渠池连接仍待核实。</p>
     <div class="r21-home-links">
@@ -55,14 +77,17 @@ HOME_ENTRY = '''
       <a href="./luoyang-roads-water-r21.html#register">查看完整证据登记 →</a>
     </div>
   </div>
-  <a class="r21-home-preview" href="./luoyang-roads-water-r21.html#view=city" aria-label="打开全城道路与水系鸟瞰图"><img src="./roads-water-r21/city-water-roads.png" width="3200" height="2100" alt="北魏洛阳全城研究鸟瞰：道路来源线以褐色突出，局部水沟以蓝色点划线表示，未定连接保留空缺" loading="eager" fetchpriority="high" decoding="async"><span>全城道路与水系研究图 · 点击放大并回查来源 ↗</span></a>
+  <a class="r21-home-preview" href="./luoyang-roads-water-r21.html#view=city" aria-label="打开全城道路与水系鸟瞰图"><img data-home-research-image="roads-water-r21" src="./roads-water-r21/city-water-roads.png" width="3200" height="2100" alt="北魏洛阳全城研究鸟瞰：道路来源线以褐色突出，局部水沟以蓝色点划线表示，未定连接保留空缺" loading="lazy" decoding="async"><span>全城道路与水系研究图 · 点击放大并回查来源 ↗</span></a>
+  </div>
   <div class="r21-home-next" aria-labelledby="home-r21-next-title">
-    <div class="r21-home-next-heading"><div><p class="r21-home-kicker">下一阶段 · 先补连接依据，再深化全景</p><h3 id="home-r21-next-title">接下来，优先核实这三处。</h3></div><a href="./luoyang-roads-water-r21.html#gaps">查看全部七项待解问题 →</a></div>
+    <div class="r21-home-next-heading"><div><p class="r21-home-kicker">下一阶段 · 先核连接，再同步平面与研究鸟瞰</p><h3 id="home-r21-next-title">先交付一张可逐段回查的道路—水系连接图。</h3></div><a href="./luoyang-roads-water-r21.html#gaps">查看全部七项待解问题 →</a></div>
+    <p class="r21-home-next-intro">逐段交代来源、使用时期、端点与连接状态。优先核实以下三处，再依据核实后的线位深化首页艺术全景。</p>
     <ol class="r21-home-priorities">
       <li><a data-home-priority="G01" href="./luoyang-roads-water-r21.html#gap-G01"><span class="r21-home-step">01 / 城南</span><strong>洛水与城南桥头</strong><span>核对南垣、宣阳门、永桥与古河岸的共同位置，补足探沟总图和分期资料。</span><em>明确古岸、城墙与桥头怎样相接 ↗</em></a></li>
       <li><a data-home-priority="G02" href="./luoyang-roads-water-r21.html#gap-G02"><span class="r21-home-step">02 / 城东</span><strong>东阳渠与鸿池陂</strong><span>追索2011年简报完整原图，核实残存池岸、出水口和北魏使用层位。</span><em>确定可接入全城图的渠段与岸线 ↗</em></a></li>
       <li><a data-home-priority="G03" href="./luoyang-roads-water-r21.html#gap-G03"><span class="r21-home-step">03 / 内外郭</span><strong>御道末端与过水设施</strong><span>核对1993年完整测图，逐门区分道路末测点、门内外路段和重复记录。</span><em>查明道路如何延续、在哪里过水 ↗</em></a></li>
     </ol>
+    <a id="home-r21-handoff" class="r21-home-handoff" href="./roads-water-r21/roads-water-r21-handoff.md" download>下载下一阶段研究任务说明 ↓</a>
   </div>
 </section>
 '''.encode('utf-8')
@@ -324,7 +349,8 @@ def current_release(previous):
     result['roads_water'] = PAGE
     result['roads_water_version'] = VERSION
     result['roads_water_homepage_revision'] = HOMEPAGE_REVISION
-    result['homepage_primary_view'] = 'roads_water_city'
+    result['homepage_primary_view'] = HOMEPAGE_PRIMARY_VIEW
+    result['roads_water_homepage_artwork'] = copy.deepcopy(HOMEPAGE_ARTWORK)
     result['current_milestone'] = MILESTONE
     return result
 
@@ -601,7 +627,9 @@ def build():
             'auxiliary_audits': [FOLDER + '/' + name for name in AUXILIARY_SOURCES],
             'panorama_comparison': 'luoyang-city-panorama-r20.html', 'review': FOLDER + '/review.json',
             'homepage_stylesheet': style_asset(stylesheet_raw), 'homepage_stylesheet_sha256': digest(stylesheet_raw),
-            'homepage_revision': HOMEPAGE_REVISION, 'homepage_primary_view': 'roads_water_city',
+            'homepage_revision': HOMEPAGE_REVISION, 'homepage_primary_view': HOMEPAGE_PRIMARY_VIEW,
+            'homepage_primary_artwork': copy.deepcopy(HOMEPAGE_ARTWORK),
+            'handoff': FOLDER + '/roads-water-r21-handoff.md',
             'homepage_priorities': ['G01', 'G02', 'G03'],
             'view_ids': ['city', 'core'], 'highlight_feature_ids': study['highlight_feature_ids'],
             'core_geometry_count': len(study['core_geometry_ids']), 'pdf': pdf,
@@ -660,7 +688,15 @@ def verify(info, reader):
     assert meta['camera_source'] == old['city_panorama_r20']['camera']
     assert get(meta['camera']) == prior(old['city_panorama_r20']['camera'])
     release = json.loads(get('release.json'))
-    assert release['homepage_primary_view'] == meta['homepage_primary_view'] == 'roads_water_city'
+    assert release['homepage_primary_view'] == meta['homepage_primary_view'] == HOMEPAGE_PRIMARY_VIEW
+    assert release['roads_water_homepage_artwork'] == meta['homepage_primary_artwork'] == HOMEPAGE_ARTWORK
+    for prefix in ('', 'small_'):
+        path = HOMEPAGE_ARTWORK[prefix + 'path']
+        expected = HOMEPAGE_ARTWORK[prefix + 'sha256']
+        assert digest(get(path)) == hashes[path] == expected, 'Selected Shengshi Luoyang original artwork changed'
+        assert get(path) == (ROOT / HOMEPAGE_ARTWORK[prefix + 'source']).read_bytes()
+    assert meta['handoff'] == FOLDER + '/roads-water-r21-handoff.md'
+    assert get(meta['handoff']) == (ROOT / 'docs/roads-water-r21-handoff.md').read_bytes()
     assert release['roads_water_homepage_revision'] == meta['homepage_revision'] == HOMEPAGE_REVISION
     assert release['homepage_plan'] == old['homepage_plan_r18']['page']
     assert meta['homepage_priorities'] == ['G01', 'G02', 'G03']
@@ -705,8 +741,17 @@ def verify(info, reader):
         assert any(tag == 'section' and attrs.get('id') == 'home-roads-water-r21'
                    and attrs.get('data-homepage-revision') == HOMEPAGE_REVISION for tag, attrs in entry.elements)
         images = [attrs for tag, attrs in entry.elements if tag == 'img']
-        assert len(images) == 1 and images[0]['src'] == './' + FOLDER + '/city-water-roads.png'
-        assert images[0].get('loading') == 'eager' and images[0].get('fetchpriority') == 'high'
+        assert len(images) == 2
+        art, research = images
+        assert art['data-home-primary-image'] == 'shengshi-luoyang'
+        assert art['src'] == './' + HOMEPAGE_ARTWORK['path']
+        assert art['srcset'] == './' + HOMEPAGE_ARTWORK['small_path'] + ' 960w, ./' + HOMEPAGE_ARTWORK['path'] + ' 1672w'
+        assert art['width'] == str(HOMEPAGE_ARTWORK['width']) and art['height'] == str(HOMEPAGE_ARTWORK['height'])
+        assert art.get('loading') == 'eager' and art.get('fetchpriority') == 'high'
+        assert research['data-home-research-image'] == 'roads-water-r21'
+        assert research['src'] == './' + FOLDER + '/city-water-roads.png'
+        assert any(tag == 'a' and attrs.get('id') == 'home-r21-handoff' and attrs.get('href') == './' + meta['handoff']
+                   for tag, attrs in entry.elements)
         priorities = [attrs for tag, attrs in entry.elements if tag == 'a' and 'data-home-priority' in attrs]
         assert [attrs['data-home-priority'] for attrs in priorities] == meta['homepage_priorities']
         for attrs in priorities:
@@ -721,7 +766,7 @@ def verify(info, reader):
                                   if path.startswith(FOLDER + '/') and path.count('/') == 1
                                   and path not in {META, MANIFEST, BUNDLE}}
     assert set(manifest['files_sha256']) == expected_downloads, 'Offline manifest omitted a published output'
-    required_downloads = {PAGE, PDF, FOLDER + '/topic.css', FOLDER + '/topic.js'} | {
+    required_downloads = {PAGE, PDF, meta['handoff'], FOLDER + '/topic.css', FOLDER + '/topic.js'} | {
         FOLDER + '/' + name for name in (*REQUIRED_SOURCE, *AUXILIARY_SOURCES)}
     assert required_downloads <= expected_downloads
     for path, expected in manifest['files_sha256'].items():
