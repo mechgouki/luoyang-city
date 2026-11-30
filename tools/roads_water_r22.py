@@ -171,6 +171,8 @@ def release(previous):
 
 
 def restore(info,read):
+    from roads_water_r23 import restore as restore_r22
+    info,read=restore_r22(info,read)
     if KEY not in info:
         return info,read
     get=lru_cache(maxsize=None)(read)
@@ -243,6 +245,8 @@ def build():
 
 
 def verify(info,read):
+    from roads_water_r23 import restore as restore_r22
+    info,read=restore_r22(info,read)
     from pypdf import PdfReader
     old,_=restore(info,read)
     data=json.loads(read(FOLDER+'/atlas.json'))

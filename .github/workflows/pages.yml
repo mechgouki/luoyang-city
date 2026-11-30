@@ -134,6 +134,7 @@ jobs:
         shell: bash
         run: |
           python -m unittest discover -s tests -p 'test_roads_water_r21.py' -v 2>&1 | tee artifacts/roads-water-r21-tests.txt
+          python tools/roads_water_r23.py --verify | tee artifacts/roads-water-r23-verify.json
           python tools/roads_water_r22.py --verify | tee artifacts/roads-water-r22-verify.json
           python tools/roads_water_r21.py --verify | tee artifacts/roads-water-r21-publication-verify.json
           python -m unittest discover -s tests -p 'test_city_panorama_r20.py' -v 2>&1 | tee artifacts/city-panorama-r20-tests.txt
@@ -174,6 +175,7 @@ jobs:
             --workdir /work mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_roads_water_r23.py
               python tests/browser_roads_water_r22.py
               python tests/browser_roads_water_r21.py
               python tests/browser_city_panorama_r20.py
@@ -225,6 +227,15 @@ jobs:
               python tests/browser_prosperity_v1.py
               python tests/browser_prosperity_core_v2.py
             '
+      - name: Preserve R23 build inventory and source-map acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roads-water-r23-build-evidence
+          path: |
+            artifacts/roads-water-r23-browser/
+            artifacts/roads-water-r23-verify.json
+          retention-days: 30
       - name: Preserve R22 build segment atlas acceptance
         if: always()
         uses: actions/upload-artifact@v4
@@ -370,6 +381,7 @@ jobs:
             mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_roads_water_r23.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-roads-water-r23-browser
               python tests/browser_roads_water_r22.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-roads-water-r22-browser
               python tests/browser_roads_water_r21.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-roads-water-r21-browser
               python tests/browser_city_panorama_r20.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-city-panorama-r20-browser
@@ -421,6 +433,15 @@ jobs:
               python tests/browser_prosperity_v1.py --base-url "$SITE_URL" --output artifacts/live-prosperity-v1-browser
               python tests/browser_prosperity_core_v2.py --base-url "$SITE_URL" --output artifacts/live-prosperity-core-v2-browser
             '
+      - name: Preserve R23 live inventory and source-map acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roads-water-r23-live-evidence
+          path: |
+            artifacts/live-roads-water-r23-browser/
+            artifacts/live-http.json
+          retention-days: 30
       - name: Preserve R22 live segment atlas acceptance
         if: always()
         uses: actions/upload-artifact@v4

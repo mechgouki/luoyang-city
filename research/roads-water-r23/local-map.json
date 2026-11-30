@@ -1,0 +1,265 @@
+{
+  "description": "局部门址坐标摘绘；仅定位原图中的可见痕迹。像素为目读近似，不代替测量。两图不共用坐标。",
+  "sources": {
+    "Q18": {
+      "title": "钱国祥《汉魏洛阳城城门与宫院门的考察研究》，《华夏考古》2018年第6期",
+      "url": "https://k.sina.cn/article_2145932192_7fe853a001900gcbp.html?from=history",
+      "type": "发掘资料的发表平面与正文",
+      "pagination": "https://www.scribd.com/document/860045549",
+      "pagination_basis": "公开全文的印页转录保留换页符：图二在页首“10 都城城门遗址考古”与下一页首11之间；图三在页首11与下一页首12之间。"
+    },
+    "CH23B": {
+      "title": "《文化瀍河》第二章第五节《中华文明史上重要王朝的都城遗址——汉魏洛阳故城（下）》",
+      "section": "2.内城西阳门遗址；含“在北门道下发现”及“在城墙内侧约35米处”两段",
+      "url": "https://www.thepaper.cn/newsDetail_forward_24443356",
+      "type": "对2013年发掘结果的公开综述，与钱文来自同一批发掘。"
+    }
+  },
+  "frames": [
+    {
+      "id": "Q18-F03-sina",
+      "source": "Q18",
+      "figure": "图三",
+      "caption": "北魏内城西阳门遗址平面图",
+      "printed_page_from_paginated_text": 11,
+      "image_url": "https://k.sinaimg.cn/n/translate/113/w394h519/20190301/XNND-htstzcc0180513.jpg/w700d1q75cms.jpg",
+      "sha256": "370c64393538f9fff4aa5b7c1a644c758d07d9b7e2238f932f862014af6fdce2",
+      "bytes": 50074,
+      "frame_size_px": [
+        394,
+        519
+      ],
+      "original_bounds_xyxy": [
+        0,
+        0,
+        393,
+        518
+      ],
+      "reading_windows_xyxy": [
+        [
+          103,
+          138,
+          251,
+          209
+        ]
+      ],
+      "origin": "左上 (0,0)；x向右，y向下；像素框含边界。原图指北向上，各图独立。",
+      "scale_reference": "图下0—20米"
+    },
+    {
+      "id": "Q18-F02-sina",
+      "source": "Q18",
+      "figure": "图二",
+      "caption": "北魏内城建春门遗址平面图",
+      "printed_page_from_paginated_text": 10,
+      "image_url": "https://k.sinaimg.cn/n/translate/13/w288h525/20190301/GgKw-htstzcc0180441.jpg/w700d1q75cms.jpg",
+      "sha256": "be02b33e7698e076f90adb8128bceee1b0f8ae9d338e9442844a2b740d519a46",
+      "bytes": 49259,
+      "frame_size_px": [
+        288,
+        525
+      ],
+      "original_bounds_xyxy": [
+        0,
+        0,
+        287,
+        524
+      ],
+      "reading_windows_xyxy": [
+        [
+          12,
+          83,
+          159,
+          130
+        ],
+        [
+          12,
+          355,
+          127,
+          402
+        ]
+      ],
+      "origin": "左上 (0,0)；x向右，y向下；像素框含边界。原图指北向上，各图独立。",
+      "scale_reference": "图下0—3米"
+    }
+  ],
+  "linework": [
+    {
+      "id": "XY-TROUGH",
+      "frame": "Q18-F03-sina",
+      "name": "北门道下水槽的图示位置",
+      "geometry_type": "source_pixel_polyline",
+      "xy": [
+        [
+          123,
+          166
+        ],
+        [
+          160,
+          167
+        ],
+        [
+          199,
+          168
+        ],
+        [
+          238,
+          169
+        ]
+      ],
+      "reading": "人工选取水槽符号中部一段，西向东读；两端为读图截点。",
+      "style": "water"
+    },
+    {
+      "id": "XY-PLATFORM",
+      "frame": "Q18-F03-sina",
+      "name": "北墩台南缘",
+      "geometry_type": "source_pixel_polyline",
+      "xy": [
+        [
+          137,
+          145
+        ],
+        [
+          189,
+          144
+        ],
+        [
+          250,
+          143
+        ]
+      ],
+      "reading": "图三实线中的局部。",
+      "style": "context"
+    },
+    {
+      "id": "XY-WALL",
+      "frame": "Q18-F03-sina",
+      "name": "北隔墙北缘",
+      "geometry_type": "source_pixel_polyline",
+      "xy": [
+        [
+          142,
+          180
+        ],
+        [
+          182,
+          179
+        ],
+        [
+          225,
+          178
+        ]
+      ],
+      "reading": "图三实线中的局部。",
+      "style": "context"
+    },
+    {
+      "id": "JC-DRAIN",
+      "frame": "Q18-F02-sina",
+      "name": "北门道下暗渠的图示位置",
+      "geometry_type": "source_pixel_polyline",
+      "xy": [
+        [
+          20,
+          100
+        ],
+        [
+          65,
+          106
+        ],
+        [
+          115,
+          111
+        ],
+        [
+          150,
+          115
+        ]
+      ],
+      "reading": "图二标为“排水暗渠”，在两侧图示边界之间取局部中线。",
+      "style": "water"
+    },
+    {
+      "id": "JC-RUT",
+      "frame": "Q18-F02-sina",
+      "name": "南门道车辙痕迹",
+      "geometry_type": "source_pixel_polyline",
+      "xy": [
+        [
+          78,
+          375
+        ],
+        [
+          99,
+          378
+        ],
+        [
+          119,
+          381
+        ]
+      ],
+      "reading": "在图二“车辙”标注东侧摘取一小段可辨线迹；虚线示痕迹断续。",
+      "style": "road"
+    }
+  ],
+  "records": [
+    {
+      "id": "G03-O02-X01",
+      "parent_segment": "G03-O02-01",
+      "parent_end": "G03-O02-01-A",
+      "name": "西阳门北门道与门下水槽",
+      "frame": "Q18-F03-sina",
+      "lines": [
+        "XY-TROUGH",
+        "XY-PLATFORM",
+        "XY-WALL"
+      ],
+      "period": "北魏迁洛后新开西阳门的相关遗存；未能细定516—528年何时通水。",
+      "objects": [
+        "北门道残路土",
+        "门下砖砌水槽",
+        "城墙西侧向北的沟"
+      ],
+      "picture_evidence": "图三标北门道、水槽与南侧隔墙；采样线仅取图上可辨区段。",
+      "text_evidence": "CH23B 转述：东西向槽残长约20米；东端封砖，西端接城墙西侧向北的沟。中段门道路土受毁。",
+      "endpoints": "本图采样点均非设施端点；槽实际东、西端状态取自CH23B文字，外接沟的几何与水流不明。",
+      "grade": "图文同源的局部空间叠压；槽端与墙西沟仅据发掘综述文字。",
+      "open": "未证墙西沟接W11、W25或门内疑似路沟，未定O02外郭端。",
+      "source_ids": [
+        "Q18",
+        "CH23B"
+      ],
+      "common_geometry": null
+    },
+    {
+      "id": "G03-O07-JC-LOCAL",
+      "parent_segment": "G03-O07-01",
+      "name": "建春门北门道暗渠与南门道车辙分框读图",
+      "frame": "Q18-F02-sina",
+      "lines": [
+        "JC-DRAIN",
+        "JC-RUT"
+      ],
+      "period": "北魏门址利用汉晋基础；北门道下渠为汉晋遗存，北魏具体沿用与否待证，南侧车辙未细断至516—528年。",
+      "objects": [
+        "北门道下汉晋排水暗渠",
+        "南门道车辙痕迹"
+      ],
+      "picture_evidence": "图二在北门道标“排水暗渠”，另在南门道标“车辙”；两处相隔，图中无两者相交的证据。",
+      "text_evidence": "Q18 明言北门道之下有汉晋砖石排水设施，且南、北门道路土均见车辙。",
+      "endpoints": "两个窗口各取图内短段；无外部渠口或道路端点。",
+      "grade": "发表平面及同文断代；两项在各自图窗内有据。",
+      "open": "南门道车辙不充当北门道车辙几何；无北魏盛期同时通水结论，未定O07东郭端、G03-B01建春石桥位置或与图内暗渠的联系。",
+      "source_ids": [
+        "Q18"
+      ],
+      "common_geometry": null
+    }
+  ],
+  "counts": {
+    "new_completed_city_roads": 0,
+    "new_completed_city_watercourses": 0,
+    "new_georeferenced_city_segments": 0
+  }
+}
