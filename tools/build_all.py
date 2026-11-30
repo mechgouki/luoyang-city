@@ -125,6 +125,7 @@ SITE = [
         ('node', '--check', 'web/roads-water-r22.js'),
         ('python', 'tools/roads_water_r22.py'),
     ]),
+    ('R23 road and water inventory and local source-map audit', [('python', 'tools/roads_water_r23.py')]),
 ]
 
 
