@@ -22,6 +22,9 @@
     document.querySelectorAll('[data-view]').forEach(a => a.setAttribute('aria-current', String(a.dataset.view === view)));
     document.querySelectorAll('[data-segment]').forEach(a => a.classList.toggle('active', a.dataset.segment === state.id));
     document.querySelector('#zoom').hidden = view === 'relations';
+    const row = entry && view === 'relations' ? document.querySelector('.relrow[data-segment="' + entry.id + '"]') : null;
+    const panel = panels.find(p => p.dataset.panel === view);
+    (row || panel).after(readout);
     readout.replaceChildren();
     if (entry) {
       const title = document.createElement('h3');
@@ -46,7 +49,10 @@
       const origin = a.closest('.register') || a.closest('.dossier');
       const view = entry.dataset.mapped === 'false' ? 'relations' : (state.view === 'relations' ? 'plan' : state.view);
       navigate(view, entry.id);
-      if (origin) document.getElementById('atlas').scrollIntoView();
+      if (origin) requestAnimationFrame(() => {
+        const destination = view === 'relations' ? document.querySelector('.relrow[data-segment="' + entry.id + '"]') : document.getElementById('atlas');
+        destination?.scrollIntoView({block: 'start'});
+      });
       else requestAnimationFrame(() => readout.scrollIntoView({block:'nearest'}));
     }
   });
