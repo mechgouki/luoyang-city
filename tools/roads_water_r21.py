@@ -336,6 +336,8 @@ def add_home(raw):
 
 
 def strip_home(raw):
+    from roads_water_r22 import strip_home as strip_r22
+    raw = strip_r22(raw)
     styles = list(STYLE_TAG_PATTERN.finditer(raw))
     if b'id="home-roads-water-r21"' not in raw and not styles:
         return raw
@@ -357,6 +359,8 @@ def current_release(previous):
 
 def restore_city_panorama_r20_context(info, reader):
     """Validate this layer, then expose exact R20 bytes to older validators."""
+    from roads_water_r22 import restore as restore_r21
+    info, reader = restore_r21(info, reader)
     if KEY not in info:
         return info, reader
     get = lru_cache(maxsize=None)(reader)
@@ -656,6 +660,8 @@ def build():
 
 
 def verify(info, reader):
+    from roads_water_r22 import restore as restore_r21
+    info, reader = restore_r21(info, reader)
     from city_nodes_r7_verify import Document, verify_links
     from pypdf import PdfReader
     get = lru_cache(maxsize=None)(reader)
