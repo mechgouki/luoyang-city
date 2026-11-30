@@ -91,8 +91,15 @@ def exercise(browser, base, device, output, expected_commit=None):
             report["checks"].append("Every reviewed change is rendered; shareable evidence anchors and return-to-image links work")
 
             for path in meta["download_files"]:
-                with page.expect_download() as event:
-                    page.locator(f'[download][href="./{path}"]').click()
+                for attempt in (1, 2):
+                    with page.expect_download() as event:
+                        page.locator(f'[download][href="./{path}"]').click()
+                    failure = event.value.failure()
+                    if failure == "canceled" and attempt == 1:
+                        report.setdefault("retried_downloads", []).append(path)
+                        continue
+                    assert failure is None, f"{path}: {failure}"
+                    break
                 raw = Path(event.value.path()).read_bytes()
                 checksum = hashlib.sha256(raw).hexdigest()
                 assert checksum == info["files_sha256"][path], path

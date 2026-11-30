@@ -281,6 +281,8 @@ def verify(info,read):
             assert digest(read(p))==h and archive.read(p)==read(p)
     pdf=PdfReader(io.BytesIO(read(FOLDER+'/atlas.pdf')))
     assert len(pdf.pages)==2 and info['source_commit'] in pdf.metadata['/Keywords']
+    for page, title in zip(pdf.pages, ('道路与水系连接图', '道路与水系研究鸟瞰')):
+        assert title in page.extract_text().splitlines(), f'PDF heading missing glyphs: {title}'
     assert len(old['files_sha256'])>1100
     return dict(status='passed',version=VERSION,source_commit=info['source_commit'],**data['counts'],offline_members=len(manifest['files_sha256'])+1)
 
