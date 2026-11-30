@@ -10,36 +10,42 @@
     "implementation_version": "roads-water-r21.1",
     "title": "道路与水系证据接入鸟瞰",
     "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r21.html",
-    "publication_status": "research_and_homepage_integration_under_validation",
-    "publication_status_label": "R21图件与数据已形成；发布验收中",
+    "publication_status": "published_and_live_verified",
+    "publication_status_label": "R21.1已随home-2通过build、deploy、verify-live；研究数据本轮沿用",
     "baseline_source_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
     "new_ancient_coordinates": 0,
-    "city_wide_metric_registration": false
+    "city_wide_metric_registration": false,
+    "verified_source_commit": "b8e7bc3ff8dc015031ac0e403286ac8d0b61fa7b"
   },
   "homepage": {
-    "revision": "roads-water-r21.1",
-    "label": "全城路水证据鸟瞰与核心区对照",
-    "approval_scope": "用户2026-11-30要求开始下一阶段道路、河流、水系研究并用于首页全城鸟瞰；按既有里程碑自动更新授权接入可回查成果。",
+    "revision": "r21-home-3",
+    "label": "盛时洛阳原图为首屏，R21研究图与交接在后",
+    "approval_scope": "用户2026-11-30明确指出未使用上次“盛时洛阳”图并要求“用它”；本次直接复用该approved-v9艺术图，不生成新图，不据艺术画面提升历史线位证据。",
     "url": "https://mechgouki.github.io/luoyang-city/",
-    "review_status": "r21_evidence_integration_under_validation",
-    "review_status_label": "R21图件与首页路水入口验收中，V16艺术图保留",
-    "user_final_pixels_approved": false,
-    "visual_review_file": "research/roads-water-r21/review.json",
-    "retained_artwork_revision": "panorama-yongning-v16"
+    "review_status": "user_selected_original_artwork_production_acceptance_in_issue_52",
+    "review_status_label": "按用户指定采用盛时洛阳原图；本次发布验收见#52",
+    "user_final_pixels_approved": true,
+    "visual_review_file": "docs/roads-water-r21-release-notes.md",
+    "retained_artwork_revision": "panorama-yongning-v16",
+    "selected_artwork_revision": "panorama-approved-v9",
+    "selected_artwork_source": "web/assets/luoyang-panorama-approved-v9.webp",
+    "selected_artwork_sha256": "6465657667ba740d3fc99cde2495a864d3a8a446e2086c25984c0c547eed5825"
   },
   "geometry_baseline": "v2.4",
   "historical_research_series": "B1—B8",
   "last_verified_release": {
-    "source_commit": "de21a7daf7df7eecb625f4c7c7f2ff194368a7c5",
-    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46259280753",
-    "acceptance_url": "https://github.com/mechgouki/luoyang-city/pull/94",
-    "status": "R20 build, deploy and verify-live completed/success; R21 requires its own acceptance",
+    "source_commit": "b8e7bc3ff8dc015031ac0e403286ac8d0b61fa7b",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46366926324",
+    "acceptance_url": "https://github.com/mechgouki/luoyang-city/pull/97#issuecomment-7271408613",
+    "status": "R21.1 / r21-home-2 build, deploy and verify-live completed/success; home-3 acceptance is recorded in issue #52 after deployment",
     "verified_at_beijing": "2026-11-30",
-    "visual_status": "source_geometry_and_conditional_massing_reviewed_not_full_historical_reconstruction"
+    "visual_status": "home2_technical_acceptance_passed_user_then_requested_shengshi_luoyang_artwork",
+    "evidence_commit": "3615fd829738df9245e4411301a4a500659c95bf",
+    "evidence_path": "evidence/roads-water-r21-home-2/2026-11-30"
   },
   "handoff_url": "https://github.com/mechgouki/luoyang-city/issues/52",
   "research_log_url": "https://github.com/mechgouki/luoyang-city/issues/47",
-  "meaning": "R20正式工作流的build、deploy、verify-live均已通过。当前接续R21路水证据接入：同一237项共同母图、230个体量表面和四个正式相机，三个核心阅读窗各由34项扩为39项；恢复两条水沟点划线，突出八项源图道路。84条道路证据记录与34条水系索引分别登记显示资格，不称完整路网或水面已复原。本文件是构建时状态；R21最终发布以#52及对应永久验收记录为准。",
+  "meaning": "R21.1与home-2已完成正式发布验收。本次home-3按用户明确选图，把“盛时洛阳”approved-v9原图放在首页首屏；R21研究图、237项共同母图、230个体量表面和四个相机继续保留。84条道路证据与34项水系索引仍为记录数。当前提交是构建时状态快照；home-3的最终提交、工作流和长期验收以#52及正式站build-info.json为准，不预写尚未完成的结果。下一session先交逐段道路—水系连接图，再同步平面和研究鸟瞰，最后据核实线位深化艺术全景。",
   "homepage_candidate": {
     "revision": "panorama-candidate-v14",
     "status": "needs_revision",
@@ -117,5 +123,17 @@
     "user_final_pixels_approved": false,
     "reviewed_source_png_sha256": "06334a3728da4e5408debac7fea66b6dc5d58e44c52ecaf397331128a1547244",
     "visual_review_file": "research/homepage-yongning-v16-20261128/visual-review.md"
+  },
+  "next_session": {
+    "handoff_file": "docs/roads-water-r21-handoff.md",
+    "handoff_public_url": "https://mechgouki.github.io/luoyang-city/roads-water-r21/roads-water-r21-handoff.md",
+    "first_deliverable": "一张可逐段回查依据的道路—水系连接图；每段须有来源、使用时期、端点和连接状态。",
+    "deliverable_order": [
+      "分段证据与连接图",
+      "同步更新平面与研究鸟瞰",
+      "依据核实后的线位深化首页艺术全景"
+    ],
+    "start_from": "最新main、#52与正式站build-info；不从早期ZIP覆盖，不重做本轮选图。",
+    "deferred": "2022年渠道报告继续延期；#47与#52保持开放。"
   }
 }
