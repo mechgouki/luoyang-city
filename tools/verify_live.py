@@ -57,6 +57,9 @@ try:
  # build-info.json stays uncached so deployment identity checks remain fresh.
  get=lambda path: verified_bytes[path] if path in verified_bytes else fetcher.get(path)
  from roads_water_r21 import verify as verify_roads_water_r21, restore_city_panorama_r20_context
+ from roads_water_r22 import verify as verify_r22, restore as restore_r21
+ current_r22_report=verify_r22(info,get)
+ info,get=restore_r21(info,get)
  current_roads_water_r21_report=verify_roads_water_r21(info,get)
  info,get=restore_city_panorama_r20_context(info,get)
  from city_panorama_r20 import verify as verify_city_panorama_r20, restore_city_massing_r19_context
@@ -950,6 +953,7 @@ try:
  report['city_massing_r19']=current_city_massing_r19_report
  report['city_panorama_r20']=current_city_panorama_r20_report
  report['roads_water_r21']=current_roads_water_r21_report
+ report['roads_water_r22']=current_r22_report
  report['prosperity_gates_p465']=gates
  report['prosperity_field_p464']=field
  report['prosperity_corridors_p463']=corridors

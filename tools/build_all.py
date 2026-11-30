@@ -121,6 +121,10 @@ SITE = [
         ('node', '--check', 'web/roads-water-r21.js'),
         ('python', 'tools/roads_water_r21.py'),
     ]),
+    ('R22 segment evidence atlas, shared plan and aerial, and artwork reading window', [
+        ('node', '--check', 'web/roads-water-r22.js'),
+        ('python', 'tools/roads_water_r22.py'),
+    ]),
 ]
 
 
