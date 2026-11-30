@@ -215,7 +215,7 @@ def make_map(root: Path, segments: list, view: str) -> str:
               f'<title id="{prefix}-title">{title} · 北魏洛阳</title><desc id="{prefix}-desc">全域位置、内城与永宁寺图窗。点选段号或来源线可查证据。空心圆表示图线端点，古代接续另核。</desc>',
               '<style>.r22-label{stroke:none}a[data-segment]:focus .r22-stroke,a[data-segment]:hover .r22-stroke{stroke:#942642;stroke-width:4px}a[data-segment]:focus .r22-label,a[data-segment]:hover .r22-label{fill:#942642}</style>',
               '<rect width="1260" height="745" fill="#eeeade"/>',
-              label(28,32,'北魏洛阳　／　道路与水系',14,SECONDARY),label(28,74,title,34,INK,'font-family="Noto Serif CJK SC, serif" font-weight="bold"'),
+              label(28,32,'北魏洛阳　／　道路与水系',14,SECONDARY),label(28,74,title,34,INK,'font-weight="bold"'),
               label(1230,34,'公元 516—528 年　·　目标时层',14,SECONDARY,'text-anchor="end"'),
               label(1230,69,'共同母框平面' if view=='plan' else 'R20 轴测投影　方位 15° ／ 仰角 35°',15,INK,'text-anchor="end"'),
               panel(24,100,690,535,'内城道路','06a 图中各笔段独立编号。选择段号，可查原图位置及两端的接续依据。'),
