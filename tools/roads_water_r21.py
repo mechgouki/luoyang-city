@@ -22,6 +22,7 @@ SITE = ROOT / '_site'
 RESEARCH = ROOT / 'research/roads-water-r21'
 KEY = 'roads_water_r21'
 VERSION = 'roads-water-r21.1'
+HOMEPAGE_REVISION = 'r21-home-2'
 PAGE = 'luoyang-roads-water-r21.html'
 FOLDER = 'roads-water-r21'
 META = FOLDER + '/metadata.json'
@@ -41,9 +42,28 @@ DOCUMENT_SOURCES = ('roads-water-r21-research.md', 'roads-water-r21-handoff.md',
 SOURCE_PDF = 'luoyang-roads-water-r21-atlas.pdf'
 STYLE_TAG_PATTERN = re.compile(rb'<link rel="stylesheet" href="\./(_assets/[0-9a-f]{20}-roads-water-r21\.css)">\n')
 HOME_ENTRY = '''
-<section id="home-roads-water-r21" aria-labelledby="home-roads-water-r21-title">
-  <div class="r21-home-copy"><p class="r21-home-kicker">道路与水系接续 · R21</p><h2 id="home-roads-water-r21-title">道路显出走向，水沟保留断处。</h2><p>在同一布局与视角中强调八条城市道路来源线，把永宁寺周边五条既有路沟线接入核心区，并逐项说明尚未连通的水系接口。</p><div class="r21-home-links"><a id="home-roads-water-r21-open" href="./luoyang-roads-water-r21.html#view=city">查看道路与水系 →</a><a href="./luoyang-roads-water-r21.html#view=core">永宁寺路沟对照 →</a><a href="./roads-water-r21/luoyang-roads-water-r21-atlas.pdf" download>下载图册 PDF ↓</a></div></div>
-  <a class="r21-home-preview" href="./luoyang-roads-water-r21.html#view=core" aria-label="打开核心区道路与水沟对照图"><img src="./roads-water-r21/core-water-roads.png" alt="沿用全城共同布局的核心区对照：津阳门大道两侧、寺东巷与寺东水沟双线" loading="lazy" decoding="async"><span>核心区同源对照 · 点击放大 ↗</span></a>
+<section id="home-roads-water-r21" aria-labelledby="home-roads-water-r21-title" data-homepage-revision="r21-home-2">
+  <div class="r21-home-copy">
+    <p class="r21-home-kicker">北魏洛阳 · 516—528 年 · R21</p>
+    <h2 id="home-roads-water-r21-title">沿着道路与水系，<br>看全城格局。</h2>
+    <p class="r21-home-lead">八组城市道路来源线与永宁寺周边五条路沟线，在同一布局和鸟瞰视角中呈现。放大图面，可逐项回查依据。</p>
+    <p class="r21-home-boundary"><span>分段复原</span>古洛水岸线、桥头与部分渠池连接仍待核实。</p>
+    <div class="r21-home-links">
+      <a id="home-roads-water-r21-open" href="./luoyang-roads-water-r21.html#view=city">打开全城道路水系图 →</a>
+      <a href="./luoyang-roads-water-r21.html#view=core">永宁寺路沟对照 →</a>
+      <a href="./roads-water-r21/luoyang-roads-water-r21-atlas.pdf" download>下载十页图册 ↓</a>
+      <a href="./luoyang-roads-water-r21.html#register">查看完整证据登记 →</a>
+    </div>
+  </div>
+  <a class="r21-home-preview" href="./luoyang-roads-water-r21.html#view=city" aria-label="打开全城道路与水系鸟瞰图"><img src="./roads-water-r21/city-water-roads.png" width="3200" height="2100" alt="北魏洛阳全城研究鸟瞰：道路来源线以褐色突出，局部水沟以蓝色点划线表示，未定连接保留空缺" loading="eager" fetchpriority="high" decoding="async"><span>全城道路与水系研究图 · 点击放大并回查来源 ↗</span></a>
+  <div class="r21-home-next" aria-labelledby="home-r21-next-title">
+    <div class="r21-home-next-heading"><div><p class="r21-home-kicker">下一阶段 · 先补连接依据，再深化全景</p><h3 id="home-r21-next-title">接下来，优先核实这三处。</h3></div><a href="./luoyang-roads-water-r21.html#gaps">查看全部七项待解问题 →</a></div>
+    <ol class="r21-home-priorities">
+      <li><a data-home-priority="G01" href="./luoyang-roads-water-r21.html#gap-G01"><span class="r21-home-step">01 / 城南</span><strong>洛水与城南桥头</strong><span>核对南垣、宣阳门、永桥与古河岸的共同位置，补足探沟总图和分期资料。</span><em>明确古岸、城墙与桥头怎样相接 ↗</em></a></li>
+      <li><a data-home-priority="G02" href="./luoyang-roads-water-r21.html#gap-G02"><span class="r21-home-step">02 / 城东</span><strong>东阳渠与鸿池陂</strong><span>追索2011年简报完整原图，核实残存池岸、出水口和北魏使用层位。</span><em>确定可接入全城图的渠段与岸线 ↗</em></a></li>
+      <li><a data-home-priority="G03" href="./luoyang-roads-water-r21.html#gap-G03"><span class="r21-home-step">03 / 内外郭</span><strong>御道末端与过水设施</strong><span>核对1993年完整测图，逐门区分道路末测点、门内外路段和重复记录。</span><em>查明道路如何延续、在哪里过水 ↗</em></a></li>
+    </ol>
+  </div>
 </section>
 '''.encode('utf-8')
 CITY_ROADS = frozenset({
@@ -281,7 +301,7 @@ def validate_review(reader=None):
 
 def add_home(raw):
     assert b'id="home-roads-water-r21"' not in raw, 'R21 homepage entry already exists'
-    anchor = b'<section id="home-panorama-r20"'
+    anchor = b'<section id="home-plan-r18"'
     assert raw.count(anchor) == 1, 'Missing exact existing homepage hero anchor'
     assert raw.count(b'id="home-plan-r18"') == 1, 'The R18 city plan must stay on the homepage'
     assert raw.count(b'id="home-massing-r19"') == 1, 'The R19 comparison must remain available'
@@ -303,6 +323,8 @@ def current_release(previous):
     result['extensions'] = sorted(set(result['extensions']) | {VERSION})
     result['roads_water'] = PAGE
     result['roads_water_version'] = VERSION
+    result['roads_water_homepage_revision'] = HOMEPAGE_REVISION
+    result['homepage_primary_view'] = 'roads_water_city'
     result['current_milestone'] = MILESTONE
     return result
 
@@ -341,7 +363,7 @@ def restore_city_panorama_r20_context(info, reader):
         assert digest(after) == hashes[page] == meta['homepage_after_sha256'][page]
         assert after.count(HOME_ENTRY) == 1 and strip_home(after) == before
         assert after.count(style_tag(stylesheet)) == 1, 'Homepage does not use its recorded fingerprinted R21 stylesheet'
-        assert after.index(b'id="home-plan-r18"') < after.index(b'id="home-roads-water-r21"') < after.index(b'id="home-panorama-r20"') < after.index(b'id="home-massing-r19"') < after.index(b'id="home-hero"')
+        assert after.index(b'id="home-roads-water-r21"') < after.index(b'id="home-plan-r18"') < after.index(b'id="home-panorama-r20"') < after.index(b'id="home-massing-r19"') < after.index(b'id="home-hero"')
         overrides[page] = before
     assert digest(overrides['release.json']) == old['files_sha256']['release.json']
     assert digest(get('release.json')) == hashes['release.json']
@@ -401,7 +423,7 @@ def gap_cards(gaps):
     for gap in gaps['gaps']:
         ident = gap['id']
         assert re.fullmatch(r'[A-Za-z0-9_.:-]+', ident), ident
-        cards.append('<article class="gap-card" data-gap-id="' + esc(ident) + '"><h3>'
+        cards.append('<article class="gap-card" id="gap-' + esc(ident) + '" data-gap-id="' + esc(ident) + '"><h3>'
                      + esc(gap['title']) + '</h3><p class="source-status">' + esc(STATUS_LABELS.get(gap['status'], '待核依据详见下文'))
                      + '</p>' + text_items(gap['detail']) + '<div class="gap-next"><strong>下一步依据</strong>'
                      + text_items(gap['next_step']) + '</div></article>')
@@ -579,6 +601,8 @@ def build():
             'auxiliary_audits': [FOLDER + '/' + name for name in AUXILIARY_SOURCES],
             'panorama_comparison': 'luoyang-city-panorama-r20.html', 'review': FOLDER + '/review.json',
             'homepage_stylesheet': style_asset(stylesheet_raw), 'homepage_stylesheet_sha256': digest(stylesheet_raw),
+            'homepage_revision': HOMEPAGE_REVISION, 'homepage_primary_view': 'roads_water_city',
+            'homepage_priorities': ['G01', 'G02', 'G03'],
             'view_ids': ['city', 'core'], 'highlight_feature_ids': study['highlight_feature_ids'],
             'core_geometry_count': len(study['core_geometry_ids']), 'pdf': pdf,
             'ground_feature_count': len(study['source_geometry_features']),
@@ -636,7 +660,10 @@ def verify(info, reader):
     assert meta['camera_source'] == old['city_panorama_r20']['camera']
     assert get(meta['camera']) == prior(old['city_panorama_r20']['camera'])
     release = json.loads(get('release.json'))
-    assert release['homepage_primary_view'] == 'shared_city_plan' and release['homepage_plan'] == old['homepage_plan_r18']['page']
+    assert release['homepage_primary_view'] == meta['homepage_primary_view'] == 'roads_water_city'
+    assert release['roads_water_homepage_revision'] == meta['homepage_revision'] == HOMEPAGE_REVISION
+    assert release['homepage_plan'] == old['homepage_plan_r18']['page']
+    assert meta['homepage_priorities'] == ['G01', 'G02', 'G03']
     for name in (*REQUIRED_SOURCE, *AUXILIARY_SOURCES):
         assert get(FOLDER + '/' + name) == (RESEARCH / name).read_bytes(), (name, 'Reviewed source output changed')
     assert meta['auxiliary_audits'] == [FOLDER + '/' + name for name in AUXILIARY_SOURCES]
@@ -675,6 +702,16 @@ def verify(info, reader):
                    for tag, attrs in document.elements), 'Existing homepage route is missing'
         entry = verify_links(HOME_ENTRY + style_tag(meta['homepage_stylesheet']), hashes, current=homepage,
                              document_ids=set(document.ids) | {'home'})
+        assert any(tag == 'section' and attrs.get('id') == 'home-roads-water-r21'
+                   and attrs.get('data-homepage-revision') == HOMEPAGE_REVISION for tag, attrs in entry.elements)
+        images = [attrs for tag, attrs in entry.elements if tag == 'img']
+        assert len(images) == 1 and images[0]['src'] == './' + FOLDER + '/city-water-roads.png'
+        assert images[0].get('loading') == 'eager' and images[0].get('fetchpriority') == 'high'
+        priorities = [attrs for tag, attrs in entry.elements if tag == 'a' and 'data-home-priority' in attrs]
+        assert [attrs['data-home-priority'] for attrs in priorities] == meta['homepage_priorities']
+        for attrs in priorities:
+            anchor = 'gap-' + attrs['data-home-priority']
+            assert attrs['href'] == './' + PAGE + '#' + anchor and anchor in page.ids
         for tag, attrs in entry.elements:
             if 'data-home-scroll' in attrs:
                 assert attrs.get('href') == '#home' and attrs['data-home-scroll'] in document.ids
@@ -699,6 +736,8 @@ def verify(info, reader):
         if path != '.nojekyll':
             assert digest(get(path)) == old['files_sha256'][path], (path, 'Protected predecessor bytes changed')
     return {'status': 'passed', 'source_commit': info['source_commit'], 'version': VERSION, 'page': PAGE,
+            'homepage_revision': HOMEPAGE_REVISION, 'homepage_primary_view': meta['homepage_primary_view'],
+            'homepage_priorities': meta['homepage_priorities'],
             'views': meta['view_ids'], 'highlighted_features': len(study['highlight_feature_ids']),
             'core_features': meta['core_geometry_count'], 'pdf_pages': meta['pdf']['pages'],
             'new_public_files': len(meta['files_sha256']), 'protected_public_files': meta['protected_public_file_count'],
