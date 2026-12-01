@@ -94,6 +94,8 @@ def supplement(path, raw):
 
 
 def restore(info,read):
+    from roads_water_r25 import restore as restore_r24
+    info,read=restore_r24(info,read)
     if KEY not in info:
         return info,read
     prior=json.loads(read(ARCH+'build-info.json'))
@@ -113,6 +115,8 @@ def restore(info,read):
 
 
 def verify(info,read):
+    from roads_water_r25 import restore as restore_r24
+    info,read=restore_r24(info,read)
     restore(info,read)
     meta=info[KEY]
     from roads_water_r22 import strip_home

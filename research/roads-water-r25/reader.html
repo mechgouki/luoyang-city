@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北魏洛阳道路与水系｜全城与宫城逐段复原</title>
+<style>
+:root{color-scheme:light;--ink:#1f3933;--muted:#53665d;--edge:#bcc9ba;--paper:#faf9f1;--accent:#006257}
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:var(--ink);font:1rem/1.6 "Source Sans 3","Noto Sans CJK SC","Microsoft YaHei",sans-serif}main,.top{width:min(1440px,100%);padding:0 clamp(1rem,3vw,3rem);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--edge);min-height:54px}a{color:var(--accent);text-underline-offset:3px}a:hover,button:hover{color:#952441}h1,h2{font-family:"Noto Serif CJK SC","Songti SC",serif;line-height:1.25;margin:0}header{padding:2rem 0 1.35rem}header p{margin:.65rem 0;max-width:75ch;color:var(--muted)}h1{font-size:clamp(1.8rem,3.9vw,3.3rem)}h2{font-size:1.35rem}button,select,input{font:inherit;padding:.45rem .68rem;max-width:100%;color:var(--ink);border:1px solid #9eada3;background:white;border-radius:4px}button{cursor:pointer}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}:focus-visible{outline:3px solid #ad466d;outline-offset:3px}nav, .controls,.downloads{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.controls{margin:.8rem 0;align-items:flex-start}.controls label{display:grid;gap:.2rem}.controls select{width:min(100%,32rem)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,30%);gap:1rem;align-items:start}.panel,aside{border:1px solid var(--edge);background:white;min-width:0;border-radius:6px}.panel{overflow:hidden}.panel footer{padding:.6rem 1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--edge);color:var(--muted)}#map{background:var(--paper)}#map svg{width:100%;height:auto;display:block}#map a.selected .ink{stroke:#bd1c65;stroke-width:5}.detail{padding:1.1rem 1.2rem;overflow-wrap:anywhere}.detail header{padding:0 0 .7rem;border-bottom:1px solid var(--edge)}.detail header p{margin:0 0 .4rem;font-size:.88rem}.detail h2{font-size:1.25rem}.detail dl{margin:.55rem 0}.detail dt{font-weight:650;margin-top:.55rem;color:#345948}.detail dd{margin:0;font-size:.95rem}.detail .point{font-family:"IBM Plex Mono",monospace;font-size:.88rem}.detail a,.downloads a{display:inline-block;padding:.25rem .1rem}.empty{display:none!important}.section{border-top:1px solid var(--edge);margin:1.5rem 0;padding-top:1rem}.read-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.35rem 1.25rem;padding:0;list-style:none}.read-list li{border-bottom:1px solid #dbe1d6;padding:.45rem 0}.read-list small{display:block;color:var(--muted)}.downloads a{margin-right:.6rem}.back{font-size:.93rem}small{font-size:.86rem}summary{cursor:pointer}.explain{font-size:.93rem;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-block:.45rem}.controls{display:grid;grid-template-columns:1fr}.panel footer{font-size:.9rem}nav button{flex:1;white-space:nowrap;padding:.45rem .2rem}header{padding:1.3rem 0 .85rem}}
+</style></head><body><div class="top"><a href="./index.html">盛时洛阳 · 返回首页</a><button id="find-record" type="button">查 107 项道路与水系</button><a class="back" href="./luoyang-roads-water-r24.html">上一版研究图</a></div>
+<main><header><h1>全城道路与水系</h1><p>北魏洛阳，公元 516—528 年。点选一笔道路或水系，核对它的原图、两端及使用时期。宫城可单独放大，尚未配准的材料保留在来源分图。</p><p id="coverage">@@READING@@</p></header>
+<nav aria-label="图面"><button id="view-plan" data-view="plan" type="button">全城平面</button><button id="view-aerial" data-view="aerial" type="button">研究鸟瞰</button><button id="view-palace" data-view="palace" type="button">宫城放大</button><button id="view-source" data-view="source" type="button">来源分图</button></nav>
+<div class="controls"><label>选择笔段或记录<select id="segment-select"></select></label><label id="frame-label" hidden>来源图框<select id="source-frame"></select></label></div>
+<div class="grid"><div class="panel"><div id="map" aria-label="可选笔段地图"></div><footer><span id="map-note"></span><a id="download-view" download>下载当前图 SVG</a></footer></div><aside id="segment-detail" class="detail" aria-live="polite"></aside></div>
+<section class="section"><details id="record-browser"><summary><strong>107 项道路与水系档案</strong></summary>
+<p>按项目编号或名称查找本期进展、路段两端和文献关系。</p>
+<div class="controls"><label>查找编号或名称<input id="record-search" type="search" placeholder="例如 P02、永桥、华林园"></label>
+<label>匹配项目<select id="record-select"></select></label></div><small id="record-count" role="status"></small>
+<div class="detail" id="record-detail" aria-live="polite"></div></details></section>
+<section class="section"><h2>下载与回查</h2><div class="downloads"><a id="download-atlas" href="./roads-water-r25/atlas.pdf" download>图册 PDF</a><a id="download-segments" href="./roads-water-r25/segments.csv" download>逐段表 CSV</a><a id="download-study" href="./roads-water-r25/study.json" download>研究数据 JSON</a><a id="download-offline" href="./roads-water-r25/offline.zip" download>完整离线包 ZIP</a></div>
+<details><summary>各图框的来源及下载</summary><ul id="sources" class="read-list"></ul></details></section><p class="explain">研究版本 @@VERSION@@。投影中的城墙与建筑供定位参照；来源图线宽与端点间距离须按各自资料的比例和精度解释。</p></main>
+<script type="application/json" id="reader-data">@@DATA@@</script>
+<script>
+'use strict';
+const {rows,frames,maps,records}=JSON.parse(document.getElementById('reader-data').textContent);
+const $=id=>document.getElementById(id);
+const ids=Object.keys(rows), frameKeys=Object.keys(frames);
+const firstCity=ids.find(k=>rows[k].stage==='本期候选模型'&&rows[k].world.length)||ids[0];
+let selection=firstCity,view='plan',displayedFrame=rows[firstCity].frame;
+function node(tag,s,cls){const el=document.createElement(tag);if(s!==undefined)el.textContent=s;if(cls)el.className=cls;return el}
+function urlLink(title,url){const a=node('a',title);if(/^https?:\/\//.test(url||'')){a.href=url;a.target='_blank';a.rel='noopener'}return a}
+const publicBase='https://mechgouki.github.io/luoyang-city/';
+function archiveLink(id){const newer=Object.hasOwn(records,id);const a=urlLink(id+(newer?' · R24':' · R23'),publicBase+(newer?'luoyang-roads-water-r24.html#':'luoyang-roads-water-r23.html#row-')+encodeURIComponent(id));a.dataset.recordArchive=id;return a}
+function chooseView(v){const current=rows[selection];if(v==='source'&&!current.raw.length){const first=frames[displayedFrame]||frames[frameKeys[0]];apply(v,first.rows[0])}else{apply(v,selection)}}
+function apply(v,k,write=true){
+  if(!Object.hasOwn(rows,k))k=firstCity;
+  if(!Object.hasOwn(maps,v)&&v!=='source')v='plan';
+  selection=k;view=v;const r=rows[k];
+  if(r.frame&&frames[r.frame])displayedFrame=r.frame;
+  if(!frames[displayedFrame])displayedFrame=frameKeys[0];
+  $('segment-select').value=k;$('source-frame').value=displayedFrame;
+  if(write){const params=new URLSearchParams({view:v,segment:k});if(location.hash.slice(1)!==params.toString())history.pushState(null,'','#'+params)}
+  const fg=frames[displayedFrame];const useFrame=v==='source';
+  $('map').innerHTML=useFrame?fg.svg:maps[v];
+  $('map').querySelectorAll('a[data-segment]').forEach(a=>{const active=a.dataset.segment===k;a.classList.toggle('selected',active);if(active)a.setAttribute('aria-current','true')});
+  const found=[...$('map').querySelectorAll('[data-segment]')].some(el=>el.dataset.segment===k);
+  let note=useFrame?fg.locator:(v==='palace'?'宫墙范围及附近的共同图框笔段':'道路与水系在同一地面图框投影');
+  if(!found)note+='　｜　所选记录未落在此图内';
+  $('map-note').textContent=note;
+  $('download-view').href='./roads-water-r25/'+(useFrame?fg.file:v+'.svg');
+  $('frame-label').hidden=!useFrame;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
+  const detail=$('segment-detail');detail.replaceChildren();const hd=node('header');hd.append(node('p',r.id+'　·　'+r.stage),node('h2',r.name));detail.append(hd);
+  const dl=node('dl');function field(t,c){if(!c)return;dl.append(node('dt',t),node('dd',c))}
+  field('时期',r.period);field('地段或解释',r.role);
+  field('首端',r.start);field('末端',r.end);
+  if(r.raw.length){const pos=p=>p.map(n=>Number(n.toFixed(3))).join(', ');field('原图首、末读点',pos(r.raw[0])+'　／　'+pos(r.raw[r.raw.length-1]));field('原图框',r.frame)}
+  if(r.records.length){dl.append(node('dt','对应档案'));const links=node('dd');r.records.forEach((id,i)=>{if(i)links.append('　');links.append(archiveLink(id))});dl.append(links)}
+  field('接续记录',r.connections.join('。'));field('定位与分期限制',r.limits);
+  field('出处',r.source+'　'+r.locator);detail.append(dl);if(r.url)detail.append(urlLink('打开所据资料',r.url));
+  if(r.raw.length&&!useFrame){detail.append(node('br'));const b=node('button','在来源分图查看');b.id='open-source-segment';b.type='button';b.onclick=()=>apply('source',k);detail.append(b)}
+}
+for(const [title,keys] of [['本期候选模型',ids.filter(k=>rows[k].stage==='本期候选模型')],['本期独立图框及文字',ids.filter(k=>rows[k].stage==='独立图框')],['前版候选模型',ids.filter(k=>rows[k].stage==='前版复原模型')],['原有来源图',ids.filter(k=>rows[k].stage==='继承来源图')]]){
+ if(!keys.length)continue;const group=node('optgroup');group.label=title;
+ for(const k of keys)group.append(new Option(k+'　'+rows[k].name,k));$('segment-select').append(group)
+}
+for(const f of Object.values(frames)){
+ $('source-frame').append(new Option(f.title+'　'+f.id,f.id));const li=node('li');
+ li.append(urlLink(f.title,f.url),node('small',f.locator));const dl=node('a','下载此图 SVG');dl.href='./roads-water-r25/'+f.file;dl.download='';li.append(dl);$('sources').append(li)
+}
+const recordIds=Object.keys(records),workByRecord=new Map();
+for(const row of Object.values(rows))for(const id of row.records){
+ if(!workByRecord.has(id))workByRecord.set(id,[]);workByRecord.get(id).push(row)
+}
+function showRecord(id){
+ const holder=$('record-detail');holder.replaceChildren();const r=records[id];if(!r)return;
+ holder.append(node('h2',id+'　'+r.name));
+ const src=archiveLink(id);src.textContent='打开此项 R24 档案';holder.append(src);
+ const current=(workByRecord.get(id)||[]).filter(s=>s.stage==='本期候选模型'||s.stage==='独立图框');
+ const status=node('p',current.length?'本期有 '+current.length+' 项可回查记录。':'本期未增加独立判断。此项继续保留前版所据地段及未定范围。');status.id='record-progress';holder.append(status);
+ if(current.length){const items=node('ul');for(const seg of current){
+  const li=node('li'),b=node('button',seg.id+'　'+seg.name);b.type='button';b.dataset.gotoSegment=seg.id;
+  b.onclick=()=>{apply(seg.world.length?'plan':seg.raw.length?'source':'plan',seg.id);$('segment-detail').scrollIntoView({block:'center'})};li.append(b);items.append(li)
+ }holder.append(items)}
+ const dl=node('dl');
+ function line(term,value){if(value)dl.append(node('dt',term),node('dd',value))}
+ line('时期',r.period);line('地段',r.segment);
+ if(r.start||r.end){line('首端',r.start);line('末端',r.end)}
+ else line('端点或边界',id.startsWith('W')?'完整同期边界或进出水接口尚待定位。各项文献提到的位置分列在下方关系表。':'完整两端尚待定位。')
+ line('未定范围',r.limits);line('所据资料',r.source);holder.append(dl);
+ const rel=node('details');rel.id='record-relations';rel.append(node('summary','逐条查看 '+r.relations.length+' 条文献与空间关系'));
+ const list=node('ol');for(const edge of r.relations){const li=node('li');
+ li.append(node('strong',[edge.from,edge.kind,edge.to].filter(Boolean).join('　')));
+ if(edge.basis)li.append(node('p',edge.basis));if(edge.period)li.append(node('small',edge.period));
+ if(edge.locator||edge.source)li.append(node('p',edge.locator||edge.source));
+ if(edge.limit)li.append(node('p',edge.limit));if(edge.source_url)li.append(urlLink('回查依据',edge.source_url));list.append(li)
+ }rel.append(list);holder.append(rel)
+}
+function filterRecords(){
+ const q=$('record-search').value.trim().toLowerCase();const matches=recordIds.filter(id=>(id+' '+records[id].name).toLowerCase().includes(q));
+ const sel=$('record-select');const prev=sel.value;sel.replaceChildren();for(const id of matches)sel.append(new Option(id+'　'+records[id].name,id));
+ if(matches.includes(prev))sel.value=prev;
+ $('record-count').textContent='匹配 '+matches.length+' / '+recordIds.length+' 项';showRecord(sel.value)
+}
+$('find-record').onclick=()=>{$('record-browser').open=true;$('record-search').focus()};
+$('record-search').oninput=filterRecords;$('record-select').onchange=e=>showRecord(e.target.value);filterRecords();
+document.querySelectorAll('button[data-view]').forEach(b=>b.onclick=()=>chooseView(b.dataset.view));
+$('segment-select').onchange=e=>{const k=e.target.value;apply(!rows[k].world.length&&rows[k].raw.length?'source':view,k)};
+$('source-frame').onchange=e=>apply('source',frames[e.target.value].rows[0]);
+$('map').addEventListener('click',e=>{const a=e.target.closest('a[data-segment]');if(a){e.preventDefault();apply(view,a.dataset.segment)}});
+function readHash(){const h=new URLSearchParams(location.hash.slice(1));apply(h.get('view')||'plan',h.get('segment')||firstCity,false)}
+window.addEventListener('hashchange',readHash);window.addEventListener('popstate',readHash);readHash();
+</script></body></html>

@@ -64,6 +64,9 @@ def exercise(browser, base, device, out, expected):
         if 'roads_water_r24' in info:
             from browser_roads_water_r24 import exercise_r24
             exercise_r24(page,base,out,device,info['source_commit'])
+        if 'roads_water_r25' in info:
+            from browser_roads_water_r25 import exercise_r25
+            exercise_r25(page,base,out,device,info)
         assert not report['page_errors'],report['page_errors']
         (out/(device+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 
