@@ -24,6 +24,9 @@ MUTABLE=('index.html','v3.0-dual.html',PREVIOUS,'release.json')
 VERSION='roads-water-r24.1'
 
 
+HOME_PREVIEW=('<figure id="home-r24-preview" style="margin:18px 0"><a href="./'+PAGE+'"><img loading="lazy" src="./'+FOLDER+'aerial.svg" width="1100" height="685" style="display:block;width:min(100%,780px);height:auto;margin:auto" alt="研究鸟瞰：外郭御道、城壕与阳渠的候选走向"></a><figcaption style="text-align:center">盛时洛阳 · 道路与水系研究鸟瞰。虚线可在专题中逐段回查。</figcaption></figure>').encode()
+
+
 def source(name):
     return json.loads((STUDY/name).read_bytes())
 
@@ -84,10 +87,9 @@ def supplement(path, raw):
         return raw.replace(anchor,anchor+('<p><a href="./'+PAGE+'">查看本期全城研究平面、鸟瞰与逐段复原</a></p>').encode(),1)
     anchor=b'<a id="home-r23-open"'
     assert raw.count(anchor)==1
-    image_anchor='<strong>盛时洛阳 · 永宁寺路沟对读</strong>'.encode()
+    image_anchor=b'<section id="home-plan-r18"'
     assert raw.count(image_anchor)==1
-    preview=('<figure style="margin:18px 0"><a href="./'+PAGE+'"><img loading="lazy" src="./'+FOLDER+'aerial.svg" width="1100" height="685" style="display:block;width:min(100%,780px);height:auto;margin:auto" alt="研究鸟瞰：外郭御道、城壕与阳渠的候选走向"></a><figcaption style="text-align:center">盛时洛阳 · 道路与水系研究鸟瞰。虚线可在专题中逐段回查。</figcaption></figure>').encode()
-    raw=raw.replace(image_anchor,preview+image_anchor,1)
+    raw=raw.replace(image_anchor,HOME_PREVIEW+image_anchor,1)
     return raw.replace(anchor,('<a id="home-r24-open" href="./'+PAGE+'">查看全城道路与水系研究图</a>　').encode()+anchor,1)
 
 
