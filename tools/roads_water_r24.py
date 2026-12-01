@@ -104,7 +104,7 @@ def restore(info,read):
         assert sha(read(path))==hashes[path]
     assert set(hashes)==set(prior['files_sha256'])|set(meta['added_sha256'])|{META}
     for name,digest in meta['added_sha256'].items():
-        assert (name.startswith(FOLDER) or name==PAGE) and hashes[name]==digest
+        assert (name.startswith(FOLDER) or name==PAGE) and hashes[name]==digest==sha(read(name)), name
     assert all(hashes[p]==digest for p,digest in prior['files_sha256'].items() if p not in old)
     old['build-info.json']=read(ARCH+'build-info.json')
     return prior,lambda p:old[p] if p in old else read(p)
@@ -116,8 +116,6 @@ def verify(info,read):
     from roads_water_r22 import strip_home
     for home in MUTABLE[:2]:
         assert strip_home(read(home))==strip_home(read(ARCH+home))
-    for name,digest in meta['added_sha256'].items():
-        assert sha(read(name))==digest,name
     data=json.loads(read(FOLDER+'study.json'))
     assert study(info['source_commit'])==data
     for name,raw in csvs(data).items():
