@@ -159,6 +159,8 @@ def update_home(raw,window):
 
 
 def strip_home(raw):
+    from roads_water_r24 import HOME_PREVIEW
+    raw=raw.replace(HOME_PREVIEW,b'',1)
     if b'id="home-r22"' not in raw:
         return raw
     result,n=re.subn(rb'<aside id="home-r22".*?</aside>\n',b'',raw,count=1,flags=re.S)

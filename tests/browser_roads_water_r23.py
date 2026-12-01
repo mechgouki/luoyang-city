@@ -61,6 +61,9 @@ def exercise(browser, base, device, out, expected):
             assert digest==info['files_sha256']['roads-water-r23/'+name]
             report['downloads'][name]=digest
         report['checks'].append('Two native downloads match production SHA-256')
+        if 'roads_water_r24' in info:
+            from browser_roads_water_r24 import exercise_r24
+            exercise_r24(page,base,out,device,info['source_commit'])
         assert not report['page_errors'],report['page_errors']
         (out/(device+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 
