@@ -1,0 +1,1950 @@
+{
+  "schema": "roads-water-r25-city-models",
+  "models": [
+    {
+      "source": {
+        "id": "Q20-F01",
+        "title": "钱国祥《北魏洛阳宫城的空间格局复原研究》",
+        "url": "https://www.sohu.com/a/435720811_199807",
+        "locator": "《华夏考古》2020年第5期86—96页，图一《北魏洛阳宫城复原示意图》及三（一）第一、二进宫院；社科院考古所“中国考古网”重刊。",
+        "image_url": "https://p5.itc.cn/q_70/images03/20201202/de1b21950fd74d409857118273f3aaca.png",
+        "image_sha256": "603dfb77e6b4073fbb89d50654b0050cad959ac91cf32db71611fe88b51628ff",
+        "excavation_url": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29",
+        "excavation_locator": "钱国祥2012中日合作报告印29页，二号宫门前后道路及三号宫门段。"
+      },
+      "frame": {
+        "id": "r25-q20-palace",
+        "size": [
+          552,
+          828
+        ],
+        "origin": "原图左上为原点，x向右、y向下，单位像素。",
+        "scale_bar": {
+          "points": [
+            [
+              215,
+              796
+            ],
+            [
+              298,
+              796
+            ]
+          ],
+          "length_m": 200,
+          "m_per_pixel_by_bar": 2.4096
+        }
+      },
+      "fit": {
+        "target_frame": "r11-xian1980-source-local-aeqd",
+        "method": "千秋门和宫前阊阖门两图符解平移、等比缩放与旋转。预留太极殿图符检验。",
+        "grade": "来源图符或尺度片的候选绑定，缺现场共同控制。",
+        "formula": "E=a*x+b*y+tx, N=b*x-a*y+ty; coefficients=[a,b,tx,ty]",
+        "physical_controls": 0,
+        "extrapolation": "全城坐标用于跨图对读。图面残差反映来源概化和取点差异，不能给出历史路段精度。",
+        "coefficients": [
+          2.5513835595247327,
+          -0.05321956145333186,
+          -25.37694313144358,
+          752.427549555751
+        ],
+        "scale_m_per_px": 2.5519385552035496,
+        "fit_rms_m": 0.0,
+        "holdout_rms_m": 51.2,
+        "comparison": "云龙门在钱2020标于太极宫院东面；奈良2013图69的同名在千秋门的对面。该名称有不一致的图示对应，不用作控制点。",
+        "independent_distance_checks": [
+          {
+            "pair": "阊阖—二号门",
+            "source_fig_m": 122.5,
+            "reported_m": 95,
+            "source": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29",
+            "locator": "印29页，二号门址、三号门址的位置说明。",
+            "limit": "报告“正北”距离未交待量距起讫边；图符中心距仅作诊断。"
+          },
+          {
+            "pair": "二号—三号门",
+            "source_fig_m": 125.0,
+            "reported_m": 80,
+            "source": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29",
+            "locator": "印29页，二号门址、三号门址的位置说明。",
+            "limit": "报告“正北”距离未交待量距起讫边；图符中心距仅作诊断。"
+          }
+        ]
+      },
+      "controls": [
+        {
+          "feature_id": "geo-qianqiu-gate",
+          "name": "千秋门",
+          "point": [
+            151,
+            329
+          ],
+          "world": [
+            342.3727386386449,
+            -95.01379530733907
+          ],
+          "use": "fit",
+          "reading": "图示中心；同名符号非田野控制。",
+          "fitted_world": [
+            342.37,
+            -95.01
+          ],
+          "residual_m": 0.0
+        },
+        {
+          "feature_id": "geo-changhe-palace-gate",
+          "name": "宫前阊阖门",
+          "point": [
+            220,
+            627
+          ],
+          "world": [
+            502.5587749327586,
+            -858.9982457859894
+          ],
+          "use": "fit",
+          "reading": "图示中心；同名符号非田野控制。",
+          "fitted_world": [
+            502.56,
+            -859.0
+          ],
+          "residual_m": 0.0
+        },
+        {
+          "feature_id": "geo-taiji-hall-reference",
+          "name": "太极殿",
+          "point": [
+            217,
+            422
+          ],
+          "world": [
+            513.8658448991448,
+            -285.22730432814836
+          ],
+          "use": "holdout",
+          "reading": "图示中心；同名符号非田野控制。",
+          "fitted_world": [
+            505.81,
+            -335.8
+          ],
+          "residual_m": 51.2
+        }
+      ],
+      "segments": [
+        {
+          "id": "PC-Q20-AX-1",
+          "name": "宫城三门之间的南北御道 · 一号与二号门符之间",
+          "domain": "road",
+          "record_ids": [
+            "P02"
+          ],
+          "related_record_ids": [
+            "G03",
+            "G12"
+          ],
+          "start": "一号与二号门符之间的第一读点",
+          "end": "一号与二号门符之间的末读点",
+          "points": [
+            [
+              220,
+              620
+            ],
+            [
+              220,
+              586
+            ]
+          ],
+          "role": "学者复原线路原图笔段",
+          "period": "北魏宫城复原；出土横街上层不晚于北魏，下层为魏晋，南北砖道不晚于北魏，516—528之间的逐段沿用仍需地层。",
+          "limit": "2020图为学者复原，2012发掘据砖路走向、宽度和结构推测三门连接；三号门曾多次改造。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              502.93,
+              -841.14
+            ],
+            [
+              504.74,
+              -754.39
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-AX-2",
+          "name": "宫城三门之间的南北御道 · 二号与三号门符之间",
+          "domain": "road",
+          "record_ids": [
+            "P02"
+          ],
+          "related_record_ids": [
+            "G03",
+            "G12"
+          ],
+          "start": "二号与三号门符之间的第一读点",
+          "end": "二号与三号门符之间的末读点",
+          "points": [
+            [
+              220,
+              571
+            ],
+            [
+              220,
+              538
+            ]
+          ],
+          "role": "学者复原线路原图笔段",
+          "period": "北魏宫城复原；出土横街上层不晚于北魏，下层为魏晋，南北砖道不晚于北魏，516—528之间的逐段沿用仍需地层。",
+          "limit": "2020图为学者复原，2012发掘据砖路走向、宽度和结构推测三门连接；三号门曾多次改造。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              505.54,
+              -716.12
+            ],
+            [
+              507.3,
+              -631.93
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-EW-S-1",
+          "name": "止车门前横街：两掖门间的复原线路 · 西掖门内侧至东掖门内侧",
+          "domain": "road",
+          "record_ids": [
+            "P03"
+          ],
+          "related_record_ids": [
+            "G05"
+          ],
+          "start": "西掖门内侧至东掖门内侧的第一读点",
+          "end": "西掖门内侧至东掖门内侧的末读点",
+          "points": [
+            [
+              164,
+              593
+            ],
+            [
+              219,
+              593
+            ],
+            [
+              292,
+              593
+            ],
+            [
+              398,
+              593
+            ]
+          ],
+          "role": "学者复原线路原图笔段",
+          "period": "北魏宫城复原；出土横街上层不晚于北魏，下层为魏晋，南北砖道不晚于北魏，516—528之间的逐段沿用仍需地层。",
+          "limit": "2012所述探明段宽约10米，2020对整段布局的概述称宽约8米。两种量值各留来源，不能由复原图导出统一路宽、实测门间线或两端接缝。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              361.49,
+              -769.27
+            ],
+            [
+              501.82,
+              -772.2
+            ],
+            [
+              688.07,
+              -776.08
+            ],
+            [
+              958.51,
+              -781.72
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-EW-N-1",
+          "name": "止车门后横街：第二进宫院两侧台基 · 门后台基之间",
+          "domain": "road",
+          "record_ids": [
+            "P04"
+          ],
+          "related_record_ids": [
+            "G03"
+          ],
+          "start": "门后台基之间的第一读点",
+          "end": "门后台基之间的末读点",
+          "points": [
+            [
+              177,
+              555
+            ],
+            [
+              220,
+              555
+            ],
+            [
+              263,
+              555
+            ]
+          ],
+          "role": "学者复原线路原图笔段",
+          "period": "北魏宫城复原；出土横街上层不晚于北魏，下层为魏晋，南北砖道不晚于北魏，516—528之间的逐段沿用仍需地层。",
+          "limit": "两端官署名依据异地类比，属作者解释。未见挖通两端的同期连续路面及台基接口。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              396.68,
+              -673.01
+            ],
+            [
+              506.39,
+              -675.3
+            ],
+            [
+              616.1,
+              -677.59
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-CH",
+          "name": "千秋门内道 · 西游园南侧",
+          "domain": "road",
+          "record_ids": [
+            "T04"
+          ],
+          "related_record_ids": [
+            "P09"
+          ],
+          "start": "千秋门门符以东",
+          "end": "西游园南侧园界对应街段",
+          "points": [
+            [
+              159,
+              329
+            ],
+            [
+              191,
+              329
+            ],
+            [
+              215,
+              329
+            ],
+            [
+              239,
+              329
+            ]
+          ],
+          "role": "图示宫道中心读笔",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "园在道北是文献关系；截在园南一段，不借此与东侧全程相并。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              362.78,
+              -95.44
+            ],
+            [
+              444.43,
+              -97.14
+            ],
+            [
+              505.66,
+              -98.42
+            ],
+            [
+              566.89,
+              -99.7
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-G03",
+          "name": "二号宫门／止车门 · 门址图符",
+          "domain": "road",
+          "record_ids": [
+            "G03"
+          ],
+          "related_record_ids": [],
+          "start": "具名门身图符",
+          "end": "点记录",
+          "points": [
+            [
+              220,
+              579
+            ]
+          ],
+          "role": "宫门图示点",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "只表达门址候选位置。原图符号宽度不作门道实测宽度或门道条数，来源间门址年代和形制见各条。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "point",
+          "world_points": [
+            [
+              505.11,
+              -736.53
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-G12",
+          "name": "三号宫门／端门 · 门址图符",
+          "domain": "road",
+          "record_ids": [
+            "G12"
+          ],
+          "related_record_ids": [],
+          "start": "具名门身图符",
+          "end": "点记录",
+          "points": [
+            [
+              220,
+              530
+            ]
+          ],
+          "role": "宫门图示点",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "只表达门址候选位置。原图符号宽度不作门道实测宽度或门道条数，来源间门址年代和形制见各条。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "point",
+          "world_points": [
+            [
+              507.72,
+              -611.51
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-G04",
+          "name": "神虎门 · 门址图符",
+          "domain": "road",
+          "record_ids": [
+            "G04"
+          ],
+          "related_record_ids": [],
+          "start": "具名门身图符",
+          "end": "点记录",
+          "points": [
+            [
+              152,
+              462
+            ]
+          ],
+          "role": "宫门图示点",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "只表达门址候选位置。原图符号宽度不作门道实测宽度或门道条数，来源间门址年代和形制见各条。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "point",
+          "world_points": [
+            [
+              337.85,
+              -434.4
+            ]
+          ]
+        },
+        {
+          "id": "PC-Q20-G05",
+          "name": "东掖门 · 门址图符",
+          "domain": "road",
+          "record_ids": [
+            "G05"
+          ],
+          "related_record_ids": [],
+          "start": "具名门身图符",
+          "end": "点记录",
+          "points": [
+            [
+              408,
+              592
+            ]
+          ],
+          "role": "宫门图示点",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "只表达门址候选位置。原图符号宽度不作门道实测宽度或门道条数，来源间门址年代和形制见各条。",
+          "source_id": "Q20-F01",
+          "frame_id": "r25-q20-palace",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "point",
+          "world_points": [
+            [
+              984.08,
+              -779.71
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "CASS-2023-SIMA",
+        "title": "考古队供图《宫城仓窖区位置示意图》",
+        "url": "https://www.thepaper.cn/newsDetail_forward_21610581",
+        "locator": "2023年1月18日转载首图，原署中国社会科学院考古研究所洛阳汉魏城队，图下0—200米；沿用R5三对原图读线及图符。",
+        "image_url": "https://imagepphcloud.thepaper.cn/pph/image/234/634/443.jpg",
+        "image_sha256": "10e0b198bb727a0bc640dacb9dafd5099ba91a92a896f5fb463c9a529a7d2653",
+        "field_report": [
+          "road",
+          "司马门内路 · 2024年度田野汇报",
+          "https://www.sohu.com/a/852557453_121119016",
+          "研究所年度汇报会纪要（三）刘涛汇报段。"
+        ]
+      },
+      "frame": {
+        "id": "r25-sima2023",
+        "size": [
+          1080,
+          1702
+        ],
+        "origin": "原图左上为原点，x向右、y向下，单位像素。",
+        "scale_bar": {
+          "points": [
+            [
+              845.5,
+              1675
+            ],
+            [
+              933.5,
+              1675
+            ],
+            [
+              1021.5,
+              1675
+            ]
+          ],
+          "metres": [
+            0,
+            100,
+            200
+          ],
+          "m_per_pixel_by_bar": 1.1364
+        }
+      },
+      "fit": {
+        "target_frame": "r11-xian1980-source-local-aeqd",
+        "method": "重算既有R5同名图符方案至R18共同框；千秋门与阊阖门拟合，太极殿留出。",
+        "grade": "来源图符或尺度片的候选绑定，缺现场共同控制。",
+        "formula": "E=a*x+b*y+tx, N=b*x-a*y+ty; coefficients=[a,b,tx,ty]",
+        "physical_controls": 0,
+        "extrapolation": "全城坐标用于跨图对读。图面残差反映来源概化和取点差异，不能给出历史路段精度。",
+        "coefficients": [
+          1.1689948208739287,
+          -0.012498800478116618,
+          17.339327424420027,
+          778.2930083596052
+        ],
+        "scale_m_per_px": 1.1690616370591673,
+        "fit_rms_m": 0.0,
+        "holdout_rms_m": 45.9
+      },
+      "controls": [
+        {
+          "feature_id": "geo-qianqiu-gate",
+          "name": "千秋门",
+          "point": [
+            286,
+            744
+          ],
+          "world": [
+            342.3727386386449,
+            -95.01379530733907
+          ],
+          "use": "fit",
+          "reading": "红色门址中央长方形主体的图示中心，排除两侧阙形色块。",
+          "fitted_world": [
+            342.37,
+            -95.01
+          ],
+          "residual_m": 0.0
+        },
+        {
+          "feature_id": "geo-changhe-palace-gate",
+          "name": "宫前阊阖门",
+          "point": [
+            430,
+            1396
+          ],
+          "world": [
+            502.5587749327586,
+            -858.9982457859894
+          ],
+          "use": "fit",
+          "reading": "中央门身红色块的图示中心，排除向南突出的双阙。",
+          "fitted_world": [
+            502.56,
+            -859.0
+          ],
+          "residual_m": 0.0
+        },
+        {
+          "feature_id": "geo-taiji-hall-reference",
+          "name": "太极殿",
+          "point": [
+            424,
+            943
+          ],
+          "world": [
+            513.8658448991448,
+            -285.22730432814836
+          ],
+          "use": "holdout",
+          "reading": "主殿红色主体的图示中心，排除东堂、西堂与台阶。",
+          "fitted_world": [
+            501.21,
+            -329.37
+          ],
+          "residual_m": 45.9
+        }
+      ],
+      "segments": [
+        {
+          "id": "PC-SIMA-1",
+          "name": "司马门内道 · 第1段西侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P01"
+          ],
+          "related_record_ids": [],
+          "start": "原图本段北读点",
+          "end": "原图本段南读点",
+          "points": [
+            [
+              573,
+              900
+            ],
+            [
+              575,
+              1050
+            ]
+          ],
+          "role": "道路示意双线的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "三段间缺笔保留。示意笔间距不代表2024年度解剖所报的北魏路面宽度。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              675.92,
+              -280.96
+            ],
+            [
+              676.39,
+              -456.34
+            ]
+          ]
+        },
+        {
+          "id": "PC-SIMA-2",
+          "name": "司马门内道 · 第1段东侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P01"
+          ],
+          "related_record_ids": [],
+          "start": "原图本段北读点",
+          "end": "原图本段南读点",
+          "points": [
+            [
+              583,
+              900
+            ],
+            [
+              585,
+              1050
+            ]
+          ],
+          "role": "道路示意双线的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "三段间缺笔保留。示意笔间距不代表2024年度解剖所报的北魏路面宽度。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              687.61,
+              -281.09
+            ],
+            [
+              688.08,
+              -456.46
+            ]
+          ]
+        },
+        {
+          "id": "PC-SIMA-3",
+          "name": "司马门内道 · 第2段西侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P01"
+          ],
+          "related_record_ids": [],
+          "start": "原图本段北读点",
+          "end": "原图本段南读点",
+          "points": [
+            [
+              576,
+              1120
+            ],
+            [
+              578,
+              1300
+            ]
+          ],
+          "role": "道路示意双线的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "三段间缺笔保留。示意笔间距不代表2024年度解剖所报的北魏路面宽度。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              676.68,
+              -538.18
+            ],
+            [
+              676.77,
+              -748.62
+            ]
+          ]
+        },
+        {
+          "id": "PC-SIMA-4",
+          "name": "司马门内道 · 第2段东侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P01"
+          ],
+          "related_record_ids": [],
+          "start": "原图本段北读点",
+          "end": "原图本段南读点",
+          "points": [
+            [
+              585,
+              1120
+            ],
+            [
+              587,
+              1300
+            ]
+          ],
+          "role": "道路示意双线的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "三段间缺笔保留。示意笔间距不代表2024年度解剖所报的北魏路面宽度。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              687.2,
+              -538.29
+            ],
+            [
+              687.29,
+              -748.74
+            ]
+          ]
+        },
+        {
+          "id": "PC-SIMA-5",
+          "name": "司马门内道 · 第3段西侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P01"
+          ],
+          "related_record_ids": [],
+          "start": "原图本段北读点",
+          "end": "原图本段南读点",
+          "points": [
+            [
+              579,
+              1332
+            ],
+            [
+              579,
+              1448
+            ]
+          ],
+          "role": "道路示意双线的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "三段间缺笔保留。示意笔间距不代表2024年度解剖所报的北魏路面宽度。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              677.54,
+              -786.04
+            ],
+            [
+              676.09,
+              -921.65
+            ]
+          ]
+        },
+        {
+          "id": "PC-SIMA-6",
+          "name": "司马门内道 · 第3段东侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P01"
+          ],
+          "related_record_ids": [],
+          "start": "原图本段北读点",
+          "end": "原图本段南读点",
+          "points": [
+            [
+              588,
+              1332
+            ],
+            [
+              588,
+              1448
+            ]
+          ],
+          "role": "道路示意双线的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "三段间缺笔保留。示意笔间距不代表2024年度解剖所报的北魏路面宽度。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              688.06,
+              -786.16
+            ],
+            [
+              686.61,
+              -921.76
+            ]
+          ]
+        },
+        {
+          "id": "PC-YX-N",
+          "name": "永巷题名走廊 · 北侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P09"
+          ],
+          "related_record_ids": [
+            "G13",
+            "T04"
+          ],
+          "start": "千秋门内侧图墨",
+          "end": "东侧门符以西",
+          "points": [
+            [
+              300,
+              733
+            ],
+            [
+              313,
+              733
+            ],
+            [
+              313,
+              708
+            ],
+            [
+              614,
+              708
+            ],
+            [
+              614,
+              735
+            ],
+            [
+              813,
+              735
+            ]
+          ],
+          "role": "刊图题名道路带的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "左右各一组弯折仅代表供图者方案；图右门未标名，东折门址或箭头末端不能借此定位。折点均非田野测点。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              358.88,
+              -82.33
+            ],
+            [
+              374.07,
+              -82.49
+            ],
+            [
+              374.39,
+              -53.27
+            ],
+            [
+              726.25,
+              -57.03
+            ],
+            [
+              725.92,
+              -88.59
+            ],
+            [
+              958.55,
+              -91.08
+            ]
+          ]
+        },
+        {
+          "id": "PC-YX-S",
+          "name": "永巷题名走廊 · 南侧图墨",
+          "domain": "road",
+          "record_ids": [
+            "P09"
+          ],
+          "related_record_ids": [
+            "G13",
+            "T04"
+          ],
+          "start": "千秋门内侧图墨",
+          "end": "东侧门符以西",
+          "points": [
+            [
+              300,
+              761
+            ],
+            [
+              331,
+              761
+            ],
+            [
+              331,
+              730
+            ],
+            [
+              578,
+              733
+            ],
+            [
+              578,
+              758
+            ],
+            [
+              814,
+              758
+            ]
+          ],
+          "role": "刊图题名道路带的一侧",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "左右各一组弯折仅代表供图者方案；图右门未标名，东折门址或箭头末端不能借此定位。折点均非田野测点。",
+          "source_id": "CASS-2023-SIMA",
+          "frame_id": "r25-sima2023",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              358.53,
+              -115.06
+            ],
+            [
+              394.77,
+              -115.45
+            ],
+            [
+              395.15,
+              -79.21
+            ],
+            [
+              683.86,
+              -85.8
+            ],
+            [
+              683.54,
+              -115.03
+            ],
+            [
+              959.43,
+              -117.98
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "S37",
+        "title": "申遗档案宫城阊阖门平剖图",
+        "url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962",
+        "locator": "申遗档案PDF第1962页、附图37；原图内三条门道的可辨中段。",
+        "image_url": "https://whc.unesco.org/uploads/nominations/1442.pdf#page=1962",
+        "image_sha256": "8f3b722fc60cdf29ec04553022185d3c5b073ba7454be9430c97197a8da24cc7",
+        "original_asset": "research/prosperity-v3/sources/changhe-plan-native.jpeg"
+      },
+      "frame": {
+        "id": "r25-s37",
+        "size": [
+          555,
+          434
+        ],
+        "origin": "原图左上为原点，x向右、y向下，单位像素。",
+        "scale_bar": {
+          "id": "scale-20m",
+          "start_px": [
+            30,
+            411
+          ],
+          "end_px": [
+            111,
+            411
+          ],
+          "length_m": 20,
+          "endpoint_tolerance_px": 1.5,
+          "source_ref": "S37",
+          "reading_note": "量读 0 与 20 米末端刻线；黑白横段约 81 原生像素。端点容差是人工读图范围，不是统计置信区间。",
+          "tolerance_geometry": "euclidean_disk_radius_in_native_pixels"
+        },
+        "north_arrow": {
+          "id": "north-arrow",
+          "tail_px": [
+            461,
+            141
+          ],
+          "tip_px": [
+            457,
+            82
+          ],
+          "endpoint_tolerance_px": 1.5,
+          "source_ref": "S37",
+          "reference_type": "image_marked_north_only",
+          "external_reference_verified": false,
+          "reading_note": "取箭杆尾端与箭尖；图未交代真北、网格北或磁北，角度仅定义图内坐标轴。",
+          "tolerance_geometry": "euclidean_disk_radius_in_native_pixels"
+        }
+      },
+      "fit": {
+        "target_frame": "r11-xian1980-source-local-aeqd",
+        "method": "沿用R11单锚与图北方案，逐点复算并逐边核对R18保存的同一图形。",
+        "grade": "来源图符或尺度片的候选绑定，缺现场共同控制。",
+        "formula": "E=a*x+b*y+tx, N=b*x-a*y+ty; coefficients=[a,b,tx,ty]",
+        "physical_controls": 0,
+        "extrapolation": "同一输入衍生图形的一致性仅为数值回归。单个门符无法独立检验全城平移与朝向精度。",
+        "coefficients": [
+          0.24597117391304282,
+          -0.02155208695651946,
+          438.76256525884537,
+          -819.079846590338
+        ],
+        "scale_m_per_px": 0.24691356959134858,
+        "fit_rms_m": 0.0,
+        "holdout_rms_m": null,
+        "orientation": "保留S37原图标北、20米图尺以及R11阊阖门至太极殿的候选工作轴；未重新拟合原图。",
+        "holdout_note": "本地没有第二个同名现场测点；留出残差不适用。",
+        "r18_numeric_max_m": 2.7431724467025296e-06
+      },
+      "controls": [
+        {
+          "feature_id": "geo-changhe-palace-gate",
+          "name": "阊阖门主门基图读四角均值",
+          "point": [
+            271.5,
+            138.5
+          ],
+          "world": [
+            502.5587749327586,
+            -858.9982457859894
+          ],
+          "use": "fit",
+          "reading": "图示中心；同名符号非田野控制。",
+          "fitted_world": [
+            502.56,
+            -859.0
+          ],
+          "residual_m": 0.0
+        }
+      ],
+      "segments": [
+        {
+          "id": "PC-S37-1W",
+          "name": "西门道可辨段 · 西侧边",
+          "domain": "road",
+          "record_ids": [
+            "G01"
+          ],
+          "related_record_ids": [],
+          "start": "基座北侧可辨处",
+          "end": "基座南侧可辨处",
+          "points": [
+            [
+              214,
+              117
+            ],
+            [
+              214,
+              155
+            ]
+          ],
+          "role": "来源平面中两侧基座之间的门道侧界",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "两端取相邻基座端线，原图不是完整门道全长。",
+          "source_id": "S37",
+          "frame_id": "r25-s37",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              488.88,
+              -852.47
+            ],
+            [
+              488.06,
+              -861.82
+            ]
+          ]
+        },
+        {
+          "id": "PC-S37-1E",
+          "name": "西门道可辨段 · 东侧边",
+          "domain": "road",
+          "record_ids": [
+            "G01"
+          ],
+          "related_record_ids": [],
+          "start": "基座北侧可辨处",
+          "end": "基座南侧可辨处",
+          "points": [
+            [
+              237,
+              117
+            ],
+            [
+              237,
+              155
+            ]
+          ],
+          "role": "来源平面中两侧基座之间的门道侧界",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "两端取相邻基座端线，原图不是完整门道全长。",
+          "source_id": "S37",
+          "frame_id": "r25-s37",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              494.54,
+              -852.97
+            ],
+            [
+              493.72,
+              -862.31
+            ]
+          ]
+        },
+        {
+          "id": "PC-S37-2W",
+          "name": "中门道可辨段 · 西侧边",
+          "domain": "road",
+          "record_ids": [
+            "G01"
+          ],
+          "related_record_ids": [],
+          "start": "基座北侧可辨处",
+          "end": "基座南侧可辨处",
+          "points": [
+            [
+              264,
+              117
+            ],
+            [
+              264,
+              155
+            ]
+          ],
+          "role": "来源平面中两侧基座之间的门道侧界",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "两端取相邻基座端线，原图不是完整门道全长。",
+          "source_id": "S37",
+          "frame_id": "r25-s37",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              501.18,
+              -853.55
+            ],
+            [
+              500.36,
+              -862.9
+            ]
+          ]
+        },
+        {
+          "id": "PC-S37-2E",
+          "name": "中门道可辨段 · 东侧边",
+          "domain": "road",
+          "record_ids": [
+            "G01"
+          ],
+          "related_record_ids": [],
+          "start": "基座北侧可辨处",
+          "end": "基座南侧可辨处",
+          "points": [
+            [
+              284,
+              117
+            ],
+            [
+              284,
+              155
+            ]
+          ],
+          "role": "来源平面中两侧基座之间的门道侧界",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "两端取相邻基座端线，原图不是完整门道全长。",
+          "source_id": "S37",
+          "frame_id": "r25-s37",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              506.1,
+              -853.98
+            ],
+            [
+              505.28,
+              -863.33
+            ]
+          ]
+        },
+        {
+          "id": "PC-S37-3W",
+          "name": "东门道可辨段 · 西侧边",
+          "domain": "road",
+          "record_ids": [
+            "G01"
+          ],
+          "related_record_ids": [],
+          "start": "基座北侧可辨处",
+          "end": "基座南侧可辨处",
+          "points": [
+            [
+              312,
+              117
+            ],
+            [
+              312,
+              155
+            ]
+          ],
+          "role": "来源平面中两侧基座之间的门道侧界",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "两端取相邻基座端线，原图不是完整门道全长。",
+          "source_id": "S37",
+          "frame_id": "r25-s37",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              512.98,
+              -854.58
+            ],
+            [
+              512.16,
+              -863.93
+            ]
+          ]
+        },
+        {
+          "id": "PC-S37-3E",
+          "name": "东门道可辨段 · 东侧边",
+          "domain": "road",
+          "record_ids": [
+            "G01"
+          ],
+          "related_record_ids": [],
+          "start": "基座北侧可辨处",
+          "end": "基座南侧可辨处",
+          "points": [
+            [
+              331,
+              117
+            ],
+            [
+              331,
+              155
+            ]
+          ],
+          "role": "来源平面中两侧基座之间的门道侧界",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "两端取相邻基座端线，原图不是完整门道全长。",
+          "source_id": "S37",
+          "frame_id": "r25-s37",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              517.66,
+              -854.99
+            ],
+            [
+              516.84,
+              -864.34
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "Q18-F06",
+        "title": "钱国祥《汉魏洛阳城城门与宫院门的考察研究》",
+        "url": "https://www.sohu.com/a/298263205_199807",
+        "locator": "《华夏考古》2018年第6期，图六《北魏太极殿附近宫院门位置图》，并读图七、图八及发掘者报告“太极东堂”段。",
+        "image_url": "https://5b0988e595225.cdn.sohucs.com/images/20190228/ac0af8893ab74e9a9978e9adf558b465.jpeg",
+        "image_sha256": "64754940b542b7e5000043cb4e0daa5013efa3fe60bc78579158f82f9cfa4978",
+        "independent_report": "https://bjkg.jlu.edu.cn/info/1048/1613.htm"
+      },
+      "frame": {
+        "id": "r25-q18f6",
+        "size": [
+          453,
+          570
+        ],
+        "origin": "原图左上为原点，x向右、y向下，单位像素。",
+        "scale_bar": {
+          "points": [
+            [
+              333,
+              555
+            ],
+            [
+              408,
+              555
+            ]
+          ],
+          "length_m": 10,
+          "endpoint_tolerance_px": 2
+        }
+      },
+      "fit": {
+        "target_frame": "r11-xian1980-source-local-aeqd",
+        "method": "用图六太极殿夯台东北角与R18太极殿100×60米尺度片东北角作候选锚；照图尺、方位取方格化图面，沿R18尺度片的东西轴。",
+        "grade": "来源图符或尺度片的候选绑定，缺现场共同控制。",
+        "formula": "E=a*x+b*y+tx, N=b*x-a*y+ty; coefficients=[a,b,tx,ty]",
+        "physical_controls": 0,
+        "extrapolation": "太极殿完整殿基中心不在此裁幅。尺度片由图符与表值构造，不是同一实测东北角；此层有两重定位假设，不可作为现场配准，尺图局部一致也不能校正城市偏移。",
+        "coefficients": [
+          0.1333074508780758,
+          -0.002627036004166169,
+          543.8075975579347,
+          -234.34069471997157
+        ],
+        "scale_m_per_px": 0.13333333333333333,
+        "fit_rms_m": 0.0,
+        "holdout_rms_m": null,
+        "holdout_note": "图六没有第二个母框中的田野控制。改用未参与定尺的报载距离对照，只检验局部尺度。",
+        "independent_distance_checks": [
+          {
+            "pair": "太极殿东边至东堂西边（取夹道近似法距）",
+            "points": [
+              [
+                159,
+                329
+              ],
+              [
+                252,
+                329
+              ]
+            ],
+            "source_fig_m": 12.4,
+            "reported_m": 13,
+            "source": "https://bjkg.jlu.edu.cn/info/1048/1613.htm"
+          },
+          {
+            "pair": "东堂南北两边（排除踏道凸出）",
+            "points": [
+              [
+                322,
+                278
+              ],
+              [
+                322,
+                451
+              ]
+            ],
+            "source_fig_m": 23.1,
+            "reported_m": 21.3,
+            "source": "https://bjkg.jlu.edu.cn/info/1048/1613.htm"
+          }
+        ]
+      },
+      "controls": [
+        {
+          "feature_id": "r11-taiji-scale",
+          "name": "太极殿图示东北角 ⇄ R18条件尺度片东北角",
+          "point": [
+            158,
+            161
+          ],
+          "world": [
+            564.447222,
+            -256.218266
+          ],
+          "use": "fit",
+          "reading": "对应：图六左侧太极殿北界东端／R18尺度片东北角，非同一现场控制点。",
+          "fitted_world": [
+            564.45,
+            -256.22
+          ],
+          "residual_m": 0.0
+        }
+      ],
+      "segments": [
+        {
+          "id": "PC-F6-P05",
+          "name": "东閤门南 · 铺砖路图示段",
+          "domain": "road",
+          "record_ids": [
+            "P05"
+          ],
+          "related_record_ids": [
+            "G06"
+          ],
+          "start": "东閤门南侧灰色路带",
+          "end": "图幅下缘",
+          "points": [
+            [
+              208,
+              402
+            ],
+            [
+              207,
+              435
+            ],
+            [
+              206,
+              466
+            ],
+            [
+              206,
+              506
+            ],
+            [
+              206,
+              530
+            ]
+          ],
+          "role": "刊图铺砖路带的图示中线",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "图六题签覆盖一部分灰色，取色带中部；不得从带宽推算发掘所报的约2米路宽。",
+          "source_id": "Q18-F06",
+          "frame_id": "r25-q18f6",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              570.48,
+              -288.48
+            ],
+            [
+              570.26,
+              -292.87
+            ],
+            [
+              570.04,
+              -297.0
+            ],
+            [
+              569.94,
+              -302.34
+            ],
+            [
+              569.88,
+              -305.53
+            ]
+          ]
+        },
+        {
+          "id": "PC-F6-G06",
+          "name": "东閤门 · 居中门道",
+          "domain": "road",
+          "record_ids": [
+            "G06"
+          ],
+          "related_record_ids": [
+            "P05"
+          ],
+          "start": "北侧柱列内",
+          "end": "南侧柱列内",
+          "points": [
+            [
+              206,
+              345
+            ],
+            [
+              206,
+              359
+            ],
+            [
+              206,
+              372
+            ],
+            [
+              206,
+              395
+            ]
+          ],
+          "role": "按图中门道缺口与柱列读得的通行中线",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "阁道的架空部分不计入路面；端点为柱列内的阅读截面。",
+          "source_id": "Q18-F06",
+          "frame_id": "r25-q18f6",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              570.36,
+              -280.87
+            ],
+            [
+              570.33,
+              -282.74
+            ],
+            [
+              570.29,
+              -284.47
+            ],
+            [
+              570.23,
+              -287.54
+            ]
+          ]
+        },
+        {
+          "id": "PC-F6-P06",
+          "name": "东堂北侧铺砖横道 · 图框内段",
+          "domain": "road",
+          "record_ids": [
+            "P06"
+          ],
+          "related_record_ids": [
+            "G07",
+            "G08"
+          ],
+          "start": "门东路带可辨处",
+          "end": "图框东端",
+          "points": [
+            [
+              299,
+              249
+            ],
+            [
+              332,
+              249
+            ],
+            [
+              369,
+              249
+            ],
+            [
+              402,
+              249
+            ],
+            [
+              441,
+              249
+            ]
+          ],
+          "role": "横路铺砖带可读南部的东西向读线",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "图八门东标注铺砖路，图六同一处有平行雨落沟。读线避开蓝色暗渠与北侧雨落沟；所截非发掘报告全部52米。",
+          "source_id": "Q18-F06",
+          "frame_id": "r25-q18f6",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              583.01,
+              -268.32
+            ],
+            [
+              587.41,
+              -268.41
+            ],
+            [
+              592.34,
+              -268.5
+            ],
+            [
+              596.74,
+              -268.59
+            ],
+            [
+              601.94,
+              -268.69
+            ]
+          ]
+        },
+        {
+          "id": "PC-F6-G08",
+          "name": "东堂北宫院西端屋宇式院门 · 门道截段",
+          "domain": "road",
+          "record_ids": [
+            "G08"
+          ],
+          "related_record_ids": [
+            "G07",
+            "P06"
+          ],
+          "start": "西檐柱列内侧",
+          "end": "东檐柱列内侧",
+          "points": [
+            [
+              254,
+              239
+            ],
+            [
+              265,
+              239
+            ],
+            [
+              275,
+              239
+            ],
+            [
+              288,
+              239
+            ]
+          ],
+          "role": "东西向单门道的通行中线",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "依据图八相同的门限、南北隔墙与南侧台基、暗渠折角对应到图六。图线不表示暗渠流向。G07对应报告的横道西门；二者仍分别保有ID。",
+          "source_id": "Q18-F06",
+          "frame_id": "r25-q18f6",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              577.04,
+              -266.87
+            ],
+            [
+              578.51,
+              -266.9
+            ],
+            [
+              579.84,
+              -266.92
+            ],
+            [
+              581.57,
+              -266.96
+            ]
+          ]
+        },
+        {
+          "id": "PC-F6-G09",
+          "name": "廊道式院门 · 图六标注一例",
+          "domain": "road",
+          "record_ids": [
+            "G09"
+          ],
+          "related_record_ids": [],
+          "start": "隔墙西侧廊内",
+          "end": "隔墙东侧廊内",
+          "points": [
+            [
+              369,
+              63
+            ],
+            [
+              377,
+              63
+            ],
+            [
+              385,
+              63
+            ],
+            [
+              392,
+              63
+            ]
+          ],
+          "role": "单处开口横向读线",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "只绘图六右上标“院门”的隔墙开口；同类廊道门有数处，不复制此段到别的隔墙。",
+          "source_id": "Q18-F06",
+          "frame_id": "r25-q18f6",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "line",
+          "world_points": [
+            [
+              592.83,
+              -243.71
+            ],
+            [
+              593.9,
+              -243.73
+            ],
+            [
+              594.97,
+              -243.75
+            ],
+            [
+              595.9,
+              -243.77
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "NARA2013-F69",
+        "title": "漢魏洛陽城－北魏宮城西南隅の調査成果－",
+        "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/6157/1/BA67898227_2013_052_053.pdf",
+        "locator": "奈良文化财研究所纪要2013，印52页图69；标识为调查区黑块，不作门基或门道边缘。",
+        "image_url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/6157/1/BA67898227_2013_052_053.pdf",
+        "image_sha256": "f63eaca7435a0ceae6cf2c3e13679b88522e61f8e78f59ad486670a22c31d8b9"
+      },
+      "frame": {
+        "id": "r25-nara2013-f69",
+        "size": [
+          952,
+          1636
+        ],
+        "origin": "原图左上为原点，x向右、y向下，单位像素。",
+        "scale_bar": {
+          "start_px": [
+            684.4583740234375,
+            1564.396484375
+          ],
+          "end_px": [
+            873.434326171875,
+            1564.396484375
+          ],
+          "length_m": 200,
+          "endpoint_tolerance_px": 1,
+          "native_pdf_start_pt": [
+            475.1145935058594,
+            777.09912109375
+          ],
+          "native_pdf_end_pt": [
+            522.3585815429688,
+            777.09912109375
+          ],
+          "interpretation": "0和200m刻度线的原生PDF中心；200m尺全图等比使用。"
+        },
+        "north_arrow": {
+          "tail_px": [
+            849.4072265625,
+            918.699462890625
+          ],
+          "tip_px": [
+            845.163330078125,
+            845.1474609375
+          ],
+          "endpoint_tolerance_px": 1,
+          "native_pdf_tail_pt": [
+            516.351806640625,
+            615.6748657226562
+          ],
+          "native_pdf_tip_pt": [
+            515.2908325195312,
+            597.286865234375
+          ],
+          "interpretation": "以原图箭头尾部内凹点至顶尖为标北轴；未核实外部地理真北。"
+        }
+      },
+      "fit": {
+        "target_frame": "r11-xian1980-source-local-aeqd",
+        "method": "图69自带0—200米比例尺与图北，用1号门调查标块仅作平移锚，同原R11绑定，太极殿作同名留出。",
+        "grade": "来源图符或尺度片的候选绑定，缺现场共同控制。",
+        "formula": "E=a*x+b*y+tx, N=b*x-a*y+ty; coefficients=[a,b,tx,ty]",
+        "physical_controls": 0,
+        "extrapolation": "全城坐标用于跨图对读。图面残差反映来源概化和取点差异，不能给出历史路段精度。",
+        "coefficients": [
+          1.056578396234037,
+          -0.06096379734302656,
+          255.5016710758078,
+          686.3068318668066
+        ],
+        "scale_m_per_px": 1.0583357179907382,
+        "fit_rms_m": 0.0,
+        "holdout_rms_m": 76.3,
+        "independent_distance_checks": [
+          {
+            "pair": "1号至2号门调查标记",
+            "source_fig_m": 122.8,
+            "reported_m": 95,
+            "source": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29"
+          },
+          {
+            "pair": "2号至3号门调查标记",
+            "source_fig_m": 115.7,
+            "reported_m": 80,
+            "source": "https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29"
+          }
+        ]
+      },
+      "controls": [
+        {
+          "feature_id": "geo-changhe-palace-gate",
+          "name": "1号门／宫城阊阖门",
+          "point": [
+            317.1600341796875,
+            1444.256103515625
+          ],
+          "world": [
+            502.5587749327586,
+            -858.9982457859894
+          ],
+          "use": "fit",
+          "reading": "图示中心；同名符号非田野控制。",
+          "fitted_world": [
+            502.56,
+            -859.0
+          ],
+          "residual_m": 0.0
+        },
+        {
+          "feature_id": "geo-taiji-hall-reference",
+          "name": "太极殿",
+          "point": [
+            321.0859375,
+            970.248046875
+          ],
+          "world": [
+            513.8658448991448,
+            -285.22730432814836
+          ],
+          "use": "holdout",
+          "reading": "图示中心；同名符号非田野控制。",
+          "fitted_world": [
+            535.6,
+            -358.41
+          ],
+          "residual_m": 76.3
+        }
+      ],
+      "segments": [
+        {
+          "id": "PC-F69-G2",
+          "name": "宫城2号门 · 调查位置符",
+          "domain": "road",
+          "record_ids": [
+            "G03"
+          ],
+          "related_record_ids": [],
+          "start": "调查位置符中心",
+          "end": "点记录",
+          "points": [
+            [
+              317.1600341796875,
+              1328.256103515625
+            ]
+          ],
+          "role": "刊图调查标块中心",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "标块宽度、端点及图上大小不能转为通行线或门洞。",
+          "source_id": "NARA2013-F69",
+          "frame_id": "r25-nara2013-f69",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "point",
+          "world_points": [
+            [
+              509.63,
+              -736.44
+            ]
+          ]
+        },
+        {
+          "id": "PC-F69-G3",
+          "name": "宫城3号门 · 调查位置符",
+          "domain": "road",
+          "record_ids": [
+            "G12"
+          ],
+          "related_record_ids": [],
+          "start": "调查位置符中心",
+          "end": "点记录",
+          "points": [
+            [
+              317.1600341796875,
+              1218.919921875
+            ]
+          ],
+          "role": "刊图调查标块中心",
+          "period": "北魏或含北魏的遗存／复原方案；单段未据层位细分为516—528年。",
+          "limit": "标块宽度、端点及图上大小不能转为通行线或门洞。",
+          "source_id": "NARA2013-F69",
+          "frame_id": "r25-nara2013-f69",
+          "field_survey": false,
+          "hydraulic_connection_verified": false,
+          "geometry_kind": "point",
+          "world_points": [
+            [
+              516.3,
+              -620.91
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "不同来源的图符、年代、线形独立保留，不拼成一条坐标道路。",
+    "各图同用06a母框仅作候选比较。历史目标仍为516—528年；报告原文的广时段判断单独保留。",
+    "建春门局部转载图二仅截取部分门基，缺门洞东西向完整边缘和可与06a确认对应的中心。未用任意局部图框中心给G02定位。"
+  ]
+}

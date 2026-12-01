@@ -127,6 +127,7 @@ SITE = [
     ]),
     ('R23 road and water inventory and local source-map audit', [('python', 'tools/roads_water_r23.py')]),
     ('R24 whole-city road and water atlas', [('node', '--check', 'web/roads-water-r24.js'), ('python', 'tools/roads_water_r24.py')]),
+    ('R25 road and water source plates', [('python', 'tools/roads_water_r25.py')]),
 ]
 
 
