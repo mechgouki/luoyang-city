@@ -142,6 +142,12 @@ def build():
     pdf=PdfWriter()
     for drawing in [*plates.values(),*(g['svg'] for g in gallery)]:
         pdf.append(PdfReader(io.BytesIO(cairosvg.svg2pdf(bytestring=drawing))))
+    from pypdf.annotations import Link
+    for page_number,g in enumerate(gallery,start=2):
+        if g['source_url']:
+            page=pdf.pages[page_number]
+            width,height=float(page.mediabox.width),float(page.mediabox.height)
+            pdf.add_annotation(page_number,Link(rect=(width*.77,height-37,width*.98,height-12),url=g['source_url']))
     pdf.compress_identical_objects(remove_identicals=True,remove_orphans=True)
     out=io.BytesIO(); pdf.write(out); assets['atlas.pdf']=out.getvalue()
     html=render(d,plates,gallery)

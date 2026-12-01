@@ -62,12 +62,13 @@ def plate(segments, previous, mode):
 def comparison_plates(data):
     """Combine strokes only when they refer to the exact same source image and axes."""
     from collections import defaultdict
-    
+
     groups=defaultdict(dict)
     titles={'SHIOZAWA2012-F7':'鸿池陂北缘 · 勘察图所见的两端渠段与自然沟口','BAIMA-2024-RELATIONS':'白马寺里坊六街 · 据发掘文字绘制的方位关系','HUANG-2026-FIG1':'洛阳城周边水系 · 黄学超总图','HUANG-2026-FIG2':'千金堨水路 · 黄学超图二','HUANG-2026-FIG4':'城东阳渠与七里涧 · 黄学超图四','1973-redraw-800':'内城街道勘查图转绘','SUN-LIU-2025-FIG4':'洛水与伊水 · 2025 年研究模型',
             'HUANG2026-F4':'建春门至东郭 · 两期渠线','HUANG2026-F2':'千金堨及上、下游渠道',
             'ZHOU1963-XIE2009-P45-SOUTH':'城南伊、洛 · 周祖谟复原图',
             'Q18-F07-sina':'东閤门 · 门限与铺砖路','Q18-F08-sina':'东堂北宫院 · 道路与暗渠','Q18-F09-sina':'廊道式宫门 · 踏道与雨落沟'}
+    titles.update({'frame-qian2018':'外郭门道 · 钱国祥示意图分段','frame-sima2023':'司马门内南北道路','Q18-F06-sina':'太极殿与东堂 · 宫院门位置','frame-yongxiang2021':'宫内永巷 · 原图走向标记','frame-changhe-s37':'宫城阊阖门 · 三条门道','Q18-F02-sina':'建春门下的汉晋暗渠','SHIOZAWA2012-F1':'城东阳渠 · 调查北道与推定南道','LIUTAO2024-P68-SOUTH':'汉代明堂两侧道路 · 跨期对照'})
     def add(g, name, rid, src):
         if not g: return
         frame=g['frame']
