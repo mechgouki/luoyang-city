@@ -84,7 +84,7 @@ def supplement(path, raw):
         return raw.replace(anchor,anchor+('<p><a href="./'+PAGE+'">查看本期全城研究平面、鸟瞰与逐段复原</a></p>').encode(),1)
     anchor=b'<a id="home-r23-open"'
     assert raw.count(anchor)==1
-    image_anchor=b'<aside id="home-r22"'
+    image_anchor='<strong>盛时洛阳 · 永宁寺路沟对读</strong>'.encode()
     assert raw.count(image_anchor)==1
     preview=('<figure style="margin:18px 0"><a href="./'+PAGE+'"><img loading="lazy" src="./'+FOLDER+'aerial.svg" width="1100" height="685" style="display:block;width:min(100%,780px);height:auto;margin:auto" alt="研究鸟瞰：外郭御道、城壕与阳渠的候选走向"></a><figcaption style="text-align:center">盛时洛阳 · 道路与水系研究鸟瞰。虚线可在专题中逐段回查。</figcaption></figure>').encode()
     raw=raw.replace(image_anchor,preview+image_anchor,1)
@@ -113,6 +113,9 @@ def restore(info,read):
 def verify(info,read):
     restore(info,read)
     meta=info[KEY]
+    from roads_water_r22 import strip_home
+    for home in MUTABLE[:2]:
+        assert strip_home(read(home))==strip_home(read(ARCH+home))
     for name,digest in meta['added_sha256'].items():
         assert sha(read(name))==digest,name
     data=json.loads(read(FOLDER+'study.json'))
