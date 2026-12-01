@@ -55,6 +55,8 @@ def supplement(path, raw):
 
 
 def restore(info, read):
+    from roads_water_r24 import restore as restore_r23
+    info,read=restore_r23(info,read)
     if KEY not in info:
         return info, read
     meta=info[KEY]
@@ -110,6 +112,8 @@ def build():
 
 
 def verify(info,read):
+    from roads_water_r24 import restore as restore_r23
+    info,read=restore_r23(info,read)
     old,prior=restore(info,read)
     data=json.loads(read(FOLDER+'study.json'))
     assert data==study(info['source_commit']) and info[KEY]['counts']==data['counts']
