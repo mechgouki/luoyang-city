@@ -34,6 +34,8 @@ def supplement(p,raw):
     return raw.replace(previous(),preview(),1).replace(anchor,f'<a id="home-r26-open" href="./{PAGE}">全城道路、水系与交会总图</a>　'.encode()+anchor,1)
 
 def restore(info,read):
+    from homepage_r27 import restore as restore_r26
+    info,read=restore_r26(info,read)
     if KEY not in info:return info,read
     hashes=info['files_sha256'];meta=info[KEY];original=read(ARCH+'build-info.json')
     prior=json.loads(original)
@@ -53,6 +55,8 @@ def study(info,read):
     return make(info['source_commit'],*(json.loads(read(p)) for p in ('roads-water-r25/study.json','roads-water-r24/study.json','roads-water-r22/atlas.json')))
 
 def verify(info,read):
+    from homepage_r27 import restore as restore_r26
+    info,read=restore_r26(info,read)
     restore(info,read)
     d=study(info,read)
     assert json.loads(read(FOLDER+'study.json'))==d and info[KEY]['counts']==d['counts']

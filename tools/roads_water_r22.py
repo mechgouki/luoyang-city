@@ -159,6 +159,8 @@ def update_home(raw,window):
 
 
 def strip_home(raw):
+    from homepage_r27 import strip_home as strip_r27_home
+    raw=strip_r27_home(raw)
     from roads_water_r24 import HOME_PREVIEW
     from roads_water_r25 import preview
     from roads_water_r26 import preview as r26_preview
