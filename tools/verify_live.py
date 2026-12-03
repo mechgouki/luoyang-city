@@ -61,6 +61,8 @@ try:
  from roads_water_r23 import verify as verify_r23, restore as restore_r22
  from roads_water_r24 import verify as verify_r24
  from roads_water_r25 import verify as verify_r25
+ from roads_water_r26 import verify as verify_r26
+ current_r26_report=verify_r26(info,get) if "roads_water_r26" in info else None
  current_r25_report=verify_r25(info,get) if "roads_water_r25" in info else None
  current_r24_report=verify_r24(info,get)
  current_r23_report=verify_r23(info,get)
@@ -960,6 +962,7 @@ try:
  report['city_massing_r19']=current_city_massing_r19_report
  report['city_panorama_r20']=current_city_panorama_r20_report
  report['roads_water_r21']=current_roads_water_r21_report
+ if current_r26_report: report['roads_water_r26']=current_r26_report
  if current_r25_report: report['roads_water_r25']=current_r25_report
  report['roads_water_r24']=current_r24_report
  report['roads_water_r23']=current_r23_report
