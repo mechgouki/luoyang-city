@@ -1,18 +1,18 @@
 {
   "schema": "luoyang-current-state-v1",
-  "updated_at_beijing": "2026-12-01",
+  "updated_at_beijing": "2026-12-03",
   "target_years": [
     516,
     528
   ],
   "research": {
-    "version": "R25",
-    "implementation_version": "roads-water-r25.1",
-    "title": "道路水系逐段对读与宫城、城南分图",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r25.html",
+    "version": "R26",
+    "implementation_version": "roads-water-r26.1",
+    "title": "全城道路、水系与交会总图",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r26.html",
     "publication_status": "see_production_checkpoint",
-    "publication_status_label": "516—528年道路与水系图，生产验收见 #52",
-    "baseline_source_commit": "874b12be981546a95e80da2a936e5eed82785368",
+    "publication_status_label": "84项道路、31项水系逐项处理，缺料登记；生产验收见 #52",
+    "baseline_source_commit": "d4786877ce8dba43e4393a2b2bb296aae004972f",
     "new_ancient_coordinates": 0,
     "city_wide_metric_registration": false
   },
@@ -22,7 +22,7 @@
     "approval_scope": "用户2026-11-30明确指出未使用上次“盛时洛阳”图并要求“用它”；本次直接复用该approved-v9艺术图，不生成新图，不据艺术画面提升历史线位证据。",
     "url": "https://mechgouki.github.io/luoyang-city/",
     "review_status": "user_selected_original_artwork_production_acceptance_in_issue_52",
-    "review_status_label": "沿用用户选定的盛时洛阳原图，附 R25 全城研究图入口",
+    "review_status_label": "沿用用户选定的盛时洛阳原图，附全城道路与水系研究鸟瞰",
     "user_final_pixels_approved": true,
     "visual_review_file": "docs/roads-water-r22.md",
     "retained_artwork_revision": "panorama-yongning-v16",
@@ -33,13 +33,13 @@
   "geometry_baseline": "v2.4",
   "historical_research_series": "B1—B8",
   "last_verified_release": {
-    "source_commit": "874b12be981546a95e80da2a936e5eed82785368",
-    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46570041642",
+    "source_commit": "d4786877ce8dba43e4393a2b2bb296aae004972f",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/46620161838",
     "acceptance_url": "https://github.com/mechgouki/luoyang-city/issues/52",
-    "status": "R24 build, deploy, verify-live success",
+    "status": "R25 build, deploy, verify-live success",
     "verified_at_beijing": "2026-12-01",
-    "evidence_commit": "42058c39fbadd88943ccf992b7c28942c42d8616",
-    "evidence_path": "evidence/roads-water-r24/2026-12-01"
+    "evidence_commit": "2a6bdfbde2feb1287512d746458d7f622c16045b",
+    "evidence_path": "evidence/roads-water-r25/2026-12-01"
   },
   "handoff_url": "https://github.com/mechgouki/luoyang-city/issues/52",
   "research_log_url": "https://github.com/mechgouki/luoyang-city/issues/47",
@@ -70,17 +70,28 @@
     "original_image_record_sha256": "295cd309c701f03e0663da45ba853a7556851a4341e3cdbe4825fd0528e29847"
   },
   "research_previous": {
-    "version": "R24",
-    "implementation_version": "roads-water-r24.1",
-    "title": "全城道路与水系分层复原图",
-    "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r24.html",
+    "version": "R25",
+    "implementation_version": "roads-water-r25.1",
+    "title": "道路水系逐段对读与宫城、城南分图",
+    "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r25.html",
     "publication_status": "see_production_checkpoint",
-    "publication_status_label": "全城对读图及107项路水档案，生产验收见 #52",
-    "baseline_source_commit": "db051f9ae0ae317f094ce95699b99d0fd25b6776",
+    "publication_status_label": "516—528年道路与水系图，生产验收见 #52",
+    "baseline_source_commit": "874b12be981546a95e80da2a936e5eed82785368",
     "new_ancient_coordinates": 0,
     "city_wide_metric_registration": false
   },
   "research_history": [
+    {
+      "version": "R24",
+      "implementation_version": "roads-water-r24.1",
+      "title": "全城道路与水系分层复原图",
+      "url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r24.html",
+      "publication_status": "see_production_checkpoint",
+      "publication_status_label": "全城对读图及107项路水档案，生产验收见 #52",
+      "baseline_source_commit": "db051f9ae0ae317f094ce95699b99d0fd25b6776",
+      "new_ancient_coordinates": 0,
+      "city_wide_metric_registration": false
+    },
     {
       "version": "R23",
       "implementation_version": "roads-water-r23.1",
@@ -136,10 +147,10 @@
     "visual_review_file": "research/homepage-yongning-v16-20261128/visual-review.md"
   },
   "next_session": {
-    "handoff_file": "docs/roads-water-r23.md",
-    "handoff_public_url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r23.html",
-    "first_deliverable": "用测点、剖面和同时相控制检验 G01 的桥岸、G02 的入出水口和 G03 门外道路的末测点。",
+    "handoff_file": "docs/roads-water-r26.md",
+    "handoff_public_url": "https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r26.html",
+    "first_deliverable": "按 R26 缺料表的编号核入新取得的原图、测点或剖面；在同一对象中续录，不跨断点补线。",
     "start_from": "最新 main、Issue #52 与正式站 build-info.json",
-    "deferred": "2022年渠系报告继续延期，G04—G07 的全城接续保持开放。"
+    "deferred": "G01—G03 仍缺桥岸、渠口及门外末测点的同期证据，G04—G07 的接续另记。T26 乐里道待有独立定位资料后绘制。"
   }
 }

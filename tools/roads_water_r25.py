@@ -41,6 +41,8 @@ def supplement(path, raw):
     return raw.replace(HOME_PREVIEW, preview(), 1).replace(anchor, f'<a id="home-r25-open" href="./{PAGE}">查看 R25 逐段道路与水系图</a>　'.encode() + anchor, 1)
 
 def restore(info, read):
+    from roads_water_r26 import restore as restore_r25
+    info,read=restore_r25(info,read)
     if KEY not in info:
         return info, read
     prior = json.loads(read(ARCH + 'build-info.json'))
@@ -115,6 +117,8 @@ def csv_bytes(rows):
     return out.getvalue().encode('utf-8-sig')
 
 def verify(info, read):
+    from roads_water_r26 import restore as restore_r25
+    info,read=restore_r25(info,read)
     restore(info, read)
     d = json.loads(read(FOLDER + 'study.json'))
     prior=json.loads(read('roads-water-r24/study.json'))

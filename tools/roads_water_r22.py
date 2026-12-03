@@ -161,6 +161,8 @@ def update_home(raw,window):
 def strip_home(raw):
     from roads_water_r24 import HOME_PREVIEW
     from roads_water_r25 import preview
+    from roads_water_r26 import preview as r26_preview
+    raw=raw.replace(r26_preview(),b'',1)
     raw=raw.replace(preview(),b'',1)
     raw=raw.replace(HOME_PREVIEW,b'',1)
     if b'id="home-r22"' not in raw:
