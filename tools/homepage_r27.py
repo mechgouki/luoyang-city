@@ -43,6 +43,19 @@ def revised(path, raw):
     return text.replace(figure[0], new).encode()
 
 
+def strip_home(raw):
+    """Undo just this hero replacement for historical HTML-only readers."""
+    tag = ('data-homepage-revision="' + ART['homepage_revision'] + '"').encode()
+    if tag not in raw:
+        return raw
+    from roads_water_r21 import HOME_ENTRY
+    figure = re.compile(rb'<figure class="r21-home-artfigure">.*?</figure>', re.S)
+    original = figure.search(HOME_ENTRY).group()
+    current = figure.search(revised('index.html', HOME_ENTRY)).group()
+    assert raw.count(current) == 1 and raw.count(tag) == 1
+    return raw.replace(current, original, 1).replace(tag, b'data-homepage-revision="r21-home-3"', 1)
+
+
 def restore(info, read):
     if KEY not in info:
         return info, read
