@@ -1,0 +1,179 @@
+{
+  "pr_number": 105,
+  "head_sha": "ef95ff551338e277b73195b55c40b90f5cf5e95e",
+  "pr_run": 47136577436,
+  "production_run": 47140023454,
+  "production_sha": "51178e8dd00e897811ceb87ed6221015e435eba9",
+  "jobs": {
+    "pr": [
+      {
+        "id": 144360196462,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144372471092,
+        "name": "verify-live",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 144372471277,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "production": [
+      {
+        "id": 144372638075,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144384828538,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144385246154,
+        "name": "verify-live",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "verified_at_utc": "2026-12-03T16:06:16.590950+00:00",
+  "checked_public_resources": 1331,
+  "independent_files": 13,
+  "artwork": {
+    "full": {
+      "path": "homepage-r27/shengshi-luoyang.webp",
+      "source": "web/assets/luoyang-shengshi-r27.webp",
+      "sha256": "1313229324255de682307e4f45068021e8f27e01561ae8f9fda7863f846fb5ec",
+      "bytes": 795342,
+      "width": 1672,
+      "height": 941
+    },
+    "small": {
+      "path": "homepage-r27/shengshi-luoyang-small.webp",
+      "source": "web/assets/luoyang-shengshi-r27-small.webp",
+      "sha256": "4c6b8d08e5bd990eaa6decbb1455e728a54b21521c91302793369d948af6977c",
+      "bytes": 301746,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "historical_base": {
+    "revision": "panorama-approved-v9",
+    "path": "_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp",
+    "sha256": "6465657667ba740d3fc99cde2495a864d3a8a446e2086c25984c0c547eed5825"
+  },
+  "official_artifacts": {
+    "pr-build": {
+      "id": 15743435957,
+      "name": "roads-water-r21-build-evidence",
+      "digest": "sha256:b2dba77ffa3bea5c1052f042524fd184547ce8c2a4fae5e8f7478e7af71f39ca",
+      "bytes": 17093256,
+      "run": 47136577436
+    },
+    "release-build": {
+      "id": 15745328000,
+      "name": "roads-water-r21-build-evidence",
+      "digest": "sha256:48ea9822368d50e0b245d6a2b64f7d70dee02390a402d7eae966ffc5362460bb",
+      "bytes": 17093244,
+      "run": 47140023454
+    },
+    "release-live": {
+      "id": 15746471359,
+      "name": "roads-water-r21-live-evidence",
+      "digest": "sha256:6f68cac5bc16fe7395bf7e69471b1d6d295fc4b774b456b6ac423232687ab6dd",
+      "bytes": 17172574,
+      "run": 47140023454
+    }
+  },
+  "browser_checks": {
+    "pr-build": {
+      "desktop": {
+        "release": "18ed32bd0765da4f79a5d6d7149d48a351b8e86b",
+        "asset": "homepage-r27/shengshi-luoyang.webp",
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "original_png_sha256": "01c8bdb9bddd3eb1af22568e000c6e286c0c87dc1bd2716a1e444d928aade4df",
+        "source_artifact_member": "roads-water-r21-browser/desktop-homepage-opening.png"
+      },
+      "mobile": {
+        "release": "18ed32bd0765da4f79a5d6d7149d48a351b8e86b",
+        "asset": "homepage-r27/shengshi-luoyang-small.webp",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "original_png_sha256": "2f9ccbc073266db448b53c9ea31325d47b096b6929aee43c4379aa6c3375dd0d",
+        "source_artifact_member": "roads-water-r21-browser/mobile-homepage-opening.png"
+      }
+    },
+    "release-build": {
+      "desktop": {
+        "release": "51178e8dd00e897811ceb87ed6221015e435eba9",
+        "asset": "homepage-r27/shengshi-luoyang.webp",
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "original_png_sha256": "01c8bdb9bddd3eb1af22568e000c6e286c0c87dc1bd2716a1e444d928aade4df",
+        "source_artifact_member": "roads-water-r21-browser/desktop-homepage-opening.png"
+      },
+      "mobile": {
+        "release": "51178e8dd00e897811ceb87ed6221015e435eba9",
+        "asset": "homepage-r27/shengshi-luoyang-small.webp",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "original_png_sha256": "2f9ccbc073266db448b53c9ea31325d47b096b6929aee43c4379aa6c3375dd0d",
+        "source_artifact_member": "roads-water-r21-browser/mobile-homepage-opening.png"
+      }
+    },
+    "release-live": {
+      "desktop": {
+        "release": "51178e8dd00e897811ceb87ed6221015e435eba9",
+        "asset": "homepage-r27/shengshi-luoyang.webp",
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "original_png_sha256": "01c8bdb9bddd3eb1af22568e000c6e286c0c87dc1bd2716a1e444d928aade4df",
+        "source_artifact_member": "live-roads-water-r21-browser/desktop-homepage-opening.png",
+        "lossless_webp": "production-desktop.webp"
+      },
+      "mobile": {
+        "release": "51178e8dd00e897811ceb87ed6221015e435eba9",
+        "asset": "homepage-r27/shengshi-luoyang-small.webp",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "original_png_sha256": "2f9ccbc073266db448b53c9ea31325d47b096b6929aee43c4379aa6c3375dd0d",
+        "source_artifact_member": "live-roads-water-r21-browser/mobile-homepage-opening.png",
+        "lossless_webp": "production-mobile.webp"
+      }
+    }
+  },
+  "reports_sha256": "7a9e0ede975338d3c01db236f02c4005aaa04576c7802f564efdf733bfa2bdd6",
+  "members": {
+    "pr-build/desktop-report.json": "fa3ecc5ad8d25315fea171ab8b5be168ec5e54488b1825ad6a0ff139ed428c40",
+    "pr-build/mobile-report.json": "6fa5a66108cfba0f8cf13186d9760b62bc3372186c489e929a8dc95993de13b7",
+    "release-build/desktop-report.json": "7a26efc0342c9e212a08f74e931497f98954948cd6f8f077788c7ba3d946b30f",
+    "release-build/mobile-report.json": "315a78c4b81d65221c61a52611d792ecfaf23b6070f18f024394860782d64d57",
+    "release-live/desktop-report.json": "4af6396d53ea6eaca09e3f72031e9dec49380b5cb64d5c3cbe5ea3e7ffdcc999",
+    "release-live/mobile-report.json": "65031b7afd53bd4e3d4cd1b2e002b5799c12e9e103b243c525787f7dccbe09ce",
+    "release-live/live-http.json": "ddc0655ecaf0d739160d93789b053758ab30d7edd8ec8ef43fe6b4ced1c0d7ad",
+    "independent/published.json": "7e48aa7eb77d5845a7f9cb69af5fb908902de72a14b52674eca810558205a886"
+  }
+}
