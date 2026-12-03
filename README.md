@@ -4,9 +4,9 @@
 仓库：`mechgouki/luoyang-city`；既有研究工作线：**B1—B8**。
 
 <!-- current-state:start -->
-当前状态（2026-12-03）：研究 **R26 / roads-water-r26.1**（全城道路、水系与交会总图）；研究进度 **84项道路、31项水系逐项处理，缺料登记；生产验收见 #52**；首页修订为 **盛时洛阳原图附永宁寺路沟对读窗 `r22-home-1`**（沿用用户选定的盛时洛阳原图，附全城道路与水系研究鸟瞰）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
+当前状态（2026-12-03）：研究 **R26 / roads-water-r26.1**（全城道路、水系与交会总图）；研究进度 **84项道路、31项水系逐项处理，缺料登记；生产验收见 #52**；首页修订为 **盛时洛阳 · 道路与水系修订全景 `r27-home-1`**（据R26修订首幅艺术全景；正式站验收见 #52）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r26.html) · [上一已验收发布 `d478687`](https://github.com/mechgouki/luoyang-city/actions/runs/46620161838) · [长期验收证据](https://github.com/mechgouki/luoyang-city/issues/52) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r26.html) · [上一已验收发布 `e2a4c73`](https://github.com/mechgouki/luoyang-city/actions/runs/47117965590) · [长期验收证据](https://github.com/mechgouki/luoyang-city/issues/52) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
 
 以上摘要由[当前状态登记](research/current-state.json)生成。研究版本、首页实现修订、所选艺术图和封存底图分别记录；重新采用旧版艺术图不代表回退研究数据。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。
 <!-- current-state:end -->
