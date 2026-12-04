@@ -56,7 +56,7 @@ def exercise(browser, base, device, out, commit):
             page.get_by_role('link', name='探索城市地图').click()
             expect(page.locator('#map-viewport')).to_be_in_viewport()
             expect(page.locator('.feature-target')).to_have_count(179)
-            if mobile and not page.locator('#place-search').is_visible():
+            if mobile:
                 page.locator('#filter-toggle').tap()
             page.locator('#place-search').fill('永宁')
             page.locator('.search-item').first.click()
