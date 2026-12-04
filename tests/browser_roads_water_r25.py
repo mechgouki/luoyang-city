@@ -1,11 +1,12 @@
 """Check the same selectable segment across the published map views and downloads."""
+from historical_home import r27_url
 import hashlib
 import json
 from playwright.sync_api import expect
 
 
 def exercise_r25(page, base, out, device, info):
-    page.goto(base)
+    page.goto(r27_url(base))
     page.locator('#home-r25-open').click()
     expect(page.locator('#view-plan')).to_have_attribute('aria-pressed','true')
     page.locator('#find-record').click()

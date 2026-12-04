@@ -5,6 +5,7 @@ identity comes from the live build-info manifest, PNG dimensions from its IHDR,
 and rendered dimensions from the browser; this module never imports a publisher
 or Pillow. It does not install or download a browser runtime.
 """
+from historical_home import r27_url
 import argparse
 import csv
 import hashlib
@@ -188,7 +189,7 @@ def exercise(browser, base, device, output, expected_commit=None):
                 report["image_dimensions"].append(measured)
                 return measured
 
-            navigation = page.goto(base, wait_until="load")
+            navigation = page.goto(r27_url(base), wait_until="load")
             assert navigation and navigation.ok
             expect(page.locator("#home-hero")).to_have_attribute("data-hero-revision", meta["hero_revision"])
             expect(page.locator('link[data-homepage-layout="yongning-v15"]')).to_have_attribute("href", "./" + meta["homepage_stylesheet"])

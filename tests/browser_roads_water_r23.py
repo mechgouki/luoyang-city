@@ -1,4 +1,5 @@
 """Exercise the published inventory, bridge evidence, map and native downloads."""
+from historical_home import r27_url
 import argparse
 import hashlib
 import json
@@ -18,7 +19,7 @@ def exercise(browser, base, device, out, expected):
         info=ctx.request.get(base+'build-info.json').json()
         report['source_commit']=info['source_commit']
         assert not expected or expected==report['source_commit']
-        page.goto(base)
+        page.goto(r27_url(base))
         page.locator('#home-r23-open').click()
         expect(page.locator('.record')).to_have_count(118)
         for domain,n in [('road',84),('water',34)]:

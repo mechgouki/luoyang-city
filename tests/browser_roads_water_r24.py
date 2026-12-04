@@ -1,11 +1,12 @@
 """R24 desktop and mobile interactions; run with the existing inventory acceptance."""
+from historical_home import r27_url
 import hashlib
 import json
 from playwright.sync_api import expect
 
 
 def exercise_r24(page, base, out, device, commit):
-    page.goto(base)
+    page.goto(r27_url(base))
     page.locator('#home-r24-open').click()
     expect(page.locator('.entry')).to_have_count(107)
     page.locator('#domain').select_option('water')

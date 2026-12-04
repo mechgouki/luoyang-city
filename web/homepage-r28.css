@@ -1,0 +1,35 @@
+#home-introduction[data-home-layout="r28"] {
+  width: min(96%, 1380px); margin: 0 auto; padding: clamp(18px, 3vw, 44px) 0 0;
+  color: #223d34;
+}
+.r28-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 14px; }
+.r28-heading h1 { margin: 0; color: #233d33; font: 700 clamp(2rem, 4vw, 3.5rem)/1.15 "Songti SC","Noto Serif CJK SC",serif; letter-spacing: .05em; }
+.r28-heading p, .r28-panorama, .r28-yongning figure { margin: 0; }
+.r28-heading p, .r28-topic small { color: #53685a; }
+.r28-panorama > a, .r28-panorama img, .r28-yongning img { display: block; width: 100%; height: auto; }
+.r28-panorama figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 18px; padding: 10px 0; color: #4b5d52; font-size: .875rem; line-height: 1.6; }
+.r28-image-links, .r28-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.r28-panorama a, .r28-topic a { color: #1c5748; text-underline-offset: .18em; }
+.r28-actions { margin: 8px 0 20px; gap: 10px; }
+.r28-actions a { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border: 1px solid #356a56; border-radius: 4px; background: #fafbf6; color: #214d3e; text-decoration: none; font-weight: 650; }
+.r28-actions a:first-child { color: #fff; background: #214d3e; }
+.r28-actions a:hover, .r28-topic a:hover { text-decoration: underline; }
+.r28-topics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid #bdc7b9; padding: 12px 0; margin-bottom: 20px; }
+.r28-topic { display: flex; gap: 12px; align-items: center; min-width: 0; padding-inline: clamp(8px,1.7vw,24px); }
+.r28-topic + .r28-topic { border-left: 1px solid #c8d0c3; }
+.r28-topic img { width: clamp(68px,7.5vw,108px); height: auto; border: 1px solid #c6cec0; }
+.r28-topic > div > a, .r28-topic strong { font-size: 1rem; font-weight: 700; }
+.r28-topic small { display: block; font-size: .83rem; margin-top: 3px; }
+.r28-yongning { scroll-margin-top: 2rem; padding-block: 24px; }
+.r28-yongning figcaption { padding: 12px 0; line-height: 1.7; }
+.r28-yongning figcaption strong { display: block; }
+@media (max-width: 720px) {
+  #home-introduction[data-home-layout="r28"] { width: calc(100% - 28px); }
+  .r28-heading { display: block; }
+  .r28-heading p { margin-top: 6px; font-size: .9rem; }
+  .r28-topics { grid-template-columns: 1fr; padding: 0; }
+  .r28-topic, .r28-topic + .r28-topic { padding: 7px 0; border-left: 0; }
+  .r28-topic + .r28-topic { border-top: 1px solid #d6dcd2; }
+  .r28-topic img { width: 76px; }
+  .r28-actions a { padding-inline: 12px; }
+}

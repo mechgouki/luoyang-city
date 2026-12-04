@@ -175,6 +175,7 @@ jobs:
             --workdir /work mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_homepage_r28.py
               python tests/browser_roads_water_r23.py
               python tests/browser_roads_water_r22.py
               python tests/browser_roads_water_r21.py
@@ -227,6 +228,13 @@ jobs:
               python tests/browser_prosperity_v1.py
               python tests/browser_prosperity_core_v2.py
             '
+      - name: Preserve single homepage build acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-r28-build-evidence
+          path: artifacts/homepage-r28-browser/
+          retention-days: 30
       - name: Preserve R23 build inventory and source-map acceptance
         if: always()
         uses: actions/upload-artifact@v4
@@ -381,6 +389,7 @@ jobs:
             mcr.microsoft.com/playwright/python:v1.57.0-noble \
             bash -euo pipefail -c '
               python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0 pypdf==5.9.0
+              python tests/browser_homepage_r28.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-homepage-r28-browser
               python tests/browser_roads_water_r23.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-roads-water-r23-browser
               python tests/browser_roads_water_r22.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-roads-water-r22-browser
               python tests/browser_roads_water_r21.py --base-url "$SITE_URL" --commit "$GITHUB_SHA" --output artifacts/live-roads-water-r21-browser
@@ -433,6 +442,13 @@ jobs:
               python tests/browser_prosperity_v1.py --base-url "$SITE_URL" --output artifacts/live-prosperity-v1-browser
               python tests/browser_prosperity_core_v2.py --base-url "$SITE_URL" --output artifacts/live-prosperity-core-v2-browser
             '
+      - name: Preserve single homepage live acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-r28-live-evidence
+          path: artifacts/live-homepage-r28-browser/
+          retention-days: 30
       - name: Preserve R23 live inventory and source-map acceptance
         if: always()
         uses: actions/upload-artifact@v4

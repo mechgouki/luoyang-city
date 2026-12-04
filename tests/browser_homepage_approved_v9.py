@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate the approved full-frame image at both entrances and four screen widths."""
+from historical_home import r27_url
 import argparse
 import functools
 import hashlib
@@ -129,7 +130,7 @@ try:
                     assert actual==artwork[sha_key]==info["files_sha256"][asset],asset
                     report["asset_sha256"][asset]=actual
             for entry in ("index.html","v3.0-dual.html"):
-                response=metadata_context.request.get(base+entry)
+                response=metadata_context.request.get(r27_url(base, entry))
                 assert response.status==200,entry
                 raw=response.body()
                 assert raw.count(f'data-hero-revision="{h["revision"]}"'.encode())==1
@@ -148,7 +149,7 @@ try:
                 page=context.new_page()
                 active_page=page
                 page.on("pageerror",lambda error:errors.append(str(error)))
-                for entry,url in (("index",base),("dual",base+"v3.0-dual.html#home")):
+                for entry,url in (("index",r27_url(base)),("dual",r27_url(base,"v3.0-dual.html#home"))):
                     response=page.goto(url,wait_until="networkidle")
                     assert response.status==200
                     ready(page)

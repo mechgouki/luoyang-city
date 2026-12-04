@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exercise the public homepage journey, with the existing maps behind it."""
+from historical_home import r27_url
 import argparse
 import functools
 import http.server
@@ -73,7 +74,7 @@ try:
         page = context.new_page()
         page.on('pageerror', lambda error: errors.append(str(error)))
 
-        response = page.goto(base, wait_until='networkidle')
+        response = page.goto(r27_url(base), wait_until='networkidle')
         assert response.status == 200
         ready(page)
         ready(page, 'cityMainReady')
@@ -113,7 +114,7 @@ try:
         expect(page.locator('.inspector-name')).to_have_text('永宁寺')
         ok('start exploration reaches the actual map; zoom, region, search and shared entity reload work')
 
-        page.goto(base + '#home', wait_until='networkidle')
+        page.goto(r27_url(base, '#home'), wait_until='networkidle')
         ready(page)
         expect(page.locator('#home-hero')).to_be_visible()
         page.locator('#home-research').scroll_into_view_if_needed()
@@ -127,7 +128,7 @@ try:
 
         # These assertions follow actual question links to already published evidence.
         for question in ['yongning', 'markets', 'identity']:
-            page.goto(base + '#home', wait_until='networkidle')
+            page.goto(r27_url(base, '#home'), wait_until='networkidle')
             ready(page)
             page.locator(f'#home-questions a[data-question="{question}"]').click()
             if question == 'yongning':
@@ -163,7 +164,7 @@ try:
         ready(page)
         expect(page.locator('#page-about')).to_be_visible()
         expect(page.locator('#home-hero')).to_be_hidden()
-        page.goto(base + 'v3.0-dual.html#home', wait_until='networkidle')
+        page.goto(r27_url(base, 'v3.0-dual.html#home'), wait_until='networkidle')
         ready(page)
         hero_loaded(page)
         expect(page.locator('#home-hero')).to_be_visible()
@@ -172,7 +173,7 @@ try:
         tablet = browser.new_context(viewport={'width': 900, 'height': 1000})
         tablet_page = tablet.new_page()
         tablet_page.on('pageerror', lambda error: errors.append(str(error)))
-        tablet_page.goto(base, wait_until='networkidle')
+        tablet_page.goto(r27_url(base), wait_until='networkidle')
         ready(tablet_page)
         hero_loaded(tablet_page)
         no_overflow(tablet_page)
@@ -190,7 +191,7 @@ try:
                                      is_mobile=True, has_touch=True, device_scale_factor=1)
         mobile_page = mobile.new_page()
         mobile_page.on('pageerror', lambda error: errors.append(str(error)))
-        mobile_page.goto(base, wait_until='networkidle')
+        mobile_page.goto(r27_url(base), wait_until='networkidle')
         ready(mobile_page)
         ready(mobile_page, 'cityMainReady')
         hero_loaded(mobile_page)
@@ -205,7 +206,7 @@ try:
         mobile_page.locator('.region-btn[data-code="R11"]').tap()
         expect(mobile_page.locator('#map-status')).to_contain_text('R11')
         no_overflow(mobile_page)
-        mobile_page.goto(base + '#home', wait_until='networkidle')
+        mobile_page.goto(r27_url(base, '#home'), wait_until='networkidle')
         ready(mobile_page)
         mobile_page.locator('#home-questions a[data-question="markets"]').tap()
         ready(mobile_page, 'luonanB7Ready')

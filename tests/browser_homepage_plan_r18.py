@@ -3,6 +3,7 @@
 The existing pinned CI browser is reused. Native downloads are retained and
 compared with the live manifest, rather than substituted with HTTP requests.
 """
+from historical_home import r27_url
 import argparse
 import hashlib
 import io
@@ -75,7 +76,7 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert meta['source_commit'] == info['source_commit']
             report.update(source_commit=info['source_commit'], core_object_count=meta['core_object_count'])
 
-            page.goto(base + 'index.html', wait_until='load')
+            page.goto(r27_url(base, 'index.html'), wait_until='load')
             home_image = page.locator('#home-plan-r18 img').first
             expect(home_image).to_be_visible()
             page.wait_for_function('(image) => image.complete && image.naturalWidth > 0',

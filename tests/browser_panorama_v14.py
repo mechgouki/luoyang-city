@@ -1,4 +1,5 @@
 """Exercise actual V14 review modes, projection guides, source links and downloads."""
+from historical_home import r27_url
 import argparse
 import hashlib
 import json
@@ -98,7 +99,7 @@ def exercise(browser, base, device, output, expected_commit=None):
                     expect(target.locator("#blocking-findings")).to_have_count(0)
 
             for home in ("index.html", "v3.0-dual.html"):
-                page.goto(base + home, wait_until="load")
+                page.goto(r27_url(base, home), wait_until="load")
                 expect(page.locator('#home-hero')).to_have_attribute("data-hero-revision", home_hero["revision"])
                 expect(page.locator('#home-hero')).to_be_visible()
                 expect(page.locator("#r11-plan-entry")).to_have_count(1)

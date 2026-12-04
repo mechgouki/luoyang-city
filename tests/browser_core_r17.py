@@ -3,6 +3,7 @@
 Uses the repository's pinned Playwright runtime. It never installs a browser,
 changes launch security flags, or replaces an actual user download with fetch.
 """
+from historical_home import r27_url
 import argparse
 import csv
 import hashlib
@@ -76,7 +77,7 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert meta['source_commit'] == info['source_commit']
             ids = meta['object_ids']
             report.update(source_commit=info['source_commit'], object_count=len(ids), material_count=meta['material_count'])
-            page.goto(base + 'index.html', wait_until='load')
+            page.goto(r27_url(base, 'index.html'), wait_until='load')
             page.locator('#home-core-r17 a').click()
             page.wait_for_url('**/' + PAGE)
             expect(page.locator('body')).to_have_attribute('data-core-ready', 'true')

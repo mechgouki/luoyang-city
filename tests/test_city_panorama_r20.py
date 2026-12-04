@@ -316,6 +316,9 @@ class PublicationAcceptance(unittest.TestCase):
         cls.publisher = city_panorama_r20
         cls.info = load(SITE / 'build-info.json')
         cls.read = staticmethod(lru_cache(maxsize=None)(lambda path: (SITE / path).read_bytes()))
+        from homepage_r28 import restore as restore_r27
+        cls.info, historical_read = restore_r27(cls.info, cls.read)
+        cls.read = staticmethod(historical_read)
         if 'city_panorama_r20' not in cls.info:
             raise AssertionError('Build the real R20 publication before PublicationAcceptance')
 

@@ -45,6 +45,8 @@ def revised(path, raw):
 
 def strip_home(raw):
     """Undo just this hero replacement for historical HTML-only readers."""
+    from homepage_r28 import strip_home as strip_layout
+    raw = strip_layout(raw)
     tag = ('data-homepage-revision="' + ART['homepage_revision'] + '"').encode()
     if tag not in raw:
         return raw
@@ -57,6 +59,8 @@ def strip_home(raw):
 
 
 def restore(info, read):
+    from homepage_r28 import restore as restore_layout
+    info, read = restore_layout(info, read)
     if KEY not in info:
         return info, read
     meta = info[KEY]

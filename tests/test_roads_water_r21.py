@@ -139,6 +139,9 @@ class PublicationAcceptance(unittest.TestCase):
     def setUpClass(cls):
         cls.info = load(SITE / 'build-info.json')
         cls.read = staticmethod(lru_cache(maxsize=None)(lambda path: (SITE / path).read_bytes()))
+        from homepage_r28 import restore as restore_r27
+        cls.info, historical_read = restore_r27(cls.info, cls.read)
+        cls.read = staticmethod(historical_read)
         if publication.KEY not in cls.info:
             raise AssertionError('Build the actual R21 publication before PublicationAcceptance')
 

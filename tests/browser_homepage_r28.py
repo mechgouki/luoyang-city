@@ -1,0 +1,114 @@
+"""Check the public single-artwork homepage and its destinations in a real browser."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+from browser_city_west_p472 import SIZES, base_url
+
+
+def exercise(browser, base, device, out, commit):
+    mobile = device == 'mobile'
+    with browser.new_context(viewport=SIZES[device], is_mobile=mobile, has_touch=mobile,
+                             reduced_motion='reduce', device_scale_factor=1) as context:
+        info = context.request.get(base + 'build-info.json').json()
+        assert info['homepage_r28']['layout_revision'] == 'r28-home-1'
+        assert not commit or info['source_commit'] == commit
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        hero = page.locator('#home-hero')
+        image = hero.locator('img')
+        topics = page.locator('#home-introduction').get_by_role('navigation', name='盛时洛阳研究入口')
+        shots = {}
+        for home in ('', 'v3.0-dual.html#home'):
+            assert page.goto(base + home).ok
+            expect(hero.get_by_role('heading', name='盛时洛阳', exact=True)).to_be_visible()
+            expect(hero.locator('figure')).to_have_count(1)
+            expect(page.locator('#home-introduction img')).to_have_count(4)
+            expect(topics.locator('.r28-topic')).to_have_count(3)
+            expect(page.locator('img[src*="yongning-v16"]')).to_have_count(0)
+            assert page.locator('#home-introduction').evaluate("el => el.nextElementSibling.id === 'page-map'")
+            image.evaluate('el => el.decode()')
+            artwork = image.evaluate('el => el.currentSrc')
+            path = artwork.removeprefix(base)
+            raw = context.request.get(artwork).body()
+            assert path in {v['path'] for v in info['homepage_r27']['assets'].values()}
+            assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            box = image.bounding_box()
+            assert abs(box['width'] / box['height'] - 1672 / 941) < .01
+            assert image.evaluate('el => getComputedStyle(el).objectFit !== "cover"')
+            assert image.evaluate('el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().top < innerHeight * .5')
+            cells = [t.bounding_box() for t in topics.locator('.r28-topic').all()]
+            if mobile:
+                assert cells[0]['y'] < cells[1]['y'] < cells[2]['y']
+            else:
+                assert max(t['y'] for t in cells) - min(t['y'] for t in cells) < 1
+            assert all(t['height'] < 100 for t in cells)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            if not home:
+                for label, area in [('opening', page), ('topics', topics)]:
+                    target = out / f'{device}-{label}.png'
+                    area.screenshot(path=str(target), animations='disabled')
+                    shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+            page.get_by_role('link', name='探索城市地图').click()
+            expect(page.locator('#map-viewport')).to_be_in_viewport()
+            expect(page.locator('.feature-target')).to_have_count(179)
+            if mobile:
+                page.locator('#filter-toggle').tap()
+            page.locator('#place-search').fill('永宁')
+            page.locator('.search-item').first.click()
+            expect(page.locator('.inspector-name')).to_have_text('永宁寺')
+            page.reload()
+            expect(page.locator('.inspector-name')).to_have_text('永宁寺')
+
+        page.goto(base)
+        destinations = {}
+        for label, expected in [
+            ('查看全幅', info['homepage_r27']['assets']['full']['path']),
+            ('对照原图', info['homepage_r27']['base_artwork']['path']),
+            ('查看道路与水系依据', 'luoyang-roads-water-r26.html'),
+            ('道路与水系', 'luoyang-roads-water-r26.html'),
+            ('全城平面', 'luoyang-homepage-plan-r18.html'),
+            ('研究鸟瞰', 'luoyang-city-panorama-r20.html'),
+            ('永宁寺', 'luoyang-yongning-v6.html'),
+        ]:
+            link = page.locator('#home-introduction').get_by_role('link', name=label, exact=True)
+            link.click()
+            assert urlsplit(page.url).path.endswith('/' + expected), (label, page.url)
+            destinations[label] = page.url
+            if label == '道路与水系':
+                expect(page.locator('#pick')).to_have_value('R01')
+            if label == '永宁寺':
+                fig = page.locator('#panorama-v16')
+                expect(fig).to_be_in_viewport()
+                page.reload()
+                expect(fig).to_be_in_viewport()
+                fig.locator('img').evaluate('el => el.decode()')
+                assert 'yongning-v16' in fig.locator('img').evaluate('el => el.currentSrc')
+                target = out / f'{device}-yongning.png'
+                fig.screenshot(path=str(target), animations='disabled')
+                shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+            page.go_back()
+            expect(hero).to_be_visible()
+        assert not errors, errors
+        result = dict(status='passed', source_commit=info['source_commit'], device=device,
+                      destinations=destinations, screenshots=shots, page_errors=errors)
+        (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--base-url')
+    parser.add_argument('--output', default='artifacts/homepage-r28-browser')
+    parser.add_argument('--commit')
+    options = parser.parse_args()
+    out = Path(options.output)
+    out.mkdir(parents=True, exist_ok=True)
+    with base_url(options.base_url) as base, sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for device in SIZES:
+            exercise(browser, base, device, out, options.commit)
+        browser.close()
