@@ -1,4 +1,5 @@
 """Read R7 on desktop/mobile, follow evidence round trips, and open the ZIP offline."""
+from historical_home import r27_url
 import argparse
 import hashlib
 import json
@@ -61,7 +62,7 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert data["counts"]["roads_indexed"] == 84 and data["counts"]["waters_indexed"] == 34
 
             for homepage in ("index.html", "v3.0-dual.html"):
-                page.goto(base + homepage, wait_until="load")
+                page.goto(r27_url(base, homepage), wait_until="load")
                 expect(page.locator('#home-hero')).to_have_attribute("data-hero-revision", home_hero["revision"])
                 expect(page.locator('#home-hero')).to_be_visible()
                 page.locator("#r7-home-guide").click()

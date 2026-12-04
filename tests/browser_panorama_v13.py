@@ -1,4 +1,5 @@
 """Verify both homepage entries, full-frame comparison, links and real downloads."""
+from historical_home import r27_url
 import argparse
 import hashlib
 import json
@@ -42,7 +43,7 @@ def exercise(browser, base, device, output, expected_commit=None):
                 assert info["source_commit"] == expected_commit
             assert meta["homepage_replacement_approved"] is False
             for home in ("index.html", "v3.0-dual.html"):
-                page.goto(base + home, wait_until="load")
+                page.goto(r27_url(base, home), wait_until="load")
                 expect(page.locator('#home-hero')).to_have_attribute("data-hero-revision", home_hero["revision"])
                 expect(page.locator('#home-hero')).to_be_visible()
                 page.locator("#r8-panorama-entry").click()

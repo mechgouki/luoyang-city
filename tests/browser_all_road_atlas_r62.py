@@ -1,4 +1,5 @@
 """Read every road category on desktop/mobile, offline, and without JavaScript."""
+from historical_home import r27_url
 import argparse
 from contextlib import contextmanager
 import hashlib
@@ -242,7 +243,7 @@ def exercise(browser, base, device, output):
             assert home_hero["revision"] == (current_home["hero_revision"] if current_home else "panorama-approved-v12")
             assert home_hero["status"] == "approved"
             for name in ("index.html", "v3.0-dual.html"):
-                raw = context.request.get(base + name).body()
+                raw = context.request.get(r27_url(base, name)).body()
                 assert raw.count(f'data-hero-revision="{home_hero["revision"]}"'.encode()) == 1
                 assert home_hero["asset"].encode() in raw and home_hero["small_asset"].encode() in raw
                 archived = context.request.get(base + "homepage/history/" + name.replace(".html", "-before-v12.html")).body()

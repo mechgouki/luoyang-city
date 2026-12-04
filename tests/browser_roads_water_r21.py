@@ -3,6 +3,7 @@
 The existing pinned CI browser is reused. Native downloads are retained and
 compared with the live manifest, rather than substituted with HTTP requests.
 """
+from historical_home import r27_url
 import argparse
 import hashlib
 import io
@@ -113,7 +114,7 @@ def exercise(browser, base, device, output, expected_commit=None):
                           highlighted_features=len(meta['highlight_feature_ids']),
                           source_count=meta['source_count'], gap_count=meta['gap_count'])
 
-            page.goto(base + 'index.html', wait_until='load')
+            page.goto(r27_url(base, 'index.html'), wait_until='load')
             home = page.locator('#home-roads-water-r21')
             expect(home).to_have_attribute('data-homepage-revision', revision)
             expect(home.locator('img')).to_have_count(2)
@@ -193,9 +194,9 @@ def exercise(browser, base, device, output, expected_commit=None):
                     expect(page.locator('#pick')).to_have_value(item['id'])
                     page.go_back(wait_until='load')
                     expect(art_figure.get_by_role('link', name=item['label'])).to_have_attribute('href', target)
-                page.goto(base + 'v3.0-dual.html#home', wait_until='load')
+                page.goto(r27_url(base, 'v3.0-dual.html#home'), wait_until='load')
                 expect(home_image).to_have_attribute('src', './' + full)
-                page.goto(base + 'index.html', wait_until='load')
+                page.goto(r27_url(base, 'index.html'), wait_until='load')
             assert_loaded_viewport(page, tolerance=1, report=report)
             capture(page, 'homepage-opening')
             research_grid = home.locator('.r21-home-grid')

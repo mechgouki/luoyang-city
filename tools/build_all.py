@@ -130,6 +130,7 @@ SITE = [
     ('R25 road and water source plates', [('python', 'tools/roads_water_r25.py')]),
     ('R26 complete road and water catalogue and junctions', [('python', 'tools/roads_water_r26.py')]),
     ('R27 Shengshi homepage painting', [('python', 'tools/homepage_r27.py')]),
+    ('R28 single homepage panorama', [('python', 'tools/homepage_r28.py')]),
 ]
 
 

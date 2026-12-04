@@ -1,4 +1,5 @@
 """Exercise R22 map selection, shared IDs, provenance, downloads and offline navigation."""
+from historical_home import r27_url
 import argparse
 import hashlib
 import json
@@ -22,7 +23,7 @@ def exercise(browser,base,device,output,commit):
         assert not commit or info['source_commit']==commit
         report['source_commit']=info['source_commit']
         hashed=info['files_sha256']
-        page.goto(base)
+        page.goto(r27_url(base))
         page.locator('#home-r22-open').click()
         expect(page.locator('[data-panel="plan"]')).to_be_visible()
         row='R01-P01'
