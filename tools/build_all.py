@@ -131,6 +131,7 @@ SITE = [
     ('R26 complete road and water catalogue and junctions', [('python', 'tools/roads_water_r26.py')]),
     ('R27 Shengshi homepage painting', [('python', 'tools/homepage_r27.py')]),
     ('R28 single homepage panorama', [('python', 'tools/homepage_r28.py')]),
+    ('R29 palace frontage and temple spatial audit', [('python', 'tools/core_r29.py')]),
 ]
 
 

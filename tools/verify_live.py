@@ -62,6 +62,8 @@ try:
  from roads_water_r24 import verify as verify_r24
  from roads_water_r25 import verify as verify_r25
  from roads_water_r26 import verify as verify_r26
+ from core_r29 import verify as verify_core_r29
+ core_audit_report=verify_core_r29(info,get)
  from homepage_r28 import KEY as layout_key, restore as restore_layout
  current_layout=info[layout_key]
  info,get=restore_layout(info,get)
@@ -967,6 +969,7 @@ try:
  report['city_massing_r19']=current_city_massing_r19_report
  report['city_panorama_r20']=current_city_panorama_r20_report
  report['roads_water_r21']=current_roads_water_r21_report
+ report['core_spatial_r29']=core_audit_report
  report['homepage_r28']=current_layout
  if current_r27_report: report['homepage_r27']=current_r27_report
  if current_r26_report: report['roads_water_r26']=current_r26_report

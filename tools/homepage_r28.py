@@ -44,6 +44,8 @@ def once(raw, before, after):
 
 
 def strip_home(raw):
+    from core_r29 import strip_home as strip_r29
+    raw = strip_r29(raw)
     if NEW not in raw:
         return raw
     start = raw.index(MOVED)
@@ -72,6 +74,8 @@ def revised(path, raw):
 
 
 def restore(info, read):
+    from core_r29 import restore as restore_r28
+    info, read = restore_r28(info, read)
     if KEY not in info:
         return info, read
     previous = {path: read(archived) for path, archived in ARCHIVE.items()}

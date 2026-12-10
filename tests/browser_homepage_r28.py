@@ -17,6 +17,8 @@ def exercise(browser, base, device, out, commit):
         assert info['homepage_r28']['layout_revision'] == 'r28-home-1'
         assert not commit or info['source_commit'] == commit
         page = context.new_page()
+        audit = info.get('core_spatial_r29')
+        art_paths = {audit['art_full'], audit['art_small']} if audit else {v['path'] for v in info['homepage_r27']['assets'].values()}
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         hero = page.locator('#home-hero')
@@ -35,7 +37,7 @@ def exercise(browser, base, device, out, commit):
             artwork = image.evaluate('el => el.currentSrc')
             path = artwork.removeprefix(base)
             raw = context.request.get(artwork).body()
-            assert path in {v['path'] for v in info['homepage_r27']['assets'].values()}
+            assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
             box = image.bounding_box()
             assert abs(box['width'] / box['height'] - 1672 / 941) < .01
@@ -67,7 +69,7 @@ def exercise(browser, base, device, out, commit):
         page.goto(base)
         destinations = {}
         for label, expected in [
-            ('查看全幅', info['homepage_r27']['assets']['full']['path']),
+            ('查看全幅', audit['art_full'] if audit else info['homepage_r27']['assets']['full']['path']),
             ('对照原图', info['homepage_r27']['base_artwork']['path']),
             ('查看道路与水系依据', 'luoyang-roads-water-r26.html'),
             ('道路与水系', 'luoyang-roads-water-r26.html'),
@@ -93,6 +95,36 @@ def exercise(browser, base, device, out, commit):
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
             expect(hero).to_be_visible()
+        if audit:
+            link = hero.get_by_role('link', name='核心区空间校核')
+            link.click()
+            assert page.url.endswith('/' + audit['page'])
+            destinations['核心区空间校核'] = page.url
+            expect(page.locator('article')).to_have_count(5)
+            for selector in ('.plan', '#art'):
+                page.locator(selector).evaluate('el => el.decode()')
+            for key, filename in [('old', 'prior.svg'), ('new', 'revised.svg')]:
+                page.locator('#' + key).click()
+                expect(page.locator('#art')).to_have_attribute('src', filename)
+                expect(page.locator('#open-art')).to_have_attribute('href', filename)
+                expect(page.locator('#' + key)).to_have_attribute('aria-pressed', 'true')
+                page.locator('#art').evaluate('el => el.decode()')
+            target = out / f'{device}-core-audit.png'
+            page.locator('.compare').screenshot(path=str(target), animations='disabled')
+            shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+            page.locator('.key a[href="#object-04"]').click()
+            page.reload()
+            expect(page.locator('#object-04 h3')).to_be_in_viewport()
+            page.locator('#object-04 a[href="#src-YN"]').click()
+            expect(page.locator('#src-YN')).to_be_in_viewport()
+            page.locator('#segments summary').click()
+            expect(page.locator('#segments tbody tr')).to_have_count(6)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            for filename in ('atlas.pdf','audit.csv','audit.json'):
+                with page.expect_download() as downloaded:
+                    page.locator(f'a[download][href="{filename}"]').click()
+                data = downloaded.value.path().read_bytes()
+                assert hashlib.sha256(data).hexdigest() == info['files_sha256']['core-r29/' + filename]
         assert not errors, errors
         result = dict(status='passed', source_commit=info['source_commit'], device=device,
                       destinations=destinations, screenshots=shots, page_errors=errors)
