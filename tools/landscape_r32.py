@@ -234,7 +234,8 @@ def metadata():
 
 
 def strip_home(body):
-    return body.replace(NAV, b'')
+    from plan_r33 import strip_home as strip_plan
+    return strip_plan(body).replace(NAV, b'')
 
 
 def revise(path, body):
@@ -246,6 +247,8 @@ def revise(path, body):
 
 
 def restore(info, read):
+    from plan_r33 import restore as restore_plan
+    info, read = restore_plan(info, read)
     if KEY not in info:
         return info, read
     old = {p:read(ARCHIVE+p) for p in (*MUTABLE, 'build-info.json')}
@@ -263,6 +266,8 @@ def restore(info, read):
 def verify(info, read):
     from PIL import Image
     from landscape_r32_draw import plate
+    from plan_r33 import restore as restore_plan
+    info, read = restore_plan(info, read)
     old, _ = restore(info,read)
     data = study(read)
     assert data == json.loads(read(FOLDER+'study.json'))

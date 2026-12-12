@@ -106,6 +106,69 @@ def exercise(browser, base, device, out, commit):
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
             expect(hero).to_be_visible()
+        if info.get('plan_r33'):
+            hero.get_by_role('link', name='内城平面图', exact=True).click()
+            root=base+'plan-r33/'
+            destinations['内城平面图']=page.url.split('#')[0]
+            assert destinations['内城平面图']==root+'index.html'
+            expect(page.locator('#plot svg')).to_have_attribute('data-view','city')
+            expect(page.locator('#tabs button')).to_have_count(12)
+            def check_layers():
+                toggles=page.locator('#layers input')
+                expect(toggles).to_have_count(10)
+                assert toggles.evaluate_all("""boxes => boxes.every(box =>
+                    box.checked === (document.querySelector('#plot [data-layer="' + box.value + '"]').getAttribute('display') !== 'none')
+                )""")
+            check_layers()
+            for view in ('city','gates','streets','palace','front','temple','south','places','offices','west','east','garden'):
+                page.locator(f'#tabs button[data-view="{view}"]').click()
+                expect(page.locator('#plot svg')).to_have_attribute('data-view',view)
+                check_layers()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                if view in ('gates','offices','temple'):
+                    target=out/f'{device}-r33-{view}.png'
+                    page.locator('.paper').screenshot(path=str(target),animations='disabled')
+                    shots[target.name]=hashlib.sha256(target.read_bytes()).hexdigest()
+            page.locator('#tabs button[data-view="offices"]').click()
+            page.locator('#query').fill('太尉府')
+            page.locator('#list [data-id="ic_taiwei"]').click()
+            expect(page.locator('#card h2')).to_have_text('太尉府')
+            page.locator('#compare').click()
+            page.locator('#plus').click()
+            saved=page.url
+            page.reload()
+            expect(page.locator('#card h2')).to_have_text('太尉府')
+            expect(page.locator('#plot [data-layer="old"]')).to_have_attribute('display','inline')
+            check_layers()
+            assert 'ic_taiwei' in saved and 'view=offices' in page.url
+            page.locator('#query').fill('元乂宅')
+            page.locator('#list [data-id="ic_yuancha_house"]').click()
+            expect(page.locator('#halo > *')).to_have_count(0)
+            expect(page.locator('#card')).to_contain_text('未定位')
+            page.locator('#tabs button[data-view="front"]').click()
+            page.locator('#layers input[value="road"]').uncheck()
+            expect(page.locator('#plot [data-layer="road"]')).to_have_attribute('display','none')
+            check_layers()
+            page.locator('#reset').click()
+            check_layers()
+            expect(page.locator('#layers input[value="road"]')).to_be_checked()
+            expect(page.locator('#layers input[value="old"]')).not_to_be_checked()
+            with page.expect_download() as dd:
+                page.locator('#export').click()
+            import xml.etree.ElementTree as ET
+            assert ET.parse(dd.value.path()).getroot().get('data-view')=='front'
+            if not mobile:
+                with page.expect_download() as dd:
+                    page.locator('#png').click()
+                raw=dd.value.path().read_bytes()
+                assert raw[:4]==b'\x89PNG' and int.from_bytes(raw[16:20],'big')==4800
+            for filename in ('atlas.pdf','offline.zip','inner.csv','study.json'):
+                with page.expect_download() as downloaded:
+                    page.locator(f'a[download][href="{filename}"]').click()
+                data=downloaded.value.path().read_bytes()
+                assert hashlib.sha256(data).hexdigest()==info['files_sha256']['plan-r33/'+filename]
+            page.goto(base)
+            expect(hero).to_be_visible()
         if info.get('landscape_r32'):
             hero.get_by_role('link', name='景观评审').click()
             root = base + 'landscape-r32/'

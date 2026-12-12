@@ -62,6 +62,9 @@ try:
  from roads_water_r24 import verify as verify_r24
  from roads_water_r25 import verify as verify_r25
  from roads_water_r26 import verify as verify_r26
+ from plan_r33 import verify as verify_plan_r33, restore as restore_r32
+ inner_plan_report=verify_plan_r33(info,get)
+ info,get=restore_r32(info,get)
  from landscape_r32 import verify as verify_landscape, restore as restore_r31
  landscape_report=verify_landscape(info,get)
  info,get=restore_r31(info,get)
@@ -982,6 +985,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['plan_r33']=inner_plan_report
  report['homepage_r28']=current_layout
  if current_r27_report: report['homepage_r27']=current_r27_report
  if current_r26_report: report['roads_water_r26']=current_r26_report
