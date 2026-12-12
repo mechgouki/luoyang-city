@@ -148,6 +148,11 @@ SITE = [
         ('python', 'tools/plan_r33.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_plan_r33.py'),
     ]),
+    ('R33.4–8 districts, regional comparisons and unified plan checks', [
+        ('node', '--check', 'research/plan-r338/reader.js'),
+        ('python', 'tools/plan_r338.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_plan_r338.py'),
+    ]),
 ]
 
 

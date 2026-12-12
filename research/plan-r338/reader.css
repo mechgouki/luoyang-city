@@ -1,0 +1,31 @@
+[hidden]{display:none!important}
+#areas{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#areas button{font-size:16px;font-weight:600;padding:7px 17px}
+#areas button:not([aria-pressed=true]){background:#fcfaf2}
+#areas button:not([aria-pressed=true]):hover{background:#dbe5dd}
+#tabs{margin:-4px 0 12px}#tabs button{padding:4px 13px}
+#tabs button[aria-pressed=true]{color:#983e22;border-bottom:2px solid #983e22;background:transparent}
+#plot .selected text{fill:#ad321f;text-decoration:underline}
+#plot .selected polyline,#plot .selected rect,#plot .selected circle{stroke:#b83721;stroke-width:4}
+#plot svg{max-height:none}
+.filters+.filters{margin-top:7px}
+#clear{white-space:nowrap;font-size:13px;padding:6px 15px}
+#audit{display:grid;grid-template-columns:repeat(6,1fr);margin-top:17px;gap:7px}
+#audit button{display:flex;align-items:center;justify-content:center;gap:11px;font-size:14px;background:var(--paper);padding:9px}
+#audit button:hover{background:#e1ebe0}#audit b{font:600 26px Georgia,serif;color:#9c3c24;font-variant-numeric:tabular-nums}
+#card{scroll-margin:10px}.tools .links button{min-width:34px}
+#card button[data-goto]{color:#255b50;background:#eff1e9}#searchpanel{scroll-margin-top:10px}
+#key span:last-child:empty{display:none}
+@media(max-width:1080px){#audit{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ main{padding:9px}header{gap:6px}.series{font-size:11px;letter-spacing:1px}
+ h1{font-size:27px;letter-spacing:1px}h1 span{font-size:15px;letter-spacing:.5px}
+ .links{font-size:12px}header .links{font-size:12px;justify-content:space-between;width:100%}
+ header .links a{margin:0}.primary{padding:6px 8px}
+ #areas{margin:9px 0 11px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ #areas button{font-size:14px;padding:5px 0}#tabs{margin-bottom:9px;gap:2px}
+ #tabs button{font-size:13px;padding:4px 6px}.tools{gap:4px}.tools .links{gap:5px}
+ #audit{gap:4px}#audit button{flex-direction:column;gap:0;font-size:12px;padding:5px}
+ #audit b{font-size:22px}#tit{font-size:17px}#plot{scroll-margin-top:6px}
+ #searchpanel{padding:10px}#list button{min-height:42px}.hint{line-height:1.6}
+}

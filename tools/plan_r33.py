@@ -27,7 +27,9 @@ def metadata():
                 homepage_art='shengshi-r30.1',new_field_points=0,new_water_connections=0,
                 stages=['R33.0','R33.1','R33.2','R33.3'])
 
-def strip_home(body):return body.replace(NAV,b'')
+def strip_home(body):
+    from plan_r338 import NAV as OUTER_NAV
+    return body.replace(OUTER_NAV,b'').replace(NAV,b'')
 
 def revise(path,raw):
     if path=='release.json':
@@ -36,6 +38,8 @@ def revise(path,raw):
     return raw.replace(AFTER,AFTER+NAV,1)
 
 def restore(info,read):
+    from plan_r338 import restore as restore_districts
+    info,read=restore_districts(info,read)
     if KEY not in info:return info,read
     old={p:read(ARCHIVE+p) for p in (*MUTABLE,'build-info.json')}
     previous=json.loads(old['build-info.json'])

@@ -106,6 +106,10 @@ def exercise(browser, base, device, out, commit):
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
             expect(hero).to_be_visible()
+        if info.get('plan_r338'):
+            from browser_plan_r338 import districts
+            districts(page,base,device,out,info,shots,destinations)
+            expect(hero).to_be_visible()
         if info.get('plan_r33'):
             hero.get_by_role('link', name='内城平面图', exact=True).click()
             root=base+'plan-r33/'
