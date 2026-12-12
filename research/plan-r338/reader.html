@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盛时洛阳 · 四郊与全城统一校核</title>
+<style>@@CSS@@</style></head><body><main>
+<header><div><div class="series"><i></i>北魏洛阳文献地图　/　516—528 年</div><h1>盛时洛阳<span>四郊与全城统一校核</span></h1></div>
+<div class="links"><a href="https://mechgouki.github.io/luoyang-city/">返回全景</a><a id="inner-link" href="@@INNER@@index.html">内城图册</a><a href="@@ROOT@@atlas.pdf" download>图册 · 28 页 ↓</a><a class="primary" href="@@ROOT@@offline.zip" download>完整离线包 ↓</a></div></header>
+<nav id="areas" aria-label="选择片区"></nav><nav id="tabs" aria-label="选择分图"></nav>
+<div class="workspace">
+<section class="paper">
+<div class="tools"><div><b id="tit"></b><small id="scaleInfo"></small></div><div class="links"><button id="minus" aria-label="缩小">−</button><button id="reset">复位</button><button id="plus" aria-label="放大">＋</button><button id="export">导出 SVG</button><button id="png">高清 PNG</button></div></div>
+<div id="plot" tabindex="0" aria-label="地图，可用方向键平移，加减号缩放"></div>
+<div class="legend" id="key"><span>▬ 墙垣、基址</span><span class="ochre">━ 道路</span><span class="sea">━ 水道与岸线</span><span class="red">◌ 待核断口</span><span class="ochre">◇ 文献候选</span><span class="violet">⊗ 旧图签</span><span>﹡ 年代未定</span><span id="special" class="violet"></span></div>
+<fieldset id="layers"><legend>显示图层</legend></fieldset>
+<div class="hint">单击图上对象查看出处。拖动平移，滚轮或双指缩放。图面米只用于图间比较。<span id="status" role="status"></span></div>
+</section>
+<aside><div id="searchpanel"><label for="query">查地点、路段、关系或编号</label><input type="search" id="query" placeholder="例如 大市、马市、四通市、D20">
+<div class="filters"><select id="scope" aria-label="浏览目录"></select><select id="grade" aria-label="定位依据"><option value="">全部依据</option><option value="source">图源参照</option><option value="candidate">文献候选</option><option value="unplaced">未定位</option></select></div>
+<div class="filters"><select aria-label="按分期筛选" id="phase"><option value="">全部分期</option></select><button id="clear">清空筛选</button></div><div id="list"></div></div><div id="card" aria-live="polite"></div></aside></div>
+<section id="audit" aria-label="校核摘要"></section><section class="under"><div><h2>查阅底本与校核表</h2><p>R33.4—R33.8　·　合成时层截至河阴之变前。点选表名可下载 UTF-8 数据。</p></div><div id="files"></div></section>
+<details><summary>资料来源与坐标说明</summary><p id="frame"></p><ol id="refs"></ol></details>
+</main>
+<script type="application/json" id="study">@@DATA@@</script>
+<script>@@JS@@</script></body></html>
