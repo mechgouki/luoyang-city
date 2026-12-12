@@ -96,6 +96,15 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert release_response.ok
             release = release_response.json()
             assert release['source_commit'] == info['source_commit']
+            if 'high_view_r30' in info:
+                assert release['homepage_primary_view'] == 'shengshi_high_view'
+                assert release['homepage_art_revision'] == info['high_view_r30']['art_version']
+                # The archived R27 homepage below has its own release identity.
+                archive = 'high-view-r30/archive/release.json'
+                previous = context.request.get(base + archive)
+                assert previous.ok and digest(previous.body()) == hashes[archive]
+                release = previous.json()
+                assert release['source_commit'] == info['source_commit']
             assert meta['homepage_primary_view'] == 'shengshi_luoyang_approved_v9'
             revision, full, small = meta['homepage_revision'], ARTWORK_FULL, ARTWORK_SMALL
             if 'homepage_r27' in info:

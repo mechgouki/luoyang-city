@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洛阳城 · 从宫城到洛南</title>
+<link rel="stylesheet" href="view.css">
+<script src="view.js" defer></script>
+</head>
+<body>
+<header><nav><a href="../index.html#home">← 盛时洛阳</a><a href="shengshi.webp">高视角全景</a>
+<a href="../core-r29/index.html">宫前校核</a><a href="../luoyang-roads-water-r26.html">道路与水系总图</a></nav></header>
+<main>
+<h1>从宫城到洛南</h1>
+<p class="intro">北魏洛阳 · 516—528 年　沿御道向南，比较宣阳门外的道路、洛水和永桥的不同画法。</p>
+<div class="controls">
+<div id="windows" role="group" aria-label="取景范围">
+<button data-window="city">全城</button><button data-window="court">宫城</button><button data-window="temple">永宁寺</button>
+<button data-window="south">宣阳门外</button><button data-window="river">永桥两岸</button>
+<button data-window="all">全域</button>
+</div>
+<label class="slider">俯角 <input type="range" min="30" max="90" step="1" value="60" id="tilt"><output id="angle" for="tilt">60°</output></label>
+<button id="flat">垂直俯视</button>
+</div>
+<div class="workspace">
+<div>
+<svg id="map" role="img" aria-label="道路、水系、城墙与建筑复原图，北向上"></svg>
+<div class="layers">
+<label><input type="checkbox" id="road" checked>道路</label>
+<label><input type="checkbox" id="water" checked>水系</label>
+<label><input type="checkbox" id="mass" checked>建筑体量</label>
+<span>点选图中线段可查出处</span>
+</div>
+</div>
+<aside>
+<h2 id="where">全城</h2>
+<p id="guide"></p>
+<label for="choose">逐段查图</label>
+<select id="choose"></select>
+<div id="detail" aria-live="polite"></div>
+</aside>
+</div>
+<p class="note">北向上，俯角以水平线为 0°。道路、水系共 188 条线迹及 9 个点符，按图源分别绘制，允许重叠。墨绿为墙址与基址，虚线表示外郭相关遗存或地下段。7 座建筑的上部仅作体量示意。选择 90° 可读地面轮廓。</p>
+<section>
+<h2>宣阳门外的三处断口</h2>
+<p>文献把四夷馆、四夷里分别放在永桥以南的御道两侧。方位可读，城门到桥头的路面仍须逐段核对。<a href="https://cbetaonline.dila.edu.tw/zh/B0077_003">《洛阳伽蓝记》卷三</a></p>
+<div id="checks"></div>
+<h2>洛水的两种画法</h2>
+<p id="difference"></p><p id="scale-check"></p>
+<button id="compare">放大两图交会处</button>
+<p class="note">图中端点均来自研究图。套合所用城门为图符，共同实测控制点为零。图上距离不能用来估算桥长、河宽、古岸移动或现场误差。首页艺术全景中的街坊、城墙补段和连续路面仅供理解布局。</p>
+</section>
+<section>
+<h2>图件与记录</h2>
+<nav><a href="plan.svg" download>全城平面 SVG</a><a href="aerial.svg" download>高视角鸟瞰 SVG</a>
+<a href="sections.csv" download>接口与出处 CSV</a><a href="study.json" download>坐标与校核数据 JSON</a></nav>
+<details><summary>查看全部 115 项道路与水系的处理记录</summary><div id="records"></div></details>
+</section>
+</main>
+</body>
+</html>

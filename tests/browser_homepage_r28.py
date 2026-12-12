@@ -18,7 +18,9 @@ def exercise(browser, base, device, out, commit):
         assert not commit or info['source_commit'] == commit
         page = context.new_page()
         audit = info.get('core_spatial_r29')
-        art_paths = {audit['art_full'], audit['art_small']} if audit else {v['path'] for v in info['homepage_r27']['assets'].values()}
+        high = info.get('high_view_r30')
+        active = high or audit
+        art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         hero = page.locator('#home-hero')
@@ -55,6 +57,15 @@ def exercise(browser, base, device, out, commit):
                     target = out / f'{device}-{label}.png'
                     area.screenshot(path=str(target), animations='disabled')
                     shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+            if high:
+                hero.get_by_role('button', name='看宫前近景').click()
+                image.evaluate('el => el.decode()')
+                assert image.evaluate('el => el.currentSrc').removeprefix(base) in {audit['art_full'], audit['art_small']}
+                expect(hero.get_by_role('link', name='查看全幅')).to_have_attribute('href', './' + audit['art_full'])
+                hero.get_by_role('button', name='返回全城').click()
+                image.evaluate('el => el.decode()')
+                assert image.evaluate('el => el.currentSrc') == artwork
+                expect(hero.locator('figure img')).to_have_count(1)
             page.get_by_role('link', name='探索城市地图').click()
             expect(page.locator('#map-viewport')).to_be_in_viewport()
             expect(page.locator('.feature-target')).to_have_count(179)
@@ -69,7 +80,7 @@ def exercise(browser, base, device, out, commit):
         page.goto(base)
         destinations = {}
         for label, expected in [
-            ('查看全幅', audit['art_full'] if audit else info['homepage_r27']['assets']['full']['path']),
+            ('查看全幅', active['art_full'] if active else info['homepage_r27']['assets']['full']['path']),
             ('对照原图', info['homepage_r27']['base_artwork']['path']),
             ('查看道路与水系依据', 'luoyang-roads-water-r26.html'),
             ('道路与水系', 'luoyang-roads-water-r26.html'),
@@ -95,6 +106,46 @@ def exercise(browser, base, device, out, commit):
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
             expect(hero).to_be_visible()
+        if high:
+            hero.get_by_role('link', name='调节研究图俯角').click()
+            assert page.url.endswith('/' + high['page'])
+            destinations['调节研究图俯角'] = page.url
+            expect(page.locator('#choose option')).to_have_count(197)
+            expect(page.locator('#records p')).to_have_count(115)
+            expect(page.locator('#checks article')).to_have_count(3)
+            for scope in ['city','court','temple','south','river','all']:
+                page.locator(f'button[data-window="{scope}"]').click()
+                expect(page.locator(f'button[data-window="{scope}"]')).to_have_attribute('aria-pressed','true')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                if scope in ('city', 'river', 'temple'):
+                    target = out / f'{device}-high-{scope}.png'
+                    page.screenshot(path=str(target), animations='disabled')
+                    shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+            page.locator('#flat').click()
+            expect(page.locator('#tilt')).to_have_value('90')
+            page.locator('#tilt').press('ArrowLeft')
+            expect(page.locator('#angle')).to_have_text('89°')
+            page.locator('#compare').click()
+            page.reload()
+            expect(page.locator('#choose')).to_have_value('SLW01')
+            expect(page.locator('#angle')).to_have_text('89°')
+            segment = page.locator('#map [data-id="SLW01"]').first
+            expect(segment).to_have_count(1)
+            page.locator('#water').uncheck()
+            expect(segment).to_have_count(0)
+            page.locator('#water').check()
+            page.locator('#checks article button').first.click()
+            expect(page.locator('#choose')).to_have_value('R01-P03')
+            page.locator('#detail a').click()
+            expect(page.locator('#pick')).to_have_value('R01')
+            assert 'segment=R01-P03' in page.url
+            page.goto(base + high['page'])
+            for filename in ('plan.svg','aerial.svg','sections.csv','study.json'):
+                with page.expect_download() as download:
+                    page.locator(f'a[download][href="{filename}"]').click()
+                data = download.value.path().read_bytes()
+                assert hashlib.sha256(data).hexdigest() == info['files_sha256']['high-view-r30/' + filename]
+            page.goto(base)
         if audit:
             link = hero.get_by_role('link', name='核心区空间校核')
             link.click()

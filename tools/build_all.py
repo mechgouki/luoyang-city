@@ -132,6 +132,7 @@ SITE = [
     ('R27 Shengshi homepage painting', [('python', 'tools/homepage_r27.py')]),
     ('R28 single homepage panorama', [('python', 'tools/homepage_r28.py')]),
     ('R29 palace frontage and temple spatial audit', [('python', 'tools/core_r29.py')]),
+    ('R30 high panorama and southern approach', [('python', 'tools/high_view_r30.py')]),
 ]
 
 
