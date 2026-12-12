@@ -106,6 +106,63 @@ def exercise(browser, base, device, out, commit):
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
             expect(hero).to_be_visible()
+        if info.get('landscape_r32'):
+            hero.get_by_role('link', name='景观评审').click()
+            root = base + 'landscape-r32/'
+            expect(page.locator('#plot')).to_have_attribute('data-loaded','palace-art')
+            destinations['景观评审'] = page.url.split('#')[0]
+            assert destinations['景观评审'] == root+'index.html'
+            for area, modes in [('city',('districts','city','old')),
+                                ('palace',('art','scene','plan','old')),
+                                ('gate',('scene','plan','old')),
+                                ('temple',('art','scene','plan','old'))]:
+                page.locator(f'[data-area="{area}"]').click()
+                for mode in modes:
+                    page.locator(f'[data-mode="{mode}"]').click()
+                    plot = page.locator('#plot')
+                    expect(plot).to_have_attribute('data-loaded',area+'-'+mode)
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                    if mode in ('art','scene','districts'):
+                        target=out/f'{device}-landscape-{area}-{mode}.png'
+                        page.locator('.visual').screenshot(path=str(target),animations='disabled')
+                        shots[target.name]=hashlib.sha256(target.read_bytes()).hexdigest()
+                    if mode == 'art':
+                        with page.expect_download() as downloaded:
+                            page.locator('#download').click()
+                        raw=downloaded.value.path().read_bytes()
+                        assert hashlib.sha256(raw).hexdigest()==info['files_sha256']['landscape-r32/'+area+'.webp']
+                    if mode == 'scene' and area=='temple':
+                        expect(plot.locator('[data-key="r11-yongning-YN11-TOWER-PLINTH"] [data-storey]')).to_have_count(9)
+                        for layer in ('tree','annex','low'):
+                            page.locator('#toggle-'+layer).uncheck()
+                            expect(plot.locator(f'[data-layer="{layer}"]').last).to_be_hidden()
+                        page.reload()
+                        expect(plot).to_have_attribute('data-loaded','temple-scene')
+                        expect(page.locator('#toggle-tree')).not_to_be_checked()
+                        with page.expect_download() as downloaded:
+                            page.locator('#download').click()
+                        assert b'display: none' in downloaded.value.path().read_bytes()
+                        page.locator('#default').click()
+                        expect(page.locator('#toggle-tree')).to_be_checked()
+                        page.locator('#more').click()
+                        expect(page.locator('#reset')).to_have_text('150%')
+                        page.locator('#reset').click()
+                    if mode == 'plan':
+                        expect(page.locator('#toggle-reserve')).to_be_checked()
+                        expect(page.locator('#toggle-annex')).not_to_be_checked()
+                    if mode == 'old':
+                        expect(plot.locator('image')).to_have_attribute('href','../high-view-r30/shengshi.webp')
+            page.locator('#items summary').first.click()
+            expect(page.locator('#items details[open] a').first).to_be_visible()
+            for filename in ('register.csv','placements.csv','study.json','city.svg','districts.svg'):
+                with page.expect_download() as downloaded:
+                    page.locator(f'footer a[download][href="{filename}"]').click()
+                raw=downloaded.value.path().read_bytes()
+                assert hashlib.sha256(raw).hexdigest()==info['files_sha256']['landscape-r32/'+filename]
+            prompt=context.request.get(root+'blender-prompt.txt').body()
+            assert hashlib.sha256(prompt).hexdigest()==info['files_sha256']['landscape-r32/blender-prompt.txt']
+            assert '1440'.encode() in prompt
+            assert page.goto(base).ok
         if info.get('outer_r31'):
             hero.get_by_role('link', name='东西郭与水道').click()
             expect(page.locator('#pick option')).to_have_count(30)

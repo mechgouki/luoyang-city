@@ -138,6 +138,11 @@ SITE = [
         ('python', 'tools/outer_r31.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_outer_r31.py'),
     ]),
+    ('R32.0–2 landscape review', [
+        ('node', '--check', 'research/landscape-r32/review.js'),
+        ('python', 'tools/landscape_r32.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_landscape_r32.py'),
+    ]),
 ]
 
 
