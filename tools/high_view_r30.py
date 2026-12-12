@@ -55,6 +55,8 @@ def change_home(body, reverse=False):
 
 
 def strip_home(body):
+    from outer_r31 import strip_home as strip_outer
+    body = strip_outer(body)
     return change_home(body, True) if NAV.encode() in body else body
 
 
@@ -133,6 +135,8 @@ def table(data):
 
 
 def restore(info, read):
+    from outer_r31 import restore as restore_outer
+    info, read = restore_outer(info, read)
     if KEY not in info:
         return info, read
     old = {p: read(ARCHIVE+p) for p in (*MUTABLE,'build-info.json')}

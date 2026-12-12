@@ -106,6 +106,61 @@ def exercise(browser, base, device, out, commit):
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
             expect(hero).to_be_visible()
+        if info.get('outer_r31'):
+            hero.get_by_role('link', name='东西郭与水道').click()
+            expect(page.locator('#pick option')).to_have_count(30)
+            destinations['东西郭与水道'] = page.url.split('#')[0]
+            for scope in ('east', 'pond', 'corridor', 'all', 'gaps', 'west', 'canal', 'w', 'e'):
+                page.locator(f'[data-view="{scope}"]').click()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                expect(page.locator('#map polyline').first).to_be_attached()
+                if scope in ('east', 'pond', 'w', 'gaps', 'e'):
+                    target = out / f'{device}-outer-{scope}.png'
+                    page.locator('.sheet').screenshot(path=str(target), animations='disabled')
+                    shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+                if scope == 'pond':
+                    expect(page.locator('#pick option')).to_have_count(12)
+                    expect(page.locator('#map circle:not([data-k])')).to_have_count(7)
+                if scope == 'all':
+                    expect(page.locator('#pick option')).to_have_count(33)
+                if scope == 'gaps':
+                    page.locator('#pick').select_option('11')
+                    expect(page.locator('#details')).to_contain_text('投影超出可见路段')
+                if scope == 'w':
+                    page.locator('#pick').select_option('object-w_dahuo')
+                    expect(page.locator('#details')).to_contain_text('仅记录')
+                    expect(page.locator('#map [data-k="object-w_dahuo"]')).to_have_count(0)
+            page.locator('#tilt').click()
+            page.locator('#pick').select_option('object-li_suimin')
+            page.reload()
+            expect(page.locator('#pick')).to_have_value('object-li_suimin')
+            expect(page.locator('#tilt')).to_have_attribute('aria-pressed', 'true')
+            mark = page.locator('#map [data-k="object-li_suimin"]')
+            expect(mark.first).to_be_attached()
+            page.locator('#wards').uncheck()
+            expect(mark).to_have_count(0)
+            page.locator('#wards').check()
+            page.locator('#flat').click()
+            with page.expect_download() as downloaded:
+                page.locator('#save').click()
+            assert b'object-li_suimin' in downloaded.value.path().read_bytes()
+            for filename in ('study.json', 'ends.csv', 'crossings.csv', 'places.csv'):
+                with page.expect_download() as downloaded:
+                    page.locator(f'a[download][href="{filename}"]').click()
+                data = downloaded.value.path().read_bytes()
+                assert hashlib.sha256(data).hexdigest() == info['files_sha256']['outer-r31/' + filename]
+            page.locator('header a[href="plan.html"]').click()
+            destinations['植被与建筑改进计划'] = page.url
+            expect(page.locator('.zones article')).to_have_count(6)
+            page.locator('figure img').evaluate('el => el.decode()')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            target = out / f'{device}-outer-plan.png'
+            page.locator('figure').screenshot(path=str(target), animations='disabled')
+            shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+            page.locator('a[href="#temple"]').click()
+            page.reload()
+            expect(page.locator('#temple h3')).to_be_in_viewport()
+            assert page.goto(base).ok
         if high:
             hero.get_by_role('link', name='调节研究图俯角').click()
             assert page.url.endswith('/' + high['page'])
