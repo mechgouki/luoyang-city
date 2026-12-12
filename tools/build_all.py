@@ -143,6 +143,11 @@ SITE = [
         ('python', 'tools/landscape_r32.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_landscape_r32.py'),
     ]),
+    ('R33.0–3 city base, gate checks, central axis and inner districts', [
+        ('node', '--check', 'research/plan-r33/reader.js'),
+        ('python', 'tools/plan_r33.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_plan_r33.py'),
+    ]),
 ]
 
 
