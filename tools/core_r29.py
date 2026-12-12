@@ -43,6 +43,8 @@ def home_page(raw, reverse=False):
 
 
 def strip_home(raw):
+    from high_view_r30 import strip_home as strip_high_view
+    raw = strip_high_view(raw)
     return home_page(raw,reverse=True) if EVIDENCE_LINK.encode() in raw else raw
 
 
@@ -52,6 +54,8 @@ def release_page(raw):
 
 
 def restore(info, read):
+    from high_view_r30 import restore as restore_previous
+    info, read = restore_previous(info, read)
     if KEY not in info:
         return info,read
     old_build = read(ARCH+'build-info.json')
