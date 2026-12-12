@@ -20,7 +20,9 @@ PAGE = FOLDER + 'index.html'
 FULL = FOLDER + 'shengshi.webp'
 SMALL = FOLDER + 'shengshi-small.webp'
 MUTABLE = (*prior.HOMES, 'release.json')
-FILES = ('index.html', 'hero.js', 'view.js', 'view.css', 'study.json', 'sections.csv',
+HERO = (SRC/'hero.js').read_bytes()
+SCRIPT = '_assets/' + sha(HERO)[:20] + '-high-view-r30.js'
+FILES = ('index.html', 'view.js', 'view.css', 'study.json', 'sections.csv',
          'shengshi.webp', 'shengshi-small.webp', 'plan.svg', 'aerial.svg')
 VERSION = 'high-view-r30.1'
 SOUTH = ('S26-XUAN-APP', 'S26-YONG-CROSS', 'S26-SIYI-APP')
@@ -39,7 +41,7 @@ SWAP = [
     ('<span>' + prior.NEW_CAPTION + '</span>', CAPTION),
     (prior.EVIDENCE_LINK, NAV + prior.EVIDENCE_LINK),
     ('</head>', '<style>@media(max-width:540px){#home-hero .r28-image-links{display:grid;'
-                 'grid-template-columns:repeat(3,max-content);gap:5px 18px}}</style><script src="./high-view-r30/hero.js" defer></script></head>')
+                 'grid-template-columns:repeat(3,max-content);gap:5px 18px}}</style><script src="./' + SCRIPT + '" defer></script></head>')
 ]
 
 
@@ -139,7 +141,7 @@ def restore(info, read):
     for p in MUTABLE:
         assert sha(old[p]) == previous['files_sha256'][p]
         assert revise(p,old[p]) == read(p)
-    paths = [FOLDER+n for n in FILES] + [ARCHIVE+n for n in old] + list(MUTABLE)
+    paths = [SCRIPT] + [FOLDER+n for n in FILES] + [ARCHIVE+n for n in old] + list(MUTABLE)
     hashes = {**previous['files_sha256'], **{p:sha(read(p)) for p in paths}}
     assert info == {**previous, KEY:metadata(), 'files_sha256':hashes}
     return previous, lambda p:old[p] if p in old else read(p)
@@ -159,6 +161,7 @@ def verify(info,read):
     for path in ('plan.svg','aerial.svg'):
         root = ElementTree.fromstring(read(FOLDER+path))
         assert {n.get('data-id') for n in root.iter() if n.get('data-id')} == set(data['segments'])
+    assert read(SCRIPT) == HERO
     assert read(FULL) == (SRC/'shengshi.webp').read_bytes()
     for path, dimensions in [(FULL,(1672,941)), (SMALL,(960,540))]:
         with Image.open(io.BytesIO(read(path))) as im:
@@ -175,7 +178,7 @@ def build():
     info = json.loads(read('build-info.json'))
     assert prior.KEY in info and KEY not in info
     data = study(read)
-    files = {FOLDER+n:(SRC/n).read_bytes() for n in ('index.html','view.css','view.js','hero.js','shengshi.webp')}
+    files = {FOLDER+n:(SRC/n).read_bytes() for n in ('index.html','view.css','view.js','shengshi.webp')}
     with Image.open(SRC/'shengshi.webp') as full:
         out = io.BytesIO()
         full.resize((960,540),Image.Resampling.LANCZOS).save(out,'WEBP',quality=89)
@@ -185,6 +188,7 @@ def build():
     files[FOLDER+'plan.svg'] = plate(data,90)
     files[FOLDER+'aerial.svg'] = plate(data,60)
     assert set(files) == {FOLDER+n for n in FILES}
+    files[SCRIPT] = HERO
     for p in (*MUTABLE,'build-info.json'):
         files[ARCHIVE+p] = read(p)
     for p in MUTABLE:
