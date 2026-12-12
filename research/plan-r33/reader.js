@@ -65,7 +65,7 @@ function renderView(id){
  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===current[0]));
  $('grade').value=$('query').value=$('scope').value='';
  $('status').textContent='';
- results();intro();position();
+ results();intro();apply();
 }
 function intro(){
  const a=current;

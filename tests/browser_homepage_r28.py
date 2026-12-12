@@ -113,9 +113,17 @@ def exercise(browser, base, device, out, commit):
             assert destinations['内城平面图']==root+'index.html'
             expect(page.locator('#plot svg')).to_have_attribute('data-view','city')
             expect(page.locator('#tabs button')).to_have_count(12)
+            def check_layers():
+                toggles=page.locator('#layers input')
+                expect(toggles).to_have_count(10)
+                assert toggles.evaluate_all("""boxes => boxes.every(box =>
+                    box.checked === (document.querySelector('#plot [data-layer="' + box.value + '"]').getAttribute('display') !== 'none')
+                )""")
+            check_layers()
             for view in ('city','gates','streets','palace','front','temple','south','places','offices','west','east','garden'):
                 page.locator(f'#tabs button[data-view="{view}"]').click()
                 expect(page.locator('#plot svg')).to_have_attribute('data-view',view)
+                check_layers()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 if view in ('gates','offices','temple'):
                     target=out/f'{device}-r33-{view}.png'
@@ -131,6 +139,7 @@ def exercise(browser, base, device, out, commit):
             page.reload()
             expect(page.locator('#card h2')).to_have_text('太尉府')
             expect(page.locator('#plot [data-layer="old"]')).to_have_attribute('display','inline')
+            check_layers()
             assert 'ic_taiwei' in saved and 'view=offices' in page.url
             page.locator('#query').fill('元乂宅')
             page.locator('#list [data-id="ic_yuancha_house"]').click()
@@ -139,7 +148,11 @@ def exercise(browser, base, device, out, commit):
             page.locator('#tabs button[data-view="front"]').click()
             page.locator('#layers input[value="road"]').uncheck()
             expect(page.locator('#plot [data-layer="road"]')).to_have_attribute('display','none')
+            check_layers()
             page.locator('#reset').click()
+            check_layers()
+            expect(page.locator('#layers input[value="road"]')).to_be_checked()
+            expect(page.locator('#layers input[value="old"]')).not_to_be_checked()
             with page.expect_download() as dd:
                 page.locator('#export').click()
             import xml.etree.ElementTree as ET
