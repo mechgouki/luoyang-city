@@ -13,6 +13,9 @@ def districts(page,base,device,out,info,shots,destinations):
     expect(svg).to_have_attribute('data-view','overview')
     expect(page.locator('#areas button')).to_have_count(6)
     expect(page.locator('#tabs button')).to_have_count(17)
+    resources=page.locator('#files a[download]').evaluate_all("items=>items.map(a=>a.getAttribute('href'))")
+    assert len(set(resources))==len(resources)==16
+    assert all('plan-r338/'+k in info['files_sha256'] for k in resources)
     def area(part):
         page.locator(f'#areas button[data-area="{part}"]').click()
     def show(view):

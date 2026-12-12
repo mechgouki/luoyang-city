@@ -269,7 +269,7 @@ $('png').onclick=()=>{
 };
 $('refs').innerHTML=Object.entries(D.sources).map(([key,[label,url]])=>'<li>'+link(url,key)+'　'+esc(label)+'</li>').join('');
 $('frame').textContent=D.frame.title+'。东向右、北向上。'+D.frame.note+' '+D.limits;
-$('files').innerHTML=Object.entries(D.files).map(([k,t])=>'<a download href="'+esc(D.root+k)+'">'+esc(t)+' ↓</a>').join('');
+$('files').innerHTML=Object.entries(D.files).map(([k,t])=>'<a download href="'+esc(k)+'">'+esc(t)+' ↓</a>').join('');
 $('audit').innerHTML=[['339','目录条目','全城目录'],['302','文献关系','文献关系'],['84','道路记录','道路目录'],['72','路水接口','接口'],['24','待核断口','断口'],['31','水系对象','水系']].map(([n,t,f])=>'<button data-filter="'+f+'"><b>'+n+'</b> '+t+'</button>').join('');
 $('audit').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('clear').click();$('scope').value=b.dataset.filter;results();$('searchpanel').scrollIntoView({block:'nearest'})};
 renderView(Object.hasOwn(views,params.get('view'))?params.get('view'):'overview');
