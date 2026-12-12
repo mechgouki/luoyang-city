@@ -199,7 +199,8 @@ def metadata():
 
 
 def strip_home(body):
-    return body.replace(NAV, b'')
+    from landscape_r32 import strip_home as strip_landscape
+    return strip_landscape(body).replace(NAV, b'')
 
 
 def revise(path, body):
@@ -211,6 +212,8 @@ def revise(path, body):
 
 
 def restore(info, read):
+    from landscape_r32 import restore as restore_landscape
+    info, read = restore_landscape(info, read)
     if KEY not in info:
         return info, read
     old = {p: read(ARCHIVE+p) for p in (*MUTABLE, 'build-info.json')}
