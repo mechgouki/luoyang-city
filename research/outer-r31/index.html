@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东西郭与水道 · 盛时洛阳</title>
+<link rel="stylesheet" href="style.css"><script src="atlas.js" defer></script>
+</head>
+<body>
+<header><nav><a href="../index.html">← 盛时洛阳</a><a href="../luoyang-roads-water-r26.html">道路与水系总图</a><a href="../high-view-r30/index.html">全城鸟瞰</a><a href="plan.html">植被与建筑改进计划 ↗</a></nav></header>
+<main>
+<div class="eyebrow">北魏洛阳　 /　516—528 年　 /　研究图 31</div>
+<h1>东西郭与水道</h1>
+<p class="intro">从建春门往东，沿阳渠辨桥、街口与陂岸。切到城西，可对照大市周边的里坊与西阳门外的发掘记录。</p>
+<nav id="views" aria-label="选择图幅">
+<button data-view="east">建春门外</button><button data-view="pond">鸿池陂</button>
+<button data-view="corridor">阳渠东段</button><button data-view="all">外郭十一道</button>
+<button data-view="gaps">过水断口</button><button data-view="e">东郭街坊</button>
+<button data-view="w">西郭大市</button><button data-view="west">白马寺里坊</button><button data-view="canal">长分桥</button>
+</nav>
+<section class="desk">
+<div class="sheet">
+<div class="line"><h2 id="title">读取图幅…</h2><div class="row" id="tools" hidden><button id="flat">平面</button><button id="tilt">俯看 55°</button></div></div>
+<div class="row" id="layers" hidden><label><input id="wards" type="checkbox" checked>候选标记</label><label><input type="checkbox" id="water" checked>水系</label><label><input type="checkbox" id="roads" checked>道路</label></div>
+<div id="key"></div>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="分图，可用图后列表选择对象"></svg>
+<p id="legend"></p><p id="note"></p>
+<div class="row"><button id="save">下载本图 SVG</button><a id="original" href="study.json" target="_blank" rel="noopener">对照图源 ↗</a></div>
+</div>
+<aside><label for="pick">逐项核对</label><select id="pick"></select><div id="details" aria-live="polite"></div></aside>
+</section>
+<section id="catalog"><h2 id="catalog-title"></h2><div id="list"></div></section>
+<section><h2>证据与分歧</h2><div id="notes"></div></section>
+<footer><h2>下载与复核</h2>
+<nav><a download href="ends.csv">66 个道路端点</a><a download href="crossings.csv">12 处断口比较</a><a download href="places.csv">里坊、寺院和市场</a><a download href="study.json">全部数据与出处</a></nav>
+<p>外郭 11 道共 33 段，部分路段有多幅来源图。只在同一原图内计算交会。城图合看沿用既有显示坐标，地方图独立保留，不从图上间隔推算古代里程。</p>
+<a href="plan.html">下一步如何处理植被和无名建筑群 →</a></footer>
+<noscript>浏览分图需要 JavaScript。可直接下载端点、断口和街坊表。</noscript>
+</main></body></html>

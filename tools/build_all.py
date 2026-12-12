@@ -133,6 +133,11 @@ SITE = [
     ('R28 single homepage panorama', [('python', 'tools/homepage_r28.py')]),
     ('R29 palace frontage and temple spatial audit', [('python', 'tools/core_r29.py')]),
     ('R30 high panorama and southern approach', [('python', 'tools/high_view_r30.py')]),
+    ('R31 outer districts and eastern water', [
+        ('node', '--check', 'research/outer-r31/atlas.js'),
+        ('python', 'tools/outer_r31.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_outer_r31.py'),
+    ]),
 ]
 
 
