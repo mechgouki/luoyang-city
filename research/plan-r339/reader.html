@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北魏盛时洛阳全城平面复原图 · 洛阳历史地图</title><style>@@CSS@@</style></head>
+<body><header><nav><a href="@@HOME@@">← 盛时洛阳</a><span>历史地图　/　盛时卷　·　R33.9</span><a href="@@PREV@@">四郊与全城校核 ↗</a></nav></header>
+<main><div class="title"><div><h1>北魏盛时洛阳全城平面复原图</h1>
+<p>熙平元年至河阴之变前　·　516—528 年合成图　/　第一版</p></div>
+<div class="actions"><a class="primary" download href="plan.pdf">下载 A1 印刷图 ↓</a><a download href="offline.zip">离线全套 ↓</a></div></div>
+<div class="layout"><section class="reader" aria-label="复原图">
+<nav id="views" aria-label="选择图幅"><button data-view="all">整版</button><button data-view="city">全城</button><button data-view="inner">内城</button><button data-view="west">西郭</button><button data-view="east">东郭</button><button data-view="north">城北</button><button data-view="south">城南</button><button data-view="gate">阊阖门</button><button data-view="temple">永宁寺</button></nav>
+<div id="plate" tabindex="0" aria-label="用方向键移动，加减键缩放，按零回到整版">@@MAP@@</div>
+<div class="bar"><span id="where"></span><div class="tools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">重置</button><button id="expand" aria-pressed="false">大图</button></div></div>
+<div id="layers"><strong>图层</strong>
+<label><input type="checkbox" value="water" checked>水系</label><label><input type="checkbox" value="roads" checked>道路</label><label><input type="checkbox" value="walls" checked>城垣</label><label><input type="checkbox" value="sites" checked>遗址</label><label><input type="checkbox" value="toponyms" checked>地名</label><label><input type="checkbox" value="candidates" checked>方位候选</label><label><input type="checkbox" value="gaps">断口 24</label></div>
+<p class="help">拖动平移，双击放大。点图中名称查出处。空心符号仅示文献方位，星号表示年代未定。断口以红虚圈标示，圈内两点未接通。</p>
+</section>
+<aside><div class="section-head"><h2>查地名与图源</h2><button id="clear">清空</button></div>
+<div class="search"><input id="query" type="search" aria-label="地名或编号" placeholder="输入白马寺、御道或 D01" autocomplete="off">
+<select id="scope" aria-label="检索范围"><option value="">全部记录</option><option>文献目录</option><option>图源参照</option><option>方位候选</option><option>路水图段</option><option>仅录文献</option><option>分期附记</option><option>路水原笔</option><option>遗存构件</option><option>断口</option></select></div>
+<div id="results"></div><div id="list"></div><div id="card" aria-live="polite"></div></aside></div>
+<section class="download"><h2>图件与工作底稿</h2>
+<div class="files"><a href="plan.svg" download>分层原图 <span>SVG ↓</span></a><a download href="gis.zip">QGIS 工程与地理数据 <span>ZIP ↓</span></a><a download href="places.csv">339 条取舍对照 <span>CSV ↓</span></a><a download href="gaps.csv">24 处断口 <span>CSV ↓</span></a><a download href="README.md">制图说明 <span>MD ↓</span></a></div>
+<p>按 A1 横向、实际大小打印。全城 1 ∶ 22 000，内城 1 ∶ 12 500，宫城阊阖门 1 ∶ 2 000，永宁寺 1 ∶ 6 250。缩印后请读图上比例尺。图面米仅供材料对读，未作实地测量。</p></section>
+</main><script type="application/json" id="dataset">@@DATA@@</script><script>@@JS@@</script></body></html>

@@ -153,6 +153,11 @@ SITE = [
         ('python', 'tools/plan_r338.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_plan_r338.py'),
     ]),
+    ('R33.9 A1 city plan, catalogue, vectors and editable GIS', [
+        ('node', '--check', 'research/plan-r339/reader.js'),
+        ('python', 'tools/plan_r339.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_plan_r339.py'),
+    ]),
 ]
 
 
