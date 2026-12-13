@@ -22,6 +22,8 @@ def revise(k,b):
     assert b.count(AFTER)==1 and NAV not in b
     return b.replace(AFTER,AFTER+NAV)
 def restore(info,read):
+    from bird_r34 import restore as restore_bird
+    info,read=restore_bird(info,read)
     if KEY not in info:return info,read
     old={k:read(ARCHIVE+k) for k in (*MUTABLE,'build-info.json')}
     prior=json.loads(old['build-info.json'])

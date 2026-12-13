@@ -27,6 +27,8 @@ def exercise(browser, base, device, out, commit):
         image = hero.locator('img')
         topics = page.locator('#home-introduction').get_by_role('navigation', name='盛时洛阳研究入口')
         shots = {}
+        has_bird = 'bird_r34' in info or 'bird-r34/index.html' in info['files_sha256']
+        bird_home = []
         for home in ('', 'v3.0-dual.html#home'):
             assert page.goto(base + home).ok
             expect(hero.get_by_role('heading', name='盛时洛阳', exact=True)).to_be_visible()
@@ -41,6 +43,12 @@ def exercise(browser, base, device, out, commit):
             raw = context.request.get(artwork).body()
             assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            if has_bird:
+                bird_link = page.locator('a[href="./bird-r34/index.html"]')
+                expect(bird_link).to_have_text('盛时鸟瞰')
+                expect(bird_link).to_be_visible()
+                bird_home.append(dict(page=home or 'index.html', artwork=path,
+                                      sha256=info['files_sha256'][path]))
             box = image.bounding_box()
             assert abs(box['width'] / box['height'] - 1672 / 941) < .01
             assert image.evaluate('el => getComputedStyle(el).objectFit !== "cover"')
@@ -105,6 +113,11 @@ def exercise(browser, base, device, out, commit):
                 fig.screenshot(path=str(target), animations='disabled')
                 shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
             page.go_back()
+            expect(hero).to_be_visible()
+        if has_bird:
+            from browser_bird_r34 import panorama
+            bird_report = panorama(page, base, device, out, info, shots, destinations)
+            bird_report['homepage'] = bird_home
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -362,6 +375,8 @@ def exercise(browser, base, device, out, commit):
         assert not errors, errors
         result = dict(status='passed', source_commit=info['source_commit'], device=device,
                       destinations=destinations, screenshots=shots, page_errors=errors)
+        if has_bird:
+            result['bird_r34'] = bird_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 

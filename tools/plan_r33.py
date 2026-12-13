@@ -30,7 +30,8 @@ def metadata():
 def strip_home(body):
     from plan_r338 import NAV as OUTER_NAV
     from plan_r339 import NAV as PLATE_NAV
-    return body.replace(PLATE_NAV,b'').replace(OUTER_NAV,b'').replace(NAV,b'')
+    from bird_r34 import NAV as BIRD_NAV
+    return body.replace(BIRD_NAV,b'').replace(PLATE_NAV,b'').replace(OUTER_NAV,b'').replace(NAV,b'')
 
 def revise(path,raw):
     if path=='release.json':
