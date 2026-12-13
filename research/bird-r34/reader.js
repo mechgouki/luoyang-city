@@ -19,7 +19,7 @@ const markers={
 const keys=['suppose','emblem','built','verdure','wash','labels'];
 function showLayers(){
  const v=atlas.dataset.view;
- if(v==='art')return;
+ if(v==='art'||!markers[v])return;
  for(const img of plates.querySelectorAll('img')){
    const group=img.dataset.group;
    img.hidden=group!=='base' && (!el(group).checked || (group==='emblem' && !el('suppose').checked));
@@ -34,21 +34,57 @@ function showLayers(){
    m.textContent=title;m.style.left=x+'%';m.style.top=y+'%';el('markers').append(m);
  }
 }
-function render(v){
+let seq=0;
+async function loadPlate(src,group){
+ const href=new URL(src,document.baseURI).href;
+ let detail='';
+ for(let attempt=0;attempt<3;attempt++){
+  const photo=new Image();
+  photo.alt='';photo.draggable=false;photo.dataset.group=group;
+  try{
+   await new Promise((resolve,reject)=>{
+     photo.onload=resolve;photo.onerror=()=>reject(new Error('load'));
+     photo.src=href;
+   });
+   await photo.decode();
+   if(!photo.naturalWidth)throw new Error('empty frame');
+   return photo;
+  }catch(err){detail=err.message}
+ }
+ throw new Error(src+' · '+detail);
+}
+async function render(v){
  if(!Object.hasOwn(texts,v))v='all';
  const art=v==='art';
  el('markers').replaceChildren();
  el('caption').textContent=texts[v];atlas.setAttribute('aria-label',texts[v]);
  el('switches').hidden=art;el('artNote').hidden=!art;
  for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',String(b.id===v));
- const part=document.createDocumentFragment();
- for(const [key,group] of art?[['interpretation','base']]:layers){
-   const img=document.createElement('img');img.alt='';img.dataset.group=group;
-   img.src=art?'interpretation.png':v+'/'+key+'.webp';img.draggable=false;part.appendChild(img);
+ const ticket=++seq;
+ atlas.dataset.view='loading';atlas.setAttribute('aria-busy','true');
+ el('caption').textContent='正在载入图层…';
+ const queue=art?[['interpretation','base']]:layers;
+ const next=[];
+ let pos=0;
+ async function each(){
+  while(pos<queue.length&&ticket===seq){
+   const i=pos++,[key,group]=queue[i];
+   next[i]=await loadPlate(art?'interpretation.png':v+'/'+key+'.webp',group);
+  }
  }
- plates.replaceChildren(part);
- atlas.dataset.view=v;
- showLayers();
+ try{
+  await Promise.all([each(),each(),each()]);
+  if(ticket!==seq)return;
+  plates.replaceChildren(...next);
+  atlas.dataset.view=v;
+  el('caption').textContent=texts[v];
+  showLayers();
+ }catch(err){
+  if(ticket===seq){
+   atlas.dataset.view='error';
+   el('caption').textContent='图层未能载入，请重新选择取景。'+err.message;
+  }
+ }finally{if(ticket===seq)atlas.setAttribute('aria-busy','false')}
 }
 for(const btn of document.querySelectorAll('#views button'))btn.onclick=()=>{
  if(location.hash!=='#'+btn.id)history.pushState(null,'','#'+btn.id);

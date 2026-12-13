@@ -38,13 +38,18 @@ def panorama(page, base, device, out, info, shots, destinations):
         return digest
 
     def ready(view, deep=True):
+        expect(atlas).to_have_attribute('aria-busy', 'false', timeout=60000)
+        actual = atlas.get_attribute('data-view')
+        assert actual == view, (view, actual, page.locator('#caption').inner_text(), atlas.inner_html()[:250])
         expect(atlas).to_have_attribute('data-view', view)
         if deep:
             expect(page).to_have_url(url + '#' + view)
         expect(atlas.locator('img').first).to_be_attached()
         atlas.evaluate("""async el => {
             const shown = img => img.getClientRects().length && getComputedStyle(img).visibility !== 'hidden';
-            await Promise.all(Array.from(el.querySelectorAll('img')).filter(shown).map(img => img.decode()));
+            await Promise.all(Array.from(el.querySelectorAll('img')).filter(shown).map(async img => {
+                try { await img.decode() } catch(e) { throw new Error(String(e)+' '+img.currentSrc) }
+            }));
             await document.fonts.ready;
         }""")
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -70,7 +75,7 @@ def panorama(page, base, device, out, info, shots, destinations):
                     bounds: [r.left - a.left, r.top - a.top, a.right - r.right, a.bottom - r.bottom]};
         });
     }""")
-    assert images
+    assert len(images) == 11
     for image in images:
         assert image['src'].startswith(base + FOLDER), image['src'][:100]
         image['path'] = image.pop('src').removeprefix(base)
@@ -104,12 +109,32 @@ def panorama(page, base, device, out, info, shots, destinations):
         if view == 'tower':
             assert page.reload().ok
             assert ready(view) == size
+            single = page.locator('#emblem')
+            with_tower = capture()
+            single.uncheck()
+            assert capture() != with_tower
+            expect(page.locator('img[data-group="emblem"]')).to_be_hidden()
+            single.check()
+            expect(page.locator('img[data-group="emblem"]')).to_be_visible()
+            page.locator('#labels').check()
+            expect(page.locator('#markers span').first).to_be_visible()
+            page.locator('#reset').click()
+            assert capture() == with_tower
         if view != 'all':
             views[view] = dict(size=size, sha256=capture(view))
         views[view]['fragment'] = '#' + view
     assert len({v['sha256'] for v in views.values()}) == len(views), views
 
-    for selector, filename in (('#download', 'panorama.webp'), ('#sources', 'notes.md')):
+    page.locator('#art').click()
+    ready('art')
+    expect(atlas.locator('img')).to_have_count(1)
+    expect(page.locator('#switches')).to_be_hidden()
+    assert capture() != default
+    assert atlas.locator('img').evaluate("img => img.naturalWidth") == 1672
+    page.locator('#all').click()
+    ready('all')
+    assert capture() == default
+    for selector, filename in (('#download', 'panorama.webp'), ('#sources', 'notes.md'), ('a[href="source.zip"]', 'source.zip')):
         anchor = page.locator(selector)
         expect(anchor).to_be_visible()
         href = anchor.evaluate('a => a.href')
