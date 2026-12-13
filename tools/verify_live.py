@@ -65,6 +65,9 @@ try:
  from plan_r33 import verify as verify_plan_r33, restore as restore_r32
  from plan_r338 import verify as verify_districts, restore as restore_inner
  from plan_r339 import verify as verify_plate, restore as restore_districts
+ from bird_r34 import verify as verify_bird, restore as restore_sheet
+ bird_report=verify_bird(info,get)
+ info,get=restore_sheet(info,get)
  formal_report=verify_plate(info,get)
  info,get=restore_districts(info,get)
  district_plan_report=verify_districts(info,get)
@@ -991,6 +994,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['bird_r34']=bird_report
  report['plan_r339']=formal_report
  report['plan_r338']=district_plan_report
  report['plan_r33']=inner_plan_report

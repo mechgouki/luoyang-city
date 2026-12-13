@@ -158,6 +158,11 @@ SITE = [
         ('python', 'tools/plan_r339.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_plan_r339.py'),
     ]),
+    ('R34 two-dimensional city panorama and the registered detail plates', [
+        ('node', '--check', 'research/bird-r34/reader.js'),
+        ('python', 'tools/bird_r34.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_bird_r34.py'),
+    ]),
 ]
 
 
