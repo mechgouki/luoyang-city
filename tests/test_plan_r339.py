@@ -20,6 +20,15 @@ class Publication(unittest.TestCase):
         for k in MUTABLE:assert sha(old(k))==prior['files_sha256'][k]
         assert json.loads(read('release.json'))[KEY]==metadata()
         assert read('index.html').count(NAV)==read('v3.0-dual.html').count(NAV)==1
+    def test_earlier_entrypoints(self):
+        import plan_r33,plan_r338
+        before,read_inner=plan_r338.restore(self.info,read)
+        assert 'plan_r33' in before and 'plan_r338' not in before and KEY not in before
+        oldest,read_landscape=plan_r33.restore(self.info,read)
+        assert 'landscape_r32' in oldest and 'plan_r33' not in oldest
+        for k in MUTABLE[:2]:
+            assert NAV not in read_inner(k)
+            assert plan_r33.strip_home(read(k))==read_landscape(k)
     def test_edition(self):
         q=verify(self.info,read)
         assert q['records']==616 and q['gaps']==24 and q['views']==9
