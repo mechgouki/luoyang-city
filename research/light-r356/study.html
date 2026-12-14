@@ -1,0 +1,388 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初秋全景 · 复原依据</title><link rel="stylesheet" href="reader.css"><body class="study"><main><nav><a href="index.html">← 回到全城</a>　<a href="#sun">光照</a>　<a href="#ground">位置</a>　<a href="#hall">建筑</a>　<a href="#leaf">草木</a></nav>
+<h1 id="read">北魏洛阳 · 初秋全景</h1>
+<p><strong>R35.5 光照、材质与远景 / R35.6 全城画幅与分层</strong>　研究版 1.0，网站版 light-r356.1。底本为 R35.4 发布提交 2b8419d282ef94b69ef430f39f3961f24709fb96，建都盛时取 516 年至 528 年河阴之变前。首页保留原画。</p>
+<p><a href="index.html">看全城</a>　<a href="atlas.pdf">图册</a>　<a href="dawn.jpg">写实图</a>　<a href="preview.jpg">4K 主图</a>　<a href="plates.json">原幅与各层</a>　<a href="manifest.json">逐件摘要</a></p>
+<h2 id="从哪里开始看">从哪里开始看</h2>
+<ol type="1">
+<li>从洛南向北看，先认河弯，再找偏西的寺塔和偏北的宫城。放大主图后可以用方向键平移、加减键缩放、数字 0 复位。触屏可双指缩放。选永宁寺，按“标出九檐”逐层对读，再关掉木塔观察北面的殿堂。</li>
+<li>全城图按地面投影逐层绘成。在线放大时只取可见区域的 16K 切片。开启分层比较时切换到 3840 × 2160 的独立画层，底色固定。光雾开关只控制全局空气色，局部阴影和受光面归各自的建筑、地形与树冠。使用 Inkscape 打开分层原稿可分别编辑十一层，建议在电脑上操作。</li>
+<li>离线包解压后打开 index.html。断网仍可看主图、写实、图册、考证文字和分层。浏览器限制本地脚本时可直接双击 preview.jpg、dawn.jpg 或 atlas.pdf。16K 母图、高清切片、SVGZ、外部文献和旧版本留在正式站。manifest.json 包含完整线上清单。</li>
+<li>晨光写实用全城构图和局部图版作参考，单独生成并校正木塔。九层九檐以塔身为准，刹盘不计。写实画面为辨识建筑放大了塔和殿堂，纵深、河岸与街坊有移位。它没有定位层，不能据以推算距离。主图塔高也作了显示处理。画中人物、树色、行舟与屋数均不可当作历史统计。</li>
+</ol>
+<h2 id="图上证据如何分开">图上证据如何分开</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>画层</th>
+<th>证据与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>地色、院地、林丛、庭院树、无名街坊、远雾</td>
+<td>D。依 R32 组成、R35.3 的城内功能与 R35.4 的生境物候推绘。田块穿过个别候选位置时表示两层独立，不能认作遗迹覆盖关系。</td>
+</tr>
+<tr class="even">
+<td>水面与舟船</td>
+<td>水线按来源分别核查，洛水两岸的候选笔画为 C，水色、岸宽、滩地和舟影为 D。保留水线缺口。</td>
+</tr>
+<tr class="odd">
+<td>街道与墙线</td>
+<td>在定位层区分原图参照及候选。地面路宽、路旁建筑与墙高均有推定成分。</td>
+</tr>
+<tr class="even">
+<td>宫殿门阙、塔</td>
+<td>A 只标底本参照，建筑上部按 B 或 C 方案绘制。关掉塔可单独检视佛殿。</td>
+</tr>
+<tr class="odd">
+<td>推定门桥</td>
+<td>C。宣阳门只取方向，大市用方位签，永桥取候选笔画。画中桥头留缝，不把断口补成古岸实证。</td>
+</tr>
+</tbody>
+</table>
+<p>主图不能解决太极殿与阊阖门间距的口径差异。两参照点在项目母图约相距 574 米，考古介绍约 460 米。保留两种数字待核。24 组断口、原有实体编号与岸线均未改写，新增实测点和水系接线均为零。</p>
+<h2 id="复绘与核对">复绘与核对</h2>
+<p>制图采用 Python 3.11、NumPy、SciPy、Matplotlib 的路径判断与 SVG，栅格化采用 librsvg、Cairo 和 WebP。准备 <a href="https://mechgouki.github.io/luoyang-city/study-r35/data/QGIS.zip">R35.1 的 QGIS.zip</a>，在本目录运行下列命令。分层原稿以全部 SVG 图元为准。编码版本、抗锯齿与色彩管理可能影响导出的像素。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> drawing/city.py QGIS.zip plates</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> drawing/combine.py plates city.svg</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-n</span> <span class="at">-9</span> <span class="at">-c</span> city.svg <span class="op">&gt;</span> city.svgz</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-O3</span> <span class="at">-std</span><span class="op">=</span>c++17 drawing/paint.cpp <span class="at">-o</span> painter <span class="at">-l:librsvg-2.so.2</span> <span class="at">-l:libcairo.so.2</span> <span class="at">-l:libwebp.so.7</span> <span class="at">-l:libgio-2.0.so.0</span> <span class="at">-l:libgobject-2.0.so.0</span> <span class="at">-l:libglib-2.0.so.0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./painter</span> <span class="at">--list</span> plates/layers.txt <span class="at">--width</span> 15360 <span class="at">--png</span> city.png <span class="at">--large</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">./painter</span> <span class="at">--list</span> plates/layers.txt <span class="at">--width</span> 3840 <span class="at">--png</span> proof.png <span class="at">--layers</span> separate <span class="at">--large</span></span></code></pre></div>
+<p><a href="drawing/records.json">生成与校改记录</a>保留写实图各稿的输入说明、摘要和取舍，工作稿名称只供溯源。写实画面不参与底图投影或断口核算。分层主图采用固定随机种子，独立重画。图册脚本 print_atlas.py 需完整检出工程，并按脚本说明传入母图。图册取同一绘稿的高质量压缩样张，线上母图另行压缩。</p>
+<h1 id="sun">洛阳初秋九时的光与影</h1>
+<p>R35.5　自然环境与光照　／　研究版 1.0</p>
+<p><strong>从洛水向北看，阳光由右前方照来，影子向左后方偏。</strong> 沿铜驼街朝北望，街西一排宅院向着大路的东墙先受直射，街东一排宅院向路的西墙则留在背光里。两列墙可以同样浅白，远看仍有明暗之分。</p>
+<figure>
+<img src="light/daylight.svg" alt="初秋九时太阳方位、十米标杆影长、三时刻比较和远近色阶" />
+<figcaption aria-hidden="true">初秋九时太阳方位、十米标杆影长、三时刻比较和远近色阶</figcaption>
+</figure>
+<p><a href="light/daylight.svg">光影图</a>　<a href="light/daylight.json">读数及地面参照</a>　<a href="light/daylight.py">复算程序</a></p>
+<h2 id="选定时刻的来由">选定时刻的来由</h2>
+<p>沿用 R35.4 的取景窗口，合看 516 年至 528 年河阴之变前的材料。旧历七月前后仍有浓荫，农田可见青穗、已熟的粟和新翻的土。画面选择一个适合行旅、交易和农作的上午。正光三年京师的风雨、孝昌二年风损和孝昌三年秋的京师大水各有时间，不能合成同一天的天气。参看<a href="https://mechgouki.github.io/luoyang-city/seasons-r354/study.html#weather">风雨物候 W03、W05、W07、W15</a>及<a href="https://zh.wikisource.org/wiki/魏書/卷112上">《魏书》卷一一二上</a>。</p>
+<p>取项目绘图原点的近似纬度 <strong>34.73° N</strong>，用地方真太阳时 09:00 和太阳赤纬 +12° 作算例。这里的九时以太阳过当地子午线为十二时。没有换算成现代北京时间，也未指定旧历中某一日。赤纬是设计取值。固定九时，改用 +8° 和 +16°，同一根十米竖杆的平地影长分别约 11.54 米和 9.76 米。这两个取值只检验方案对赤纬的敏感程度。</p>
+<h2 id="先算平地再读画面">先算平地，再读画面</h2>
+<p>按正东、正北、向上取三个方向。太阳方位自正北顺时针量取。记纬度为 φ，赤纬为 δ，时角为 H。九时的 H 等于 −45°。由地面指向太阳的单位向量如下。</p>
+<pre><code>H = 15° × (地方真太阳时的小时数 − 12)
+E = −cos δ × sin H
+N = cos φ × sin δ − sin φ × cos δ × cos H
+U = sin φ × sin δ + cos φ × cos δ × cos H</code></pre>
+<p>太阳高度 43.38°，方位 107.88°。阳光从东偏南 17.88° 照来，影子向西偏北 17.88°。设直立物高度为 h，杆脚至影端在水平地面的位移为 (−hE/U, −hN/U)。每米高度对应向西约 1.007 米、向北约 0.325 米，合成长约 1.058 米。这个比例适用于平地，遇到墙、屋面或坡地须另看遮挡。</p>
+<p>用 <a href="https://mechgouki.github.io/luoyang-city/study-r35/data/frame.json">R35.1 地面透视式</a>分别投出杆脚和影端，再按 R35.6 的 15,360 × 8,640 画幅变换。横坐标为 7.5 × (u − 760) + 7680，纵坐标为 7.5 × (v − 443) + 3570，向右、向下为正。每处均假设一根十米标杆，<strong>表内数字不代表当地建筑的高度或实际影长</strong>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>地面参照</th>
+<th>依据等级</th>
+<th style="text-align: right;">影端向左移</th>
+<th style="text-align: right;">影端向上移</th>
+<th style="text-align: right;">自画面正左向上偏</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>太极殿台基</td>
+<td>A</td>
+<td style="text-align: right;">13.79 像素</td>
+<td style="text-align: right;">3.20 像素</td>
+<td style="text-align: right;">13.07°</td>
+</tr>
+<tr class="even">
+<td>阊阖门中门</td>
+<td>A</td>
+<td style="text-align: right;">14.02 像素</td>
+<td style="text-align: right;">3.31 像素</td>
+<td style="text-align: right;">13.29°</td>
+</tr>
+<tr class="odd">
+<td>永宁寺塔基</td>
+<td>A</td>
+<td style="text-align: right;">14.28 像素</td>
+<td style="text-align: right;">3.46 像素</td>
+<td style="text-align: right;">13.61°</td>
+</tr>
+<tr class="even">
+<td>永宁寺南门</td>
+<td>B</td>
+<td style="text-align: right;">14.33 像素</td>
+<td style="text-align: right;">3.48 像素</td>
+<td style="text-align: right;">13.66°</td>
+</tr>
+<tr class="odd">
+<td>宣阳门走廊</td>
+<td>C</td>
+<td style="text-align: right;">14.81 像素</td>
+<td style="text-align: right;">3.70 像素</td>
+<td style="text-align: right;">14.02°</td>
+</tr>
+<tr class="even">
+<td>永桥北端</td>
+<td>C</td>
+<td style="text-align: right;">15.41 像素</td>
+<td style="text-align: right;">4.00 像素</td>
+<td style="text-align: right;">14.56°</td>
+</tr>
+<tr class="odd">
+<td>永桥南端</td>
+<td>C</td>
+<td style="text-align: right;">15.59 像素</td>
+<td style="text-align: right;">4.10 像素</td>
+<td style="text-align: right;">14.73°</td>
+</tr>
+</tbody>
+</table>
+<p>A、B、C 沿用原有地面参照的分级。A 为图源或遗迹可约束的位置，B 为文献或研究解释，C 为方位候选。表中小数便于核对程序，不能提高旧图的定位精度。七处样本是检验主光方向的参照，二次绘制的屋檐、树冠和人物不会逐像素服从平地算式。</p>
+<h2 id="从洛水到北邙">从洛水到北邙</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>区域</th>
+<th>资料能说明的部分</th>
+<th>本图采用的画法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>洛水与永桥</td>
+<td>沿河寺院有树荫，景明寺三池另有水草。F16、F17、F26</td>
+<td>船边和浅滩留断续亮纹。水面近岸处略暗，桥头留出通路。寺池的菱荷留在静水里。</td>
+</tr>
+<tr class="even">
+<td>城郊田畴</td>
+<td>北方农艺可供菜畦、不同熟期的粟和待播地参考。F23、F24 及农事校读</td>
+<td>收割处局部偏黄，低苗间露土，已整过的空地与灌溉较好的地块明暗不同。农田边界不据此定址。</td>
+</tr>
+<tr class="odd">
+<td>铜驼街与大市</td>
+<td>宫门南有水道关系，大市西北另记土山鱼池。F04、F14</td>
+<td>以分段檐影和树影交代街宽。浅土路面留车行处，货棚下压暗。鱼池不移入交易场地，阴影不承担接通古渠的作用。</td>
+</tr>
+<tr class="even">
+<td>永宁寺</td>
+<td>殿边树、阶前竹草、门外青槐分别有文献依据。F05 至 F07。西垣与寺瓦另有遗物材料。S09、S10</td>
+<td>塔身保留九层与九道檐下暗带，木色与瓦色有别，刹饰只取少量亮点。近墙阴影较实，门外树荫留碎光。</td>
+</tr>
+<tr class="odd">
+<td>宫门、三殿与宫苑</td>
+<td>太极殿和东西堂台基有主次，双阙在门前。华林园有引水和果林。S02、S03、P02、F01</td>
+<td>让东向屋坡先见光，朝南正面仍有出檐投影。阙台、门洞和前庭之间留出亮地，宫苑林荫不占据正庭。</td>
+</tr>
+<tr class="even">
+<td>北邙与远郊</td>
+<td>凝云寺竹柏限于文献所指地点。F20</td>
+<td>山脊分前后，坡面保留开敞处。远景逐渐减弱瓦缝、枝梢与地块边界，山体仍有起伏。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一片瓦的两面。</strong> 永宁寺址出土磨研平瓦的凸面呈青灰，凹面带黑灰光泽。两处色调可以出现在同一瓦片上。画中用少量窄亮边提示磨研质感。西垣的夯土表面见白土和局部红彩遗迹，这项材料仅支持该处墙面处理。全城住宅的用瓦比例、墙面新旧和门柱颜色仍属推绘。</p>
+<p><strong>远处如何变淡。</strong> 观察距离增加时，空气中的散射会削弱远景反差。光影图的色阶用同一组瓦、叶、土的色样，依次混入 0%、18%、42%、68% 的浅灰蓝。各档仅演示视觉效果，未反推当年的能见度、空气湿度或烟尘量。色样在 sRGB 编码值上混合，不能作为光度学测量或历史颜料色卡。</p>
+<h2 id="复核与出处">复核与出处</h2>
+<ul>
+<li><a href="https://mechgouki.github.io/luoyang-city/study-r35/evidence/sources.md">洛阳建筑图谱 S02、S03、S09、S10</a>　<a href="https://mechgouki.github.io/luoyang-city/seasons-r354/study.html#flora">初秋草木 F01 至 F29</a>　<a href="https://mechgouki.github.io/luoyang-city/seasons-r354/study.html#ecology">农时校读</a></li>
+<li>奈良国立文化财研究所，<a href="https://repository.nabunken.go.jp/dspace/handle/11177/5227">《北魏洛陽城永寧寺址の調査》</a>，西边筑地条。钱国祥等，<a href="https://repository.nabunken.go.jp/dspace/handle/11177/997">《北魏洛陽城出土瓦の考古学的観察》</a>，永宁寺址磨研平瓦、丸瓦与陶衣各节。</li>
+<li><a href="https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF">美国海洋和大气管理局的太阳位置计算说明</a>用于真太阳时、时角和天顶角。<a href="https://aa.usno.navy.mil/faq/alt_az">美国海军天文台的高度与方位公式</a>用于方位象限校核。<a href="https://home.nps.gov/subjects/air/howwemeasure-visibility.htm">美国国家公园管理局的能见度说明</a>用于远景明暗原理。</li>
+</ul>
+<p>在本目录用 Python 3.11 运行 <code>python daylight.py --check</code> 即可复算并逐字节比对 JSON、SVG。单独下载时使用脚本内保留的输入值，可加 <code>--frame 路径</code> 核对 R35.1 的 frame.json。在项目目录中，程序还会将七个杆脚像素与<a href="geometry/anchors.json">全城方位表</a>逐一比对。测试不改变地面坐标，也不增加道路、水系或建筑定位。</p>
+<h1 id="ground">R35.6　从首页视向到全城地面</h1>
+<p><a href="geometry/control.svg">透明核对图</a>　<a href="geometry/anchors.json">足点与断口索引</a>　<a href="https://mechgouki.github.io/luoyang-city/high-view-r30/shengshi.webp">原首页图</a>　<a href="https://mechgouki.github.io/luoyang-city/study-r35/index.html#map">原幅校核</a></p>
+<p><strong>从洛水南边向北看，左西右东。</strong> 先在旧图找内城北部两个折角与宫前横街两端。这四处限定大体视向。再看太极殿、阊阖门和永宁寺的地面位置。旧图把殿门之间的庭院拉得过长，又把城南到浮桥的路压得过短。新画幅沿用四点定出的地面透视，保留城墙折转，向四边扩展，以便同时看到永桥两端与一段南岸。</p>
+<h2 id="同一足点在两个画幅中的位置">同一足点在两个画幅中的位置</h2>
+<p>下表以左上角为原点，向右、向下为正。旧图估读与原幅投影共用 1672 × 941 坐标。末列给出 15360 × 8640 画幅上的地面参照，取整至像素。量门槛、台基或图签，不能量塔刹、屋脊与树冠。没有可靠对应的旧图位置留空。</p>
+<table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>级别</th>
+<th>旧图估读</th>
+<th>原幅投影</th>
+<th>新幅投影</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>太极殿台基</td>
+<td>A</td>
+<td>834，266</td>
+<td>763，367</td>
+<td>7703，2998</td>
+</tr>
+<tr class="even">
+<td>宫城阊阖门</td>
+<td>A</td>
+<td>839，453</td>
+<td>761，443</td>
+<td>7684，3573</td>
+</tr>
+<tr class="odd">
+<td>永宁寺塔基</td>
+<td>A</td>
+<td>750，550</td>
+<td>691，546</td>
+<td>7162，4340</td>
+</tr>
+<tr class="even">
+<td>永宁寺南门</td>
+<td>B</td>
+<td>751，567</td>
+<td>688，563</td>
+<td>7139，4468</td>
+</tr>
+<tr class="odd">
+<td>铜驼街第二笔第三个顶点</td>
+<td>A</td>
+<td>—</td>
+<td>758，542</td>
+<td>7664，4311</td>
+</tr>
+<tr class="even">
+<td>洛阳大市方位签</td>
+<td>C</td>
+<td>—</td>
+<td>314，669</td>
+<td>4334，5261</td>
+</tr>
+<tr class="odd">
+<td>宣阳门方向</td>
+<td>C</td>
+<td>845，619</td>
+<td>753，708</td>
+<td>7629，5561</td>
+</tr>
+<tr class="even">
+<td>永桥北端</td>
+<td>C</td>
+<td>848，736</td>
+<td>750，907</td>
+<td>7607，7052</td>
+</tr>
+<tr class="odd">
+<td>永桥南端</td>
+<td>C</td>
+<td>871，828</td>
+<td>749，969</td>
+<td>7601，7512</td>
+</tr>
+</tbody>
+</table>
+<p><strong>宫前。</strong> 旧图的殿门纵距为 187 像素，模型约 77 像素。新幅约 575 像素。东西堂横列，南行依次遇三号宫门、二号宫门、宫城阊阖门。双阙应在主门前。宫内横道、宫前横街和内城西墙的同名门要分读。母图两参照点相距约 574 米，<a href="https://lykgyjy.museumcloud.com.cn/xueshu/739.html">洛阳市考古研究院的太极殿介绍</a>记两遗址相距约 460 米。图符与量距端点尚待对照，本图不改母图比例。</p>
+<p><strong>寺与街。</strong> <a href="https://zh.wikisource.org/wiki/洛陽伽藍記/卷一">《洛阳伽蓝记》卷一</a>将永宁寺置于阊阖门南、御道西。塔基西偏，勿将它移上纵道。由寺南门向北先过塔基，再到佛殿。塔基与南门在画上相差约 128 像素。佛殿可能被塔身遮住，不能据可见屋面重定殿址。</p>
+<p><strong>大市。</strong> <a href="https://zh.wikisource.org/wiki/洛陽伽藍記/卷四">卷四</a>记大市在西阳门外四里、御道南。图上用西郭方位签，不能由此圈定市墙、街口或摊位。西郭大市与洛南的永桥市分开。</p>
+<p><strong>门外与两岸。</strong> <a href="https://zh.wikisource.org/wiki/洛陽伽藍記/卷三">卷三</a>记出宣阳门四里，至洛水浮桥。R33.9 已撤回宣阳门旧签，仍只借 D14 两笔之间的纵道方向比较。过河段取张炜《略论北魏都城城市规划》<a href="https://ygx.sxu.edu.cn/db/学位/Y2146295.pdf#page=33">图 3.6</a>的候选原笔。旧图把北桥头画在纵坐标 736 左右，候选投影约为 907，南端还会超出旧框约 28 像素。两岸各分东西两笔，D15、D16 不接。水色和舟桥可供观察通行关系，不能反推古岸、水位、桥墩或锚碇。</p>
+<h2 id="读图与复核">读图与复核</h2>
+<ul>
+<li>圆点分 A 级来源图参照与 B 级相对尺度。朱色菱形为 C 级候选，紫叉标断口两端。D 级匿名房舍和植被不参与定框。级别只说明所标关系，建筑上部仍属推绘。</li>
+<li>赭色 62 笔道路中，30 笔沿用规划图 06a，32 笔比较方案用虚线。蓝色 26 笔水线中，2 笔为寺东沟边，24 笔为候选。过河原笔另列。青色 36 笔墙迹分五组，地下段用虚线。宫城北面、内城南面与外郭均不补成闭合墙线。</li>
+<li>24 组断口都在画内。东郭路 LR07b、洛南道 S26-SIYI-APP、洛水东段两岸、阳渠 LW10 部分出框。伊水北缘 S26-YI-N 全在画外。保留原笔，按画框裁显，不能将出框点当作终点。</li>
+<li><a href="https://mechgouki.github.io/luoyang-city/study-r35/data/frame.json">R35.1 定框表</a>给出四点拟合的二维均方根差，按原图约 8.04 像素。该数描述画面与模型的偏差，不代表考古测量精度。坐标采用既有西安 1980 图源的局部等距方位投影，未转到 WGS84。</li>
+</ul>
+<p>以项目米坐标减去定框表中的 x0、y0 得到 X、Y。先求原幅 U、V，再等比扩展。新幅对应旧图横向 −264 至 1784、纵向 −33 至 1119。下式仅作用于地面。</p>
+<pre class="text"><code>d = 1 + q Y
+U = u0 + (k X + shear Y) / d
+V = v0 − t Y / d
+PX = (U − 760) × 7.5 + 7680
+PY = (V − 443) × 7.5 + 3570</code></pre>
+<p>在项目内运行 <code>python register.py --check</code> 可逐字节复核。在其他目录先取 <a href="https://mechgouki.github.io/luoyang-city/study-r35/data/QGIS.zip">QGIS.zip</a> 与 <a href="https://mechgouki.github.io/luoyang-city/quarters-r353/map/index353.json">index353.json</a>，将两份文件与本目录文件放在一起。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> register.py <span class="at">--check</span> <span class="at">--project</span> QGIS.zip <span class="at">--index</span> index353.json</span></code></pre></div>
+<p><a href="geometry/register.py">复算脚本</a>仅用 Python 3.11 标准库。索引保留 17 个六区参照，另列 11 个门城和小市图签。可用 Inkscape 分层开关道路、水线、墙线、尺度片、过河段、断口、足点、引线和图例。</p>
+<h1 id="hall">从宫门到永宁寺</h1>
+<p>沿铜驼街由南向北，先看路西的九层塔，再沿御道向北看相隔的双阙和阊阖门。门楼在阙后。将塔层隐去，可以看见原来被楼身遮住的佛殿。塔与佛殿在画面上相叠，地上的台基仍相互分离。</p>
+<h2 id="建筑取舍">建筑取舍</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>部位</th>
+<th>采用的依据与画法</th>
+<th>保留的疑问</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>太极殿和东西堂</td>
+<td>主殿正面按十二间绘，檐柱十三根。两堂各取七间。三座台基南面各设两道踏步。</td>
+<td>台基和东堂的资料较强。西堂对称布置、开间和屋架立面均为方案。</td>
+</tr>
+<tr class="even">
+<td>阊阖门和双阙</td>
+<td>七间门屋下穿三道，门楼取三重。每侧母阙另配北子阙及外子阙，在墙体转折处分别落笔。</td>
+<td>依据门址、柱础与文献比较，子阙尺度和楼层高度未定。另两道宫门用较小的门形区分进深。</td>
+</tr>
+<tr class="odd">
+<td>内城门</td>
+<td>三门道上用直梁，双层灰瓦门楼。东西向的通道从侧面观看，前后檐沿南北方向展开。</td>
+<td>参照建春门及若干同类解释。其他城门的具体开间、层数和保存状态不能逐座确认。</td>
+</tr>
+<tr class="even">
+<td>永宁寺南门、西门和佛殿</td>
+<td>南门三重，西门两重，门下三道。塔北佛殿九间，台前置三道阶。</td>
+<td>佛殿上部与踏道数为推绘。门前装饰和佛殿内造像不在此尺度定位。</td>
+</tr>
+<tr class="odd">
+<td>九层木塔</td>
+<td>包石台基、初层朱壁。南面按三户六窗绘，楼上九间逐层收分。每一檐下有独立的柱列、门窗与柱头承托。顶层用单个攒尖顶，其上四链、十一盘与金瓶另计。</td>
+<td>上层柱网、平坐、柱头、悬铎和着色均取复原方案。刹盘另有三十重异文。全城画幅不显示地下基础和土坯塔心。</td>
+</tr>
+</tbody>
+</table>
+<p>基址及文献依据分别见 <a href="https://mechgouki.github.io/luoyang-city/study-r35/draw/imperial.md">R35.2 宫殿与城门</a>和 <a href="https://mechgouki.github.io/luoyang-city/study-r35/draw/temple.md">R35.2 永宁寺建筑图谱</a>。图内的遗存或原图参照为 A 级，基于文献与建筑比较的上部解释为 B 级，屋面曲线、色泽、门窗开合、阴影和候选尺度属 C 级。即使在同一建筑内，足点、屋盖与色彩的证据强度也不同。</p>
+<h2 id="晨光与尺度">晨光与尺度</h2>
+<p>初秋上午，向东的瓦面受光，向西的瓦面和柱廊相对暗。筒瓦顺坡排列，靠近斜脊时逐行缩短，正脊仅在两端微抬。木构的暗朱与赭褐取自项目色稿。夯土阙台上细线用来分出土层。斜影按平地表现，不能据此判断当时地面坡度或瓦片的实际色值。</p>
+<p>塔身采用 <a href="https://mechgouki.github.io/luoyang-city/yongning-v6/design-parameters.json">V6 高度候选</a>，至瓶顶 147 米。各层方案面宽由 29.4 米减至 20.4 米。台基边长约 38.2 米，名义画宽约 54 像素。为看清九层，母图从塔基中心至瓶顶绘为 270 像素，立面有意加高。投影仍按平面比例示意，塔尖落影相对足点向左约 210 像素、向上约 50 像素。落影随塔层一起撤下。</p>
+<h2 id="独立复查">独立复查</h2>
+<p><a href="drawing/monuments.py">monuments.py</a> 只用 Python 标准库。函数 <code>landmark(kind, x, y, w)</code> 接收图元类别、足点和名义宽度，<code>tower(x, y, height)</code> 接收塔基中心和画高。两个函数均返回独立的 SVG 组。类别名称见 <code>KINDS</code>。函数 <code>eaves(x, y, height)</code> 按自下而上次序返回九道南檐正中的画面位置，供图册引线使用。</p>
+<p>在 320 × 320 的浅褐底单塔试幅中，足点取 (264, 287)，塔高取 270。检查 2 倍、原大、二分之一和四分之一四种尺寸。在原幅横坐标 257、264、270 附近的窄带内，自纵坐标 40 至 296 逐行比较红、蓝通道均值。红减蓝小于 14 且连续高度至少相当于原幅 3.6 像素时计为一个冷灰带。十二次读数均为九段。此项只验证图形的分离度，合成后仍需检视树冠、空气透视与缩放效果。</p>
+<h1 id="leaf">洛阳初秋的冠层与树荫</h1>
+<p>从洛南向北看，光来自画面右前方。树冠受光的一侧偏黄绿，左侧枝下压入青绿和褐绿。落影向左上方延伸，在主轴附近大致每向左 14 个画面单位就上移 3.3 个单位。树下近干处留暗线，远端只画叶簇的碎影。冠幅、干高、落影范围和早黄程度供分辨层次，均属 D 级推绘，不能据图量算株高或当年降雨。</p>
+<h2 id="哪些地方应该疏开">哪些地方应该疏开</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>生境</th>
+<th>画法与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>宫苑、寺院</td>
+<td>庭院和门道留空。檐边松柏以暗绿衬瓦色，槐形树冠宽展，竹草降低。永宁寺门外青槐、檐际树木和阶旁竹草分别见 F07、F05、F06。</td>
+</tr>
+<tr class="even">
+<td>园宅和里巷</td>
+<td>果树低圆，乔木高低互见。保留多数绿叶，间有黄梢。桃李不作春花，园中的晚熟果也不通画成熟红果。</td>
+</tr>
+<tr class="odd">
+<td>河坎、浅滩</td>
+<td>岸边混入阔叶、短丛和少量垂枝，水际用疏浅草穗。桥头、裸地及取水处留开口。树带不能替缺证河道补线。</td>
+</tr>
+<tr class="even">
+<td>田边和北坡</td>
+<td>近处用疏散小冠形，远处缩减为明暗和少量叶簇。林缘可露出田块，树形不指认某一处有名果园。</td>
+</tr>
+</tbody>
+</table>
+<p>地名与植物关系见 <a href="https://mechgouki.github.io/luoyang-city/seasons-r354/study.html#flora">R35.4 草木校读</a>，河坎用柳参看<a href="https://mechgouki.github.io/luoyang-city/seasons-r354/study.html#ecology">农时与土地利用</a>。图中的类别保留形态差别，古名只提供选形参考。种类混合和枝形变化不代表植物调查的统计比例。</p>
+<h2 id="绘图接口">绘图接口</h2>
+<p><a href="drawing/trees.py">trees.py</a> 按同一落脚点画出树身、叶簇与树荫。九类近景采用 80 种轮廓，远景另有 42 种。按生境和整数种子选择，重复运行保持一致。树形库本身不指定任何地理位置。</p>
+<ul>
+<li>在各自 SVG 的 <code>&lt;defs&gt;</code> 内加入 <code>trees.defs()</code> 或 <code>trees.small_defs()</code>。两种并用时各加入一次。根元素声明 <code>xmlns:xlink="http://www.w3.org/1999/xlink"</code>。</li>
+<li><code>trees.tree(x, y, h, zone, seed)</code> 接受 <code>palace</code>、<code>temple</code>、<code>villa</code>、<code>ward</code>、<code>bank</code>、<code>field</code>、<code>forest</code> 七种环境。已有树形试排可直接指定 <code>broad</code>、<code>pine</code>、<code>bamboo</code>、<code>herb</code>。另有 <code>locust</code>、<code>cypress</code>、<code>fruit</code>、<code>willow</code>、<code>reed</code>。</li>
+<li><code>trees.small(x, y, h, i)</code> 用于远景。两个接口均返回单个 <code>&lt;use&gt;</code>。坐标和高度以图面单位计，种子仅在库内选形，不改变调用方的随机序列。</li>
+</ul>
+<footer><a href="index.html">回到全景</a>　<a href="#read">返回页首</a></footer></main></body></html>

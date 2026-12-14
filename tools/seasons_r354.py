@@ -70,6 +70,9 @@ def publication(prior, old):
 
 
 def restore(info, read):
+    if 'light_r356' in info:
+        from light_r356 import restore as restore_light
+        info, read = restore_light(info, read)
     if KEY not in info:
         return info, read
     old = {k: read(ARCHIVE + k) for k in (*MUTABLE, 'build-info.json')}

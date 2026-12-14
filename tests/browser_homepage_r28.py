@@ -43,6 +43,10 @@ def exercise(browser, base, device, out, commit):
             raw = context.request.get(artwork).body()
             assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            if 'light_r356' in info:
+                light_link = page.locator('a[href="./light-r356/index.html"]')
+                expect(light_link).to_have_text('初秋全景')
+                expect(light_link).to_be_visible()
             if 'seasons_r354' in info:
                 seasons_link = page.locator('a[href="./seasons-r354/index.html"]')
                 expect(seasons_link).to_have_text('初秋城事')
@@ -57,6 +61,8 @@ def exercise(browser, base, device, out, commit):
                     assert quarters_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     if 'seasons_r354' in info:
                         assert seasons_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
+                    if 'light_r356' in info:
+                        assert light_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     page.set_viewport_size(SIZES[device])
             if 'study_r35' in info:
                 study_link=page.locator('a[href="./study-r35/index.html"]')
@@ -149,6 +155,10 @@ def exercise(browser, base, device, out, commit):
         if info.get('seasons_r354'):
             from browser_seasons_r354 import exercise_seasons
             seasons_report = exercise_seasons(page, base, device, out, info, shots, destinations)
+            expect(hero).to_be_visible()
+        if info.get('light_r356'):
+            from browser_light_r356 import exercise_light
+            light_report = exercise_light(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -414,6 +424,8 @@ def exercise(browser, base, device, out, commit):
             result['quarters_r353'] = quarters_report
         if 'seasons_r354' in info:
             result['seasons_r354'] = seasons_report
+        if 'light_r356' in info:
+            result['light_r356'] = light_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 

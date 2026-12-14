@@ -69,6 +69,9 @@ try:
  from study_r35 import verify as verify_study, restore as restore_study
  from quarters_r353 import verify as verify_quarters, restore as restore_quarters
  from seasons_r354 import verify as verify_seasons, restore as restore_seasons
+ from light_r356 import verify as verify_light, restore as restore_light
+ light_report=verify_light(info,get)
+ info,get=restore_light(info,get)
  seasons_report=verify_seasons(info,get)
  info,get=restore_seasons(info,get)
  quarters_report=verify_quarters(info,get)
@@ -1003,6 +1006,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['light_r356']=light_report
  report['seasons_r354']=seasons_report
  report['quarters_r353']=quarters_report
  report['study_r35']=study_report
