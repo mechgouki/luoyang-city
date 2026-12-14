@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初秋城事 · 北魏洛阳</title><link rel="stylesheet" href="reader.css"></head>
+<body>
+<header><div class="wrap bar"><a data-site="" href="../" class="brand"><b>洛</b>北魏洛阳<span>文献地图</span></a><nav><a href="#map">全城植被</a><a href="#records">风雨与草木</a><a href="atlas.pdf">图册 PDF ↗</a></nav></div></header>
+<main class="wrap">
+<div class="heading"><h1>初秋城事</h1><div><b>北魏盛时　／　旧历七月前后</b><span>516—528 年间的合成景象　 ·　R35.4</span></div></div>
+<nav id="entries" aria-label="七幅复原画">@@tabs@@</nav>
+<noscript><p>选择图片直接查看高清画幅。<a href="atlas.pdf">图册与考证</a></p>@@stills@@</noscript>
+<section id="viewer" hidden>
+<div class="view">
+<div class="picture">
+<div id="mount" class="mount">
+<img id="plate" width="1672" height="941" alt="">
+<div class="prior" hidden><img alt="上一版分区画稿"><span>R35.3</span></div>
+<svg class="cut" viewBox="0 0 1672 941" aria-hidden="true"></svg><svg class="markers" viewBox="0 0 1672 941" aria-hidden="true"></svg>
+<div class="oops" hidden>画面未加载。<a id="direct">直接打开 JPG</a>　<a href="atlas.pdf">看图册</a></div>
+</div>
+<div id="slider" hidden><label>暮春稿 <input aria-label="拖动比较两稿" type="range" value="48" min="0" max="100"> 初秋稿</label><small>明暗和构图也有调整，拖动分界可比较树形与生活细节。</small></div>
+<div id="actions"><button id="zoom">＋ 放大</button><button id="compare" aria-pressed="false">对照旧稿</button><button id="mark" aria-pressed="false">看图注</button><button id="eaves" aria-pressed="false">数九檐</button><button id="layers" aria-expanded="false">图层</button><a id="orig" target="_blank" rel="noopener">原图 ↗</a></div>
+<div id="switches" hidden><div id="choices"></div><small>按可见区块裁分，部分树梢和人物随相邻区域显示。隐藏后留白。<button id="reset">全部显示</button></small></div>
+</div>
+<aside><div class="line"><span id="index"></span><a id="prev" aria-label="上一幅">←</a><a id="next" aria-label="下一幅">→</a></div><h2 id="title"></h2><p id="intro"></p><div id="notes"></div>
+<div id="files"><a id="save" download>保存 JPG</a><a id="svg" download>分层 SVG</a><a id="plan">全城定位 ↗</a></div>
+</aside>
+</div>
+<div class="boundary"><b>读图边界</b><span id="limit"></span></div>
+<div class="links"><b>查本图依据</b><span id="refs"></span></div>
+</section>
+<section id="map" class="block">
+<div class="kicker">01　/　地势与水分</div>
+<h2>从宫苑到洛水，树荫在哪里？</h2>
+<div class="row"><div class="map"><a href="map/vegetation.svg"><img src="map/vegetation.svg" width="1920" height="1160" alt="植被索引图，六处读点、两处放大与地貌示意" loading="lazy"></a></div>
+<div class="text"><h3>先分地点，再看季节</h3>
+<p>华林园可借谷水调蓄，不能把百果园的树搬到太极殿前。永宁寺檐边有高木，台阶旁有竹草，门外则是供行人休息的槐荫。</p>
+<p>景明寺池里的菱藕有明确出处。到了洛水，缓岸、沙滩和行船的主槽要分开看。图中的低柳和高草属于生境推测。</p>
+<p>索引沿用 R35.1 的参照和 R32 的试排图形。419 个植被图形只表达空间安排，不能换算为树木数量。原有 24 处断口保留。</p>
+<a class="ink" href="map/vegetation.svg">打开全城图，选择六区 ↗</a>　<a href="map/vegetation.json">图面数据</a></div></div>
+</section>
+<section class="block" id="records">
+<div class="kicker">02　/　文献校读</div><h2>同一座城，风雨不在同一天</h2>
+<div class="weather">
+<div><b>519　风尘与久旱</b><p>八月的谏表提及风尘，九月又谈近郊秋旱。图上只在行旅经过处留尘，未画成满城沙霾。</p><a href="#W01">崔光谏表 ↗</a></div>
+<div><b>522　先雨后旱？</b><p>四月京师暴风雨，六月诏书称炎旱误播。前者明言京师，后者未列受灾范围，无法拼成洛阳的月雨量。</p><a href="#W03">对读纪与志 ↗</a></div>
+<div><b>526　风损塔刹</b><p>京师大风拔树，寺记写宝瓶坠落。画中采用塔刹完整的常态，把受损记载留作单独事件。</p><a href="#W06">永宁寺条 ↗</a></div>
+<div><b>527　京师大水</b><p>灾情记载未给出洛水岸线。建春门外阳渠石桥的损毁也不能移到永桥。</p><a href="#W07">核对两处桥水 ↗</a></div></div>
+<p class="fine">旧历七月为孟秋。画面选择仍有绿荫、早晚粟色不同的清晨。未据灾异记录推算逐日气温、雨量、霜期或河流水位。较大区域的气候序列只作背景。</p>
+<div class="lookup"><label for="family">查阅</label><select id="family"><option value="">全部线索</option><option>京师与近郊</option><option>农情与降雨时序</option><option>植被及生活参照</option><option>排除项</option><option>植物与用地</option></select><input type="search" id="query" aria-label="检索史料" placeholder="输入年份、地名或草木名"><span id="total"></span></div>
+<div id="cards"></div><button id="more">展开其余条目</button>
+</section>
+<section class="block" id="download"><div class="kicker">03　/　图稿与资料</div><h2>带走画幅与依据</h2>
+<div class="downloads"><a href="atlas.pdf">图册 PDF <small>六区、城郊附图与改绘对照</small></a><a href="offline.zip" id="zip" download>离线包 ZIP <small>先解压，再打开 index.html</small></a><a href="study.html">校读与复核 <small>天气、植被、农时与画稿局限</small></a></div>
+<p class="fine">台基与地理参照沿用前版。B 表示文献能约束的关系，C 表示有材料可比的方案，D 表示画面补绘。E 项保留作排除说明。跨区视距不同，不能按像素直接拼接。新旧画稿的树冠、屋面、服色和人物活动均经艺术推演。</p>
+</section>
+<footer><a data-site="" href="../">返回盛时洛阳</a>　<a data-site="quarters-r353/index.html" href="../quarters-r353/index.html">R35.3 六区鸟瞰</a>　<a href="scenes.json">画幅数据</a>　<a href="sources/weather.json">天气</a>　<a href="sources/flora.json">植被</a></footer></main>
+<dialog><div class="controls"><button id="smaller">缩小</button><button id="fit">适合窗口</button><button id="bigger">放大</button><button id="close">关闭</button></div><div class="scan"></div></dialog>
+<script type="application/json" id="data">@@data@@</script><script src="reader.js"></script></body></html>

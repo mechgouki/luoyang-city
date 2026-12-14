@@ -43,6 +43,10 @@ def exercise(browser, base, device, out, commit):
             raw = context.request.get(artwork).body()
             assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            if 'seasons_r354' in info:
+                seasons_link = page.locator('a[href="./seasons-r354/index.html"]')
+                expect(seasons_link).to_have_text('初秋城事')
+                expect(seasons_link).to_be_visible()
             if 'quarters_r353' in info:
                 quarters_link = page.locator('a[href="./quarters-r353/index.html"]')
                 expect(quarters_link).to_have_text('六区鸟瞰')
@@ -51,6 +55,8 @@ def exercise(browser, base, device, out, commit):
                     page.set_viewport_size({'width': 320, 'height': SIZES[device]['height']})
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                     assert quarters_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
+                    if 'seasons_r354' in info:
+                        assert seasons_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     page.set_viewport_size(SIZES[device])
             if 'study_r35' in info:
                 study_link=page.locator('a[href="./study-r35/index.html"]')
@@ -139,6 +145,10 @@ def exercise(browser, base, device, out, commit):
         if info.get('quarters_r353'):
             from browser_quarters_r353 import exercise_quarters
             quarters_report = exercise_quarters(page, base, device, out, info, shots, destinations)
+            expect(hero).to_be_visible()
+        if info.get('seasons_r354'):
+            from browser_seasons_r354 import exercise_seasons
+            seasons_report = exercise_seasons(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -402,6 +412,8 @@ def exercise(browser, base, device, out, commit):
             result['study_r35'] = study_report
         if 'quarters_r353' in info:
             result['quarters_r353'] = quarters_report
+        if 'seasons_r354' in info:
+            result['seasons_r354'] = seasons_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 
