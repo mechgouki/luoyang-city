@@ -90,6 +90,10 @@ def exercise_light(page, base, device, out, info, shots, destinations):
     ready('all')
     assert page.url in (url, url + '#all')
     destinations['初秋全景'] = url
+    finish = q('#finish')
+    expect(finish).to_have_attribute('aria-pressed', 'true')
+    expect(q('#art')).to_be_visible()
+    expect(q('#stack')).to_be_hidden()
     decode(q('#art'), 'preview.jpg', (3840, 2160))
     for key in VIEWS:
         select(key)
@@ -104,6 +108,23 @@ def exercise_light(page, base, device, out, info, shots, destinations):
             expect(q('#marks text')).to_have_count(9)
             assert q('#marks text').all_text_contents() == list('123456789')
             grab('eaves')
+            # Changing the rendering must preserve the crop and eave markers.
+            # No 16K tiles should cover the 4K underpainting.
+            before = q('#plane').get_attribute('style')
+            q('#layers').click()
+            finish.click()
+            ready('tower')
+            expect(q('#stack')).to_be_visible()
+            expect(q('#tiles img')).to_have_count(0)
+            expect(q('#marks')).to_be_visible()
+            assert q('#plane').get_attribute('style') == before
+            finish.click()
+            ready('tower')
+            expect(q('#stack')).to_be_hidden()
+            expect(q('#tiles img')).to_have_count(len(visible))
+            expect(q('#marks')).to_be_visible()
+            assert q('#plane').get_attribute('style') == before
+            q('#layers').click()
             q('#count').click()
             expect(q('#marks')).to_be_hidden()
         if key == 'dawn':
@@ -126,6 +147,26 @@ def exercise_light(page, base, device, out, info, shots, destinations):
     assert set(switches.evaluate_all('els => els.map(e => e.value)')) == set(LAYERS[1:])
     expect(q('#choices input[type=checkbox]:checked')).to_have_count(10)
 
+    # Compare the finished picture with the intact underpainting at the same
+    # scale. Close the floating controls so they cannot cause the difference.
+    finish.click()
+    expect(finish).to_have_attribute('aria-pressed', 'false')
+    ready('all')
+    expect(q('#art')).to_be_hidden()
+    expect(q('#stack')).to_be_visible()
+    for name in LAYERS:
+        expect(q('#layer-' + name)).to_be_visible()
+    q('#layers').click()
+    expect(q('#choices')).to_be_hidden()
+    assert zoom() == 1
+    grab('research')
+    q('#layers').click()
+    finish.click()
+    expect(finish).to_have_attribute('aria-pressed', 'true')
+    ready('all')
+    expect(q('#art')).to_be_visible()
+    expect(q('#stack')).to_be_hidden()
+
     def toggle(key, on):
         switch = q('#choices input[value="' + key + '"]')
         switch.set_checked(on)
@@ -138,6 +179,8 @@ def exercise_light(page, base, device, out, info, shots, destinations):
         ready()
 
     toggle('water', False)
+    expect(finish).to_have_attribute('aria-pressed', 'false')
+    expect(q('#art')).to_be_hidden()
     for key in LAYERS:
         if key != 'water':
             img = q('#layer-' + key)
@@ -153,6 +196,11 @@ def exercise_light(page, base, device, out, info, shots, destinations):
     decode(q('#layer-water'), 'layers/water.webp', (3840, 2160))
     q('#choices input[value="light"]').check()
     expect(q('#choices input[type=checkbox]:checked')).to_have_count(10)
+    q('#restore').click()
+    expect(finish).to_have_attribute('aria-pressed', 'true')
+    ready('all')
+    expect(q('#art')).to_be_visible()
+    expect(q('#stack')).to_be_hidden()
     q('#layers').click()
     ready()
 
@@ -194,15 +242,23 @@ def exercise_light(page, base, device, out, info, shots, destinations):
         q(section).scroll_into_view_if_needed()
         expect(q(section)).to_be_visible()
         layout()
-    for selector, name in (('#original', 'master.jpg'), ('#bundle', 'offline.zip')):
+    downloads = ['master.jpg', 'offline.zip', 'mobile.jpg', 'finish.pdf']
+    expect(q('#original')).to_have_attribute('href', 'master.jpg')
+    expect(q('#bundle')).to_have_attribute('href', 'offline.zip')
+    for name in ('mobile.jpg', 'finish.pdf'):
+        expect(q('header nav a[href="' + name + '"]:not([download])')).to_be_visible()
+    for name in downloads:
+        link = q('#files a[href="' + name + '"][download]')
+        expect(link).to_be_visible()
         with page.expect_download(timeout=90000) as download:
-            q(selector).click()
+            link.click()
         check(name, download.value.path().read_bytes())
     for name in ('preview.jpg', 'dawn.jpg', 'geometry/control.svg', 'light/daylight.svg',
-                 'plates.json', 'atlas.pdf', *(f'layers/{key}.webp' for key in LAYERS)):
+                 'plates.json', 'atlas.pdf', 'finish.json',
+                 *(f'layers/{key}.webp' for key in LAYERS)):
         check(name)
     assert page.goto(base).ok
     return dict(status='passed', device=device, source_commit=info['source_commit'], page=url,
                 images=images, resources=resources, reloaded=['tower'], views=list(VIEWS),
-                layers=list(LAYERS), switches=10, fullscreen=True, dragged=dragged,
-                zoom=[initial, enlarged], downloads=['master.jpg', 'offline.zip'])
+                layers=list(LAYERS), switches=10, finish=True, fullscreen=True, dragged=dragged,
+                zoom=[initial, enlarged], downloads=downloads)
