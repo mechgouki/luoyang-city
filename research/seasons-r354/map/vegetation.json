@@ -1,0 +1,1097 @@
+{
+  "version": "R35.4",
+  "season": "初秋合成情景",
+  "period": [
+    516,
+    528
+  ],
+  "source_frame": {
+    "id": "r11-xian1980-source-local-aeqd",
+    "title": "西安1980来源图的共同复原绘图母框",
+    "source_crs": "EPSG:4610",
+    "datum": "Xi'an 1980",
+    "projection_pipeline": "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=aeqd +lat_0=34.7333333333 +lon_0=112.6166666667 +a=6378140 +rf=298.257",
+    "units": "m",
+    "axis_order": [
+      "east",
+      "north"
+    ],
+    "x_direction": "east",
+    "y_direction": "north",
+    "origin_longitude_latitude": [
+      112.6166666667,
+      34.7333333333
+    ],
+    "datum_transformation_performed": false,
+    "is_wgs84": false,
+    "new_field_coordinates": 0,
+    "verified_shared_controls": 0,
+    "source_bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "note": "统一绘图坐标使现有材料可联读；候选平移与转角不构成新测地配准。"
+  },
+  "source": {
+    "qgis": "https://mechgouki.github.io/luoyang-city/study-r35/data/QGIS.zip",
+    "qgis_sha256": "44317fb3dae5fcdb008bfb17f9154a72b4561c14d6e10b4acc581e7342b6e21f",
+    "index": "https://mechgouki.github.io/luoyang-city/quarters-r353/map/index353.json",
+    "index_sha256": "e8b803d536a7c4b1ac8d76b62fd03c7d3c4cd68bc5056d02d4f07303886dc123",
+    "source_files": {
+      "rebuild/inputs/land.json": "871b7416d4e22bec5bd1504657dcf2f9616a9418ac8a444ee1bed68b0bef22d5",
+      "rebuild/inputs/anchors.json": "ebc16b00dd1150d437f7504c899646612b4e5f9d6b89917e5504f1c6a60a6c5a",
+      "rebuild/inputs/plan.json": "5034726c987876a702370127a77525cb93e48e2d144ddf980f341dba3f8a7d67",
+      "rebuild/inputs/paint.json": "c0647712def9e8370d409552d9873820647827276f904fc4babcac5111fbc653"
+    }
+  },
+  "canvas": [
+    1920,
+    1160
+  ],
+  "panels": {
+    "city": [
+      42,
+      138,
+      1100,
+      930
+    ],
+    "palace": [
+      1180,
+      222,
+      329,
+      390
+    ],
+    "temple": [
+      1540,
+      222,
+      338,
+      390
+    ]
+  },
+  "projection": {
+    "rule": "u = x0 + X × s；v = y0 − Y × s。X、Y 为图面米，u、v 为 SVG 用户坐标。",
+    "city": [
+      532,
+      370,
+      0.1
+    ],
+    "palace": [
+      1081,
+      150,
+      0.413
+    ],
+    "temple": [
+      1588,
+      -1048,
+      0.924
+    ]
+  },
+  "grades": {
+    "A": "既有来源图点或道路原笔",
+    "B": "文献关系或相对尺度",
+    "C": "项目方位候选",
+    "D": "可关的试排或景观假设"
+  },
+  "scenes": [
+    {
+      "id": "01",
+      "label": "太极殿",
+      "design": "前庭开敞，树在侧院",
+      "explanation": "宫城东西侧林地复用 R32 P-GROVE 试排，不引入华林园的果林。",
+      "vegetation_grade": "D",
+      "focus": "geo-taiji-hall-reference",
+      "world": [
+        513.8658448991448,
+        -285.22730432814836
+      ],
+      "location_grade": "A",
+      "gaps": [],
+      "text_url": null,
+      "link": "../index.html#01"
+    },
+    {
+      "id": "02",
+      "label": "阊阖门",
+      "design": "留出门道和横街",
+      "explanation": "宫门两翼参照 G-YARD 试排，阙前水线待核。",
+      "vegetation_grade": "D",
+      "focus": "geo-changhe-palace-gate",
+      "world": [
+        502.5587749327586,
+        -858.9982457859894
+      ],
+      "location_grade": "A",
+      "gaps": [
+        "D13",
+        "D18",
+        "D19"
+      ],
+      "text_url": null,
+      "link": "../index.html#02"
+    },
+    {
+      "id": "03",
+      "label": "永宁寺",
+      "design": "门外槐，阶前竹草",
+      "explanation": "卷一永宁寺记栝、柏、椿、松及丛竹香草，另记门外青槐。R32 仅给院内高低层示例，未补门外株位。",
+      "vegetation_grade": "B",
+      "focus": "geo-yongning-pagoda-reference",
+      "world": [
+        138.51942677353324,
+        -1595.2901603565604
+      ],
+      "location_grade": "A",
+      "gaps": [],
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷一",
+      "link": "../index.html#03"
+    },
+    {
+      "id": "04",
+      "label": "铜驼街",
+      "design": "院落疏密相间",
+      "explanation": "街两侧宅院只表现匿名园宅和普通院落差别，不沿路连续植树。",
+      "vegetation_grade": "D",
+      "focus": "R01-P02/2",
+      "world": [
+        491.2300287163768,
+        -1568.1543771932604
+      ],
+      "location_grade": "A",
+      "gaps": [
+        "D13",
+        "D17"
+      ],
+      "text_url": null,
+      "link": "../index.html#04"
+    },
+    {
+      "id": "05",
+      "label": "洛阳大市",
+      "design": "铺前留出通路",
+      "explanation": "卷四给出大市与西北土山鱼池关系，不能据此定位池岸或推定市内成排行道树。",
+      "vegetation_grade": "D",
+      "focus": "w_dashi",
+      "world": [
+        -1783.5818346480942,
+        -2438.895851431576
+      ],
+      "location_grade": "C",
+      "gaps": [],
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷四",
+      "link": "../index.html#05"
+    },
+    {
+      "id": "06",
+      "label": "永桥与洛水",
+      "design": "滩地开敞，林木有断续",
+      "explanation": "桥南里巷和北岸寺林分读。过河方案不用于补齐古岸。",
+      "vegetation_grade": "D",
+      "focus": "bridge-N",
+      "world": [
+        464.495,
+        -3962.916
+      ],
+      "location_grade": "C",
+      "gaps": [
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷三",
+      "link": "../index.html#06"
+    }
+  ],
+  "text_locations": [
+    {
+      "id": "n_guangfeng",
+      "label": "光风园",
+      "vegetation": "苜蓿",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "herb",
+      "world": [
+        587.2868376967867,
+        1479.8429929453491
+      ],
+      "source": "《洛阳伽蓝记》卷五，禅虚寺条后，旧宣武场",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷五",
+      "source_ref": "pB12p0214a0201",
+      "catalog_ids": [
+        "n_guangfeng"
+      ],
+      "limit": "苜蓿见于园中，保留低草层，未推为全北郊的作物。"
+    },
+    {
+      "id": "ic_baiguo",
+      "label": "华林园 · 百果园",
+      "vegetation": "分林植果",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "fruit",
+      "world": [
+        1472.8644050585704,
+        174.49778942572266
+      ],
+      "source": "《洛阳伽蓝记》卷一，华林园、景阳山南",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷一",
+      "source_ref": "B12n0078_p0406a04-07",
+      "catalog_ids": [
+        "ic_baiguo"
+      ],
+      "limit": "所举仙人枣与桃均有待霜的描述。早秋不绘成满园熟果，不将园树移入前朝。"
+    },
+    {
+      "id": "ic_yijing_well",
+      "label": "义井里北门",
+      "vegetation": "桑荫与甘井",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "broad",
+      "world": [
+        1190,
+        -1011
+      ],
+      "source": "《洛阳伽蓝记》卷一，义井里北门外",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷一",
+      "source_ref": "B12n0078_p0392a08-09",
+      "catalog_ids": [
+        "ic_yijing_well"
+      ],
+      "limit": "桑荫下设井供歇脚饮水。不能据此给铜驼街的宅院定名。"
+    },
+    {
+      "id": "v2_zhengshi",
+      "label": "正始寺",
+      "vegetation": "松、柽与枳",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "pine",
+      "world": [
+        2447.457736837962,
+        -1324.9624030314185
+      ],
+      "source": "《洛阳伽蓝记》卷二，正始寺",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷二",
+      "source_ref": "CBETA B12n0077 p0116a12–14",
+      "catalog_ids": [
+        "v2_zhengshi"
+      ],
+      "limit": "僧房对林，树木古称依文献保留，不把枳解作成片食用果树。"
+    },
+    {
+      "id": "v3_jingming",
+      "label": "景明寺",
+      "vegetation": "池中萑蒲、菱藕",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "reeds",
+      "world": [
+        990,
+        -3224
+      ],
+      "source": "《洛阳伽蓝记》卷三，景明寺三池",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷三",
+      "source_ref": "CBETA B12n0077 p0143a05–08",
+      "catalog_ids": [
+        "v3_jingming"
+      ],
+      "limit": "池水植物限制在静水环境，主河不沿用这套组合。寺池不定边线。"
+    },
+    {
+      "id": "v3_qintaigong_w",
+      "label": "秦太上公西寺",
+      "vegetation": "临水林木",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "broad",
+      "world": [
+        722,
+        -3805
+      ],
+      "source": "《洛阳伽蓝记》卷三，秦太上公二寺",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷三",
+      "source_ref": "CBETA B12n0077 p0149a07–11",
+      "catalog_ids": [
+        "v3_qintaigong_w"
+      ],
+      "limit": "两寺同述临水树荫，借西寺的候选图签读方位，不按岸线连画。"
+    },
+    {
+      "id": "li_guide",
+      "label": "洛南四夷里",
+      "vegetation": "巷槐与庭树",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "broad",
+      "world": [
+        -138,
+        -5430
+      ],
+      "source": "《洛阳伽蓝记》卷三，永桥南四馆四里",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷三",
+      "source_ref": "CBETA B12n0077 p0160a07–08",
+      "catalog_ids": [
+        "li_guizheng",
+        "li_guide",
+        "li_muhua",
+        "li_muyi"
+      ],
+      "limit": "四里同用一个候选签，所述槐荫为该段里巷景象。不将四里拆成有边界的宅区。"
+    },
+    {
+      "id": "w_shouqiu",
+      "label": "寿丘里园宅",
+      "vegetation": "桃李与竹柏",
+      "location_grade": "C",
+      "text_grade": "B",
+      "glyph": "pine",
+      "world": [
+        -2847.187236302684,
+        -1327.876797185655
+      ],
+      "source": "《洛阳伽蓝记》卷四，寿丘里",
+      "text_url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷四",
+      "source_ref": "pB12p0195a0301",
+      "catalog_ids": [
+        "w_shouqiu"
+      ],
+      "limit": "园宅用落叶乔木和常绿竹柏做层次。桃李夏绿不表示早秋仍开花。"
+    }
+  ],
+  "unlocated_habitats": [
+    {
+      "name": "北邙远山",
+      "caption": "疏林 · 草坡",
+      "reason": "仅示远山层次。光风园苜蓿、北郊寺林均不外推为全山植被。",
+      "grade": "D",
+      "world": null
+    },
+    {
+      "name": "郊外田畴",
+      "caption": "青黄相间",
+      "reason": "以不同熟度示例早秋旱作田，不定作物种类、播期或田界。",
+      "grade": "D",
+      "world": null
+    },
+    {
+      "name": "河岸高处",
+      "caption": "断续树荫",
+      "reason": "树下可见低草，保留通行空隙。寺林不能外推成整条岸林。",
+      "grade": "D",
+      "world": null
+    },
+    {
+      "name": "低滩与水面",
+      "caption": "裸滩 · 浅草",
+      "reason": "留出裸滩、舟行与主水面。静水菱藕不沿洛水铺开。",
+      "grade": "D",
+      "world": null
+    }
+  ],
+  "background": {
+    "roads": [
+      "R01-P01",
+      "R01-P02",
+      "R01-P03",
+      "R02-P01",
+      "R02-P02",
+      "R02-P03",
+      "R03-P01",
+      "R03-P02",
+      "R03-P03",
+      "R04-P01",
+      "R04-P02",
+      "R04-P03",
+      "R05-P01",
+      "R05-P02",
+      "R05-P03",
+      "R05-P04",
+      "R05-P05",
+      "R05-P06",
+      "R06-P01",
+      "R06-P02",
+      "R06-P03",
+      "R07-P01",
+      "R07-P02",
+      "R07-P03",
+      "R07-P04",
+      "R07-P05",
+      "R07-P06",
+      "R08-P01",
+      "R08-P02",
+      "R08-P03",
+      "LR01",
+      "LR02",
+      "LR03",
+      "LR04",
+      "LR05a",
+      "LR05b",
+      "LR06a",
+      "LR06b",
+      "LR07a",
+      "LR07b",
+      "LR08",
+      "LR09",
+      "LR10",
+      "LR11",
+      "LR18",
+      "LR19",
+      "R26-O25-E-1",
+      "R26-O25-E-2",
+      "R26-O25-E-3",
+      "R26-O25-E-4",
+      "R26-O25-W-1",
+      "R26-O25-W-2",
+      "R26-O25-W-3",
+      "R26-O25-W-4",
+      "R26-O25-W-5",
+      "TX26-T23",
+      "TX26-T10-N",
+      "TX26-T10-B",
+      "TX26-T22",
+      "TX26-T16",
+      "S26-XUAN-APP",
+      "S26-SIYI-APP"
+    ],
+    "water": [
+      {
+        "key": "S26-LUO-NW",
+        "kind": "luo_bank",
+        "grade": "C"
+      },
+      {
+        "key": "S26-LUO-SW",
+        "kind": "luo_bank",
+        "grade": "C"
+      },
+      {
+        "key": "S26-LUO-NE",
+        "kind": "luo_bank",
+        "grade": "C"
+      },
+      {
+        "key": "S26-LUO-SE",
+        "kind": "luo_bank",
+        "grade": "C"
+      },
+      {
+        "key": "S26-YI-N",
+        "kind": "yi_bank",
+        "grade": "C"
+      },
+      {
+        "key": "LW01",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW02",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW03",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW04",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW05",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW06",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW07",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW08",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW09",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW10",
+        "kind": "canal",
+        "grade": "C"
+      },
+      {
+        "key": "LW11a",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW11b",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW11c",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW11d",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW11e",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW11f",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW12a",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW12b",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "LW12c",
+        "kind": "moat",
+        "grade": "C"
+      },
+      {
+        "key": "YN11-DITCH-E-W-P01",
+        "kind": "ditch",
+        "grade": "A"
+      },
+      {
+        "key": "YN11-DITCH-E-E-P01",
+        "kind": "ditch",
+        "grade": "A"
+      }
+    ],
+    "walls": [
+      "geo-inner-wall-aboveground",
+      "geo-inner-wall-underground",
+      "geo-palace-walls",
+      "geo-jinyong-bing-wall",
+      "geo-yongning-temple-walls"
+    ],
+    "cross": "S26-YONG-CROSS"
+  },
+  "all_gaps": [
+    {
+      "id": "D01",
+      "label": "建春门外 · 阳渠",
+      "road": "LR07a",
+      "one": "LW09",
+      "two": "LW10",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          2744.52,
+          -136.49
+        ],
+        [
+          2788.89,
+          -224.06
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D02",
+      "label": "建春门 · 东壕北端",
+      "road": "LR07a",
+      "one": "LW08",
+      "two": "LW12a",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          2187.96,
+          -58.94
+        ],
+        [
+          2357.0,
+          -197.08
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D03",
+      "label": "东阳门 · 东壕",
+      "road": "LR08",
+      "one": "LW12a",
+      "two": "LW12b",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          2294.67,
+          -863.32
+        ],
+        [
+          2280.58,
+          -965.84
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D04",
+      "label": "青阳门 · 东壕与宅名遮叠",
+      "road": "LR09",
+      "one": "LW12b",
+      "two": "LW12c",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          2133.3,
+          -2174.03
+        ],
+        [
+          2135.4,
+          -2569.18
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D05",
+      "label": "承明门 · 西壕",
+      "road": "LR04",
+      "one": "LW11a",
+      "two": "LW11b",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          -449.96,
+          614.95
+        ],
+        [
+          -464.09,
+          519.75
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D06",
+      "label": "阊阖门 · 西壕",
+      "road": "LR03",
+      "one": "LW11b",
+      "two": "LW11c",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          -534.32,
+          -36.76
+        ],
+        [
+          -511.64,
+          -175.68
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D07",
+      "label": "西阳门 · 西壕",
+      "road": "LR02",
+      "one": "LW11c",
+      "two": "LW11d",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          -508.23,
+          -819.62
+        ],
+        [
+          -514.96,
+          -929.42
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D08",
+      "label": "西明门 · 西壕",
+      "road": "LR01",
+      "one": "LW11e",
+      "two": "LW11f",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          -493.55,
+          -2209.89
+        ],
+        [
+          -485.8,
+          -2290.35
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D09",
+      "label": "大夏门 · 北侧水道",
+      "road": "LR05a",
+      "one": "LW06",
+      "two": "LW07",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          346.01,
+          926.51
+        ],
+        [
+          411.99,
+          904.91
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D10",
+      "label": "广莫门 · 北侧水道",
+      "road": "LR06a",
+      "one": "LW07",
+      "two": "LW08",
+      "status": "分居路笔两侧",
+      "points": [
+        [
+          1324.77,
+          1268.3
+        ],
+        [
+          1412.66,
+          1254.13
+        ]
+      ],
+      "note": "路笔两侧均有水笔，尚缺渡水方式及同层证据。"
+    },
+    {
+      "id": "D11",
+      "label": "西郭中门 · 长分沟",
+      "road": "LR02",
+      "one": "LW01",
+      "two": "LW02",
+      "status": "投影超出可见路段",
+      "points": [
+        [
+          -4569.65,
+          -797.21
+        ],
+        [
+          -4569.14,
+          -892.34
+        ]
+      ],
+      "note": "垂足越出可见路段，不能据此延长。"
+    },
+    {
+      "id": "D12",
+      "label": "西郭南门 · 长分沟",
+      "road": "LR01",
+      "one": "LW02",
+      "two": "LW03",
+      "status": "投影超出可见路段",
+      "points": [
+        [
+          -4145.89,
+          -2053.61
+        ],
+        [
+          -4167.42,
+          -2134.22
+        ]
+      ],
+      "note": "垂足越出可见路段，不能据此延长。"
+    },
+    {
+      "id": "D13",
+      "label": "宫前丁字口",
+      "road": "",
+      "one": "R01-P01",
+      "two": "R01-P02",
+      "status": "未接续",
+      "note": "横街穿过纵三断口。不得以延线交点代替路口实测位置。",
+      "points": [
+        [
+          503.9244309771354,
+          -876.1155357319856
+        ],
+        [
+          502.93799154268874,
+          -926.5801959069727
+        ]
+      ]
+    },
+    {
+      "id": "D14",
+      "label": "内城纵道至门外",
+      "road": "",
+      "one": "R01-P03",
+      "two": "S26-XUAN-APP",
+      "status": "未接续",
+      "note": "异图接续，南门门洞和路面待核。",
+      "points": [
+        [
+          473.8552869885486,
+          -2489.618154370846
+        ],
+        [
+          470.178,
+          -2885.407
+        ]
+      ]
+    },
+    {
+      "id": "D15",
+      "label": "永桥北岸",
+      "road": "",
+      "one": "S26-XUAN-APP",
+      "two": "S26-YONG-CROSS",
+      "status": "未接续",
+      "note": "同图线笔有遮挡，桥头未定。",
+      "points": [
+        [
+          464.686,
+          -3926.762
+        ],
+        [
+          464.495,
+          -3962.916
+        ]
+      ]
+    },
+    {
+      "id": "D16",
+      "label": "永桥南岸",
+      "road": "",
+      "one": "S26-YONG-CROSS",
+      "two": "S26-SIYI-APP",
+      "status": "未接续",
+      "note": "同图南端与馆里之间未接续。",
+      "points": [
+        [
+          462.55,
+          -4331.725
+        ],
+        [
+          454.77,
+          -4541.413
+        ]
+      ]
+    },
+    {
+      "id": "D17",
+      "label": "铜驼街南段",
+      "road": "",
+      "one": "R01-P02",
+      "two": "R01-P03",
+      "status": "未接续",
+      "note": "规划图第三笔与中段之间留白。",
+      "points": [
+        [
+          474.9874123750329,
+          -2415.5909377735243
+        ],
+        [
+          474.59480028433825,
+          -2440.8287507877862
+        ]
+      ]
+    },
+    {
+      "id": "D18",
+      "label": "宫前横街西端",
+      "road": "",
+      "one": "R02-P02",
+      "two": "R02-P03",
+      "status": "未接续",
+      "note": "西阳门以西，保留图示笔端。",
+      "points": [
+        [
+          -443.5778282694076,
+          -883.7731963739653
+        ],
+        [
+          -468.0329032021678,
+          -883.0952790534157
+        ]
+      ]
+    },
+    {
+      "id": "D19",
+      "label": "宫前横街东端",
+      "road": "",
+      "one": "R02-P01",
+      "two": "R02-P02",
+      "status": "未接续",
+      "note": "东阳门以东，保留图示笔端。",
+      "points": [
+        [
+          2221.1465779047758,
+          -946.1946983941037
+        ],
+        [
+          2172.2448182566372,
+          -944.6421683184441
+        ]
+      ]
+    },
+    {
+      "id": "D20",
+      "label": "大夏门外北路",
+      "road": "",
+      "one": "LR05a",
+      "two": "LR05b",
+      "points": [
+        [
+          393.48,
+          1636.57
+        ],
+        [
+          400.6,
+          1673.2
+        ]
+      ],
+      "status": "同图分笔",
+      "note": "按原图笔序比较前笔末端与后笔首端。读图空白不用于推定失路长度或桥位。"
+    },
+    {
+      "id": "D21",
+      "label": "广莫门外北路",
+      "road": "",
+      "one": "LR06a",
+      "two": "LR06b",
+      "points": [
+        [
+          1649.45,
+          2140.83
+        ],
+        [
+          1656.41,
+          2206.72
+        ]
+      ],
+      "status": "同图分笔",
+      "note": "按原图笔序比较前笔末端与后笔首端。读图空白不用于推定失路长度或桥位。"
+    },
+    {
+      "id": "D22",
+      "label": "建春门外东郭",
+      "road": "",
+      "one": "LR07a",
+      "two": "LR07b",
+      "points": [
+        [
+          5591.51,
+          -216.54
+        ],
+        [
+          5672.0,
+          -216.12
+        ]
+      ],
+      "status": "同图分笔",
+      "note": "按原图笔序比较前笔末端与后笔首端。读图空白不用于推定失路长度或桥位。"
+    },
+    {
+      "id": "D23",
+      "label": "马市石桥北路口",
+      "road": "",
+      "one": "TX26-T10-N",
+      "two": "TX26-T10-B",
+      "points": [
+        [
+          2678.07,
+          -122.04
+        ],
+        [
+          2674.29,
+          -172.21
+        ]
+      ],
+      "status": "同图分笔",
+      "note": "按原图笔序比较前笔末端与后笔首端。读图空白不用于推定失路长度或桥位。"
+    },
+    {
+      "id": "D24",
+      "label": "东石桥南北两笔",
+      "road": "",
+      "one": "TX26-T10-B",
+      "two": "TX26-T22",
+      "points": [
+        [
+          2669.11,
+          -264.24
+        ],
+        [
+          2667.71,
+          -306.11
+        ]
+      ],
+      "status": "同图分笔",
+      "note": "按原图笔序比较前笔末端与后笔首端。读图空白不用于推定失路长度或桥位。"
+    }
+  ],
+  "r32": {
+    "source": "https://mechgouki.github.io/luoyang-city/landscape-r32/placements.csv",
+    "placements_sha256": "264346fd9100190a39ed29d127a16d43ef97dee4cb5e5d6cabe68ac900337b1b",
+    "original_season": "初夏，西南来光。树色、光线和地表色调均为评审设定。",
+    "count": 474,
+    "kinds": {
+      "roof": 55,
+      "broad": 271,
+      "pine": 89,
+      "bamboo": 25,
+      "herb": 34
+    },
+    "groups": {
+      "P-HALL": 2,
+      "P-W": 7,
+      "P-E": 16,
+      "G-W": 8,
+      "G-E": 7,
+      "T-W": 8,
+      "T-E": 7,
+      "P-GROVE": 175,
+      "G-YARD": 109,
+      "T-EAVES": 76,
+      "T-STEP": 59
+    },
+    "reuse": "沿用原稿平面位置，不沿用初夏色调。图元不作历史计数。",
+    "id_lookup": "SVG data-r32 与 R32 的 id 同名，完整数据见 QGIS.zip 中 rebuild/inputs/land.json 的 placements。"
+  },
+  "changes": {
+    "new_plant_coordinates": 0,
+    "new_field_points": 0,
+    "new_water_links": 0,
+    "additional_territorial_boundaries": 0
+  }
+}

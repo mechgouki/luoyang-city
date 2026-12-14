@@ -39,11 +39,11 @@ def revise(path, raw):
     return raw.replace(AFTER, AFTER + NAV, 1).replace(b'</head>', MOBILE + b'</head>', 1)
 
 
-def manifest():
+def manifest(src=SRC, required=REQUIRED):
     """Only publish explicitly listed, portable relative paths."""
-    raw = (SRC / 'manifest.json').read_bytes()
+    raw = (src / 'manifest.json').read_bytes()
     hashes = json.loads(raw)
-    assert REQUIRED <= hashes.keys(), REQUIRED - hashes.keys()
+    assert required <= hashes.keys(), required - hashes.keys()
     for path, digest in hashes.items():
         assert path.split('/')[0] not in ('archive', 'offline.zip', 'manifest.json'), path
         assert all(re.fullmatch(r'[\w-][\w.-]*', part) for part in path.split('/')), path
@@ -65,6 +65,9 @@ def bundle(files):
 
 
 def restore(info, read):
+    if 'seasons_r354' in info:
+        from seasons_r354 import restore as restore_seasons
+        info, read = restore_seasons(info, read)
     if KEY not in info:
         return info, read
     old = {k: read(ARCHIVE + k) for k in (*MUTABLE, 'build-info.json')}

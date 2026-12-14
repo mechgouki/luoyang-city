@@ -174,6 +174,11 @@ SITE = [
         ('python', 'tools/quarters_r353.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_quarters_r353*.py'),
     ]),
+    ('R35.4 early autumn vegetation, weather evidence and urban life', [
+        ('node', '--check', 'research/seasons-r354/reader.js'),
+        ('python', 'tools/seasons_r354.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_seasons_r354*.py'),
+    ]),
 ]
 
 
