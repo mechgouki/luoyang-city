@@ -43,6 +43,10 @@ def exercise(browser, base, device, out, commit):
             raw = context.request.get(artwork).body()
             assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            if 'study_r35' in info:
+                study_link=page.locator('a[href="./study-r35/index.html"]')
+                expect(study_link).to_have_text('叠合与建筑')
+                expect(study_link).to_be_visible()
             if has_bird:
                 bird_link = page.locator('a[href="./bird-r34/index.html"]')
                 expect(bird_link).to_have_text('盛时鸟瞰')
@@ -118,6 +122,10 @@ def exercise(browser, base, device, out, commit):
             from browser_bird_r34 import panorama
             bird_report = panorama(page, base, device, out, info, shots, destinations)
             bird_report['homepage'] = bird_home
+            expect(hero).to_be_visible()
+        if info.get('study_r35'):
+            from browser_study_r35 import exercise_study
+            study_report = exercise_study(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -377,6 +385,8 @@ def exercise(browser, base, device, out, commit):
                       destinations=destinations, screenshots=shots, page_errors=errors)
         if has_bird:
             result['bird_r34'] = bird_report
+        if 'study_r35' in info:
+            result['study_r35'] = study_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 

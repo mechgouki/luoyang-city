@@ -163,6 +163,12 @@ SITE = [
         ('python', 'tools/bird_r34.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_bird_r34.py'),
     ]),
+    ('R35.1 camera registration and R35.2 Northern Wei building typology', [
+        ('node', '--check', 'research/study-r35/site/reader.js'),
+        ('python', 'tools/study_r35.py'),
+        ('python', 'research/study-r35/qa/audit35.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_study_r35.py'),
+    ]),
 ]
 
 
