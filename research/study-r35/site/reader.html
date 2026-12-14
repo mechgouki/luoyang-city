@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>北魏洛阳 · 全城空间校核与建筑图谱</title><style>@@CSS@@</style></head>
+<body><header><div class="bar">
+<a class="brand" href="@@ROOT@@"><i>洛</i>盛时洛阳</a>
+<nav><a id="mapLink" href="#map">全城叠合</a><a id="typeLink" href="#types/taiji">建筑图谱</a><a href="#files">下载</a></nav></div></header>
+<main><section id="map">
+<div class="lead"><div><small>R35.1　 /　 北魏　516 — 528</small><h1>全城空间校核</h1></div><p>沿用首页从南向北的视角。先用内城两角和横街两端定框，再看宫殿、寺塔和南郊各自偏在哪里。</p></div>
+<div class="toolbar"><div id="back"><button data-back="view">写实第三稿</button><button data-back="home">首页原图</button><button data-back="paper">透视底稿</button></div><div id="views"><button data-zoom="frame">原幅</button><button data-zoom="core">宫寺</button><button data-zoom="south">洛水</button><button data-zoom="all">含画外</button></div></div>
+<div class="desk">
+<div class="board"><div id="sheet">@@MAP@@</div>
+<div class="legend"><span><b class="red"></b>图上读点</span><span><b></b>平面投影</span><span><b class="violet"></b>候选</span><span class="legendline">连线表示偏差</span><span class="right">北 ↑　东 →</span></div></div>
+<aside id="panel"><small>图层与读法</small>
+<label class="fade">底图浓度 <input aria-label="底图浓度" type="range" id="opacity" min="0" max="100" value="59"><output id="amt">59%</output></label>
+<div id="boxes"></div><div id="focus"></div>
+<button class="subtle" id="reset">恢复第三稿对照</button></aside></div>
+<div class="notes"><article><small>01　/　比例</small><h3>宫内进深被拉长</h3><p>从太极殿台基至阊阖门，第三稿上下相隔 193 像素，同框投影约 77 像素。两段相差约 116 像素，整座宫城一起平移仍会留下这处偏差。</p></article>
+<article><small>02　/　朝向</small><h3>寺塔在路西，南门需再对齐</h3><p>第三稿从阊阖门到塔基向西 91、向南 101 像素。投影向西约 70、向南约 102 像素。塔基至寺南门的纵向间隔在画中又多了约 13 像素。</p></article>
+<article><small>03　/　范围</small><h3>本方案的南岸超出原幅</h3><p>把北、南两段岸线分别投影，保留轴路处的缺口。在约束透视下，桥南端低于原画框约 28 像素，改用仿射则回到框内。选择「含画外」检查。不能据此移动古河道。</p></article></div>
+<h2>逐点核读</h2><p class="intro" id="deltaCaption"></p><div class="scroll"><table><thead><tr><th>对象</th><th>用途</th><th>图上读点</th><th>投影位置</th><th>横差</th><th>纵差</th><th>距离</th><th>估读半径</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>配准方法、适用范围与不确定性</summary><p>两图均为 1672 × 941。以首页北墙两端与宫前横街两端的轮廓为约束。西、东侧交点暂按西阳门、东阳门一带比对，北墙转折从 R33.9 墙线取样。这四处只是形态对应，未获共用的实测控制点。</p>
+<p>将首页框架固定后，另选四处建筑地面点复核。首页定框点的平面投影均方根差为 8.0 像素，第三稿四个复核点为 87.1 像素。候选门、桥不计入这两项。第二组读点独立定框后，四个复核点投影各变化不足 2 像素，仍有认点和画幅取舍引起的系统差别。</p>
+<p>项目母框上殿、门参照点相距约 574 米，<a href="https://lykgyjy.museumcloud.com.cn/xueshu/739.html">洛阳市考古研究院的发掘介绍</a>记两遗址相距约 460 米。两处量距端点与图源比例须另核，均不据此校改原始坐标。资料、图例及计算式见<a href="README.md">校核说明</a>。</p></details>
+<details><summary>路水、植被与地形的取舍</summary><p>62 段道路与 26 笔水线均承接 R34，经 R33.9 母框重投。土黄色长虚线为后出或其他复原路笔，青黑色虚线为地下墙段，蓝色虚线为复原水线。24 组断口仅标端点。宫门与寺塔有尺度参照，R32 的 53 处匿名房屋及 419 处植被可分别开关。</p>
+<div id="profiles">@@PROFILES@@</div><p>三条现代地表南北剖面只用于检查远山、盆地和南部起伏。各线从左至右为北至南，全长 21.6 千米，纵轴共用 100 至 330 米。避开现代地表与西安 1980 图源坐标的直接混用。<br><span class="credit">@@NOTICE@@</span></p></details>
+</section>
+<section id="types" hidden><div class="lead"><div><small>R35.2　 /　 七类　十三图</small><h1>北魏建筑图谱</h1></div><p>从台基、门道、柱网读到屋面与院落。每图自定比例，细部按证据逐条说明。匿名组合不落在城图的具体地址上。</p></div>
+<div id="families"></div><div id="variants"></div>
+<div id="plate"><div class="illustration"><a id="vector" target="_blank" rel="noreferrer"><img id="drawing" alt=""></a><div class="legend"><span id="index"></span><span>点击图面查看矢量原图</span><a class="right" id="save" download>下载 SVG ↓</a></div></div>
+<aside id="description"></aside></div>
+<div id="sources"></div>
+<details><summary>如何识别证据等级和时代差异</summary><p>A 为原图或遗址能约束的部分，B 为文献、图像或遗存引导的复原，C 为一种待核方案，D 为匿名组合或景观试排。每一处屋面与上层都需另判，不能因基址明确就把全楼升为 A。</p><p>檐角参考云冈仿木石刻与龙门古阳洞造像龛，青灰瓦的色泽参照洛阳出土瓦件。保留扇列、平列的变化。屋顶没有套用后世官式彩画、统一琉璃瓦、成套脊兽、明清斗口比例或宋式材分制度。跨地区与跨年代的比照都在来源下列明。</p></details></section>
+<footer id="files"><div><small>资料下载　/　研究图 1.0</small><h2>带走图纸与依据</h2><p>离线包解压后打开 index.html。打印图册、矢量原稿、研究资料和 QGIS 工程可分别使用。</p></div>
+<div class="links"><a href="atlas.pdf" id="pdf">图册 PDF</a><a href="data/QGIS.zip" download>QGIS 工程</a><a href="data/residuals.csv" download>逐点差值 CSV</a><a href="evidence/sources.md">文献索引</a><a href="data/registration.svg" download>透视线稿 SVG</a><a href="@@DL@@" id="zip" download>完整离线包</a></div></footer>
+<div class="end"><a href="@@ROOT@@plan-r339/index.html">R33.9 全城平面</a><a href="@@ROOT@@bird-r34/index.html">R34 盛时鸟瞰</a><a href="@@ROOT@@">返回首页 ↑</a></div></main><script id="study" type="application/json">@@DATA@@</script><script>@@JS@@</script></body></html>
