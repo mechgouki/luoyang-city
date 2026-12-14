@@ -169,6 +169,11 @@ SITE = [
         ('python', 'research/study-r35/qa/audit35.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_study_r35.py'),
     ]),
+    ('R35.3 six Northern Wei Luoyang aerial studies and offline edition', [
+        ('node', '--check', 'research/quarters-r353/reader.js'),
+        ('python', 'tools/quarters_r353.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_quarters_r353*.py'),
+    ]),
 ]
 
 

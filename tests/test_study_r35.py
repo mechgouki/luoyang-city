@@ -18,12 +18,14 @@ class Study(unittest.TestCase):
         self.assertEqual(json.loads(read('release.json'))[pub.KEY],pub.metadata())
         for k in pub.FILES:self.assertEqual(self.info['files_sha256'][pub.FOLDER+k],pub.sha(src(k)))
     def test_reverse(self):
-        prior,old=pub.restore(self.info,read)
+        from quarters_r353 import restore as restore_quarters
+        info,read_study=restore_quarters(self.info,read)
+        prior,old=pub.restore(info,read_study)
         self.assertNotIn(pub.KEY,prior)
         self.assertIn('bird_r34',prior)
         for h in pub.MUTABLE[:2]:
             self.assertEqual(read(h).count(pub.NAV),1)
-            self.assertEqual(read(h).replace(pub.NAV,b''),old(h))
+            self.assertEqual(read_study(h).replace(pub.NAV,b''),old(h))
             self.assertEqual(plan_r33.strip_home(read(h)),plan_r33.strip_home(old(h)))
         self.assertEqual(read('high-view-r30/shengshi.webp'),src('ref/home.webp'))
         for k,h in prior['files_sha256'].items():

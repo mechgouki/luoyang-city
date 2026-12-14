@@ -32,7 +32,10 @@ def strip_home(body):
     from plan_r339 import NAV as PLATE_NAV
     from bird_r34 import NAV as BIRD_NAV
     from study_r35 import NAV as STUDY_NAV
-    return body.replace(STUDY_NAV,b'').replace(BIRD_NAV,b'').replace(PLATE_NAV,b'').replace(OUTER_NAV,b'').replace(NAV,b'')
+    from quarters_r353 import NAV as QUARTERS_NAV, MOBILE as QUARTERS_MOBILE
+    for token in (QUARTERS_NAV, QUARTERS_MOBILE, STUDY_NAV, BIRD_NAV, PLATE_NAV, OUTER_NAV, NAV):
+        body=body.replace(token,b'')
+    return body
 
 def revise(path,raw):
     if path=='release.json':
