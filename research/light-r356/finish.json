@@ -1,0 +1,155 @@
+{
+  "version": "light-r356.2",
+  "research": "R35.6 精绘与对照图版 1.1",
+  "period": [
+    516,
+    528
+  ],
+  "input_commit": "2e0f1c3fa7396a5e32d4cc29eac24519edda73b6",
+  "dimensions": [
+    15360,
+    8640
+  ],
+  "input_sha256": "dcd27bf6b7e8184aa586f933dead76cc00cf9a9212d3cc9243b79021a3ea4ac5",
+  "layers_sha256": "aabb8d1b7a2925458db191f1ce3e75b1ff9473f3bce8dc8b205f7894d77d679b",
+  "master_sha256": "6079a4304cded3b962437f365de06c7a6ef7fba431aeff9e225180115418b901",
+  "preview_sha256": "e4c4d1284f3652af5615d11e5568e31b2137a63e01e32133f590b1f7e741a349",
+  "mobile_sha256": "4299d2bc049527f09e4d6aee717f3598c4b4224a1653bc13cdc75817b1b1ffd9",
+  "working_rgb_sha256": "9d4e7fe00c8e472317a93e95bd11d8512e7c0c4ef19caaa40f9a082cd3242a84",
+  "desktop_tiles": [
+    8,
+    8
+  ],
+  "tile_dimensions": [
+    1920,
+    1080
+  ],
+  "samples_per_pixel": 3,
+  "archive": "https://github.com/mechgouki/luoyang-city/tree/evidence/r356-finish-20261215/evidence/r356-finish/2026-12-15",
+  "production": "初秋真太阳时九时的二维情景。将上一版画幅、街道、水系及植被掩膜与九组生成式局部绘稿配合使用。用局部控制点校正三殿、宫门、寺院和宣阳门方向，用连续场组织色调、林冠和水纹。九层塔采用原矢量图元。细部绘稿分辨率各异，15360 × 8640 为合成画幅尺寸。",
+  "limits": "精绘合成为一个可关闭的情景层。原十一层分别保留。原线位、候选位置和断口均由定位层表达。精绘不会给底图补点或接水。屋数、巷口、岸滩、树影、门桥细部及人物皆不能用作历史测量。",
+  "registration": "geometry/anchors.json",
+  "evidence_levels": "study.html#ground",
+  "gap_count": 24,
+  "controls": 28,
+  "new_field_points": 0,
+  "new_water_links": 0,
+  "tower": {
+    "anchor": [
+      7161.572,
+      4340.221
+    ],
+    "storeys": 9,
+    "eaves": 9,
+    "eave_y": [
+      4326.8,
+      4294.96,
+      4265.87,
+      4239.48,
+      4215.26,
+      4192.9,
+      4172.38,
+      4153.69,
+      4129.8
+    ],
+    "note": "塔身纵向作显示加高，刹盘另计。"
+  },
+  "checks": [
+    "初稿辨认拼接痕、宫前白线、渠水色调、道路与池水冲突及桥头伸缩。",
+    "二稿按水域重新计算明暗，分开池面和道路着色，去掉宫前亮线，保持浮桥两端留缝。",
+    "三稿校正洛水岸线双边和林冠过渡，去除水面局部拉伸。",
+    "四稿校正街面人物比例、滩地深浅与水纹连续性，再导出两档预览、原幅及切片。"
+  ],
+  "materials": {
+    "palace": {
+      "title": "太极殿、东西堂、宫门与双阙",
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "d2c76c4273bac00d0fd1e730e2605db4b7d32d3c4116d1346583a78ba878d249",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. FOUR to THREE landscape format. This is a detail of the court district. Keep precise geometry, two high straight ochre palace enclosure walls at x=31 and 87 percent; at bottom center matching gate with double turrets at 46% across 84% down, 2 progressively smaller interior gates, spacious bare cream processional rectangle leading to a SINGLE great audience timber hall at 47.5% across 33% down flanked east and west by two auxiliary smaller halls, preserve the spacing. The north-south ceremonial court must remain open. Bring the empty sandy gardens to life with noble pines and fruit groves, service garden courtyards and tiny scattered people, retain roads, do not add water. Restrained monumental grandeur, no pagoda.",
+      "guide": "palace.jpg"
+    },
+    "temple": {
+      "title": "永宁寺院落与铜驼街，塔另绘",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "c29fda103ba62277f551bd0e8c7fdc7048ed664f59bd7f24b5af99e3bc298027",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Exactly square. One very important change. REMOVE THE RED TOWER and its shadow entirely leaving just the small square pale stone platform plinth of the tower exactly where the base was at x=39.8% y=61.5% of the image. Tower will be drawn onto its base in a separate step by hand. Preserve square temple enclosure with its gates viewed obliquely. Only one low Buddhist hall just north of the newly bare platform. Quiet dusty open courtyard, restrained stone paths and clusters of cypress trees, pilgrims. DO NOT make any tower. Main wide imperial avenue runs down right side, lined in two neat rows of clipped roadside trees with tiny people between. All around, extremely detailed panorama of many small early sixth century low courtyard houses among gardens. Hundreds of irregular lived-in timber and stone houses of rich and poor, some with straw, others grey roof tiles. Retain original scale of small buildings.",
+      "guide": "temple.jpg"
+    },
+    "market": {
+      "title": "西郭市肆，按方位取景",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "94f360330782fbd91f5b315a7b18d743225a82dd7da1a83907b90aba0e902947",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Landscape image 3:2. Add a lively, dense but very tiny and distant local marketplace strictly INSIDE only the middle city block, SOUTH (below) of the long east-west road with center around x50% y65%, roughly 32% of image width. The rest stays residential. Hundreds of very small trade stalls and clustered tiny low awnings of warm undyed hemp and dark ochre linen in loose rows, herds of oxen, merchants, tiny buyers and baskets seen from far above, dusty alleys. The other blocks keep houses and enclosed walls. Everything extremely small. No signage. No towers. Do not zoom in, angle and overall composition fixed.",
+      "guide": "market.jpg"
+    },
+    "bridge": {
+      "title": "永桥与滩岸，保留候选跨度",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "9ab41ab6fd1fd6399701ee9b4081897364e6024b840a61299d169093823465ce",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Exactly landscape format 3:2. Keep the same wide rippling BLUE GREEN river, angle and precise outline of these sandbanks, exactly same VERY narrow primitive wooden pontoon bridge carried on numerous small wooden boats NO PIERS. Tiny people fording across it, bridge runs perfectly vertically down at 50% from y=30% to y=69%. Width just 2% of image, NO TOWER GATES on bridge. North approach with tiny crowds and carts; very few tiny small timber boats on the river casting little wakes. River flows across left to right, rich blue gray green reflecting sky with wavy streaks of current, rippling sun, riparian soil and pebbles, lush irregular early autumn willow trees along both shores, No riverboats with tall sails. No stone arches.",
+      "guide": "river.jpg"
+    },
+    "district": {
+      "title": "匿名院宅及街景材质",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "42086d198cd8931c2e4221de91f2ab0ca78f499735160f2d3c482607dbb98080",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Landscape 3:2. Replace the wall and canal in the middle with more small residential and commercial streets. Fill entire view, edge to edge, with fine texture of an extremely dense thriving period city district with hundreds of different VERY SMALL single-story Chinese houses with a real variety of organically arranged walled courtyards, gardens, trees, craft industries, small lanes, sophisticated elite compounds with tiled grey roofs and courtyards, modest timber houses with straw roofs and outbuildings and occasional mature trees. High density, half occupied by grey or brown roofs, quarter by trees. Mix of wealth. Keep reference size of individual houses VERY small ~2% width of whole photo each. No palaces or pagodas, no outer wall, no water, no main avenues, full plate of a fine grained dense urban fabric gathered in irregular blocks. View from high enough overhead that we only see front facade and side facades as short narrow lines.",
+      "guide": "house.jpg"
+    },
+    "farm": {
+      "title": "田畴、农舍与田埂",
+      "pixels": [
+        1881,
+        836
+      ],
+      "sha256": "6baf4ef2a787314c35f1e616733f47efce7699a624b7de5a9c5bca9362f4dc19",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Landscape 2.25 to 1. Real period agriculture of millet, beans, hemp, harvested grain and sesame in a mix of tawny yellow, dry earth, olive and fresh fresh greens. Very high sky aerial view of a rural patchwork with closely spaced narrow cultivated rows and thin irregular dikes between garden plots. Varied texture by plot. Add small clusters of willows and bushy leafy elm trees particularly along tracks and margins, irregular patches of dense leafy trees, one tiny village at the extreme top left, the rest should be cropland and sheltering groves. No paddies, no terraces, no tracks of mechanized agriculture.",
+      "guide": "farm.jpg"
+    },
+    "hills": {
+      "title": "邙山方向的远景设色",
+      "pixels": [
+        2172,
+        724
+      ],
+      "sha256": "8644ca16ab448c8a9476594735bdfd35825722e4edc66520a329fbbf96b3f0b9",
+      "prompt": "Very wide panoramic landscape ratio 3.5:1 or as wide as possible. Transform the sample painting into an extremely believable detailed aerial photograph of rural loess ridges in Henan China as seen in early autumn at 9am, lit from the right, distant atmospheric perspective beautifully natural cinematic color. Keep the same composition, tiny hint of pale glowing soft sky at top. Top 50 percent: long horizontal layers of LOW rolling, eroded foothills receding in morning haze, irregular gullies and sloping sunny grassland with scattered mixed olive green early autumn woodland on the closer ridges. Middle horizontal ribbon of silver blue woodsmoke in dales, some glint of morning sun. Lower 50% filled with densely forested terrain and some patchwork of golden fields and tiny farmsteads on flat plain of planted trees at foot of distant hills; late summer trees still predominantly green. North China in the sixth century. No towers, fantasy mountains, modern things, electric cables, modern buildings, highways, tall snow peaks, dramatic clouds, visible water or city. Razor sharp high fidelity photographic detail. No text, no border.",
+      "guide": "hills.jpg"
+    },
+    "xuanyang": {
+      "title": "宣阳门方向示意与街道",
+      "pixels": [
+        1831,
+        859
+      ],
+      "sha256": "9254e3543b88be9c22326a45400db2d44e7f5ee1849759010815f124c05ca9ab",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Landscape 2:1. One small red-timbered simple gatehouse with straight, very dark gray tile roof, three openings in a tawny earthen podium centered exactly at 49% across 48% down, and a very wide imperial avenue spreading vertically across the entire photo top to bottom under the gatehouse. NO wall across the city, no moat, do not add towers or bridges or walls around gate. The outer portions of the image on both sides of the gate must have hundreds of VERY small diverse Chinese courtyard dwellings, yards, orchards, fields, short little walls and gardens. Small clusters of people, travelers and ox-drawn wagons and busy hawkers along the avenue. The gate must remain VERY SMALL only 4% of image width. Keep the exact perspective of the reference. Overhead aerial, do not zoom or tilt.",
+      "guide": "gate.jpg"
+    },
+    "canopy": {
+      "title": "河岸、林地与庭院树冠",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "0aca1bc3e341e7478d8a248c434855d62397b206539d57eaa6c3048ce6a0f70e",
+      "prompt": "Use the reference image as a locked architectural underdrawing. Render an extraordinarily natural photographic aerial image of a 6th-century Northern Wei capital, Luoyang in northern China. Paint literally the exact same crop, high angle looking down from south, no horizon, no zoom, original axis, exact placement, sizes and number of important structures. This is a single aerial detail, fills frame, no frame, no text, no labels, no symbols, no modern objects. Completely replace flat schematic materials and shadows with remarkably photorealistic textures, light and craftsmanship, indistinguishable from an actual very high altitude photograph, sharp, exceptionally detailed throughout. Rich true colors, early autumn in late morning after a dry week, warm clear sunlight from LOWER RIGHT gives defined shadows toward upper left, cool blue gray smoked tile roofs on red-brown timber and pale earth plaster, very subtle upturn on low pitched eaves, straw and ochre rammed-earth walls uncrenellated. Broad natural variety of mature willow, elm, scholar tree, cypress and fruit groves in mossy olive and deep pine green with occasional hint of yellow, many irregular worn pale buff paths, no perfect circles. Subtle life small figures wearing robes and ox carts true to scale. No grand late dynastic palaces, golden roofs, modern people, ornamental rooflines, paved plaza, surrounding mountains or haze. Produce a landscape 3:2. This is a MATERIAL SAMPLE only, no need to lock the geometry. REPLACE EVERY feature in the original except trees and dense riparian woodland: cover the entire canvas edge to edge with a real-looking natural woodland canopy of large varied riparian trees at the same small scale as in the reference. No horizon. No visible river, no people, no tracks, no open fields, no houses, no streets, JUST A RICH TEXTURE OF TREES. Several hundred lush trees varied height, irregular light gaps and shadows in clusters, greens ranging from deep muted greens to forest green, olive, some pale green willow trees, sprinkled few golden autumn touches, sunlit from lower right, aerial view looking down on a wooded riverside in early autumn at nine a.m., northern China. Individual tree crown width 2% of image. Crisp, tactile, vivid, atmospheric aerial photographic detail.",
+      "guide": "water.jpg"
+    }
+  }
+}

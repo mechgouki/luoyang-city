@@ -26,17 +26,41 @@ class LightRelease(unittest.TestCase):
         result = pub.verify(self.info, read)
         self.assertEqual(result['status'], 'passed')
         self.assertEqual(result['source_commit'], self.info['source_commit'])
-        self.assertEqual(result['version'], 'light-r356.1')
+        self.assertEqual(result['version'], 'light-r356.2')
+        self.assertEqual(result['input_commit'], '2e0f1c3fa7396a5e32d4cc29eac24519edda73b6')
+        self.assertEqual(result['mobile'], pub.FOLDER + 'mobile.jpg')
+        self.assertEqual(result['finish'], pub.FOLDER + 'finish.json')
+        self.assertEqual(result['finish_print'], pub.FOLDER + 'finish.pdf')
         self.assertEqual(result['stages'], ['R35.5', 'R35.6'])
         self.assertEqual((result['new_field_points'], result['new_water_links']), (0, 0))
         self.assertEqual(result['images']['master.jpg'], [15360, 8640])
         self.assertEqual(result['images']['preview.jpg'], [3840, 2160])
+        self.assertEqual(result['images']['mobile.jpg'], [1920, 1080])
+        self.assertEqual(result['tile_count'], 64)
+        self.assertEqual(set(result['max_tile_rgb_mae']), {'tile', 'preview', 'mobile'})
+        self.assertGreaterEqual(result['finish_pages'], 4)
         self.assertEqual(len(result['layers']), 11)
         self.assertGreaterEqual(result['pages'], 4)
         release = json.loads(read('release.json'))
         self.assertEqual(release[pub.KEY], pub.metadata())
         self.assertEqual(release[previous.KEY], previous.metadata())
         self.assertEqual(release['current_milestone'], pub.TITLE)
+
+    def test_preserve_research_and_reject_stale_or_repeated_tiles(self):
+        _, index = pub.manifest()
+        v1 = json.loads((pub.ROOT / 'tools' / 'light_r356_v1.json').read_bytes())
+        self.assertEqual(len(v1), 105)
+        for path in ('dawn.jpg', 'atlas.pdf', 'zoom/drawing.svgz', 'geometry/control.svg',
+                     *(f'layers/{name}.webp' for name in pub.LAYERS)):
+            self.assertEqual(index[path], v1[path], path)
+        for path, digest in [('zoom/00.webp', v1['zoom/00.webp']),
+                             ('zoom/01.webp', index['zoom/00.webp']),
+                             ('master.jpg', v1['master.jpg']),
+                             ('layers/tower.webp', index['layers/trees.webp']),
+                             ('geometry/anchors.json', index['finish.json'])]:
+            with self.subTest(path=path):
+                with self.assertRaises(AssertionError):
+                    pub.check_edition({**index, path: digest})
 
     def test_source_public_offline_identity(self):
         raw, index = pub.manifest()

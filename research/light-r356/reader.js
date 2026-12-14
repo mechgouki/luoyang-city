@@ -12,7 +12,7 @@
     road:[7664,4440,9,'铜驼街','向北望去，永宁寺在左手。两旁的槐荫、车马和铺舍只作示意。'],
     market:[4334,5261,10,'西郭大市','据西阳门外、御道南的文献关系取景。市墙、棚铺和街口尚无可靠定位。'],
     bridge:[7604,7281,10,'洛水浮桥','桥身取候选过河段。两端与岸线未能密合，留白表示资料缺口，不代表当年桥断。'],
-    dawn:[7680,4320,1,'初秋晨光 · 写实想象','塔身与殿堂放大以便辨识。取景与主图有差异，位置请回到全城图核对。']
+    dawn:[7680,4320,1,'初秋晨光 · 旧构图习作','为便于辨识，塔身与殿堂有意放大。取景与精绘不同，请回到全城图核对位置。']
   };
   const parts = {earth:'大地与北邙',lots:'院地与田畴',water:'水系与舟船',roads:'道路与墙线',groves:'林丛',houses:'无名里坊市肆',trees:'庭院树',buildings:'宫殿与门阙',guess:'推定门桥',tower:'九层木塔',light:'斜光与远雾'};
   const images = new Map(), checks = [], tiles = new Map();
@@ -22,8 +22,9 @@
     if(images.has(img)) return images.get(img);
     const done=new Promise((resolve,reject)=>{
       img.onload=()=>resolve();
-      img.onerror=()=>reject(new Error(src));
-      if(!img.getAttribute('src')) img.src=src;
+      img.onerror=()=>{img.onerror=null;images.delete(img);img.removeAttribute('src');reject(new Error(src));};
+      // Retry a failed preload in case its error event preceded the script.
+      if(!img.getAttribute('src') || (img.complete && !img.naturalWidth)) img.src=src;
       if(img.complete && img.naturalWidth) resolve();
     });
     images.set(img,done);
@@ -34,15 +35,24 @@
     by('choices').hidden=!yes;
     by('layers').setAttribute('aria-expanded',String(yes));
   }
+  // The finish is a composite registered to the same viewport. Turning a
+  // research layer off must switch out the whole composite, including HD tiles.
+  function setFinish(yes){
+    pressed('finish',yes);
+    if(yes) for(const c of checks)c.checked=true;
+  }
   for(const [name,title] of Object.entries(parts)){
     const img=new Image();
-    img.id='layer-'+name; img.alt=title; img.decoding='async';
+    // Present the stack together. Async decoding can show a blank frame,
+    // then isolated surfaces (e.g. landscape with no streets or buildings).
+    img.id='layer-'+name; img.alt=title; img.decoding='sync';
     by('stack').append(img);
     if(name==='earth') continue;
     const cb=document.createElement('input'),label=document.createElement('label');
     cb.type='checkbox'; cb.checked=true; cb.value=name;
     label.append(cb,title); by('checks').append(label);
-    checks.push(cb); cb.onchange=render;
+    checks.push(cb);
+    cb.onchange=()=>{setFinish(false);render();};
   }
   const heights=[4326.8,4294.96,4265.87,4239.48,4215.26,4192.9,4172.38,4153.69,4129.8];
   by('numerals').innerHTML=heights.map((y,i)=>
@@ -88,7 +98,7 @@
   function render(){
     const pass=++ticket;
     stage.dataset.ready='loading'; stage.dataset.view=key;
-    const art=key==='dawn', split=!art && checks.some(c=>!c.checked);
+    const art=key==='dawn', split=!art && by('finish').getAttribute('aria-pressed')==='false';
     const hd=online && !art && !split && z>=2.6;
     const pin=by('pins').getAttribute('aria-pressed')==='true';
     if(!split) by('stack').hidden=true;
@@ -110,17 +120,18 @@
     else tasks.push(load(by('art'),'preview.jpg'));
     if(!by('registration').hidden) tasks.push(load(by('registration'),'geometry/control.svg'));
     if(hd) tasks.push(...detail());
-    by('state').textContent='正在载入图版…';
+    by('state').textContent=split?'正在载入研究底稿…':'正在载入图版…';
     Promise.all(tasks).then(()=>{
       if(pass!==ticket) return;
       by('art').hidden=art||split; by('stack').hidden=!split;
       stage.dataset.ready='yes';
-      const mode=art?'写实图':split?'4K 分层':hd?'16K 局部':'4K 预览';
-      by('state').textContent=mode+'　'+(z>1?'拖动平移，双击放大':'点地名看局部，双击或双指缩放');
+      const mode=art?'旧构图习作':split?'4K 研究底稿':hd?'16K 写实精绘':'4K 精绘预览';
+      const hint=pin&&!art?'定位线取自研究底稿':z>1?'拖动平移，双击放大':'点地名看局部，双击或双指缩放';
+      by('state').textContent=mode+'　'+hint;
     }).catch(()=>{
       if(pass!==ticket) return;
       stage.dataset.ready='error';
-      by('state').innerHTML='部分图像未载入。<a href="preview.jpg">打开整图 ↗</a>';
+      by('state').innerHTML='部分图像未载入。<a href="mobile.jpg">打开轻量图 ↗</a>';
     });
   }
   function choose(name){
@@ -147,8 +158,9 @@
   by('pins').onclick=()=>{pressed('pins',by('registration').hidden);render();};
   by('count').onclick=()=>{pressed('count',by('marks').hidden);render();};
   by('layers').onclick=()=>panel(by('choices').hidden);
-  by('restore').onclick=()=>{for(const c of checks)c.checked=true;render();};
-  by('reset').onclick=()=>{checks.forEach(c=>c.checked=true);pressed('pins',false);go('all');};
+  by('finish').onclick=()=>{setFinish(by('finish').getAttribute('aria-pressed')!=='true');render();};
+  by('restore').onclick=()=>{setFinish(true);render();};
+  by('reset').onclick=()=>{setFinish(true);pressed('pins',false);go('all');};
   function zoomTo(val,x=stage.clientWidth/2,y=stage.clientHeight/2){
     const next=clamp(val,1,64), factor=1-z/next;
     cx+=(x-stage.clientWidth/2)*factor/w;
