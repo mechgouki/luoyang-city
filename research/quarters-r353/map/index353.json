@@ -1,0 +1,804 @@
+{
+  "version": "R35.3",
+  "window": [
+    516,
+    528
+  ],
+  "sources": {
+    "project": "https://mechgouki.github.io/luoyang-city/study-r35/data/QGIS.zip",
+    "project_sha256": "44317fb3dae5fcdb008bfb17f9154a72b4561c14d6e10b4acc581e7342b6e21f",
+    "frame": "https://mechgouki.github.io/luoyang-city/study-r35/data/frame.json",
+    "frame_sha256": "0556db8f9e1d2710b8980d36909d3aebdec05626665912b8bece868c56777047",
+    "plan": "https://mechgouki.github.io/luoyang-city/plan-r339/gis.zip",
+    "plan_sha256": "131adfbfe7999f6ed1f3cb07344b20b7b5cc57ce26a131ba7b59371ddc0965dc",
+    "plan_input_sha256": "83180aedbb17dd460196e01237c998b21e04e1d82cbfa44f675afe25e70ce0b4",
+    "view": "https://mechgouki.github.io/luoyang-city/study-r35/ref/view.png"
+  },
+  "ground": {
+    "id": "r11-xian1980-source-local-aeqd",
+    "title": "西安1980来源图的共同复原绘图母框",
+    "source_crs": "EPSG:4610",
+    "datum": "Xi'an 1980",
+    "projection_pipeline": "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=aeqd +lat_0=34.7333333333 +lon_0=112.6166666667 +a=6378140 +rf=298.257",
+    "units": "m",
+    "axis_order": [
+      "east",
+      "north"
+    ],
+    "x_direction": "east",
+    "y_direction": "north",
+    "origin_longitude_latitude": [
+      112.6166666667,
+      34.7333333333
+    ],
+    "datum_transformation_performed": false,
+    "is_wgs84": false,
+    "new_field_coordinates": 0,
+    "verified_shared_controls": 0,
+    "source_bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "bounds_xy_m": [
+      -4650.206690037297,
+      -6905.4612557373775,
+      5861.070439375407,
+      2221.9785361578797
+    ],
+    "note": "统一绘图坐标使现有材料可联读；候选平移与转角不构成新测地配准。"
+  },
+  "frame": [
+    1672,
+    941
+  ],
+  "camera": {
+    "x0": 872.8009321656664,
+    "y0": -914.5087150945852,
+    "u0": 829.5,
+    "v0": 451.0,
+    "k": 0.18620666225450416,
+    "q": 2.9225841742713185e-05,
+    "shear": -0.0012668421653921503,
+    "t": 0.1363315335332193
+  },
+  "reading": "地面坐标沿用项目母框，东、北为正，单位为图面米。画幅为左上原点，右、下为正，单位为像素。所有像素均指 R35.1 对照画幅，不是六幅新画的像素。",
+  "method": "projected 由 R35.1 主案地面投影计算。observed 仅录写实第三稿的已有读点，null 表示未读。delta_observed 等于投影减读点。未经二次对齐。",
+  "grades": {
+    "A": "来源图参照",
+    "B": "图形中心或试排",
+    "C": "候选方位或方案",
+    "D": "匿名补景，不新增位置"
+  },
+  "vertical_separation_px": {
+    "from": "geo-taiji-hall-reference",
+    "to": "geo-changhe-palace-gate",
+    "observed": 193,
+    "projected": 76.69
+  },
+  "anchors": {
+    "geo-taiji-hall-reference": {
+      "name": "太极殿台基",
+      "world": [
+        513.8658448991448,
+        -285.22730432814836
+      ],
+      "grade": "A",
+      "reason": "取来源图太极殿标绘的中心；用作中轴参照，图符边角不是实测建筑平面。 A 指承接图源，地上形制另属复原。",
+      "source": "rebuild/inputs/anchors.json#/geo-taiji-hall-reference",
+      "projected": [
+        763.0880950762553,
+        366.75841080994894
+      ],
+      "in_frame": true,
+      "observed": [
+        835,
+        267
+      ],
+      "reading_id": "taiji_base",
+      "delta_observed": [
+        -71.91,
+        99.76
+      ]
+    },
+    "geo-changhe-palace-gate": {
+      "name": "阊阖门中门",
+      "world": [
+        502.5587749327586,
+        -858.9982457859894
+      ],
+      "grade": "A",
+      "reason": "取宫城南门图符中心；与内城西墙Cnm-4同译Changhe的城门严格分开。 A 指承接图源，地上形制另属复原。",
+      "source": "rebuild/inputs/anchors.json#/geo-changhe-palace-gate",
+      "projected": [
+        760.5999000738914,
+        443.44443029640706
+      ],
+      "in_frame": true,
+      "observed": [
+        840,
+        460
+      ],
+      "reading_id": "changhe",
+      "delta_observed": [
+        -79.4,
+        -16.56
+      ]
+    },
+    "geo-yongning-pagoda-reference": {
+      "name": "永宁寺塔基",
+      "world": [
+        138.51942677353324,
+        -1595.2901603565604
+      ],
+      "grade": "A",
+      "reason": "取来源图塔基方形符号中心；符号在缩图中放大，不能把符号边长当塔基地面尺寸。 A 指承接图源，地上形制另属复原。",
+      "source": "rebuild/inputs/anchors.json#/geo-yongning-pagoda-reference",
+      "projected": [
+        690.876218668664,
+        545.6960907544951
+      ],
+      "in_frame": true,
+      "observed": [
+        749,
+        561
+      ],
+      "reading_id": "yongning_base",
+      "delta_observed": [
+        -58.12,
+        -15.3
+      ]
+    },
+    "R01-P02/2": {
+      "name": "铜驼街中段",
+      "world": [
+        491.2300287163768,
+        -1568.1543771932604
+      ],
+      "grade": "A",
+      "reason": "R35.3 按图源参照归 A，仅指 06a 纵道原笔顶点。非路口或宅址。",
+      "source": "rebuild/inputs/plan.json#/segments/R01-P02/world/2",
+      "projected": [
+        757.9094016656809,
+        541.8480164730931
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "w_dashi": {
+      "name": "洛阳大市方位签",
+      "world": [
+        -1783.5818346480942,
+        -2438.895851431576
+      ],
+      "grade": "C",
+      "reason": "文献方位候选，非市场边界。",
+      "source": "rebuild/inputs/anchors.json#/w_dashi",
+      "projected": [
+        313.8207045332057,
+        668.512545559874
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "xuan-corridor": {
+      "name": "宣阳门方向",
+      "world": [
+        472,
+        -2704
+      ],
+      "grade": "C",
+      "reason": "宣阳门仅作延长方向上的示意门影，封存旧签不作门址。无可靠门址坐标。",
+      "source": "rebuild/inputs/anchors.json#/xuan-corridor",
+      "projected": [
+        753.1417071384433,
+        708.4273861466643
+      ],
+      "in_frame": true,
+      "observed": [
+        845,
+        629
+      ],
+      "reading_id": "xuanyang",
+      "delta_observed": [
+        -91.86,
+        79.43
+      ]
+    },
+    "bridge-N": {
+      "name": "永桥北端",
+      "world": [
+        464.495,
+        -3962.916
+      ],
+      "grade": "C",
+      "reason": "浮桥候选线端，非固定桥头。",
+      "source": "rebuild/inputs/anchors.json#/bridge-N",
+      "projected": [
+        750.2741558715014,
+        907.2416431268705
+      ],
+      "in_frame": true,
+      "observed": [
+        848,
+        740
+      ],
+      "reading_id": "bridge_n",
+      "delta_observed": [
+        -97.73,
+        167.24
+      ]
+    },
+    "bridge-S": {
+      "name": "永桥南端",
+      "world": [
+        462.55,
+        -4331.725
+      ],
+      "grade": "C",
+      "reason": "浮桥候选线端，非固定桥头。",
+      "source": "rebuild/inputs/anchors.json#/bridge-S",
+      "projected": [
+        749.4421584282491,
+        968.5639803849408
+      ],
+      "in_frame": false,
+      "observed": [
+        870,
+        843
+      ],
+      "reading_id": "bridge_s",
+      "delta_observed": [
+        -120.56,
+        125.56
+      ]
+    },
+    "r11-yongning-YN11-BUDDHA-HALL": {
+      "name": "塔北佛殿",
+      "world": [
+        148.951082,
+        -1503.921685
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-yongning-YN11-BUDDHA-HALL",
+      "projected": [
+        693.1115895728692,
+        532.7640489522721
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "r11-yongning-YN11-GATE-S": {
+      "name": "永宁寺南门",
+      "world": [
+        124.80767825,
+        -1715.2940320000002
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-yongning-YN11-GATE-S",
+      "projected": [
+        687.9196479457601,
+        562.788547523628
+      ],
+      "in_frame": true,
+      "observed": [
+        753,
+        591
+      ],
+      "reading_id": "yongning_s_gate",
+      "delta_observed": [
+        -65.08,
+        -28.21
+      ]
+    },
+    "r11-yongning-YN11-GATE-W": {
+      "name": "永宁寺西门",
+      "world": [
+        33.551907125,
+        -1584.5501865
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-yongning-YN11-GATE-W",
+      "projected": [
+        670.9706723542945,
+        544.1723309206952
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "P-HALL-001": {
+      "name": "西堂试排",
+      "world": [
+        412,
+        -287
+      ],
+      "grade": "B",
+      "reason": "R32 P-HALL · 原位投影，侧堂推演",
+      "source": "rebuild/inputs/anchors.json#/P-HALL-001",
+      "projected": [
+        744.4604227676748,
+        366.99144693788503
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "P-HALL-002": {
+      "name": "东堂试排",
+      "world": [
+        615,
+        -293
+      ],
+      "grade": "B",
+      "reason": "R32 P-HALL · 原位投影，侧堂推演",
+      "source": "rebuild/inputs/anchors.json#/P-HALL-002",
+      "projected": [
+        781.5788409102581,
+        367.7803746412179
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "r11-gate3-surviving-scale": {
+      "name": "三号宫门残存尺度片",
+      "world": [
+        506.006759,
+        -684.0322160000001
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-gate3-surviving-scale",
+      "projected": [
+        761.3674360058067,
+        419.7890185390218
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "r11-gate2-scale": {
+      "name": "二号宫门尺度片",
+      "world": [
+        504.430538,
+        -764.0166869999999
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-gate2-scale",
+      "projected": [
+        761.0175322205612,
+        430.57303405488733
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "r11-changhe-gate-west-que": {
+      "name": "西阙",
+      "world": [
+        460.79726949999997,
+        -899.5576954999999
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-changhe-gate-west-que",
+      "projected": [
+        752.7967485124826,
+        448.9625948274696
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    },
+    "r11-changhe-gate-east-que": {
+      "name": "东阙",
+      "world": [
+        533.7417685,
+        -904.2731475
+      ],
+      "grade": "B",
+      "reason": "基址图形中心作绘图参照，上部形制属推定。",
+      "source": "rebuild/inputs/anchors.json#/r11-changhe-gate-east-que",
+      "projected": [
+        766.3708426288866,
+        449.60498668182606
+      ],
+      "in_frame": true,
+      "observed": null,
+      "reading_id": null,
+      "delta_observed": null
+    }
+  },
+  "zones": [
+    {
+      "id": "01",
+      "title": "太极殿与宫城",
+      "focus": "geo-taiji-hall-reference",
+      "keys": [
+        "geo-taiji-hall-reference",
+        "P-HALL-001",
+        "P-HALL-002",
+        "r11-gate3-surviving-scale",
+        "r11-gate2-scale"
+      ],
+      "axis": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "gaps": [],
+      "note": "两堂分列主殿两侧，向南依次过三号、二号宫门。",
+      "limit": "两堂用 R32 占位，西堂与后院细节仍有推定。图面殿门距离不能用于确定遗址间的实际里程。",
+      "link": "../index.html#01",
+      "plan_url": "https://mechgouki.github.io/luoyang-city/plan-r339/index.html#id=geo-taiji-hall-reference"
+    },
+    {
+      "id": "02",
+      "title": "阊阖门、双阙与横街",
+      "focus": "geo-changhe-palace-gate",
+      "keys": [
+        "geo-changhe-palace-gate",
+        "r11-changhe-gate-west-que",
+        "r11-changhe-gate-east-que"
+      ],
+      "axis": [
+        "A04",
+        "A05"
+      ],
+      "gaps": [
+        "D13",
+        "D18",
+        "D19"
+      ],
+      "note": "双阙前出，门楼后退。横街在宫墙以南。",
+      "limit": "宫城正南门与内城西垣同名门须分读。丁字口只作关系解释，保留纵道断笔。",
+      "link": "../index.html#02",
+      "plan_url": "https://mechgouki.github.io/luoyang-city/plan-r339/index.html#id=ic_changhe_palace"
+    },
+    {
+      "id": "03",
+      "title": "永宁寺与九层木塔",
+      "focus": "geo-yongning-pagoda-reference",
+      "keys": [
+        "geo-yongning-pagoda-reference",
+        "r11-yongning-YN11-GATE-S",
+        "r11-yongning-YN11-BUDDHA-HALL",
+        "r11-yongning-YN11-GATE-W"
+      ],
+      "axis": [
+        "A07"
+      ],
+      "gaps": [],
+      "note": "寺在御道西，南门、塔与佛殿自南向北。",
+      "limit": "塔基与塔顶不可混读。南门据图取门槛，院墙开口另计。僧房配置和塔身高度仍属方案。",
+      "link": "../index.html#03",
+      "plan_url": "https://mechgouki.github.io/luoyang-city/plan-r339/index.html#id=ic_yongning"
+    },
+    {
+      "id": "04",
+      "title": "铜驼街与两侧园宅",
+      "focus": "R01-P02/2",
+      "keys": [
+        "R01-P02/2"
+      ],
+      "axis": [
+        "A06"
+      ],
+      "gaps": [
+        "D13",
+        "D17"
+      ],
+      "note": "原图纵道取第二笔。两侧园宅均为匿名示例。",
+      "limit": "采用 06a 原笔第 3 个顶点作为图签指向，未增加交点。道路宽度、住宅边界、户数与业主均未据此确定。",
+      "link": "../index.html#04",
+      "plan_url": "https://mechgouki.github.io/luoyang-city/plan-r339/index.html#id=R01-P02"
+    },
+    {
+      "id": "05",
+      "title": "洛阳大市与西郭",
+      "focus": "w_dashi",
+      "keys": [
+        "w_dashi"
+      ],
+      "axis": [],
+      "gaps": [],
+      "note": "市在西阳门外、御道以南。图签只表方位。",
+      "limit": "西郭市肆、货栈与摊棚均按匿名类型示意。市界、铺位、行业分布与里内次序未定位。",
+      "link": "../index.html#05",
+      "plan_url": "https://mechgouki.github.io/luoyang-city/plan-r339/index.html#id=w_dashi"
+    },
+    {
+      "id": "06",
+      "title": "宣阳门、永桥与洛水",
+      "focus": "bridge-N",
+      "keys": [
+        "xuan-corridor",
+        "bridge-N",
+        "bridge-S"
+      ],
+      "axis": [
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "gaps": [
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "note": "门外留长路。过河段南端投影落在原幅以外。",
+      "limit": "宣阳门仅作候选走廊参照，R33.9 已撤回旧签。过河段只取图 3.6 笔端，桥长、古岸与门址未实测。",
+      "link": "../index.html#06",
+      "plan_url": "https://mechgouki.github.io/luoyang-city/plan-r339/index.html#id=S26-YONG-CROSS"
+    }
+  ],
+  "axis": {
+    "A01": {
+      "id": "A01",
+      "name": "太极殿",
+      "primary": "geo-taiji-hall-reference",
+      "others": [
+        "r11-taiji-scale"
+      ],
+      "note": "正殿留位置参照和约百米乘六十米的尺度片。东西堂分列两旁，未据景观稿补殿基。",
+      "source": "殿址"
+    },
+    "A02": {
+      "id": "A02",
+      "name": "三号宫门",
+      "primary": "r11-gate3-surviving-scale",
+      "others": [
+        "PC-Q20-G12",
+        "PC-F69-G3"
+      ],
+      "note": "常比定为端门。早期南半残存尺度片与两种门符分别展示，未定完整平面。",
+      "source": "门殿"
+    },
+    "A03": {
+      "id": "A03",
+      "name": "二号宫门",
+      "primary": "r11-gate2-scale",
+      "others": [
+        "PC-Q20-G03",
+        "PC-F69-G2"
+      ],
+      "note": "常比定为止车门。门前横街属于宫内道路，须与宫外横街区分。",
+      "source": "门殿"
+    },
+    "A04": {
+      "id": "A04",
+      "name": "宫城阊阖门",
+      "primary": "r11-changhe-gate-main-base",
+      "others": [
+        "r11-changhe-gate-passage-central"
+      ],
+      "note": "南面第一门，三门道与双阙分读。门基后坐，地下基础轮廓单列。",
+      "source": "门图"
+    },
+    "A05": {
+      "id": "A05",
+      "name": "宫前横街",
+      "primary": "R02-P02",
+      "others": [
+        "R01-P01",
+        "R01-P02"
+      ],
+      "note": "西阳门至东阳门。报告记丁字交会，纵三在此断笔。红圈表示两个笔端。",
+      "source": "06a"
+    },
+    "A06": {
+      "id": "A06",
+      "name": "铜驼街",
+      "primary": "R01-P02",
+      "others": [
+        "LR13",
+        "R26-P73-V3-1",
+        "R26-P73-V3-2"
+      ],
+      "note": "纵三分作三笔。以实际可读笔画复核道东、道西，文献御道不另画一条直线。",
+      "source": "卷一"
+    },
+    "A07": {
+      "id": "A07",
+      "name": "永宁寺",
+      "primary": "geo-yongning-pagoda-reference",
+      "others": [
+        "r11-yongning-YN11-GATE-S",
+        "r11-yongning-YN11-BUDDHA-HALL"
+      ],
+      "note": "在御道西。南门、塔与佛殿由南向北，寺院是中轴旁证。",
+      "source": "寺图"
+    },
+    "A08": {
+      "id": "A08",
+      "name": "宣阳门内外",
+      "primary": "R01-P03",
+      "others": [
+        "S26-XUAN-APP",
+        "LR13",
+        "LR14"
+      ],
+      "note": "南门处不接道。外道由复原图引入，不能从中轴反推南垣。",
+      "source": "图11"
+    },
+    "A09": {
+      "id": "A09",
+      "name": "永桥北岸",
+      "primary": "S26-XUAN-APP",
+      "others": [
+        "S26-YONG-CROSS"
+      ],
+      "note": "原图有遮挡，北岸两段止于轴路两侧。候选过河路段保留虚线。",
+      "source": "图3.6"
+    },
+    "A10": {
+      "id": "A10",
+      "name": "永桥南岸",
+      "primary": "S26-YONG-CROSS",
+      "others": [
+        "S26-SIYI-APP"
+      ],
+      "note": "过河段南端至洛南大道间留白。南北岸之间不绘桥墩。",
+      "source": "图3.6"
+    }
+  },
+  "gaps": {
+    "D13": {
+      "id": "D13",
+      "label": "宫前丁字口",
+      "road": "",
+      "one": "R01-P01",
+      "two": "R01-P02",
+      "status": "未接续",
+      "note": "横街穿过纵三断口。不得以延线交点代替路口实测位置。",
+      "points": [
+        [
+          503.9244309771354,
+          -876.1155357319856
+        ],
+        [
+          502.93799154268874,
+          -926.5801959069727
+        ]
+      ]
+    },
+    "D14": {
+      "id": "D14",
+      "label": "内城纵道至门外",
+      "road": "",
+      "one": "R01-P03",
+      "two": "S26-XUAN-APP",
+      "status": "未接续",
+      "note": "异图接续，南门门洞和路面待核。",
+      "points": [
+        [
+          473.8552869885486,
+          -2489.618154370846
+        ],
+        [
+          470.178,
+          -2885.407
+        ]
+      ]
+    },
+    "D15": {
+      "id": "D15",
+      "label": "永桥北岸",
+      "road": "",
+      "one": "S26-XUAN-APP",
+      "two": "S26-YONG-CROSS",
+      "status": "未接续",
+      "note": "同图线笔有遮挡，桥头未定。",
+      "points": [
+        [
+          464.686,
+          -3926.762
+        ],
+        [
+          464.495,
+          -3962.916
+        ]
+      ]
+    },
+    "D16": {
+      "id": "D16",
+      "label": "永桥南岸",
+      "road": "",
+      "one": "S26-YONG-CROSS",
+      "two": "S26-SIYI-APP",
+      "status": "未接续",
+      "note": "同图南端与馆里之间未接续。",
+      "points": [
+        [
+          462.55,
+          -4331.725
+        ],
+        [
+          454.77,
+          -4541.413
+        ]
+      ]
+    },
+    "D17": {
+      "id": "D17",
+      "label": "铜驼街南段",
+      "road": "",
+      "one": "R01-P02",
+      "two": "R01-P03",
+      "status": "未接续",
+      "note": "规划图第三笔与中段之间留白。",
+      "points": [
+        [
+          474.9874123750329,
+          -2415.5909377735243
+        ],
+        [
+          474.59480028433825,
+          -2440.8287507877862
+        ]
+      ]
+    },
+    "D18": {
+      "id": "D18",
+      "label": "宫前横街西端",
+      "road": "",
+      "one": "R02-P02",
+      "two": "R02-P03",
+      "status": "未接续",
+      "note": "西阳门以西，保留图示笔端。",
+      "points": [
+        [
+          -443.5778282694076,
+          -883.7731963739653
+        ],
+        [
+          -468.0329032021678,
+          -883.0952790534157
+        ]
+      ]
+    },
+    "D19": {
+      "id": "D19",
+      "label": "宫前横街东端",
+      "road": "",
+      "one": "R02-P01",
+      "two": "R02-P02",
+      "status": "未接续",
+      "note": "东阳门以东，保留图示笔端。",
+      "points": [
+        [
+          2221.1465779047758,
+          -946.1946983941037
+        ],
+        [
+          2172.2448182566372,
+          -944.6421683184441
+        ]
+      ]
+    }
+  },
+  "unchanged": {
+    "original_gaps": 24,
+    "new_field_points": 0,
+    "new_water_links": 0,
+    "new_estate_locations": 0
+  }
+}
