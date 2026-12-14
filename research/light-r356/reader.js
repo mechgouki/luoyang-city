@@ -36,7 +36,7 @@
   }
   for(const [name,title] of Object.entries(parts)){
     const img=new Image();
-    img.id='layer-'+name; img.alt=title;
+    img.id='layer-'+name; img.alt=title; img.decoding='async';
     by('stack').append(img);
     if(name==='earth') continue;
     const cb=document.createElement('input'),label=document.createElement('label');
@@ -76,14 +76,28 @@
     }
     return jobs;
   }
+  // A decoded plate needs 32 MiB. Queue only visible plates and keep the
+  // complete preview on screen until all requested images have arrived.
+  async function loadStack(pass){
+    for(const name in parts){
+      if(pass!==ticket) return;
+      const img=by('layer-'+name);
+      if(!img.hidden) await load(img,'layers/'+name+'.webp');
+    }
+  }
   function render(){
     const pass=++ticket;
     stage.dataset.ready='loading'; stage.dataset.view=key;
     const art=key==='dawn', split=!art && checks.some(c=>!c.checked);
     const hd=online && !art && !split && z>=2.6;
     const pin=by('pins').getAttribute('aria-pressed')==='true';
-    by('art').hidden=split||art; by('dawnImg').hidden=!art;
-    by('registration').hidden=!pin||art; by('tiles').hidden=!hd; by('stack').hidden=!split;
+    if(!split) by('stack').hidden=true;
+    by('art').hidden=art||!by('stack').hidden; by('dawnImg').hidden=!art;
+    by('registration').hidden=!pin||art; by('tiles').hidden=!hd;
+    if(!hd && tiles.size){
+      for(const t of tiles.values()){t.remove();images.delete(t);}
+      tiles.clear();
+    }
     by('count').hidden=key!=='tower'||!checks.find(c=>c.value==='tower').checked;
     by('marks').hidden=by('count').hidden||by('count').getAttribute('aria-pressed')!=='true';
     by('pins').disabled=by('layers').disabled=art;
@@ -91,7 +105,7 @@
     const tasks=[];
     if(split){
       for(const c of checks) by('layer-'+c.value).hidden=!c.checked;
-      for(const name in parts) tasks.push(load(by('layer-'+name),'layers/'+name+'.webp'));
+      tasks.push(loadStack(pass));
     }else if(art) tasks.push(load(by('dawnImg'),'dawn.jpg'));
     else tasks.push(load(by('art'),'preview.jpg'));
     if(!by('registration').hidden) tasks.push(load(by('registration'),'geometry/control.svg'));
@@ -99,6 +113,7 @@
     by('state').textContent='正在载入图版…';
     Promise.all(tasks).then(()=>{
       if(pass!==ticket) return;
+      by('art').hidden=art||split; by('stack').hidden=!split;
       stage.dataset.ready='yes';
       const mode=art?'写实图':split?'4K 分层':hd?'16K 局部':'4K 预览';
       by('state').textContent=mode+'　'+(z>1?'拖动平移，双击放大':'点地名看局部，双击或双指缩放');

@@ -28,9 +28,25 @@ def exercise_light(page, base, device, out, info, shots, destinations):
         layout()
 
     def decode(img, name, size=None):
+        # Read actual pixel data one plate at a time, releasing the native
+        # surface before the next plate. img.decode() on eleven resident 4K
+        # surfaces can exhaust Chromium's discardable decode cache.
         src, w, h = img.evaluate("""async i => {
-            await i.decode();
-            return [i.currentSrc, i.naturalWidth, i.naturalHeight];
+            if (!i.complete || !i.naturalWidth) throw new Error('Not loaded: '+i.src);
+            const bitmap = await createImageBitmap(i);
+            try {
+                if (bitmap.width !== i.naturalWidth || bitmap.height !== i.naturalHeight)
+                    throw new Error('Bitmap dimensions: '+i.src);
+                const canvas = document.createElement('canvas');
+                canvas.width=960; canvas.height=540;
+                const ctx=canvas.getContext('2d', {willReadFrequently:true});
+                ctx.drawImage(bitmap, 0, 0, 960, 540);
+                const data=ctx.getImageData(0, 0, 960, 540).data;
+                if (!data.some((v,k)=>k%4===3 && v>0)) throw new Error('No pixels: '+i.src);
+                return [i.currentSrc, bitmap.width, bitmap.height];
+            } finally {
+                bitmap.close();
+            }
         }""")
         assert urlsplit(src).path == urlsplit(base + root + name).path, (name, src)
         if size:
