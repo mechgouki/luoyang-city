@@ -34,7 +34,9 @@ def strip_home(body):
     from study_r35 import NAV as STUDY_NAV
     from quarters_r353 import NAV as QUARTERS_NAV, MOBILE as QUARTERS_MOBILE
     from seasons_r354 import NAV as SEASONS_NAV
-    for token in (SEASONS_NAV, QUARTERS_NAV, QUARTERS_MOBILE, STUDY_NAV, BIRD_NAV, PLATE_NAV, OUTER_NAV, NAV):
+    from light_r356 import NAV as LIGHT_NAV
+    for token in (LIGHT_NAV, SEASONS_NAV, QUARTERS_NAV, QUARTERS_MOBILE, STUDY_NAV, BIRD_NAV,
+                  PLATE_NAV, OUTER_NAV, NAV):
         body=body.replace(token,b'')
     return body
 

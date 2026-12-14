@@ -179,6 +179,11 @@ SITE = [
         ('python', 'tools/seasons_r354.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_seasons_r354*.py'),
     ]),
+    ('R35.5 light and materials, R35.6 full-city autumn panorama', [
+        ('node', '--check', 'research/light-r356/reader.js'),
+        ('python', 'tools/light_r356.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_light_r356*.py'),
+    ]),
 ]
 
 

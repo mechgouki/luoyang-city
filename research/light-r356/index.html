@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142422"><title>北魏洛阳 · 初秋全景｜从洛水望北邙</title>
+<link rel="stylesheet" href="reader.css"><script src="reader.js" defer></script></head>
+<body>
+<header><div class="wrap">
+<h1><a href="https://mechgouki.github.io/luoyang-city/" aria-label="盛时洛阳首页"><b>洛</b>北魏洛阳</a><em>初秋全景</em></h1>
+<nav><a href="#light">晨光</a><a href="#register">定位</a><a href="study.html">考证</a><a href="atlas.pdf">图册 ↗</a><a href="#files">下载</a></nav>
+</div></header>
+<main>
+<section id="viewer" aria-label="初秋全城看图器">
+<div class="ribbon">
+<nav id="places" aria-label="全景与局部"><a href="#all" aria-current="true">全城</a><a href="#palace">太极殿</a><a href="#gate">阊阖门</a><a href="#tower">永宁寺</a><a href="#road">铜驼街</a><a href="#market">洛阳大市</a><a href="#bridge">永桥</a><a href="#dawn">晨光写实</a></nav>
+<div class="actions">
+<button id="pins" aria-pressed="false">定位线</button>
+<button id="layers" aria-controls="choices" aria-expanded="false">图层</button>
+<button id="minus" title="缩小" aria-label="缩小">−</button><output id="level">1×</output><button id="plus" title="放大" aria-label="放大">＋</button>
+<button id="reset">复位</button><button id="full" aria-pressed="false">全屏</button>
+</div></div>
+<div class="window">
+<div id="stage" tabindex="0" aria-label="由南向北俯瞰全城。用加减键缩放，方向键平移，数字零复位。">
+<div id="plane">
+<img id="art" src="preview.jpg" alt="从洛水南岸向北看，浮桥接通行方向，御道西有九层木塔，宫城居中偏北" fetchpriority="high">
+<div id="tiles" hidden></div><div id="stack" hidden></div>
+<img id="dawnImg" hidden alt="铜驼街、寺塔与宫城在晨光中的写实想象">
+<img id="registration" hidden src="geometry/control.svg" alt="对照城墙、街道、水系和断口">
+<div id="marks" hidden><svg id="numerals" viewBox="0 0 15360 8640" width="100%" height="100%" aria-label="由台基向上数九道屋檐" role="img"></svg></div>
+</div></div>
+<div id="choices" hidden>
+<div class="optionTitle">分层观察 <button id="restore">全选</button></div>
+<small>底色固定 · 分层时使用 4K 图</small>
+<div id="checks"></div>
+<small>关闭光雾仍保留各物体的投影。</small>
+</div>
+</div>
+<div id="caption">
+<div><strong id="where">从洛水望北邙</strong><span id="story">左西右东。沿永桥向北，循铜驼街可见阊阖门和三座殿堂。</span> <button id="count" hidden aria-pressed="false">标出九檐</button></div>
+<small id="state" role="status">选取地名看局部，双击或双指缩放。</small>
+</div>
+<noscript><p>可直接查看 <a href="preview.jpg">全城图</a>、<a href="dawn.jpg">晨光写实</a> 和 <a href="atlas.pdf">图册</a>。</p></noscript>
+</section>
+<div id="paper">
+<div class="wrap">
+<section id="files">
+<div><small>图版下载　 /　 R35.5 — R35.6</small><h2>北魏洛阳，初秋九时</h2>
+<p>约 516 年至 528 年河阴之变前。合看不同年份的城建与物候记录，选取一个适合出行的清晨。先看小图，再按地名放大。</p></div>
+<div class="links">
+<a href="dawn.jpg">晨光写实 <small>JPG · 1.3 MB</small></a><a href="preview.jpg">全城预览 <small>4K JPG</small></a>
+<a href="master.jpg" download id="original">全城母图 <small>16K JPG</small></a><a href="atlas.pdf">研究图册 <small>PDF · 11 页</small></a>
+<a href="offline.zip" id="bundle" download>离线看图 <small>4K ZIP</small></a><a download id="svgz" href="zoom/drawing.svgz">分层原稿 <small>SVGZ · 11 层</small></a>
+</div></section>
+<section id="light">
+<a href="dawn.jpg"><img src="dawn.jpg" width="1672" height="941" loading="lazy" alt="阳光落在铜驼街、永宁寺塔与洛水上"></a>
+<div><small>R35.5　 /　 光影与质地</small><h2>太阳从东南偏东照来</h2>
+<p>看街道两边的墙。街西的东向墙面先亮起来，街东的西向墙面还在阴影中。远处北邙的明暗逐层减弱，近岸的浅草与裸滩仍能分开。</p>
+<p>地方真太阳时九时，选用赤纬 +12°，太阳高度约 43.4°。这是初秋光照算例。写实图着重表现色泽和空气，夸大了塔与殿的轮廓，不宜量距。</p>
+<a href="light/daylight.svg">查看三个时刻的影长 ↗</a>　<a href="study.html#sun">取景依据</a></div>
+</section>
+<section id="register">
+<div class="overlay"><a href="geometry/control.svg"><img src="preview.jpg" width="3840" height="2160" alt="新幅与参照点叠合" loading="lazy"><img src="geometry/control.svg" alt="道路、墙线、水系及断口"></a></div>
+<div><small>R35.6　 /　 地面与画幅</small><h2>沿御道找回塔基</h2>
+<p>从首页的视向继续向南展开画幅，收入浮桥南端。木塔在御道以西。关闭木塔图层，可以看见塔后的佛殿。</p>
+<p>打开定位线，赭色为道路，蓝色为水线。朱色菱形指候选位置，紫叉标断口。保留 24 组缺口，宣阳门、大市和桥头仍有位置疑问。</p>
+<a href="study.html#ground">查地面参照与争议 ↗</a>　<a href="geometry/anchors.json">坐标表</a></div>
+</section>
+<footer><a href="https://mechgouki.github.io/luoyang-city/">盛时洛阳首页</a>　<a href="https://mechgouki.github.io/luoyang-city/seasons-r354/index.html">草木与农时</a>　<a href="study.html">复原依据</a>　<a href="plates.json">绘制清单</a>　<a href="#viewer">回到全景 ↑</a></footer>
+</div></div>
+</main></body></html>
