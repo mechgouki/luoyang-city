@@ -16,6 +16,13 @@ def exercise_study(page,base,device,out,info,shots,destinations):
         path=f'{device}-r35-{key}.png'
         (out/path).write_bytes(data)
         shots[path]=load[key]=digest
+    def in_frame(selector):
+        # A visible group can still have a clipped label or a cropped ground point.
+        assert page.locator(selector).evaluate('''el=>{
+          const v=el.ownerSVGElement.viewBox.baseVal, b=el.getBBox(), margin=6;
+          return b.x>=v.x+margin && b.y>=v.y+margin &&
+            b.x+b.width<=v.x+v.width-margin && b.y+b.height<=v.y+v.height-margin;
+        }'''),selector
     def fit():
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     def active(name,zoom):
@@ -43,12 +50,14 @@ def exercise_study(page,base,device,out,info,shots,destinations):
     expect(page.locator('#opacity')).to_have_value('33')
     expect(page.locator('#c-roads')).not_to_be_checked()
     expect(page.locator('#l-roads')).to_be_hidden()
+    in_frame('#l-view-check')
     capture(page.locator('.board'),'core')
     page.locator('button[data-back="home"]').click()
     page.locator('button[data-zoom="south"]').click()
     active('home','south')
     expect(page.locator('#l-home-scenario')).to_be_visible()
     expect(page.locator('#l-view-check')).to_be_hidden()
+    in_frame('#l-home-scenario')
     capture(page.locator('.board'),'south')
     page.locator('button[data-back="paper"]').click()
     active('paper','all')

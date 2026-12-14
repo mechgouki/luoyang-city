@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], data=JSON.parse($('#study').textContent);
-const areas={frame:'0 0 1672 941',core:'476 180 670 377',south:'399 557 860 484',all:'-490 -30 3030 1705'};
+const areas={frame:'0 0 1672 941',core:'420 165 804 452.5',south:'378 492 940 529',all:'-735 -35 3030 1705'};
 const layerNames={walls:'城垣',roads:'道路',water:'水系',details:'建筑尺度',fit:'定框点',check:'复核点',scenario:'门桥候选',pins:'名址参照',gaps:'路水断口',houses:'匿名住宅',trees:'植被试排',grid:'五百米网'};
 const defaults=['walls','roads','water','fit','check','details'];
 const fmt=z=>z.map(v=>Math.round(v)).join('，');
