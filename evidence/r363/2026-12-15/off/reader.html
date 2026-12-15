@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142e29">
+<title>北魏洛阳 · 全城分层对照 R36.3</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0;background:#10231f;color:#fff9ed}
+header,aside,.row,nav{display:flex;align-items:center;gap:12px}
+header{height:62px;padding:0 22px;justify-content:space-between;background:#142e29;border-bottom:1px solid #546b60}
+a{color:inherit;text-underline-offset:4px;text-decoration:none}header a:hover,section a:hover{text-decoration:underline}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:18px;margin:6px 0 10px}
+small,header a{color:#eac58c}header small{font:13px system-ui;letter-spacing:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 316px;height:calc(100dvh - 62px)}
+#surface{display:grid;grid-template-rows:1fr auto;min-height:0}
+#stage{position:relative;background:#0b1916;overflow:hidden;cursor:grab;touch-action:none;user-select:none;outline-offset:-3px}
+#stage:active{cursor:grabbing}#plane{position:absolute;left:0;top:0;aspect-ratio:16/9;width:100%;transform-origin:0 0}
+#plane>*{position:absolute;pointer-events:none;user-select:none}
+#mainimg,#baseguide,#tiles{inset:0;width:100%;height:100%}#baseguide{z-index:2}
+#tiles{overflow:hidden}#tiles img{position:absolute;display:block}#plane>img[alt=""]{z-index:1}
+.spot{box-shadow:inset 0 0 0 1px white,0 0 0 1px #65240d;z-index:4}
+.spot b{position:absolute;background:#993f22;color:white;font:600 12px/1.6 system-ui;padding:0 5px;left:0;top:0}
+.no-marks .spot{display:none}
+aside{background:#193831;min-height:56px;justify-content:space-between;padding:6px 18px}
+aside span{font-size:13px;color:#efdab5}button{background:none;border:1px solid #b6bab0;border-radius:3px;padding:5px 11px;color:inherit;font:inherit;cursor:pointer}
+button:hover{background:#265347;color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d67832;outline-offset:2px}
+button[aria-pressed=true]{background:#214d41;color:white;border-color:#214d41}
+section{padding:18px 18px 14px;overflow-y:auto;background:#f7f4ed;color:#1b382f}
+section p{font-size:13px;color:#53615a;line-height:1.7;margin:6px 0 10px}
+section .row{justify-content:space-between;gap:6px}section .row button{flex:1;font-size:14px}
+.row+div{margin-top:9px}
+#places>div{display:flex;align-items:center;border-bottom:1px solid #dddcd2;gap:5px}
+#places>div.active{background:#eadfca}
+#places button{display:flex;align-items:center;gap:8px;text-align:left;flex:1;font-size:14px;padding:7px 4px;border:none}
+#places button:hover{background:#e8e4d9;color:#732e19}
+#places b{font-size:12px;min-width:30px;color:#934222}
+label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input{accent-color:#176452;width:16px;height:16px;margin:3px}
+#places a{font-size:12px;color:#934222;margin-right:6px}
+#guide{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 6px;font-size:14px;margin:10px 0}
+#guide label:first-child{grid-column:1/-1}
+section h2:nth-of-type(2){margin-top:18px}
+#explain{padding-top:10px;border-top:1px solid #d6d3c9}#explain a{color:#8c351b;text-decoration:underline}
+@media(max-width:850px){main{height:auto;display:block}header{height:54px;padding:0 12px}header nav a:nth-child(2),header small{display:none}h1{font-size:17px}#surface{height:53dvh;position:sticky;top:0;z-index:9}aside{gap:4px;padding:5px 10px;min-height:45px}aside nav{gap:4px}button{padding:5px 9px}aside span{font-size:12px}section{overflow:visible}#places button{font-size:15px;padding:9px 5px}#places a{font-size:14px}.spot b{font-size:9px;padding:1px 3px}}
+@media(max-width:400px){header{padding:0 9px;gap:6px;white-space:nowrap}header nav{gap:8px;font-size:13px}h1{font-size:15px;letter-spacing:0}}
+</style></head>
+<body>
+<header><h1>北魏洛阳　全城分层 <small>R36.3</small></h1><nav><a href="index.html">局部对照 ↗</a><a href="city.jpg" download="北魏洛阳_R36.3_全城精绘.jpg">全城图 ↓</a><a href="atlas.pdf">图册 ↗</a></nav></header>
+<main>
+<div id="surface">
+<div id="stage" tabindex="0" aria-label="全城画面。滚轮或双指缩放，拖动或用方向键平移。"><div id="plane">
+<img id="mainimg" src="overview.jpg" alt="北魏洛阳初秋全城精绘，由南望北"><div id="tiles" aria-hidden="true"></div>
+<!--GROUND--></div></div>
+<aside><span id="current" aria-live="polite">全城　上北下南</span><nav><button id="min" aria-label="缩小">−</button><button id="fit">全城</button><button id="max" aria-label="放大">＋</button></nav></aside>
+</div>
+<section>
+<h2>逐区切换</h2>
+<p>点图名看位置。勾选显示精绘，取消勾选可还原这一处的旧图。右侧的「对照」可查看同位滑图。</p>
+<div class="row"><button id="all">全部精绘</button><button id="none">全部原图</button></div>
+<div id="places"></div>
+<h2>地面参照</h2>
+<div id="guide"></div>
+<p id="explain">朱色图号标示取景范围。放大后按视野载入原尺寸图块。紫叉标示 24 组断口两端，虚线含候选方案。图上的道路、墙与水道可独立开关。<a href="anchors.json">查看定位依据</a></p>
+<p>精绘覆盖七项审图记录。屋顶、植被、田垄和水面光色属于情景推绘。全城图保留原有中轴，R36.2 的独立局部见<a href="https://mechgouki.github.io/luoyang-city/axis-r36/index.html#all">线上专题</a>。</p>
+</section></main>
+<script src="record.js"></script>
+<script>
+const $=s=>document.getElementById(s),stage=$('stage'),plane=$('plane'),list=edition.regions;
+let scale=1,x=0,y=0,current=null;
+const points=new Map(), W=15360,H=8640,tiles=new Map();
+function updateTiles(){
+ const keep=new Set();
+ if(scale>=.18){
+  const colStart=Math.max(0,Math.floor((-x-6)/scale/1920)),colEnd=Math.min(7,Math.floor((stage.clientWidth-x+6)/scale/1920));
+  const rowStart=Math.max(0,Math.floor((-y-6)/scale/1728)),rowEnd=Math.min(4,Math.floor((stage.clientHeight-y+6)/scale/1728));
+  for(let j=rowStart;j<=rowEnd;j++)for(let i=colStart;i<=colEnd;i++){
+   const k=String(j)+i; keep.add(k);
+   if(tiles.has(k))continue;
+   const l=i?16:0,r=i<7?16:0,t=j?16:0,b=j<4?16:0;
+   const w=1920+l+r,h=1728+t+b;
+   const el=new Image();el.alt='';el.decoding='async';
+   const trim=a=>a>0?12:0;
+   Object.assign(el.style,{left:(1920*i-l)/W*100+'%',top:(1728*j-t)/H*100+'%',width:w/W*100+'%',height:h/H*100+'%',clipPath:'inset('+[trim(t)/h,trim(r)/w,trim(b)/h,trim(l)/w].map(a=>a*100+'%').join(' ')+')'});
+   el.src='tiles/'+k+'.jpg';$('tiles').append(el);tiles.set(k,el);
+  }
+ }
+ for (let [k,el] of tiles)if(!keep.has(k)){el.remove();tiles.delete(k)}
+}
+function draw(){
+ const w=W*scale,h=H*scale,d=stage.clientWidth-w,t=stage.clientHeight-h;
+ x=d>=0?d/2:Math.min(0,Math.max(d,x));y=t>=0?t/2:Math.min(0,Math.max(t,y));
+ plane.style.width=w+'px';plane.style.transform='translate('+x+'px,'+y+'px)';
+ updateTiles();
+ $('current').textContent=(current?current.id.toUpperCase()+'　'+current.name.split('·').pop().trim():'全城')+'　'+Math.round(scale*100)+'%';
+}
+function fit(a=null){
+ current=a;
+ let [l,t,w,h]=a?a.crop:[0,0,W,H],sw=stage.clientWidth,sh=stage.clientHeight;
+ scale=Math.min(sw/w,sh/h)*(a ? .89 : 1);x=sw/2-(l+w/2)*scale;y=sh/2-(t+h/2)*scale;
+ for(const div of $('places').children)div.classList.toggle('active',div.dataset.id===a?.id);
+ draw();
+}
+function zoom(k,u=stage.clientWidth/2,v=stage.clientHeight/2){
+ const next=Math.min(4,Math.max(Math.min(stage.clientWidth/W,stage.clientHeight/H),scale*k));
+ x=u-(u-x)*next/scale;y=v-(v-y)*next/scale;scale=next;draw();
+}
+function label(name,active,fn){
+ const t=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=active;c.onchange=()=>fn(c.checked);t.append(c,name);return t;
+}
+const update=()=>{
+ const state=[...document.querySelectorAll('#places input')].map(el=>el.checked);
+ $('all').setAttribute('aria-pressed',state.every(Boolean));$('none').setAttribute('aria-pressed',state.every(v=>!v));
+};
+for(const a of list){
+ const [l,t,w,h]=a.crop;
+ const pic=document.createElement('img');pic.src='original/'+a.id+'.png';pic.alt='';pic.hidden=true;
+ const tag=document.createElement('div');tag.className='spot';tag.innerHTML='<b>'+a.id.toUpperCase()+'</b>';
+ for(const el of [pic,tag]){Object.assign(el.style,{left:l/W*100+'%',top:t/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});plane.append(el)}
+ const div=document.createElement('div');div.dataset.id=a.id;
+ const check=label('',true,checked=>{pic.hidden=checked;update()});check.firstChild.setAttribute('aria-label',a.name+'精绘');
+ const btn=document.createElement('button');btn.innerHTML='<b>'+a.id.toUpperCase()+'</b>'+a.name.split('·').pop().trim();btn.onclick=()=>fit(a);
+ const more=document.createElement('a');more.href='index.html#'+a.id;more.textContent='对照';
+ div.append(check,btn,more);$('places').append(div);
+}
+for(const id of ['all','none'])$(id).onclick=()=>document.querySelectorAll('#places input').forEach(el=>{el.checked=id==='all';el.onchange()});
+const guides=[['画框与图号',[]],['道路',['roads']],['水道',['water']],['墙迹',['walls']],['过河段',['bridge']],['地面参照',['points','detail','labels']],['断口与编号',['gaps','gap-labels']]];
+$('geo-key').style.display='none';
+for(const [k,ids] of guides){
+ const apply=on=>{if(!ids.length)plane.classList.toggle('no-marks',!on);for(const id of ids)$('geo-'+id).style.display=on?'':'none'};
+ const initial=!ids.length&&location.hash!=='#clean'; apply(initial);$('guide').append(label(k,initial,apply));
+}
+$('fit').onclick=()=>fit();$('min').onclick=()=>zoom(.65);$('max').onclick=()=>zoom(1.54);
+stage.addEventListener('wheel',e=>{e.preventDefault();const b=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0018),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+stage.onpointerdown=e=>{if(e.button===0){points.set(e.pointerId,e);stage.setPointerCapture(e.pointerId)}};
+const dist=([a,b])=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+stage.onpointermove=e=>{
+ if(!points.has(e.pointerId))return;const old=points.get(e.pointerId),prev=[...points.values()];points.set(e.pointerId,e);
+ if(points.size===2){
+  let now=[...points.values()],box=stage.getBoundingClientRect();
+  zoom(dist(now)/Math.max(1,dist(prev)),(now[0].clientX+now[1].clientX)/2-box.left,(now[0].clientY+now[1].clientY)/2-box.top);
+ }else{x+=e.clientX-old.clientX;y+=e.clientY-old.clientY;draw()}
+};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>points.delete(e.pointerId);
+stage.onkeydown=e=>{
+ if(e.key==='0')fit();else if(e.key==='+')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else if(e.key.startsWith('Arrow')){
+ e.preventDefault();x+=({ArrowLeft:60,ArrowRight:-60}[e.key]||0);y+=({ArrowUp:60,ArrowDown:-60}[e.key]||0);draw()}
+};
+window.onresize=()=>fit(current);update();fit(list.find(a=>a.id===location.hash.slice(1)));
+</script></body></html>
