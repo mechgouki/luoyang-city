@@ -7,6 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import axis_r36 as later
 import high_view_r30
 import light_r356 as pub
 import plan_r33
@@ -21,6 +22,10 @@ class LightRelease(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.info = json.loads(read('build-info.json'))
+        # Keep the R35.6 control-page assertions usable both in the ordered
+        # pipeline and on a complete site where the next release is installed.
+        _, controls = later.restore(cls.info, read)
+        cls.controls = staticmethod(controls)
 
     def test_release(self):
         result = pub.verify(self.info, read)
@@ -41,7 +46,7 @@ class LightRelease(unittest.TestCase):
         self.assertGreaterEqual(result['finish_pages'], 4)
         self.assertEqual(len(result['layers']), 11)
         self.assertGreaterEqual(result['pages'], 4)
-        release = json.loads(read('release.json'))
+        release = json.loads(self.controls('release.json'))
         self.assertEqual(release[pub.KEY], pub.metadata())
         self.assertEqual(release[previous.KEY], previous.metadata())
         self.assertEqual(release['current_milestone'], pub.TITLE)
@@ -84,7 +89,7 @@ class LightRelease(unittest.TestCase):
         self.assertEqual(json.loads(old('build-info.json')), prior)
         for k in ('index.html', 'v3.0-dual.html'):
             self.assertEqual(read(k).count(previous.NAV + pub.NAV), 1)
-            self.assertEqual(read(k).replace(pub.NAV, b''), old(k))
+            self.assertEqual(self.controls(k).replace(pub.NAV, b''), old(k))
             self.assertEqual(plan_r33.strip_home(read(k)), plan_r33.strip_home(old(k)))
         self.assertEqual(previous.restore(self.info, read)[0], previous.restore(prior, old)[0])
         # This exercises the complete R35, R34, R33, R32, R31 and R30 rollback chain.

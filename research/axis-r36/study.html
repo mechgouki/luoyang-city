@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2827">
+<meta name="description" content="北魏洛阳全城审图记录及宫城、御道、永宁寺精绘依据。对读殿门量距、三号宫门残迹、东堂间距、永宁寺九檐与待核的道路水系。">
+<title>宫城与御道复原考证 · 北魏洛阳 R36.1—R36.2</title>
+<style>
+:root{
+  --ink:#183932;--green:#1c5145;--night:#0d2827;--paper:#f8f5ec;--mute:#586960;
+  --line:#d4d6c7;--red:#9e3927;--gold:#efce8c;--wash:#eceee4;
+  --song:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:16px;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,figure,dl,dd,ol,ul{margin:0}
+body{line-height:1.88;overflow-wrap:anywhere}
+a{color:var(--green);text-decoration:underline;text-decoration-color:#8a9c90;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:var(--red);text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #bf8337;outline-offset:4px}
+svg,img{display:block;max-width:100%;height:auto}
+strong,b{font-weight:650}
+h1,h2,h3,.home,.lead{font-family:var(--song);font-weight:600}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.mast{background:var(--night);color:var(--paper)}
+.mast .wrap,.mast nav,.home,.hero-links,.quick,.end,.key{display:flex;align-items:center}
+.mast .wrap{justify-content:space-between;min-height:68px;gap:12px}
+.mast a,.toc a,.hero-links a,.quick a,.end a,.key a{text-decoration:none}
+.mast a,.end a{color:inherit}
+.mast a:hover,.end a:hover{color:var(--gold)}
+.mast nav{font-size:15px;gap:clamp(1.1rem,3vw,2.1rem)}
+.home{gap:11px;font-size:23px;letter-spacing:.06em}
+.home svg{color:#b8432c;flex:none}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:6%;align-items:center;padding-block:clamp(38px,5vw,64px);border-bottom:1px solid var(--line)}
+.eyebrow,.sectno{color:var(--red);letter-spacing:.115em;font-size:13px;font-weight:600}
+h1{font-size:clamp(34px,4vw,49px);line-height:1.3;letter-spacing:.045em;margin-block:.35em}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.82;font-weight:400}
+.hero-links{gap:23px;flex-wrap:wrap;margin-top:23px;font-size:15px}
+.hero-links a:first-child{padding:8px 18px;background:var(--green);color:white;border-radius:2px}
+.hero-links a:first-child:hover{background:var(--night)}
+.scene{position:relative}
+.scene img{width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.key{gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:13px}
+.key a{display:inline-flex;align-items:center;gap:6px}
+.key a::before{content:"";display:inline-block;width:9px;height:9px;background:#be4127}
+.key a:last-child::before{background:#d8ac42}
+.paper{display:grid;grid-template-columns:208px minmax(0,790px);gap:clamp(28px,6vw,90px);padding-block:44px 74px;align-items:start}
+.toc{position:sticky;top:32px;font-size:15px}
+.toc h2{font-size:19px;margin-bottom:13px;letter-spacing:.08em}
+.toc a{display:flex;align-items:center;gap:13px;padding-block:9px;border-top:1px solid var(--line)}
+.toc a:last-child{border-bottom:1px solid var(--line)}
+.toc span{color:var(--red);font:italic 15px Georgia,serif}
+.toc a:hover,.quick a:hover{color:var(--red)}
+section{scroll-margin-top:18px}
+section+section{margin-top:47px;padding-top:33px;border-top:1px solid var(--line)}
+h2{font-size:clamp(25px,2.55vw,31px);line-height:1.46;margin:5px 0 16px;letter-spacing:.028em;text-wrap:balance}
+h3{font-size:20px;line-height:1.5;margin-block:24px 9px}
+article p+p,dd+dt{margin-top:12px}
+article p{font-size:16.5px;line-height:1.97}
+.aside{margin:20px 0;padding:15px 21px;background:var(--wash);border-left:3px solid var(--green)}
+.aside p{font-size:16px}
+.aside strong{color:var(--green)}
+.warn{border-color:var(--red);background:#f2ece0}
+.warn strong{color:var(--red)}
+.quick{gap:6px 24px;flex-wrap:wrap;margin:13px 0;font-size:14px;font-weight:600}
+.quick a::after{content:" ↗";color:var(--red);font-weight:400}
+table{font-size:15px;border-spacing:0;width:100%;margin:16px 0 12px;text-align:left;line-height:1.72}
+caption{text-align:left;color:var(--mute);font-size:14px;padding-bottom:6px}
+th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:600}
+thead th{background:var(--wash);border-top:1px solid var(--line);color:var(--green)}
+tbody th{color:var(--green);width:25%}
+.num th,.num td{text-align:right;font-variant-numeric:tabular-nums}
+.num th:first-child,.num td:first-child{text-align:left}
+.num tbody th{width:auto}
+table.pairs tbody th,table.pairs td:nth-child(2){white-space:nowrap}
+table.pairs th:nth-child(-n+2),table.pairs td:nth-child(-n+2){text-align:left}
+details{margin:14px 0;font-size:15px}
+details p,article .small{font-size:14.5px;color:var(--mute);line-height:1.8}
+summary{font-weight:600;cursor:pointer;color:var(--green);padding:8px 0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.35em}
+summary:hover{color:var(--red)}
+.numbers{display:grid;grid-template-columns:repeat(2,1fr);padding:18px 0;margin:19px 0;border-block:1px solid var(--line)}
+.numbers>div{padding:0 20px}
+.numbers>div+div{border-left:1px solid var(--line)}
+.numbers dt{font-size:14px;color:var(--mute)}
+.numbers dd{font-size:16px;line-height:1.4}
+.numbers b{font:clamp(34px,4vw,46px) Georgia,serif;letter-spacing:-.025em;color:var(--green)}
+.numbers>div+div b{color:var(--red)}
+figure.plate{float:right;width:31%;margin:4px 0 10px 25px}
+.tower-crop{display:block;position:relative;overflow:hidden;aspect-ratio:3/4}
+.tower-crop img{position:absolute;max-width:none;width:600%;height:auto;left:-69.09%;top:-437.5%}
+figcaption{font-size:13px;color:var(--mute);line-height:1.6;margin-top:8px}
+.clear{clear:both}
+.files{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;font-size:15px}
+.files li{border-bottom:1px solid var(--line)}
+.files a{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 0;text-decoration:none}
+.files span{font-size:12px;color:var(--mute);flex:none}
+footer{background:var(--night);color:var(--paper)}
+.end{min-height:80px;justify-content:space-between;font-size:14px;gap:12px}
+.end span{color:var(--gold)}
+.skip{position:absolute;top:-10rem;background:var(--paper);padding:12px}
+.skip:focus{top:0;left:5%;z-index:1}
+@media(max-width:950px){
+  .paper{grid-template-columns:170px minmax(0,1fr);gap:4%}
+  .hero{gap:4%}.key{gap:4px 10px}
+  .key span{display:none}.hero-links{gap:14px}.hero-links a:first-child{padding:7px 12px}
+}
+@media(max-width:780px){
+  .wrap{width:min(660px,90%)}
+  .mast .wrap{min-height:58px}.home{font-size:19px;gap:8px}.home svg{width:29px}
+  .mast nav{font-size:14px;gap:15px}
+  .hero{grid-template-columns:1fr;gap:25px;padding-block:35px 24px}
+  .hero-links{margin-top:17px}.key span{display:inline}
+  .paper{display:block;padding-block:21px 47px}
+  .toc{position:static;display:grid;grid-template-columns:1fr 1fr;column-gap:6%;border-bottom:1px solid var(--line);margin-bottom:33px}
+  .toc h2{display:none}.toc a{border-top:none;gap:9px;padding:7px 0}.toc a:last-child{border-bottom:0}
+  .toc{padding-bottom:17px}
+  .toc a:last-child:nth-child(even){grid-column:1/-1}
+  section+section{margin-top:34px;padding-top:27px}
+  th,td{padding:9px 7px}
+}
+@media(max-width:540px){
+  .mast nav{font-size:13px;gap:11px}
+  .home{font-size:18px;letter-spacing:.02em;gap:7px}.home svg{width:26px}
+  .key span{display:none}
+  h1{font-size:clamp(29px,7.8vw,35px)}h3{font-size:19px}
+  article p{font-size:16px;line-height:1.9}
+  .toc{font-size:14px;column-gap:4%}
+  .toc span{font-size:14px}
+  .numbers>div{padding:0 10px}.numbers>div:first-child{padding-left:0}
+  .numbers dt{font-size:12.5px}.numbers b{font-size:31px}
+  table{font-size:14px}table.num{font-size:13px}
+  th,td{padding:8px 5px}
+  table.pairs tbody th,table.pairs td:nth-child(2){white-space:normal}
+  .aside{padding:12px 15px}
+  .files{display:block}
+  .end{font-size:13px}.end span{display:none}
+  figure.plate{width:37%;margin-left:17px}
+}
+@media(max-width:370px){
+  .mast nav a:last-child{display:none}.hero-links{font-size:14px;gap:12px}.toc{font-size:13px}
+  table.num{font-size:12px}.numbers dt{font-size:12px}.numbers b{font-size:27px}
+  .numbers>div{padding-right:4px}
+}
+@media print{
+  .mast,.hero-links,.quick,.toc,footer,.skip,#files{display:none}
+  body{background:white;font-size:10pt}.wrap{width:100%}.paper{display:block;padding:0}
+  .hero{padding:0 0 18px;margin-bottom:20px}h1{font-size:22pt}h2{font-size:16pt}h3,.lead{font-size:12pt}
+  article p,.aside p,details p,table,article .small{font-size:10pt;line-height:1.6}
+  h2,h3,.sectno,summary{break-after:avoid}figure,table,.aside,.numbers{break-inside:avoid}
+  section+section{margin-top:20px;padding-top:16px}a{text-decoration:none}
+  details::details-content{content-visibility:visible}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#study">跳至正文</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="home" href="../" aria-label="返回北魏洛阳首页">
+      <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path fill="currentColor" d="M1 2H35V34H1z"/><path d="M7 27H29M11 27V17H25V27M16 27V21H20V27M6 15Q11 14 14 10H22Q25 14 30 15ZM12 9H24M8 19H11M25 19H28M8 17H11M25 17H28" fill="none" stroke="#fff2d6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      北魏洛阳
+    </a>
+    <nav aria-label="专题图版"><a href="index.html#all">中轴精绘</a><a href="index.html#audit">全城审图</a><a href="atlas.pdf">图册 ↗</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">R36.1 — R36.2　研究说明</div>
+      <h1>宫城与御道复原考证</h1>
+      <p class="lead">从洛水南岸向北望，木塔在御道西侧。再向北，铜驼街抵宫前横街。越过双阙、三重宫门，才见太极殿和东西堂。</p>
+      <nav class="hero-links" aria-label="画面与考据"><a href="index.html#all">看中轴精绘 ↗</a><a href="street.jpg">御道南段 ↗</a><a href="#files">查阅资料 ↓</a></nav>
+    </div>
+    <figure>
+      <div class="scene">
+        <img src="../light-r356/mobile.jpg" alt="R35.6 北魏洛阳旧全景，北在上，西在左。两框分别标出中轴精绘及向南延伸的御道取景区。" width="1920" height="1080">
+        <svg viewBox="0 0 15360 8640" aria-hidden="true">
+          <path d="M0 0H15360V8640H0Z M6830 2440H8480V4640H8016V7080H7260V4640H6830Z" fill="#081a18" fill-opacity=".25" fill-rule="evenodd"/>
+          <g fill="none">
+            <rect x="6830" y="2440" width="1650" height="2200" stroke="#391913" stroke-width="96"/>
+            <rect x="7260" y="4510" width="756" height="2570" stroke="#39250a" stroke-width="96"/>
+            <rect x="6830" y="2440" width="1650" height="2200" stroke="#ff7752" stroke-width="60"/>
+            <rect x="7260" y="4510" width="756" height="2570" stroke="#ffda6e" stroke-width="60"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="key"><span>R35.6 全城底图　上北下南</span><a href="index.html#all">中轴精绘</a><a href="street.jpg">御道南段</a></figcaption>
+    </figure>
+  </div>
+  <div class="paper">
+    <nav class="toc" aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a href="#study"><span>01</span>全城审图</a>
+      <a href="#distance"><span>02</span>殿门量距</a>
+      <a href="#palace"><span>03</span>三殿与宫门</a>
+      <a href="#road"><span>04</span>横街与御道</a>
+      <a href="#tower"><span>05</span>永宁寺九檐</a>
+      <a href="#bounds"><span>06</span>留白与验收</a>
+      <a href="#files"><span>07</span>图版与记录</a>
+    </nav>
+    <article>
+      <section id="study">
+        <div class="sectno">01　／　R36.1</div>
+        <h2>全城十六处，先看哪几处</h2>
+        <p>取景在北魏熙平元年至河阴之变前（516—528），以永宁寺木塔建成后的城市为主。初秋、上午九时的光线沿用<a href="../light-r356/study.html#sun">上一版设定</a>。画面兼取不同时期的记录，不能据以推知某天的天气、树龄或各宅院当时的面貌。</p>
+        <p>先把旧图缩至约 1540 像素宽，检查宫城、街坊、洛水与远坡能否分出远近。再回到 15360 × 8640 原幅，逐区看屋顶、行人、树影和岸线。<a href="index.html#audit">全城问题图</a>把调查结果分成三组。</p>
+        <table>
+          <thead><tr><th scope="col">图上编号</th><th scope="col">处理范围</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="index.html#audit-01">01—06</a></th><td>中轴精绘选取太极殿、前庭、阊阖门、铜驼街和永宁寺。第 06 处街面重影另用<a href="street.jpg">御道南段长图</a>对照。</td></tr>
+            <tr><th scope="row"><a href="index.html#audit-07">07—09</a></th><td>东阳门与东壕、宣阳门方向、永桥两岸均保留疑问，详见<a href="#bounds">留白说明</a>。</td></tr>
+            <tr><th scope="row"><a href="index.html#audit-10">10—16</a></th><td>东西郭宅院、大市南缘、东北池岸、洛水沙洲与弯岸、北坡林缘、东南田宅留待后续处理。全城母图继续保留原貌。</td></tr>
+          </tbody>
+        </table>
+        <h3>一队行人为什么出现了两次</h3>
+        <p>旧图第 5037 行与第 6424 行在行人和树影中间截断。查旧绘图程序，街面素材每隔约 1386.5 像素循环一次。对照两处相同次序的行人和树影，沿街向南移一个周期，灰度相关系数达到 <strong>0.9819</strong>。偏移量减去或加上 23 像素，相关系数便降至 0.2257 和 0.2240。</p>
+        <table class="num">
+          <caption>御道南段重绘前后，按原比例在同一位置复测</caption>
+          <thead><tr><th scope="col">复测指标</th><th scope="col">旧全景</th><th scope="col">南段长图</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">两段街面灰度相关系数</th><td>0.9819</td><td>0.4449</td></tr>
+            <tr><th scope="row">第 5037 行的灰度跳变</th><td>3.04 倍</td><td>0.73 倍</td></tr>
+            <tr><th scope="row">第 6424 行的灰度跳变</th><td>3.73 倍</td><td>1.39 倍</td></tr>
+          </tbody>
+        </table>
+        <p class="small">两处接缝的明暗突变均减弱，街面样本相似度也降低。相关系数只描述选定窗口内的灰度关系，不能换算成全城重复率。行号沿用旧全景，左上为原点，横坐标向右，行号向下。</p>
+        <details>
+          <summary>查看街面、宅院和水面的抽样记录</summary>
+          <p><strong>街面。</strong>在旧图第 4780—5019 行，每行沿道路宽度取中央 67 点，以双线性插值对照向南 1130 ÷ 0.815 像素处的相应位置。共 16080 对 8 位灰度值，按皮尔逊相关系数比较。</p>
+          <p><strong>接缝。</strong>第 5037 行取横坐标 7550—7764，第 6424 行取 7550—7684。逐点计算与上一行的灰度差绝对值后取平均，再除以上下各 40 行同一指标的中位数。旧图两行相应数值为 33.83 ÷ 11.11 和 36.68 ÷ 9.84。南段长图从旧图（7260，4510）起取景，复测时这两行对应长图的第 527、1914 行。</p>
+          <p><strong>宅院。</strong>先按旧稿素材寻找疑似重复区域，再用 96 × 56 像素窗口逐对比较，不旋转或缩放。下表为窗口左上角坐标。最右列将第二处右移 17 像素作对照。四对均可目视辨出重复的屋瓦或树影，不能由此估计全城重复率。</p>
+          <table class="num pairs">
+            <thead><tr><th scope="col">第一处</th><th scope="col">第二处</th><th scope="col">原位</th><th scope="col">右移后</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">10479, 4365</th><td>1581, 4182</td><td>0.9517</td><td>0.2762</td></tr>
+              <tr><th scope="row">5774, 3463</th><td>2881, 1917</td><td>0.9509</td><td>0.2022</td></tr>
+              <tr><th scope="row">7303, 2251</th><td>1352, 1897</td><td>0.9495</td><td>0.1499</td></tr>
+              <tr><th scope="row">12324, 3677</th><td>2357, 2406</td><td>0.9491</td><td>0.0672</td></tr>
+            </tbody>
+          </table>
+          <p><strong>水面。</strong>东北池内（8960，2310）与洛水（5050，7220）各取 170 × 68 像素，灰度标准差分别为 3.69 与 9.45。静池本可较河面平缓，数据只提示明暗变化幅度。岸边遮挡与水面倒影还须目视判断。</p>
+          <p>宅院与水面的抽样均取自旧图。<a href="../light-r356/master.jpg">复查 R35.6 原幅</a>　<a href="street.jpg">查看南段长图</a></p>
+        </details>
+      </section>
+      <section id="distance">
+        <div class="sectno">02　／　R36.2</div>
+        <h2>太极殿与阊阖门相距多少</h2>
+        <dl class="numbers">
+          <div><dt>母图两处图符中心</dt><dd><b>573.88</b> 米</dd></div>
+          <div><dt>考古研究院所记遗址间距</dt><dd>约 <b>460</b> 米</dd></div>
+        </dl>
+        <p>两数相差约 114 米。<a href="https://www.lykgyjy.cn/xueshu/739.html">洛阳市考古研究院</a>记太极殿“南距宫城正门阊阖门遗址约460米”，没有说明从两处台基的哪一点起算。精绘保留旧图的位置，便于核对同一画面。古代两处遗址的距离仍待核定。</p>
+        <div class="aside warn">
+          <p><strong>与 2012 年分段记录相比，差额集中在三号宫门以北。</strong>母图上从阊阖门经二号门、三号门至主殿，各段为 95.00、80.00、398.88 米。前两段按报道距离试排。末段与报告的约 300 米相差近百米。三号门北半部又遭后期营建破坏，现存南部的参照点不能当作原门基中心。</p>
+        </div>
+        <table>
+          <caption>有关三号宫门和太极殿的四种记述</caption>
+          <thead><tr><th scope="col">记述</th><th scope="col">起讫与限度</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">约 200 米</th><td><a href="https://repository.nabunken.go.jp/dspace/bitstream/11177/1974/1/BA67898227_2011_006_007.pdf#page=1">《奈文研纪要》2011 年第 6 页</a>记三号宫门至太极殿大台基的距离，未包含前两段。</td></tr>
+            <tr><th scope="row">合约 475 米</th><td><a href="https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29">钱国祥《汉魏洛阳故城北魏宫城中枢区南部的合作勘察》第 29 页</a>分记 95、约 80、约 300 米。总数由三段相加而得，测量端点未详。</td></tr>
+            <tr><th scope="row">500 余米</th><td><a href="https://iwate-u.repo.nii.ac.jp/record/14433/files/arhs-v5p1-22.pdf#page=14">钱国祥《汉魏洛阳城宫城的考察新发现与布局研究》中文原文第 13—15 页</a>沿用上述分段，另述主殿在阊阖门北 500 余米。两篇有共同的发掘背景。</td></tr>
+            <tr><th scope="row">合约 580 米</th><td><a href="https://www.sohu.com/a/435720811_199807">钱国祥《北魏洛阳宫城的空间格局复原研究》</a>分列前三进宫院约 160、120、300 米，末段自拟称端门的三号门量至<strong>太极殿台基北壁</strong>。总数与母图近似，起讫点仍不同。</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>从图符中心改量台基边缘，能否解释差额</summary>
+          <p>从<a href="../light-r356/geometry/anchors.json">母图坐标表</a>读取阊阖门与太极殿参照点的平面坐标。主殿在宫门以东 11.31 米、以北 573.77 米，直线距离为 573.88 米。<a href="https://github.com/mechgouki/luoyang-city/blob/cc804e5e5a2a4e4c3d08391ff70b8a0ea23f9656/tools/city_plan_r11_geometry.py#L291-L306">二号、三号门的试排规则</a>分别取宫门沿轴北移 95、175 米，所以图上前两段无法独立验证报道。</p>
+          <p>即便假设两端恰是台基中心，以宫门进深 24.4 米、主殿进深 59—61 米试算，扣去两端各半进深，净距仍约 531—532 米。仅换成相对的两条内缘，仍解释不了 460 米。还需在同一时期、有比例尺的平面上核对门道中线、门基前后缘与主殿南北缘。</p>
+        </details>
+      </section>
+
+      <section id="palace">
+        <div class="sectno">03　／　宫城</div>
+        <h2>三殿之间，留多宽的门道</h2>
+        <nav class="quick" aria-label="宫城局部"><a href="index.html#hall">太极殿与东西堂</a><a href="index.html#gate">阊阖门与双阙</a></nav>
+        <p><a href="https://bjkg.jlu.edu.cn/info/1048/1613.htm">太极殿发掘报道</a>记主殿台基北边宽 102.3 米，进深约 58—61 米。东堂台基约 47.9 × 21.3 米，距主殿约 13 米。<a href="https://www.thepaper.cn/newsDetail_forward_24468431">《文化瀍河》宫城遗址篇第五项</a>另记东堂约 48 × 21.3—23 米，台间距 14 米。主殿南侧有左右两陛，北面的包砖、散水和踏道则有北朝晚期的增修痕迹。</p>
+        <div class="aside">
+          <p><strong>台基相隔 13—14 米，门道约宽 4 米。</strong>东堂与主殿之间还有一道东西向夯土隔墙。人从墙上的缺口南北通行。墙的两侧各有一排柱础，支持面阔三间的门屋复原。门上是否另架阁道仍待考。</p>
+        </div>
+        <p>沿垂直于宫城轴线的方向量，旧稿东堂试排点距主殿 101.27 米，西堂为 101.81 米。若把主殿与东堂台基近似作平行矩形，主殿取北边宽，则两台半宽之和为 75.1 米。加上 13—14 米间隔，中心距约 88—89 米。<strong>旧稿东侧间隙可能放宽了约 12—13 米。</strong>本页保留两堂的原试排位置，西堂按对称关系示意，接合细节仍缺独立依据。</p>
+        <h3>主殿、侧堂与东北小院</h3>
+        <p>钱国祥的复原研究把主殿十二间、两堂各七间归入北魏方案，十三间涉及北周改造。主殿早期柱网残损，这些间数用于研究比较。<a href="https://www.hnswwkgyjy.cn/NewsView.php?News_ID=583">社科院考古所 2017 年度田野汇报</a>记东北角院落东西 96 米、南北残长 27 米，两道南北廊庑分出西、中、东三院。东围廊到宫院东墙间留有约 4.7 米夹道。主殿北廊有三处门道，宫院西门另有双阙。这些尺度只约束局部。</p>
+        <h3>从双阙到三号宫门</h3>
+        <p><a href="https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html">钱国祥《汉魏洛阳故城居中宫城制度考》</a>记正门退在宫墙之后。阊阖门台基 44.5 × 24.4 米，40 处柱础或础坑支持面阔七间、进深四间的判断。两道隔墙分出三条通道。门前两阙台各约 29 米见方，间隔约 41.5 米。每侧一母二子，平面呈曲尺形。门楼层数、阙顶组合和檐高仍须推绘。</p>
+        <p>二号门台基约 44.5 × 24 米，有三门道，东西接附属建筑，门前无双阙。<strong>三号门早期仅存南部约 40 × 10 米。</strong>北部遗迹已被后期夯土破坏，原门基的完整进深未明。可参照遗迹推测三门道及两侧接廊，不能把后期柱网套回盛时。“止车门”“端门”是学者对二号、三号门的比定。</p>
+      </section>
+
+      <section id="road">
+        <div class="sectno">04　／　御道</div>
+        <h2>越过横街，路面怎样变化</h2>
+        <p>铜驼街与宫内御道前后相对，路幅差别很大。<a href="https://www.thepaper.cn/newsDetail_forward_24443356">《文化瀍河》第二章第五节“城内街道”</a>提供街道走向和局部尺度。宫内遗迹另见<a href="https://www.kuba.co.jp/nabunken1020/img/nabunken20121020.pdf#page=29">中日合作勘察报告</a>。下表列的是文献和发掘记录，精绘只表现通行方向、路面宽窄与院落层次。</p>
+        <table>
+          <thead><tr><th scope="col">由南向北</th><th scope="col">记录能说明什么</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="index.html#road">铜驼街</a></th><td>残长约 1650 米，宽约 40—65 米。宫门前约 150 米处的石板残段宽约 2.9 米，在当地约 40 米的路面中间略偏西。不能把一段铺石推至整条街。</td></tr>
+            <tr><th scope="row"><a href="index.html#gate">宫前横街</a></th><td>西阳门至东阳门一线宽约 40 米，在宫门前与铜驼街呈丁字关系。内城西墙另有同名的阊阖门，其门内大街指向建春门。</td></tr>
+            <tr><th scope="row">宫内道路</th><td>二号门南约 23 米、北约 40 米各有一道东西路，宽约 10 米，旁见平行沟渠。宫城复原文另取门南横道宽约 8 米。穿过中门道的南北包砖路宽 7.9—8.1 米。</td></tr>
+          </tbody>
+        </table>
+        <p class="small">图上铺砖纹理、排水沟和路边树列均未逐段校定。寺东与御道之间的街坊只表示空间层次，不能由匿名院落确定官署地址。</p>
+      </section>
+
+      <section id="tower">
+        <div class="sectno">05　／　永宁寺</div>
+        <h2>从台基向上数九道檐</h2>
+        <figure class="plate">
+          <a href="index.html#tower" class="tower-crop"><img src="small.jpg" width="1350" height="1800" alt="永宁寺木塔局部。楼层逐级向上收窄，塔尖的刹盘与下方九道檐分开计算。" loading="lazy"></a>
+          <figcaption><a href="index.html#tower">放大塔院 ↗</a>　选择“标出九檐”，从下向上读。</figcaption>
+        </figure>
+        <p><a href="https://zh.wikisource.org/wiki/洛陽伽藍記/卷一">《洛阳伽蓝记》卷一</a>记永宁寺“在宮前閶闔門南一里御道西”，寺东还有太尉府。<a href="https://www.shidianguji.com/book/NGJ89241200000329016941/chapter/1lvyb6bpa836u">《水经注》卷十六《穀水》</a>沿铜驼街叙水西寺址。<a href="https://zh.wikisource.org/wiki/魏書/卷114">《魏书》卷一一四《释老志》</a>另记在太社西。</p>
+        <p>图中保留母图的塔基位置。寺在御道以西，由南门入，先过木塔再至佛殿。塔身会遮挡殿堂，不能据可见的屋面移动殿址。门外槐荫与流水是文献中的局部景象，未据此接成环寺水渠。</p>
+        <h3 class="clear">地上方台与地下夯土</h3>
+        <p><a href="https://www.sohu.com/a/198920371_199807">钱国祥《北朝佛寺木塔的比较研究》第三节</a>记寺院南北约 301 米、东西约 212 米。塔下地下夯土约 102 × 98 米。地面包石方台每边约 38.2 米、高约 2.2 米，四面中央有踏道。初层五圈共 124 处柱础和础痕，内三圈方柱包在土坯塔心内，外两圈夹成环廊。檐柱从台边内收约 4.3 米，柱轴围成的方形每边约 29.6 米。中心未见刹柱础，无法确认一根巨柱贯通九层。</p>
+        <p>南门台基 45.5 × 19.1 米，三排 24 个础坑支持面阔七间、进深二间的复原。<a href="https://repository.nabunken.go.jp/dspace/bitstream/11177/5227/1/AN00181387_1995_2_3.pdf#page=1">1994 年西门发掘纪要</a>推测西门同样为七间、进深二间、三门道。门楼层次取《伽蓝记》所述南三重、东西两重、北门无屋。塔北约 54 × 25 米的地下夯土可能属于佛殿，文献所称“形如太极殿”仅可比较外观。</p>
+        <h3>九级有据，高度有异</h3>
+        <p>三书记载均为九级。初层九间可与每面三门六窗相参。《魏书》记四十余丈，《水经注》记从金露盘下至地四十九丈，《伽蓝记》分记塔身九十丈、刹十丈。各书测点和叙述有别，暂不折算出唯一总高。</p>
+        <div class="aside">
+          <p><strong>图上辨层只数楼身上方的瓦檐。</strong>自台基上方向上数九道，平坐、台沿、刹盘和刹杆均另计。为了让楼层在鸟瞰图中可辨，绘图时加高了塔身。收分、柱窗、斗栱出挑和塔刹造型均有推定成分。</p>
+        </div>
+        <p><a href="https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/dhyj/dhyj2011/1101pdf/110102.pdf#page=3">李文生、李小虎《龙门石窟所表现的北魏建筑》图四至六</a>中的古阳洞仿木龛可供比较柱头承托、人字补间和瓦垄。西门发掘纪要记寺西墙有白土和局部红彩。门窗用朱、刹饰用金可参考《伽蓝记》。石龛形态受雕刻空间制约，不能确定宫殿的屋坡。皇家寺院的用色也不代表普通住宅。</p>
+      </section>
+      <section id="bounds">
+        <div class="sectno">06　／　复核范围</div>
+        <h2>哪些位置能核对，哪些仍留白</h2>
+        <p>这组鸟瞰图以 R35.6 为底，分区生成图像，再按地面参照和人工设定的构图约束校准、合成。成图属于<strong>视觉推绘</strong>。网站展示的殿堂、院墙、街坊和环境只供试排比较，不能在图上反量古代尺寸，也不能从可见柱列倒推出建筑开间数。</p>
+        <h3>十五个地面参照怎样读</h3>
+        <p>在旧全景左上起算，从（6830，2440）取宽 1650、高 2200 像素的画幅，横纵各放大 2.4 倍，对应新图 3960 × 5280 像素。<a href="register.json">定位记录</a>列出 15 个参照的前后位置和 9 道檐的标记。选“定位点”可对照地面落点。屋脊、树冠和塔刹因高度而偏离地面，不能代替基址。</p>
+        <table>
+          <thead><tr><th scope="col">等级</th><th scope="col">适用范围</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A · 原图参照</th><td>中轴图 6 点，包括太极殿、宫城阊阖门、永宁寺塔基、铜驼街中段、千秋门和云龙门。等级只对应原图点线，地面以上的造型另行推绘。</td></tr>
+            <tr><th scope="row">B · 相对试排</th><td>中轴图 9 点，包括东西堂、二号与三号宫门、阊阖门双阙、寺南门和西门、塔北佛殿。用来比较大小与相对位置。</td></tr>
+            <tr><th scope="row">C · 候选</th><td>全城审图中的方位和待核方案。宣阳门只标通行方向，大市只留方位，不能据此圈出市墙。</td></tr>
+            <tr><th scope="row">D · 场景补绘</th><td>匿名宅院、树木、人物、舟车、水色和光影等。它们不参与古址定位。</td></tr>
+          </tbody>
+        </table>
+        <h3>二十四处留白，仍按母图保留</h3>
+        <p>“留白”指来源图上的两段线没有足够依据相接。底图仍保留<a href="../light-r356/geometry/anchors.json">全部 24 处记录</a>。即使精绘中的土色、树影或水面看起来连续，也不据此认定道路打通、渠道相连或桥头接岸。以下七处与读图最相关。</p>
+        <table>
+          <thead><tr><th scope="col">母图编号</th><th scope="col">仍待核实的关系</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="index.html#audit-07">D03、D19</a></th><td>东阳门两侧的东壕分段，与宫前横街东端的断口分开记录。两种线索不足以确定过水方式。</td></tr>
+            <tr><th scope="row"><a href="index.html#gate">D13</a></th><td>宫前横街与铜驼街的丁字关系见于记述，确切路口仍待核。延伸两条路的交点不能代替现场位置。</td></tr>
+            <tr><th scope="row"><a href="index.html#audit-08">D14</a></th><td>内城纵路与门外道路取自不同来源。宣阳门门洞、南墙和路面关系未明，不能沿图中门楼补墙。</td></tr>
+            <tr><th scope="row"><a href="index.html#audit-06">D17</a></th><td>铜驼街南段的两端在旧图第 5235、5264 行附近，距第 5037 行的图像接缝约 200 像素。修补重影时仍保留原有线段间隔。</td></tr>
+            <tr><th scope="row"><a href="index.html#audit-09">D15、D16</a></th><td>永桥北、南两端与岸线间各留一段浅水。两处桥头仍待核定，不补画坡道、桥墩或锚碇。</td></tr>
+          </tbody>
+        </table>
+        <div class="aside warn">
+          <p><strong>验收范围。</strong>同框对照检查取景、地面标记、建筑主次与九檐辨读。没有新增实测点或水系连接。精绘 JPG 是合成后的平面图，无法逐栋或逐层关闭。若要隐藏木塔、匿名院落或树木，请到<a href="../light-r356/index.html">R35.6 全城图</a>打开“图层对照”，查看此前的 11 层独立底稿。</p>
+        </div>
+      </section>
+      <section id="files">
+        <div class="sectno">07　／　资料</div>
+        <h2>图版与记录</h2>
+        <ul class="files">
+          <li><a href="index.html#all">中轴精绘与新旧对照 <span>看图 ↗</span></a></li>
+          <li><a href="index.html#audit">全城审图与分项记录 <span>16 处 ↗</span></a></li>
+          <li><a href="atlas.pdf">研究图册 <span>PDF</span></a></li>
+          <li><a href="small.jpg">精绘轻量图 <span>1350 × 1800</span></a></li>
+          <li><a href="axis.jpg">中轴精绘原图 <span>3960 × 5280</span></a></li>
+          <li><a href="before.jpg">同框旧图 <span>1650 × 2200</span></a></li>
+          <li><a href="street.jpg">御道南段 <span>756 × 2570</span></a></li>
+          <li><a href="audit.jpg">全城问题图 <span>3840 × 2160</span></a></li>
+          <li><a href="audit.json">问题清单 <span>JSON</span></a></li>
+          <li><a href="register.json">定位参照与九檐记录 <span>JSON</span></a></li>
+          <li><a href="../light-r356/index.html">上一版全城与图层对照 <span>R35.6 ↗</span></a></li>
+          <li><a href="../light-r356/zoom/drawing.svgz">上一版 11 层底稿 <span>SVGZ</span></a></li>
+          <li><a href="../light-r356/geometry/control.svg">原图定位线与留白 <span>SVG</span></a></li>
+          <li><a href="../light-r356/geometry/anchors.json">全城参照与断口索引 <span>JSON</span></a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap end"><a href="index.html#all">← 返回宫城与御道</a><span>北魏洛阳　R36.1 — R36.2</span><a href="#top">回到页首 ↑</a></div></footer>
+</body>
+</html>

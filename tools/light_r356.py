@@ -108,6 +108,8 @@ def publication(prior, old, files):
 
 
 def restore(info, read):
+    from axis_r36 import restore as restore_axis
+    info, read = restore_axis(info, read)
     if KEY not in info:
         return info, read
     old = {k: read(ARCHIVE + k) for k in (*MUTABLE, 'build-info.json')}
@@ -167,7 +169,9 @@ def check_renditions(read, master):
 def verify(info, read):
     from PIL import Image
     from pypdf import PdfReader
+    from axis_r36 import restore as restore_axis
 
+    info, read = restore_axis(info, read)
     assert info[KEY] == metadata()
     prior, _ = restore(info, read)
     assert prior['source_commit'] == info['source_commit']
