@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#132f2b">
+<title>街坊与山水 · 北魏洛阳 | R36.3 同位精绘</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="record.js"></script>
+<script defer src="city.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header>
+ <div class="mast"><a href="../" id="home"><b>洛</b>北魏洛阳</a><h1>街坊与山水 <small>R36.3</small></h1>
+ <nav aria-label="资料"><a href="../axis-r36/index.html#audit">全城审图</a><a href="atlas.pdf" id="atlas" download="北魏洛阳_R36.3_同位图册.pdf">图册 PDF</a><button id="city">下载全城图 <span>↓</span></button></nav></div>
+ <p id="status" role="status" hidden></p>
+</header>
+<main>
+ <div id="strip" role="navigation" aria-label="七处精绘"></div>
+ <div id="layout">
+ <div class="viewer">
+  <div id="frame" role="region" tabindex="0" aria-label="同位看图。可拖动、双指缩放或按加减号缩放，方向键移动，数字零复位。">
+   <div id="plane"><img id="new" alt="" draggable="false"><img id="old" alt="" draggable="false"><div id="mark" hidden></div></div>
+   <div id="division" hidden><span>‹ ›</span></div>
+   <input type="range" id="slider" min="2" max="98" value="50" aria-label="左侧旧图宽度" hidden>
+   <div id="tags" hidden><span>R35.6 原图</span><span>R36.3 精绘</span></div>
+   <p id="load" role="status">正在读图…</p>
+  </div>
+  <div class="toolbar">
+   <div id="modes" role="group" aria-label="图面">
+    <button data-mode="old">原图</button><button data-mode="split">左右对照</button><button data-mode="new" aria-pressed="true">精绘</button>
+   </div>
+   <div class="scale">
+    <button id="minus" aria-label="缩小">−</button><button id="reset" aria-label="复位">1×</button><button id="plus" aria-label="放大">＋</button>
+    <button id="toggle" aria-label="放大看图" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <article id="caption">
+  <div class="folio"><strong id="id"></strong><span>516—528 年 · 河阴之变前</span></div>
+  <h2 id="name"></h2>
+  <div id="houses" role="navigation" aria-label="四处宅院" hidden></div>
+  <div class="text" aria-live="polite"><p id="before"></p><p id="after"></p><p id="limit"></p></div>
+  <div class="ref"><button id="focus">标出审图位置</button><a id="source">查看原记录 ↗</a></div>
+  <div id="locator" aria-label="七处精绘在全城的位置">
+   <img src="../light-r356/mobile.jpg" alt="由南望北的全城定位底图，左西右东" width="1920" height="1080">
+  </div>
+  <div class="coords"><span>北 ↑　全城位置</span><a id="detail" download>下载局部 ↓</a></div>
+ </article>
+ </div>
+ <details id="method"><summary>取样复核与史料依据 <span>10 幅局部 · 4 对宅院 · 24 组留白</span></summary>
+  <h3>宅院里的重复图样</h3>
+  <p>每对只重画一处。取两幅 15,360 × 8,640 全城 JPEG 的同一组坐标，把各 96 × 56 像素的灰度样本逐点比较。下表是取样框左上角和皮尔逊相关系数。向右为东，向下为南。</p>
+  <table><thead><tr><th>图号</th><th>重画处</th><th>对照处</th><th>原图</th><th>精绘</th></tr></thead><tbody id="pairs"></tbody></table>
+  <p>这四对样本来自 R36.1 已发现的重复处。明暗排列的相似度下降，只能说明相应画面有了区别。它不能用来推算全城重复率，也不能验证历史形制。网页局部图为压缩预览，原始复测读数见<a href="register.json">复核记录</a>。</p>
+  <h3>旧图方位与推绘的区别</h3>
+  <p><a href="https://zh.wikisource.org/wiki/洛陽伽藍記/卷四">《洛阳伽蓝记》卷四</a>记大市在西阳门外四里、御道之南，并提到市南调音、乐律二里。旧图大市方位签为 C 级候选，不能据摊棚的位置定出市墙。东北池面与道路的关系仍待考。宅院、行旅、植被、沙洲和水色仅供理解场景。</p>
+  <p>本图在 <a href="../light-r356/index.html">R35.6 初秋全景</a>的十个画框内合成分区生成的画稿。七项改动共涉及 3,296,346 个像素。框外解码像素相同，<a href="../light-r356/geometry/anchors.json">28 项地面参照及 24 组断口</a>均保留，未新增实测点、桥梁或水系连接。东阳门与东壕、宣阳门方向、永桥两端仍存疑。<a href="../axis-r36/index.html#all">R36.2 宫城与御道</a>保留独立画幅。</p>
+  <p>全城图下载量约 32 MB。浏览器读取原图和局部修订数据，合成后先核对 SHA-256，再保存 JPEG。图册为十二页轻量版。</p>
+ </details>
+ <footer><span>北魏洛阳文献地图　／　街坊与山水 1.0</span><a href="../axis-r36/index.html#all">宫城与御道 ↗</a></footer>
+</main>
+<noscript><a href="atlas.pdf">打开十二页同位图册</a></noscript>
+</body>
+</html>

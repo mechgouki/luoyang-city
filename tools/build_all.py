@@ -189,6 +189,13 @@ SITE = [
         ('python', 'tools/axis_r36.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_axis_r36*.py'),
     ]),
+    ('R36.3 ten same-frame neighbourhood and landscape studies', [
+        ('node', '--check', 'research/places-r363/record.js'),
+        ('node', '--check', 'research/places-r363/city.js'),
+        ('node', '--check', 'research/places-r363/viewer.js'),
+        ('python', 'tools/places_r363.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_places_r363*.py'),
+    ]),
 ]
 
 

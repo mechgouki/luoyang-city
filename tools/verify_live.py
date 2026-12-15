@@ -71,6 +71,9 @@ try:
  from seasons_r354 import verify as verify_seasons, restore as restore_seasons
  from light_r356 import verify as verify_light, restore as restore_light
  from axis_r36 import verify as verify_axis, restore as restore_axis
+ from places_r363 import verify as verify_places, restore as restore_places
+ places_report=verify_places(info,get)
+ info,get=restore_places(info,get)
  axis_report=verify_axis(info,get)
  info,get=restore_axis(info,get)
  light_report=verify_light(info,get)
@@ -1009,6 +1012,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['places_r363']=places_report
  report['axis_r36']=axis_report
  report['light_r356']=light_report
  report['seasons_r354']=seasons_report

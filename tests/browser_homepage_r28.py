@@ -51,6 +51,10 @@ def exercise(browser, base, device, out, commit):
                 axis_link = page.locator('a[href="./axis-r36/index.html"]')
                 expect(axis_link).to_have_text('宫城与御道')
                 expect(axis_link).to_be_visible()
+            if 'places_r363' in info:
+                places_link = page.locator('a[href="./places-r363/index.html"]')
+                expect(places_link).to_have_text('街坊与山水')
+                expect(places_link).to_be_visible()
             if 'seasons_r354' in info:
                 seasons_link = page.locator('a[href="./seasons-r354/index.html"]')
                 expect(seasons_link).to_have_text('初秋城事')
@@ -69,6 +73,8 @@ def exercise(browser, base, device, out, commit):
                         assert light_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     if 'axis_r36' in info:
                         assert axis_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
+                    if 'places_r363' in info:
+                        assert places_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     page.set_viewport_size(SIZES[device])
             if 'study_r35' in info:
                 study_link=page.locator('a[href="./study-r35/index.html"]')
@@ -169,6 +175,10 @@ def exercise(browser, base, device, out, commit):
         if info.get('axis_r36'):
             from browser_axis_r36 import exercise_axis
             axis_report = exercise_axis(page, base, device, out, info, shots, destinations)
+            expect(hero).to_be_visible()
+        if info.get('places_r363'):
+            from browser_places_r363 import exercise_places
+            places_report = exercise_places(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -438,6 +448,8 @@ def exercise(browser, base, device, out, commit):
             result['light_r356'] = light_report
         if 'axis_r36' in info:
             result['axis_r36'] = axis_report
+        if 'places_r363' in info:
+            result['places_r363'] = places_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 
