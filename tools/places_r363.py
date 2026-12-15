@@ -62,6 +62,8 @@ def publication(prior, old):
 
 
 def restore(info, read):
+    from gates_r364 import restore as restore_gates
+    info,read = restore_gates(info,read)
     if KEY not in info:
         return info, read
     old = {k:read(ARCHIVE+k) for k in (*MUTABLE,'build-info.json')}
@@ -104,6 +106,8 @@ def verify_register(data, audit, geom):
 
 
 def verify(info, read):
+    from gates_r364 import restore as restore_gates
+    info,read = restore_gates(info,read)
     from PIL import Image
     from pypdf import PdfReader
     prior,_ = restore(info,read)
