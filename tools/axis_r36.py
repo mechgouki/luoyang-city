@@ -85,6 +85,8 @@ def publication(prior, old):
 
 
 def restore(info, read):
+    from places_r363 import restore as restore_places
+    info, read = restore_places(info, read)
     if KEY not in info:
         return info, read
     old = {k: read(ARCHIVE + k) for k in (*MUTABLE, 'build-info.json')}
@@ -212,6 +214,8 @@ def verify_atlas(data):
 
 
 def verify(info, read):
+    from places_r363 import restore as restore_places
+    info, read = restore_places(info, read)
     prior, _ = restore(info, read)
     assert info[KEY] == metadata() and info['source_commit'] == prior['source_commit']
     hashes = info['files_sha256']

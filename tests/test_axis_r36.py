@@ -17,10 +17,14 @@ def read(path):
 class AxisRelease(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.info = json.loads(read('build-info.json'))
+        # Replay the archived R36.2 pages on a later build without relaxing
+        # any of the original release or tamper checks.
+        import places_r363
+        cls.info, controls = places_r363.restore(json.loads(read('build-info.json')), read)
+        cls.controls = staticmethod(controls)
 
     def test_release(self):
-        result = pub.verify(self.info, read)
+        result = pub.verify(self.info, self.controls)
         self.assertEqual(result['status'], 'passed')
         self.assertEqual(result['source_commit'], self.info['source_commit'])
         self.assertEqual(result['version'], 'axis-r36.1')
@@ -40,12 +44,13 @@ class AxisRelease(unittest.TestCase):
         self.assertEqual(result['pages'], 9)
         self.assertEqual(result['prior_master_sha256'],
                          '6079a4304cded3b962437f365de06c7a6ef7fba431aeff9e225180115418b901')
-        release = json.loads(read('release.json'))
+        release = json.loads(self.controls('release.json'))
         self.assertEqual(release[pub.KEY], pub.metadata())
         self.assertEqual(release[previous.KEY], previous.metadata())
         self.assertEqual(release['current_milestone'], pub.TITLE)
 
     def test_published_files_and_archive(self):
+        read = self.controls
         prior, old = pub.restore(self.info, read)
         source = pub.assets()
         published = {k.removeprefix(pub.FOLDER) for k in self.info['files_sha256']
@@ -96,6 +101,7 @@ class AxisRelease(unittest.TestCase):
             pub.verify_records({**audit, 'items': without_street}, register, source)
 
     def test_reject_tampering_even_with_recalculated_digest(self):
+        read = self.controls
         for path, bad in {
             'index.html': read('index.html').replace(pub.NAV, b''),
             pub.FOLDER + 'axis.jpg': read(pub.FOLDER + 'before.jpg'),

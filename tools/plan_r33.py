@@ -36,7 +36,8 @@ def strip_home(body):
     from seasons_r354 import NAV as SEASONS_NAV
     from light_r356 import NAV as LIGHT_NAV
     from axis_r36 import NAV as AXIS_NAV
-    for token in (AXIS_NAV, LIGHT_NAV, SEASONS_NAV, QUARTERS_NAV, QUARTERS_MOBILE, STUDY_NAV, BIRD_NAV,
+    from places_r363 import NAV as PLACES_NAV
+    for token in (PLACES_NAV, AXIS_NAV, LIGHT_NAV, SEASONS_NAV, QUARTERS_NAV, QUARTERS_MOBILE, STUDY_NAV, BIRD_NAV,
                   PLATE_NAV, OUTER_NAV, NAV):
         body=body.replace(token,b'')
     return body
