@@ -196,6 +196,12 @@ SITE = [
         ('python', 'tools/places_r363.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_places_r363*.py'),
     ]),
+    ('R36.4 gate and crossing evidence, index to all sixteen observations', [
+        ('node', '--check', 'research/gates-r364/diagram.js'),
+        ('node', '--check', 'research/gates-r364/reader.js'),
+        ('python', 'tools/gates_r364.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_gates_r364*.py'),
+    ]),
 ]
 
 

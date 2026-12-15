@@ -55,6 +55,10 @@ def exercise(browser, base, device, out, commit):
                 places_link = page.locator('a[href="./places-r363/index.html"]')
                 expect(places_link).to_have_text('街坊与山水')
                 expect(places_link).to_be_visible()
+            if 'gates_r364' in info:
+                gates_link = page.locator('a[href="./gates-r364/index.html"]')
+                expect(gates_link).to_have_text('城门与永桥')
+                expect(gates_link).to_be_visible()
             if 'seasons_r354' in info:
                 seasons_link = page.locator('a[href="./seasons-r354/index.html"]')
                 expect(seasons_link).to_have_text('初秋城事')
@@ -75,6 +79,8 @@ def exercise(browser, base, device, out, commit):
                         assert axis_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     if 'places_r363' in info:
                         assert places_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
+                    if 'gates_r364' in info:
+                        assert gates_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     page.set_viewport_size(SIZES[device])
             if 'study_r35' in info:
                 study_link=page.locator('a[href="./study-r35/index.html"]')
@@ -179,6 +185,10 @@ def exercise(browser, base, device, out, commit):
         if info.get('places_r363'):
             from browser_places_r363 import exercise_places
             places_report = exercise_places(page, base, device, out, info, shots, destinations)
+            expect(hero).to_be_visible()
+        if info.get('gates_r364'):
+            from browser_gates_r364 import exercise_gates
+            gates_report = exercise_gates(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -450,6 +460,8 @@ def exercise(browser, base, device, out, commit):
             result['axis_r36'] = axis_report
         if 'places_r363' in info:
             result['places_r363'] = places_report
+        if 'gates_r364' in info:
+            result['gates_r364'] = gates_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 

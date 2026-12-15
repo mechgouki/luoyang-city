@@ -16,14 +16,16 @@ import axis_r36 as axis
 import plan_r33
 
 
-def read(path):
+def raw_read(path):
     return (pub.SITE/path).read_bytes()
 
 
 class PlacesRelease(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.info = json.loads(read('build-info.json'))
+        global read
+        from gates_r364 import restore
+        cls.info, read = restore(json.loads(raw_read('build-info.json')), raw_read)
         cls.data = json.loads(read(pub.FOLDER+'register.json'))
         cls.geom = json.loads(read('light-r356/geometry/anchors.json'))
         cls.audit = json.loads(read('axis-r36/audit.json'))
