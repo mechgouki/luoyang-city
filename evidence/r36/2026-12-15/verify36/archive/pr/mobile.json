@@ -1,0 +1,837 @@
+{
+  "status": "passed",
+  "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+  "device": "mobile",
+  "destinations": {
+    "查看全幅": "http://127.0.0.1:39275/luoyang-city/high-view-r30/shengshi.webp",
+    "对照原图": "http://127.0.0.1:39275/luoyang-city/_assets/6465657667ba740d3fc9-luoyang-panorama-approved-v9.webp",
+    "查看道路与水系依据": "http://127.0.0.1:39275/luoyang-city/luoyang-roads-water-r26.html",
+    "道路与水系": "http://127.0.0.1:39275/luoyang-city/luoyang-roads-water-r26.html#view=plan&record=R01",
+    "全城平面": "http://127.0.0.1:39275/luoyang-city/luoyang-homepage-plan-r18.html#view=all",
+    "研究鸟瞰": "http://127.0.0.1:39275/luoyang-city/luoyang-city-panorama-r20.html#view=city",
+    "永宁寺": "http://127.0.0.1:39275/luoyang-city/luoyang-yongning-v6.html#panorama-v16",
+    "盛时鸟瞰": "http://127.0.0.1:39275/luoyang-city/bird-r34/index.html",
+    "叠合与建筑": "http://127.0.0.1:39275/luoyang-city/study-r35/index.html",
+    "六区鸟瞰": "http://127.0.0.1:39275/luoyang-city/quarters-r353/index.html",
+    "初秋城事": "http://127.0.0.1:39275/luoyang-city/seasons-r354/index.html",
+    "初秋全景": "http://127.0.0.1:39275/luoyang-city/light-r356/index.html",
+    "宫城与御道": "http://127.0.0.1:39275/luoyang-city/axis-r36/index.html",
+    "全城复原图": "http://127.0.0.1:39275/luoyang-city/plan-r339/index.html",
+    "四郊与全城校核": "http://127.0.0.1:39275/luoyang-city/plan-r338/index.html",
+    "内城平面图": "http://127.0.0.1:39275/luoyang-city/plan-r33/index.html",
+    "景观评审": "http://127.0.0.1:39275/luoyang-city/landscape-r32/index.html",
+    "东西郭与水道": "http://127.0.0.1:39275/luoyang-city/outer-r31/index.html",
+    "植被与建筑改进计划": "http://127.0.0.1:39275/luoyang-city/outer-r31/plan.html",
+    "调节研究图俯角": "http://127.0.0.1:39275/luoyang-city/high-view-r30/index.html",
+    "核心区空间校核": "http://127.0.0.1:39275/luoyang-city/core-r29/index.html"
+  },
+  "screenshots": {
+    "mobile-opening.png": "ed8fcd2160da52065d7022932ba4d7e19d32780b9a61e51c64ee7bc6745299dc",
+    "mobile-topics.png": "09cfac10da8529b9ab198b440fd07942607730c6cd4f035a304c0219d86bcafb",
+    "mobile-yongning.png": "2b35dce57e8abca8766489cdc8e87904cee1ff083427f9dc264932846b878277",
+    "mobile-r34-all.png": "a2d25cf91703683f929086bb6d30782e9a8fe0ed58f55be992ad5ba432371541",
+    "mobile-r34-base.png": "c63f02d778acf2ce02fe27d6355f1da90908ed3d6b007e292f2168f1455ecb25",
+    "mobile-r34-axis.png": "f3c36e46820e4c1b33e76d6f5e03e39b8bbe9a808d3f90473e5250493f8a3264",
+    "mobile-r34-tower.png": "c7a823b205e7ce3f8efd58fbb7331df2d0f7b2e7bcc98ffe2402baccc5f25a5d",
+    "mobile-r34-bridge.png": "a89779d67d1bc758691d8a5da56a31e507402f69835327f5ebdf9149314ae202",
+    "mobile-r35-view.png": "0f971fc4e8804abb911c100a93fdec94654fae619215f71a87082058e28af7e6",
+    "mobile-r35-core.png": "6ff7f4faf848ad524c10b3d0eb1e1341023100688fd07d8528dc4adce4f98638",
+    "mobile-r35-south.png": "763c291c70a1f2ab4f09a60285d4764014d5bea461829e96a7378fad9eda4b25",
+    "mobile-r35-paper.png": "4d8eca8f9a00e508571c162ce001b05ec2e789fd0d01e3d3245a95ccd599b71b",
+    "mobile-r35-taiji.png": "ab7330210c9b91a260e4639ffb12065afde514de3ed618da134d834adc3037e5",
+    "mobile-r35-tower.png": "747654820ca4292ee2e5824a8435a71b25dbccd73e6143c243b84583d7cfa4d1",
+    "mobile-r35-farm.png": "37e18f59c49aa12e4d1c84abb7ebffc70b9ce9a9d6cb80db0166f99f1dc718be",
+    "mobile-r353-01.png": "df73591e8a216216977b6d069676304ef323bd48f083bdbcc4f80c84b25a6192",
+    "mobile-r353-02.png": "359658dbd4977569216f4422b44cb9f1a1174ca3b0bba6f85f4b64b9b889d265",
+    "mobile-r353-03.png": "ad7c0067a299807cd4275cacdcdcc53627a4aab7e9cf88116c6d8e6a176d4edc",
+    "mobile-r353-count.png": "ea9fbaf5f22d816960c6ecea6aef57e0d5c006f9a05a0c3dc58af09de57c3c0d",
+    "mobile-r353-04.png": "39386937f03e831df07beafc360afaf516f38e6d5ccf7a0611dc45c4484b3384",
+    "mobile-r353-05.png": "ae5b84d43fb8fc50c02aecf7ad4b566e977e753291097bccd84b503038d3c520",
+    "mobile-r353-06.png": "76a1575d7e3d52f2be2ebc9b17efff97428694b8ded39a8b77cdd74f097c45bc",
+    "mobile-r353-wall-off.png": "f7df16cb23670edee708d3106c89d6246e484d21c6e93c2587acbe03aa5a5386",
+    "mobile-r354-01.png": "7449233fe296e849d71e6734fc272b1fb92d680ceb83027c9f5a63a9d5a424b1",
+    "mobile-r354-02.png": "8eb59ea70e109e859a4a86e19b94c0439a6923e2b9ff758f9202bf4e5a8b0594",
+    "mobile-r354-03.png": "fec9f7e4d90d8c884925b05c0deb78d6abf8ef65c12bca858e850dde3c23c43b",
+    "mobile-r354-count.png": "3057de9534ab1774036e45a3ccfd9e2a9d605f40354fcb6580b255dceb7a44bd",
+    "mobile-r354-04.png": "69dcf8475eea75bc2cd5c34b46f8f78832680881b8484892af95c3d69e2c5a78",
+    "mobile-r354-comparison.png": "3a88c31fedd4b9a745e121775e9e46fe6603268fb10fd1be8c12ed4920675729",
+    "mobile-r354-05.png": "1c6e78712641e2ac98c2363b437bfc0f56bd429fbeed7f5ed50fad3ff972c4e2",
+    "mobile-r354-06.png": "ae830f6aafba2f74cf021133b277c5dfeb5e8083ace6a2a90c174d190c00eadf",
+    "mobile-r354-bank-off.png": "c3ce079d38c4e103584cb6ddf9d8bd575bdfa85ade6f37b2bd162304e601e2b5",
+    "mobile-r354-field.png": "3dd9bac7f69ab218f7a2e4351194c0a811b01dd5ef8297f63547e3402256af8d",
+    "mobile-r356-all.png": "aa2f169ae97812581e32f170b75bc648be74f7ab3dfb5860d8c8c487124a26a9",
+    "mobile-r356-palace.png": "a808763b4e30e75096d7a02737d97278187b740e3f825ebae9ccc760c776d40c",
+    "mobile-r356-gate.png": "fb5b56c0b766cda19402495985efdca0c088d4527efb664f460fafe0ce68b332",
+    "mobile-r356-eaves.png": "39d4483ffcf5f487295cfc289ed9890a21e5d4aacf48952a14fd0ec12f77ff8b",
+    "mobile-r356-tower.png": "25e2be560fa0e093f6b3ad372ff99d25f45ece09c510653e2b515b023d47ef7c",
+    "mobile-r356-road.png": "c53bf9e14f35f959ae7665a7ea7f23955dfd1c967973b2af58b2b96184b6db7e",
+    "mobile-r356-market.png": "90fce912e6ec4d608e7ad1199c14aa56a6bcfe548d500c2560a2a26cc8a8947a",
+    "mobile-r356-bridge.png": "614d0963fc34d3d1eb8ea00ae3ca13c32b6426af65ff7f4e148f6885d0c817c0",
+    "mobile-r356-dawn.png": "854bc231f65ee4aec173e0c49ab94b51d9f23001e0be76076ab4f66850ccd84a",
+    "mobile-r356-registered.png": "a4642d1796e9830e157f4b5a2b31067fb9c6690f7859d968d5870ae53b0f069b",
+    "mobile-r356-research.png": "73643c0997260f908eaa46af40254093e11d9c07f5ab542d564597da3e8a1659",
+    "mobile-r356-water-off.png": "f65b4e05aeac50fff9cce1ffc990b6afde4d9f4b322d9fb96279e4fa30d992a6",
+    "mobile-r356-zoom.png": "954466f7910994e0c5648aa43a9168eb964f824f62f26ecc586cd216982b7e2a",
+    "mobile-r356-expanded.png": "cd875b87ff4993c6c81153cd4a151afbad9bce9f18e2e04da178b5d9d076ce69",
+    "mobile-r36-all.png": "d0e410beff7d4ca912777465a2100598091b43e12d8c0996794bf730edaea583",
+    "mobile-r36-hall.png": "6f861c4dfe449b0d375febfad13a1123710c657fe5bd079f2f66bb97387e61df",
+    "mobile-r36-gate.png": "d685a93a22840f377bd1596aa5469fe1384b3f0f835b3649cd6fd80be6118e57",
+    "mobile-r36-road.png": "d8ebb773436401cce26addb452d485d214c7b125334efc53f200b75d01297195",
+    "mobile-r36-tower.png": "5104d2d6a785b01eb6afd033cf1a753e0a40b679ae70c79d449462c7dce30072",
+    "mobile-r36-eaves.png": "7374571c74348cd820d4527182b26f24ecffa1cd93d8c1dcb678b2d6f07fb78f",
+    "mobile-r36-old.png": "1001648f4d5c8f110518f4c80db95c613ab7bf325c78f40e43d75089111d6ae4",
+    "mobile-r36-split.png": "2d961c8dae8a6531eff6ca0cdf3b76849c44717f5d3c0ff2f83639f6cdfc4c4a",
+    "mobile-r36-expanded.png": "7c7677b87582d1eff478ce80d90aa32f2e13f6b5618467e789ca7a4c8b480521",
+    "mobile-r36-audit.png": "543a08be3e1b97ab98aae137163b7447cc7e4b5d741d9c524e57cbc23b64fa4e",
+    "mobile-r36-issue.png": "fb0c435adc680521b80ca0d9dd403bd9b08925611da545eb17a37ec95f716352",
+    "mobile-r339-all.png": "b84b3ef5cf0516d3fdf4db48fc5f2774c32745963468d47709fd6e12574df03f",
+    "mobile-r339-inner.png": "852f93bcae85ba5d0973ea6222bd196f36d7bc569c3f5e29542a4b69022ecaab",
+    "mobile-r339-gate.png": "04ee6366efe118bbd89b770c334370a9e7d9bce424b96ea751b7c1049793bb6a",
+    "mobile-r339-temple.png": "fd89740efa35fb8d43fd47d63c1eabc11f1e3689266a6f712c34f152b5ba16e7",
+    "mobile-r339-break.png": "f3d72bf78d7a8a4489419adee3c4a5f34ebe0e747d5c8d82b8538ddf39881e6d",
+    "mobile-r338-overview.png": "bacc0a3a998367908ac91db5b02ffefc7d4d9d4c6c775e4f59647326df3adf1b",
+    "mobile-r338-dashi.png": "824a8533109c716a26756da31f970b99150b566f70f991506176a5eefcd17b39",
+    "mobile-r338-bridges.png": "715f52102f1661f1befc6fffcfc95bb207a0b2eb32b52096b4595048887cd51b",
+    "mobile-r338-luonan.png": "ee1818e927ce198d174bf9f69c77579f1b2b2b6763ae9e8c6e20483960561444",
+    "mobile-r338-fringe.png": "ca4b9d077c320aaa1651438e1392d3ab724976dfebd1abd11ce1ffc55e57a147",
+    "mobile-r338-network.png": "4ed9d97af8996d30c8248c03e156a38c233efe5d0fcebf910b53dc079d0b10ea",
+    "mobile-r338-bounds.png": "5e2d88317ee458ee73ef3499e8adc37340ccf927b678e5e4ae9cdd1426ab4d5c",
+    "mobile-r33-gates.png": "5ab2a9ab5d7ca24d626b7500b3d45d2118776dc04dbc0f0c13b758da5019aa63",
+    "mobile-r33-temple.png": "0a7492ad855881253e81451990a4fe6acb1edaa9b13b25844b3d0737e57f5742",
+    "mobile-r33-offices.png": "9b1a0558c8032b3e12f3c7d6635ed0803cf1ff783fbf16223bfda4d5a8c6bf47",
+    "mobile-landscape-city-districts.png": "959047baa194968e1382029635ad0e200166a3f536ff7fadf7bd0625023b9c4b",
+    "mobile-landscape-palace-art.png": "7c2de9ca1cd16b9ddc35a3961713ff303e4ef10086cdcd4d99921fc6eb13f11c",
+    "mobile-landscape-palace-scene.png": "40d3522c94a02e889dffdfa06a4224c03fcf6b6fda29377adb8e546668fa6e22",
+    "mobile-landscape-gate-scene.png": "c342d3a6859fc92a148aa915ba29868fc22ab0a9cad411cc9269b974c249a910",
+    "mobile-landscape-temple-art.png": "65d9849d2e9f779b516d8a03158ffe6a93517e57018e88995952dd36bf82599a",
+    "mobile-landscape-temple-scene.png": "2da4b95ffa8678ba18a841d7c08343faf1b86e6cdaa1d904fdf82d3f84b08b0c",
+    "mobile-outer-east.png": "a7e35f6da48d53da33977ac0641b415f4ef591a8a57c098a0c9d5df65405972b",
+    "mobile-outer-pond.png": "0f269669738452f24c5c4bdedebbe770779cc0b1d5a37d82eeaa8954edb275b7",
+    "mobile-outer-gaps.png": "47c329a93fea50fce16d4c4426898c16a6c01000aa0948c9fe1ac2d356f5f106",
+    "mobile-outer-w.png": "67fcd3b00f90d9b51b4affeff029feb281f7db1468b9a2a843fc59c160fc6b13",
+    "mobile-outer-e.png": "c87231b07442538061dd830354146a4610cb948a1969f79eb0379a4c45b2a284",
+    "mobile-outer-plan.png": "fe3524dd42d2f5816190574ee6217c48be5024a04afd6ec5ea83baa5c85cbdc4",
+    "mobile-high-city.png": "f0d563e12e5922f319d564438b0f82de64a274d303100b0dbd39d72559d465fc",
+    "mobile-high-temple.png": "300d692d7db6ed1858e76388e5a147e394a7160a51dc6f2ebe795dce46db5789",
+    "mobile-high-river.png": "9735f64a4b669e061b3dcbbeabc6532db4e52d504c7659bfe50bda8536f9eb6c",
+    "mobile-core-audit.png": "fbad924a2c3f58de777b58a239e2fddb436e84f13b0c3a6e27ee582600d00df7"
+  },
+  "page_errors": [],
+  "bird_r34": {
+    "status": "passed",
+    "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+    "device": "mobile",
+    "url": "http://127.0.0.1:39275/luoyang-city/bird-r34/index.html",
+    "images": [
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/silk.webp",
+        "sha256": "6439f00f0c7fdf3f27ad017dd3dccca73d882a36006e352e60b41ae07ce928e3"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/earth.webp",
+        "sha256": "eff10dd256b0a7cc9d4fe3d8cfb985e0aa89def4af815fa1f1d7ab7c289c1611"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/lots.webp",
+        "sha256": "ec411c52658b5a7c984d9e4b5fa544ebca1b17b3d1e4fa1988118f548c4cfc4a"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/watercolour.webp",
+        "sha256": "0c319d9e387011110790351a42058851c0b546af591d91e7bea2210f89417fcf"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/survey.webp",
+        "sha256": "39631711bfb015f730e59264cd701dd210b6bc587beab8dbc9873ed63687ff7a"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/groves.webp",
+        "sha256": "7aaae8f06e6eb38176176fc81ffb2afb5df1b5004fde350c8f1a866b5bc90efb"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/homes.webp",
+        "sha256": "d00e44da6aa8a34275f9137a45b0344d7d11d775707ee2d747edc897d375303b"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/boughs.webp",
+        "sha256": "e0faf5cd5d862aa91a42afcd33e89cf0a2e9e6fd065cdc2294ed123413ae82fe"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/buildings.webp",
+        "sha256": "979f53924dbd75966a03d70ea3f59b014669438bfb72f00b4199629f07a92ed7"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/pagoda.webp",
+        "sha256": "1aabac384ae68a0167a04dc6437a9d3d3916ac501259a1d3a45efa585238c836"
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "bounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "path": "bird-r34/all/light.webp",
+        "sha256": "943abaf30691bd13631088fc59f0a6d0837fdf7db7cfddfdfd6b74f3bd9ec588"
+      }
+    ],
+    "views": {
+      "all": {
+        "size": [
+          362,
+          203.62
+        ],
+        "sha256": "a2d25cf91703683f929086bb6d30782e9a8fe0ed58f55be992ad5ba432371541",
+        "fragment": "#all"
+      },
+      "axis": {
+        "size": [
+          362,
+          203.62
+        ],
+        "sha256": "f3c36e46820e4c1b33e76d6f5e03e39b8bbe9a808d3f90473e5250493f8a3264",
+        "fragment": "#axis"
+      },
+      "tower": {
+        "size": [
+          362,
+          203.62
+        ],
+        "sha256": "c7a823b205e7ce3f8efd58fbb7331df2d0f7b2e7bcc98ffe2402baccc5f25a5d",
+        "fragment": "#tower"
+      },
+      "bridge": {
+        "size": [
+          362,
+          203.62
+        ],
+        "sha256": "a89779d67d1bc758691d8a5da56a31e507402f69835327f5ebdf9149314ae202",
+        "fragment": "#bridge"
+      }
+    },
+    "disabled": {
+      "built": {
+        "checked": {
+          "built": false,
+          "verdure": true,
+          "suppose": true,
+          "wash": true
+        },
+        "sha256": "d9430eb3e75547cbf6cd46ee982f6f909f1f5a47d7525961676e2f5ca29af044"
+      },
+      "verdure": {
+        "checked": {
+          "built": true,
+          "verdure": false,
+          "suppose": true,
+          "wash": true
+        },
+        "sha256": "df71cca1fba81041110dea69c50ed2cb00f034e870c00bc1908bccd47b5b06ad"
+      },
+      "suppose": {
+        "checked": {
+          "built": true,
+          "verdure": true,
+          "suppose": false,
+          "wash": true
+        },
+        "sha256": "cf4b773545944b34257d818c9d8a84aa54a66e8bcf285178106ba422c482ad1b"
+      },
+      "wash": {
+        "checked": {
+          "built": true,
+          "verdure": true,
+          "suppose": true,
+          "wash": false
+        },
+        "sha256": "fc67c1c1f77ab947332274e30ab5f94505bf33baa621539591c5e27ee07261d9"
+      }
+    },
+    "base": {
+      "checked": {
+        "built": false,
+        "verdure": false,
+        "suppose": false,
+        "wash": false
+      },
+      "sha256": "c63f02d778acf2ce02fe27d6355f1da90908ed3d6b007e292f2168f1455ecb25"
+    },
+    "reloaded": "#tower",
+    "resources": {
+      "panorama.webp": {
+        "url": "http://127.0.0.1:39275/luoyang-city/bird-r34/panorama.webp",
+        "method": "download",
+        "sha256": "4debac9c9ca6d5531f973bf2af673becf0b864f742dbf27c89d00407dabd23e6",
+        "bytes": 11911474
+      },
+      "notes.md": {
+        "url": "http://127.0.0.1:39275/luoyang-city/bird-r34/notes.md",
+        "method": "download",
+        "sha256": "ddf6117e59ccfa2471f385ce43d31804f0b52b3ba5676fd286b728c466246944",
+        "bytes": 31496
+      },
+      "source.zip": {
+        "url": "http://127.0.0.1:39275/luoyang-city/bird-r34/source.zip",
+        "method": "download",
+        "sha256": "07ba23d5e5d64e6cd487e20816f2f2e4259bc6fcfc656397827463d690387e3a",
+        "bytes": 4737995
+      }
+    },
+    "previous": "http://127.0.0.1:39275/luoyang-city/plan-r339/index.html",
+    "homepage": [
+      {
+        "page": "index.html",
+        "artwork": "high-view-r30/shengshi-small.webp",
+        "sha256": "665d523bf4f230ca2228d94d6f9798540edd6f4d9dfad264b3edb1f4dc4e00ec"
+      },
+      {
+        "page": "v3.0-dual.html#home",
+        "artwork": "high-view-r30/shengshi-small.webp",
+        "sha256": "665d523bf4f230ca2228d94d6f9798540edd6f4d9dfad264b3edb1f4dc4e00ec"
+      }
+    ]
+  },
+  "study_r35": {
+    "url": "http://127.0.0.1:39275/luoyang-city/study-r35/index.html",
+    "device": "mobile",
+    "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+    "status": "passed",
+    "resources": {
+      "atlas.pdf": {
+        "bytes": 9157605,
+        "sha256": "056155fa28f5cbd6f6b147514660fdc2b89ebbdf7cab9e01db851e28988303cb"
+      },
+      "data/QGIS.zip": {
+        "bytes": 1034821,
+        "sha256": "44317fb3dae5fcdb008bfb17f9154a72b4561c14d6e10b4acc581e7342b6e21f"
+      },
+      "offline.zip": {
+        "bytes": 15911879,
+        "sha256": "3117c5ba39c6b34df2107e84aa001ee26c47003a0d3eaa9c1477d5f440398f94"
+      },
+      "data/residuals.csv": {
+        "bytes": 4141,
+        "sha256": "0604d1de9f135bc91dda900a0b97c655f85110b1b6d1bf968c2b152f4c33d469"
+      },
+      "draw/farm.svg": {
+        "bytes": 557475,
+        "sha256": "56cc27ebe45798ea66f6fecf0ccae0c180f91146bc36c79a7f4d5179915ce83e"
+      },
+      "data/registration.svg": {
+        "bytes": 188081,
+        "sha256": "e0f9e40af32f601a1e8c79b8b8885a42ae8ff3b1c3198522a6b73dfb08acbf10"
+      }
+    },
+    "layers": [
+      "trees",
+      "houses",
+      "gaps"
+    ],
+    "plate_ids": [
+      "taiji",
+      "hall",
+      "changhe",
+      "gate",
+      "tower",
+      "buddha",
+      "cloister",
+      "estate",
+      "court",
+      "cottage",
+      "market",
+      "inn",
+      "farm"
+    ],
+    "reloaded": [
+      "view/core",
+      "types/tower"
+    ],
+    "images": {
+      "view": "0f971fc4e8804abb911c100a93fdec94654fae619215f71a87082058e28af7e6",
+      "core": "6ff7f4faf848ad524c10b3d0eb1e1341023100688fd07d8528dc4adce4f98638",
+      "south": "763c291c70a1f2ab4f09a60285d4764014d5bea461829e96a7378fad9eda4b25",
+      "paper": "4d8eca8f9a00e508571c162ce001b05ec2e789fd0d01e3d3245a95ccd599b71b",
+      "taiji": "ab7330210c9b91a260e4639ffb12065afde514de3ed618da134d834adc3037e5",
+      "tower": "747654820ca4292ee2e5824a8435a71b25dbccd73e6143c243b84583d7cfa4d1",
+      "farm": "37e18f59c49aa12e4d1c84abb7ebffc70b9ce9a9d6cb80db0166f99f1dc718be"
+    }
+  },
+  "quarters_r353": {
+    "status": "passed",
+    "device": "mobile",
+    "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+    "page": "http://127.0.0.1:39275/luoyang-city/quarters-r353/index.html",
+    "resources": {
+      "art/01.jpg": {
+        "sha256": "af12f10c045c5139cf29630b8df7f8613856621cc1f69c7e5349182a60d6a221",
+        "bytes": 943819
+      },
+      "art/02.jpg": {
+        "sha256": "5d864b3ecc0fccf8d1d72666432552a6d5e3eabf91e7586ed44a6ccf4edb2104",
+        "bytes": 1059542
+      },
+      "art/03.jpg": {
+        "sha256": "f42badaabb653b9faf62809f1f9191709a4f555d170f21ff2dd3539665afe620",
+        "bytes": 1147091
+      },
+      "art/04.jpg": {
+        "sha256": "d6f1ab4f3642008e8f92a2121359099c5636c93f6ed31b1b8fb793fc076ed99f",
+        "bytes": 1060055
+      },
+      "art/05.jpg": {
+        "sha256": "80551504273270d5e0c348a76cf59c7c504f9434d1f7e30af55a5afab4146066",
+        "bytes": 1083403
+      },
+      "art/06.jpg": {
+        "sha256": "56f6ca06349d734e64ce9767a1deb105a2be1491c0f6c1d4ca7900e8a80d09c5",
+        "bytes": 1041118
+      },
+      "layers/06.svg": {
+        "sha256": "a0e2a28c81bebe51761f70bcf38dcdd7d657be7d17ec907e1f6d34ee20224dab",
+        "bytes": 1392858
+      },
+      "offline.zip": {
+        "sha256": "0857e0865f6f685aee358b400291e797ec227018c9e8f920af733e2a5138d18b",
+        "bytes": 23840204
+      },
+      "atlas.pdf": {
+        "sha256": "59269efdca2e4ae2dc05418e1acfcd5a43d1c2f9bca4498b93f055e8398d3b93",
+        "bytes": 8691823
+      },
+      "map/index353.svg": {
+        "sha256": "d88de09ac0fbd803fdaff4a22e557d379ee5644581064aaa21a0d8698f4bfe2e",
+        "bytes": 51774
+      },
+      "scenes.json": {
+        "sha256": "a91f131c596652689e73ac3334b092a6635648f3e8ac8af5d06be7700ee89eba",
+        "bytes": 47288
+      }
+    },
+    "images": {
+      "01": "df73591e8a216216977b6d069676304ef323bd48f083bdbcc4f80c84b25a6192",
+      "02": "359658dbd4977569216f4422b44cb9f1a1174ca3b0bba6f85f4b64b9b889d265",
+      "03": "ad7c0067a299807cd4275cacdcdcc53627a4aab7e9cf88116c6d8e6a176d4edc",
+      "count": "ea9fbaf5f22d816960c6ecea6aef57e0d5c006f9a05a0c3dc58af09de57c3c0d",
+      "04": "39386937f03e831df07beafc360afaf516f38e6d5ccf7a0611dc45c4484b3384",
+      "05": "ae5b84d43fb8fc50c02aecf7ad4b566e977e753291097bccd84b503038d3c520",
+      "06": "76a1575d7e3d52f2be2ebc9b17efff97428694b8ded39a8b77cdd74f097c45bc",
+      "wall-off": "f7df16cb23670edee708d3106c89d6246e484d21c6e93c2587acbe03aa5a5386"
+    },
+    "reloaded": [
+      "03",
+      "06"
+    ],
+    "eaves": 9,
+    "layers_per_scene": 6
+  },
+  "seasons_r354": {
+    "status": "passed",
+    "device": "mobile",
+    "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+    "page": "http://127.0.0.1:39275/luoyang-city/seasons-r354/index.html",
+    "resources": {
+      "art/01.jpg": {
+        "sha256": "f199cd6464fd36ad51acf79e946eec6752fe9909bc8eb8c435fc442acde80b23",
+        "bytes": 906181
+      },
+      "art/02.jpg": {
+        "sha256": "2d73cab75d2b6ea73acbf4154b15b195ef271f5b5c21e8b73d69b2cb66ee5f7c",
+        "bytes": 1047771
+      },
+      "art/03.jpg": {
+        "sha256": "87793e555c83d34a0b78d44b6f52285660a6c14f68801f45a1564e4cce480168",
+        "bytes": 1194372
+      },
+      "art/04.jpg": {
+        "sha256": "f81bab18a10cd66ee968d380eed02ffe82ab17a37f5f596a5199f6c450fc557a",
+        "bytes": 1094914
+      },
+      "art/05.jpg": {
+        "sha256": "83500cd860ccd769b5b3ea0879628beddf53e04b4b9371b4fdf2038f984bf049",
+        "bytes": 1235809
+      },
+      "art/06.jpg": {
+        "sha256": "4815ffcfed614feaa158cfeb97774d291ebe401fee7bcb0bb4f266cc7e29c466",
+        "bytes": 1159925
+      },
+      "art/field.jpg": {
+        "sha256": "0c1597833399a241f3e72371b73e0d3052a32a3d542e72ff84710b2e1e41847c",
+        "bytes": 1321270
+      },
+      "layers/field.svg": {
+        "sha256": "9bad3628366fbce41c1e26de8df20d10c0fb8d6a3a67f1e3aba932cf0ff3aea3",
+        "bytes": 1773075
+      },
+      "offline.zip": {
+        "sha256": "c321b42d6066b9023cd4b1adf77ef6ca3c1b712c8fc2bef83ea838ea27c94d8b",
+        "bytes": 42993774
+      },
+      "atlas.pdf": {
+        "sha256": "dbf3d657292691df7f8705c83f73c26e891a9762294eaf4823d5d7f723d97bd5",
+        "bytes": 17232847
+      },
+      "map/vegetation.svg": {
+        "sha256": "124b3dd0626051e6264cdec24efea9820bfdbf2bcc5782cf9701fbd9c8d1763b",
+        "bytes": 157852
+      },
+      "scenes.json": {
+        "sha256": "c8299e15610418deb75f49f196f599c50b85b8ecda9d03b0413c70b68ce00348",
+        "bytes": 134927
+      },
+      "study.html": {
+        "sha256": "7c8a277b5d28ea142a47e9b65f6c5f12b6ff8885ef0c6d359976e0b72dd7bbeb",
+        "bytes": 53539
+      }
+    },
+    "images": {
+      "01": "7449233fe296e849d71e6734fc272b1fb92d680ceb83027c9f5a63a9d5a424b1",
+      "02": "8eb59ea70e109e859a4a86e19b94c0439a6923e2b9ff758f9202bf4e5a8b0594",
+      "03": "fec9f7e4d90d8c884925b05c0deb78d6abf8ef65c12bca858e850dde3c23c43b",
+      "count": "3057de9534ab1774036e45a3ccfd9e2a9d605f40354fcb6580b255dceb7a44bd",
+      "04": "69dcf8475eea75bc2cd5c34b46f8f78832680881b8484892af95c3d69e2c5a78",
+      "comparison": "3a88c31fedd4b9a745e121775e9e46fe6603268fb10fd1be8c12ed4920675729",
+      "05": "1c6e78712641e2ac98c2363b437bfc0f56bd429fbeed7f5ed50fad3ff972c4e2",
+      "06": "ae830f6aafba2f74cf021133b277c5dfeb5e8083ace6a2a90c174d190c00eadf",
+      "bank-off": "c3ce079d38c4e103584cb6ddf9d8bd575bdfa85ade6f37b2bd162304e601e2b5",
+      "field": "3dd9bac7f69ab218f7a2e4351194c0a811b01dd5ef8297f63547e3402256af8d"
+    },
+    "reloaded": [
+      "03",
+      "field"
+    ],
+    "eaves": 9,
+    "records": 59,
+    "layers_per_scene": 6,
+    "comparisons": 6
+  },
+  "light_r356": {
+    "status": "passed",
+    "device": "mobile",
+    "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+    "page": "http://127.0.0.1:39275/luoyang-city/light-r356/index.html",
+    "images": {
+      "all": "aa2f169ae97812581e32f170b75bc648be74f7ab3dfb5860d8c8c487124a26a9",
+      "palace": "a808763b4e30e75096d7a02737d97278187b740e3f825ebae9ccc760c776d40c",
+      "gate": "fb5b56c0b766cda19402495985efdca0c088d4527efb664f460fafe0ce68b332",
+      "eaves": "39d4483ffcf5f487295cfc289ed9890a21e5d4aacf48952a14fd0ec12f77ff8b",
+      "tower": "25e2be560fa0e093f6b3ad372ff99d25f45ece09c510653e2b515b023d47ef7c",
+      "road": "c53bf9e14f35f959ae7665a7ea7f23955dfd1c967973b2af58b2b96184b6db7e",
+      "market": "90fce912e6ec4d608e7ad1199c14aa56a6bcfe548d500c2560a2a26cc8a8947a",
+      "bridge": "614d0963fc34d3d1eb8ea00ae3ca13c32b6426af65ff7f4e148f6885d0c817c0",
+      "dawn": "854bc231f65ee4aec173e0c49ab94b51d9f23001e0be76076ab4f66850ccd84a",
+      "registered": "a4642d1796e9830e157f4b5a2b31067fb9c6690f7859d968d5870ae53b0f069b",
+      "research": "73643c0997260f908eaa46af40254093e11d9c07f5ab542d564597da3e8a1659",
+      "water-off": "f65b4e05aeac50fff9cce1ffc990b6afde4d9f4b322d9fb96279e4fa30d992a6",
+      "zoom": "954466f7910994e0c5648aa43a9168eb964f824f62f26ecc586cd216982b7e2a",
+      "expanded": "cd875b87ff4993c6c81153cd4a151afbad9bce9f18e2e04da178b5d9d076ce69"
+    },
+    "resources": {
+      "master.jpg": {
+        "sha256": "6079a4304cded3b962437f365de06c7a6ef7fba431aeff9e225180115418b901",
+        "bytes": 31548015
+      },
+      "offline.zip": {
+        "sha256": "2f82188086e747ba57f2a8b1ef528c2b108eb3c7d8904003a67749f11b4343c9",
+        "bytes": 26717081
+      },
+      "mobile.jpg": {
+        "sha256": "4299d2bc049527f09e4d6aee717f3598c4b4224a1653bc13cdc75817b1b1ffd9",
+        "bytes": 762190
+      },
+      "finish.pdf": {
+        "sha256": "5b8b931f67b1b9b1c59d1129acda564308ebadbbbc5db3d598b8aad37e93de04",
+        "bytes": 2657774
+      },
+      "preview.jpg": {
+        "sha256": "e4c4d1284f3652af5615d11e5568e31b2137a63e01e32133f590b1f7e741a349",
+        "bytes": 2954429
+      },
+      "dawn.jpg": {
+        "sha256": "ab9799e97446f8c07de5d79003eb4ac009556d89f9b7dbc7017771bed887f19f",
+        "bytes": 1278437
+      },
+      "geometry/control.svg": {
+        "sha256": "12fd5cb3ccc090e0de33cb8d9aab8d5d2fc9f6fc7328f2b3e2706904df1627a8",
+        "bytes": 104526
+      },
+      "light/daylight.svg": {
+        "sha256": "9de22fb2bd74b5eb7bebcbf7947993e7a1c2fe70020a84aa57317a191b1bc179",
+        "bytes": 15051
+      },
+      "plates.json": {
+        "sha256": "37d58f676cbde2b4305ef9116ea7975abb6be96f95e92031008355598fa5e35f",
+        "bytes": 5990
+      },
+      "atlas.pdf": {
+        "sha256": "25907999179c6710bd6b48af5de0d031605e300305a12c5efaeb13004c066eda",
+        "bytes": 4669572
+      },
+      "finish.json": {
+        "sha256": "927eb5fe00779c36860ee790ba1ddd948262e6d62843473758d78871f4ff0c1a",
+        "bytes": 23516
+      },
+      "layers/earth.webp": {
+        "sha256": "2bf9d2f5bfac70496fcac2e41ccc122cc8200091d6516d5d2921e18453f1941b",
+        "bytes": 1836988
+      },
+      "layers/lots.webp": {
+        "sha256": "53b7b71b50a2a58fa9883aec90fba80676c98cffc38b50996b9d0287e6a7c9f0",
+        "bytes": 2175838
+      },
+      "layers/water.webp": {
+        "sha256": "bd5f9300281705c3ca8da4057bbf302fa85ed205a13adce252ef31cbb7215bd8",
+        "bytes": 265490
+      },
+      "layers/roads.webp": {
+        "sha256": "8ab6838d8233f4666e7701ba35dcf82afcd987bcb29f1e40c01e7af83ed054cb",
+        "bytes": 249842
+      },
+      "layers/groves.webp": {
+        "sha256": "7bbafcb30d901388608d741dd71f091edf543d0a1f70b93c1bc2e6e27ed078f5",
+        "bytes": 4605760
+      },
+      "layers/houses.webp": {
+        "sha256": "aade0a3638e1f1cce434e61b4bba1edc859d7ccd2abe4ff6ba1c4076502e0e2d",
+        "bytes": 2704030
+      },
+      "layers/trees.webp": {
+        "sha256": "a65abb3a7f401c4146333a32e92517df8d78d74dfb2c67ef2b947d86da657ae4",
+        "bytes": 1891390
+      },
+      "layers/buildings.webp": {
+        "sha256": "489d7e0c71c0c51be6909978f66a9b291bd06f1ab7cb02f6d7f5ee933bf7dae8",
+        "bytes": 24468
+      },
+      "layers/guess.webp": {
+        "sha256": "98e9c72e3d8a16fe6dd0ae06eb5b972cf67089f34a685ed7ed09659aa37f35bd",
+        "bytes": 23612
+      },
+      "layers/tower.webp": {
+        "sha256": "0efb0a5c58b2a2daa2e8be2df4df0d028cb014df4d1d177f7e54a4b1bfb6400e",
+        "bytes": 19102
+      },
+      "layers/light.webp": {
+        "sha256": "63090a1f86d0b38c6c52e7bb5269956e808e0b56bd9e43312960da896956cd96",
+        "bytes": 73566
+      }
+    },
+    "reloaded": [
+      "tower"
+    ],
+    "views": [
+      "all",
+      "palace",
+      "gate",
+      "tower",
+      "road",
+      "market",
+      "bridge",
+      "dawn"
+    ],
+    "layers": [
+      "earth",
+      "lots",
+      "water",
+      "roads",
+      "groves",
+      "houses",
+      "trees",
+      "buildings",
+      "guess",
+      "tower",
+      "light"
+    ],
+    "switches": 10,
+    "finish": true,
+    "fullscreen": true,
+    "dragged": false,
+    "zoom": [
+      1,
+      1.75
+    ],
+    "downloads": [
+      "master.jpg",
+      "offline.zip",
+      "mobile.jpg",
+      "finish.pdf"
+    ]
+  },
+  "axis_r36": {
+    "status": "passed",
+    "device": "mobile",
+    "source_commit": "53feb71bab48c4c8e9a821a7483bc1a39fec8d91",
+    "page": "http://127.0.0.1:39275/luoyang-city/axis-r36/index.html",
+    "images": {
+      "all": "d0e410beff7d4ca912777465a2100598091b43e12d8c0996794bf730edaea583",
+      "hall": "6f861c4dfe449b0d375febfad13a1123710c657fe5bd079f2f66bb97387e61df",
+      "gate": "d685a93a22840f377bd1596aa5469fe1384b3f0f835b3649cd6fd80be6118e57",
+      "road": "d8ebb773436401cce26addb452d485d214c7b125334efc53f200b75d01297195",
+      "tower": "5104d2d6a785b01eb6afd033cf1a753e0a40b679ae70c79d449462c7dce30072",
+      "eaves": "7374571c74348cd820d4527182b26f24ecffa1cd93d8c1dcb678b2d6f07fb78f",
+      "old": "1001648f4d5c8f110518f4c80db95c613ab7bf325c78f40e43d75089111d6ae4",
+      "split": "2d961c8dae8a6531eff6ca0cdf3b76849c44717f5d3c0ff2f83639f6cdfc4c4a",
+      "expanded": "7c7677b87582d1eff478ce80d90aa32f2e13f6b5618467e789ca7a4c8b480521",
+      "audit": "543a08be3e1b97ab98aae137163b7447cc7e4b5d741d9c524e57cbc23b64fa4e",
+      "issue": "fb0c435adc680521b80ca0d9dd403bd9b08925611da545eb17a37ec95f716352"
+    },
+    "resources": {
+      "register.json": {
+        "sha256": "db677e826a6c5cfee8664a85bc72f6a07e10595a6220e5e4bb1b7141c392bd92",
+        "bytes": 4045
+      },
+      "audit.json": {
+        "sha256": "b3ae882a398acf359ef03552c001d9968f7eb7c968a17a7d64f6994880810434",
+        "bytes": 6491
+      },
+      "axis.jpg": {
+        "sha256": "2b29782a59d6b056b39a611b3795ee30ca74bc1a2044281ebfa3f1cf92995187",
+        "bytes": 6434102
+      },
+      "small.jpg": {
+        "sha256": "f915e9b121919c8677faff733a2216ef8b9382e889a8672486b59f282051f251",
+        "bytes": 980694
+      },
+      "audit.jpg": {
+        "sha256": "d2d98009c83f3106d38469940038f8597d6d0f7a9a8a42c1f6f9fdd257450dc9",
+        "bytes": 3288614
+      },
+      "atlas.pdf": {
+        "sha256": "b2b16af3c49a2b1cedffef870dae775beab5e5b99aa212465ad10a15d36865c5",
+        "bytes": 3749012
+      },
+      "street.jpg": {
+        "sha256": "2081e8b8c3019d4ef778f088a6267654a5b5ce7826c366b3e896626c48ecf564",
+        "bytes": 1142281
+      },
+      "before.jpg": {
+        "sha256": "54faecaaa2a38ea3984f992c5f33ebce9525fcc26a90efd6fb7ec202532bc9e2",
+        "bytes": 1276194
+      },
+      "viewer.js": {
+        "sha256": "083ebd226b33e78f9e61ad50eda39862073b1152f451aeead167125b537f8ec3",
+        "bytes": 18079
+      },
+      "style.css": {
+        "sha256": "a1dcd937a4cfc588849a3354d832355777a255f55c4988c3f14d70d2ccaf0bb0",
+        "bytes": 13342
+      },
+      "study.html": {
+        "sha256": "32ffd9da81ee8edad1cd165ea9c0acd3e6916c4bbcff596791ce71c9b01c434d",
+        "bytes": 34828
+      }
+    },
+    "views": [
+      "all",
+      "hall",
+      "gate",
+      "road",
+      "tower",
+      "audit"
+    ],
+    "reloaded": [
+      "tower"
+    ],
+    "modes": [
+      "new",
+      "split",
+      "old"
+    ],
+    "eaves": 9,
+    "anchors": 15,
+    "issues": 16,
+    "zoom": [
+      1.0,
+      1.6
+    ],
+    "fullscreen": true,
+    "dragged": false,
+    "downloads": [
+      "axis.jpg",
+      "small.jpg",
+      "audit.jpg",
+      "atlas.pdf",
+      "street.jpg"
+    ]
+  }
+}

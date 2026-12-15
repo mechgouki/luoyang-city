@@ -1,0 +1,57 @@
+{
+  "run_id": 49520506671,
+  "attempt": 2,
+  "job_id": 152475815249,
+  "job_result": "failure",
+  "source_commit": "330d9ca04067080c0fe25caf3f8181e57271fa53",
+  "build_job_id": 152463277920,
+  "deployment_job_id": 152475455366,
+  "r21_desktop": "failed",
+  "r21_mobile": "passed",
+  "topic_compare": {
+    "desktop": {
+      "common": 89,
+      "same": 89,
+      "changed": {},
+      "topic": 11,
+      "topic_same": 11,
+      "topic_changed": []
+    },
+    "mobile": {
+      "common": 89,
+      "same": 89,
+      "changed": {},
+      "topic": 11,
+      "topic_same": 11,
+      "topic_changed": []
+    }
+  },
+  "topic_artifact": {
+    "name": "homepage-r28-live-evidence",
+    "id": 16870578041,
+    "created_at": "2026-12-15T11:10:19Z",
+    "updated_at": "2026-12-15T11:10:19Z",
+    "expires_at": "2027-01-14T11:10:16Z",
+    "size_in_bytes": 107354324,
+    "digest": "sha256:4306e37fbea763526b9869b57c22151146efadb580ab0d03f14f88894a6ae081",
+    "run_id": 49520506671,
+    "head_sha": "330d9ca04067080c0fe25caf3f8181e57271fa53",
+    "expired": false
+  },
+  "http_artifact": {
+    "name": "roads-water-r22-live-evidence",
+    "id": 16871980473,
+    "created_at": "2026-12-15T11:10:23Z",
+    "updated_at": "2026-12-15T11:10:23Z",
+    "expires_at": "2027-01-14T11:10:22Z",
+    "size_in_bytes": 3037003,
+    "digest": "sha256:7819fab3d0e08d31ad8e479f8f25d221a994efac0e14bf0c7eaa8e43d186eb98",
+    "run_id": 49520506671,
+    "head_sha": "330d9ca04067080c0fe25caf3f8181e57271fa53",
+    "expired": false
+  },
+  "http_checked_files": 1805,
+  "http_status": "passed",
+  "http_sha256": "fca63b969864cc800288fbd4f81ca36c576c29f8a99e186b7b19c3a98ea03060",
+  "note": "旧版道路与水系 R21 桌面测试在保存核心区 SVG 后、保留下一份 PNG 前中断，只记录 AssertionError()。同次手机端取得 SVG、PNG 和交接说明。已对照文件哈希。该次流程未通过，R36 专题和全站 HTTP 记录只作诊断。"
+}

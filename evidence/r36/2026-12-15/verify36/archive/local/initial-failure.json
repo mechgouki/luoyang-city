@@ -1,0 +1,21 @@
+{
+  "id": 49520506671,
+  "commit": "330d9ca04067080c0fe25caf3f8181e57271fa53",
+  "attempt": 1,
+  "job_id": 152458451372,
+  "step": "Exercise current and all earlier map interactions",
+  "result": "failure",
+  "trace_excerpt": [
+    "Traceback (most recent call last):",
+    "2026-12-15T10:42:19.9912192Z   File \"/work/tests/browser_homepage_r28.py\", line 455, in <module>",
+    "2026-12-15T10:42:19.9913621Z   File \"/work/tests/browser_homepage_r28.py\", line 150, in exercise",
+    "2026-12-15T10:42:19.9919697Z   File \"/work/tests/browser_bird_r34.py\", line 135, in panorama",
+    "2026-12-15T10:42:19.9920406Z     ready('all')",
+    "2026-12-15T10:42:19.9920708Z   File \"/work/tests/browser_bird_r34.py\", line 48, in ready",
+    "2026-12-15T10:42:19.9934268Z playwright._impl._errors.Error: Locator.evaluate: Error: EncodingError: The source image cannot be decoded. http://127.0.0.1:46259/luoyang-city/bird-r34/all/pagoda.webp",
+    "2026-12-15T10:42:19.9935552Z     at async Promise.all (index 9)"
+  ],
+  "source_sha256": "1aabac384ae68a0167a04dc6437a9d3d3916ac501259a1d3a45efa585238c836",
+  "diagnostic_only": "--- a/tests/browser_bird_r34.py\n+++ b/tests/browser_bird_r34.py\n@@ -47,9 +47,26 @@\n         expect(atlas.locator('img').first).to_be_attached()\n         atlas.evaluate(\"\"\"async el => {\n             const shown = img => img.getClientRects().length && getComputedStyle(img).visibility !== 'hidden';\n-            await Promise.all(Array.from(el.querySelectorAll('img')).filter(shown).map(async img => {\n-                try { await img.decode() } catch(e) { throw new Error(String(e)+' '+img.currentSrc) }\n-            }));\n+            // The reader decodes detached layers before inserting them. Let the compositor\n+            // present the new stack before asking Chromium to decode it a second time.\n+            const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));\n+            await nextFrame();\n+            await nextFrame();\n+            const visible = Array.from(el.querySelectorAll('img')).filter(shown);\n+            for (const img of visible) {\n+                const src = img.currentSrc;\n+                for (let attempt = 0; ; attempt++) {\n+                    try { await img.decode(); break }\n+                    catch (e) {\n+                        if (e.name !== 'EncodingError' || attempt === 2 || !img.complete ||\n+                            !img.naturalWidth || !img.isConnected || img.currentSrc !== src)\n+                            throw new Error(String(e)+' '+src);\n+                        await nextFrame();\n+                    }\n+                }\n+                if (!img.isConnected || !img.complete || !img.naturalWidth || !img.naturalHeight ||\n+                    !src || img.currentSrc !== src) throw new Error('Invalid or replaced layer: '+src);\n+            }\n             await document.fonts.ready;\n         }\"\"\")\n         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')\n",
+  "note": "本地排查记录。等浏览器显示新画面后再解码，并对同一已载入且尺寸有效的图层做有限复查。该差异未应用到发布分支，官方验收仍运行仓库中的原测试。"
+}
