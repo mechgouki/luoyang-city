@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2827">
+<title>宫城与御道 · 北魏洛阳 | 中轴精绘与全城审图</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header class="mast">
+  <h1><a href="../" aria-label="返回盛时洛阳首页">
+    <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path fill="currentColor" d="M1 2H35V34H1z"/><path d="M7 27H29M11 27V17H25V27M16 27V21H20V27M6 15Q11 14 14 10H22Q25 14 30 15ZM12 9H24M8 19H11M25 19H28M8 19V27M28 19V27" fill="none" stroke="#fff2d6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    北魏洛阳</a><span>宫城与御道</span></h1>
+  <nav class="sections" aria-label="专题">
+    <a id="axis-tab" href="#all" aria-current="true">中轴精绘 <small>R36.2</small></a>
+    <a id="audit-tab" href="#audit">全城审图 <small>R36.1</small></a>
+  </nav>
+  <nav class="quick" aria-label="资料">
+    <a href="small.jpg">轻量图 <span aria-hidden="true">↗</span></a>
+    <a href="study.html">考证</a>
+    <button id="get" aria-haspopup="dialog">下载 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V13M5 8L10 13 15 8M3 13V17H17V13"/></svg></button>
+  </nav>
+</header>
+<main id="reader">
+  <div class="canvas">
+    <div id="stage" role="region" data-ready="no" tabindex="0" aria-label="中轴精绘。滚轮或双指缩放，拖动或用方向键移动，加减键缩放，数字零复位。">
+      <div id="plane">
+        <img id="preview" src="small.jpg" alt="从洛阳城南向北看宫城、御道与永宁寺" width="1350" height="1800" fetchpriority="high">
+        <img id="art" alt="北魏洛阳宫城至永宁寺中轴精绘" hidden>
+        <img id="old" alt="R35.6 旧图的同位置局部" hidden>
+        <img id="map" alt="全城问题图，点选编号查阅发现和处理建议" hidden>
+        <div id="hotspots" hidden></div>
+        <div id="anchors" hidden></div>
+        <svg id="marks" xmlns="http://www.w3.org/2000/svg" hidden aria-label="永宁寺塔九檐，由下往上数，刹盘另计" role="img" viewBox="0 0 3960 5280"></svg>
+      </div>
+      <div id="divider" tabindex="0" role="slider" aria-label="左侧旧图的可见宽度" aria-valuemin="2" aria-valuemax="98" aria-valuenow="50" hidden><i><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 8L4 13L9 18M17 8L22 13L17 18"/></svg></i></div>
+      <div id="captions" hidden><span>左 · 旧图</span><span>右 · 精绘</span></div>
+      <div id="orientation" aria-hidden="true"><b>北</b><svg viewBox="0 0 18 25"><path fill="currentColor" d="M9 0L16 24L9 18L2 24Z"/></svg></div>
+      <div id="status" role="status">正在载入精绘…</div>
+    </div>
+    <div class="tools">
+      <div class="comparison" id="modes" role="group" aria-label="新旧切换">
+        <button data-mode="new" aria-pressed="true">精绘</button>
+        <button data-mode="split" aria-pressed="false">左右对照</button>
+        <button data-mode="old" aria-pressed="false">旧图</button>
+      </div>
+      <a id="mapLink" href="audit.jpg" hidden>打开全图 ↗</a>
+      <div class="controls">
+        <button id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 20 20"><path d="M3 10H17"/></svg></button>
+        <output id="scale" aria-label="当前倍率">1×</output>
+        <button id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 20 20"><path d="M3 10H17M10 3V17"/></svg></button>
+        <button id="reset" aria-label="复位" title="全幅复位"><svg viewBox="0 0 20 20"><path d="M3.5 7A7 7 0 1 1 4 14M3 2V8H9"/></svg></button>
+        <button id="full" aria-label="全屏" title="全屏" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <aside id="notes" aria-label="导览与证据">
+    <section id="axis-side">
+      <div class="note-head">
+        <div class="overline">初秋<span>516 年至 528 年河阴之变前</span></div>
+        <h2 id="title">从太极殿到永宁寺</h2>
+        <p id="intro">沿中轴由北向南，依次看三殿、重门与双阙。宫前横街以南，御道西侧是永宁寺。</p>
+      </div>
+      <nav id="views" aria-label="中轴取景">
+        <a href="#all" aria-current="true"><i><svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true"><path fill="none" stroke="currentColor" d="M1.5 1H13.5V16H1.5ZM4 3.5H11V13.5H4Z"/></svg></i>全幅<em>由南望北</em></a>
+        <a href="#hall"><i>01</i>太极殿<em>正殿与东西堂</em></a>
+        <a href="#gate"><i>02</i>阊阖门<em>门阙与横街</em></a>
+        <a href="#road"><i>03</i>铜驼街<em>御道与里坊</em></a>
+        <a href="#tower"><i>04</i>永宁寺<em>九层木塔</em></a>
+      </nav>
+      <div class="layers">
+        <button id="pin" aria-pressed="false"><span aria-hidden="true">＋</span>定位点</button>
+        <button id="count" aria-pressed="false"><span aria-hidden="true">＋</span>标出九檐</button>
+      </div>
+      <div class="notice"><p id="clue">精绘与 R35.6 旧图同框。选择「左右对照」，拖动分界线观察变化。</p>
+        <p id="annotation" role="status" hidden></p>
+      </div>
+      <footer>
+        <a href="../light-r356/index.html" id="layers" class="context"><span><img src="../light-r356/mobile.jpg" alt=""><i></i></span><b>查看全城及 11 层底稿<small>R35.6　初秋全景 ↗</small></b></a>
+        <div class="more"><a href="study.html">复原依据 ↗</a><a href="atlas.pdf">打开图册 ↗</a></div>
+      </footer>
+    </section>
+    <section id="audit-side" hidden>
+      <div class="note-head">
+        <div class="overline">R36.1 <span id="total">全城审图</span></div>
+        <h2>全城问题图</h2>
+        <p>选取图上编号或下方条目，核对 R35.6 底图、证据和处理情况。</p>
+      </div>
+      <div id="finding" hidden>
+        <h3 id="finding-title"></h3>
+        <p id="observed"></p>
+        <p id="response"></p>
+        <a id="go" hidden>查看对应精绘 ↗</a>
+      </div>
+      <nav id="issues" aria-label="审图条目"></nav>
+      <div class="more"><a href="study.html">查考证 ↗</a><a href="audit.json">问题清单 ↗</a></div>
+    </section>
+  </aside>
+  <noscript><p>请直接打开 <a href="small.jpg">中轴精绘</a>、<a href="audit.jpg">全城问题图</a> 或 <a href="atlas.pdf">图册</a>。</p></noscript>
+</main>
+<dialog id="downloads" aria-labelledby="filetitle">
+  <div><h2 id="filetitle">图版与数据</h2><button id="close" aria-label="关闭下载面板">×</button></div>
+  <a href="axis.jpg" download>中轴精绘原图 <small>3,960 × 5,280　JPG</small></a>
+  <a href="small.jpg" download>精绘轻量图 <small>1,350 × 1,800　JPG</small></a>
+  <a href="before.jpg" download>同框旧图 <small>1,650 × 2,200　JPG</small></a>
+  <a href="street.jpg" download>御道南段 <small>756 × 2,570　JPG</small></a>
+  <a href="audit.jpg" download>全城问题图 <small>3,840 × 2,160　JPG</small></a>
+  <a href="atlas.pdf" download>研究图册 <small>PDF</small></a>
+  <a href="audit.json" download>审图清单 <small>JSON</small></a>
+  <a href="register.json" download>定位参照与九檐 <small>JSON</small></a>
+</dialog>
+</body>
+</html>

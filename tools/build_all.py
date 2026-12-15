@@ -184,6 +184,11 @@ SITE = [
         ('python', 'tools/light_r356.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_light_r356*.py'),
     ]),
+    ('R36.1 city audit and R36.2 palace axis painting', [
+        ('node', '--check', 'research/axis-r36/viewer.js'),
+        ('python', 'tools/axis_r36.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_axis_r36*.py'),
+    ]),
 ]
 
 

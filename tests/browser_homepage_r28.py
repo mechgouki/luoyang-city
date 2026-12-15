@@ -47,6 +47,10 @@ def exercise(browser, base, device, out, commit):
                 light_link = page.locator('a[href="./light-r356/index.html"]')
                 expect(light_link).to_have_text('初秋全景')
                 expect(light_link).to_be_visible()
+            if 'axis_r36' in info:
+                axis_link = page.locator('a[href="./axis-r36/index.html"]')
+                expect(axis_link).to_have_text('宫城与御道')
+                expect(axis_link).to_be_visible()
             if 'seasons_r354' in info:
                 seasons_link = page.locator('a[href="./seasons-r354/index.html"]')
                 expect(seasons_link).to_have_text('初秋城事')
@@ -63,6 +67,8 @@ def exercise(browser, base, device, out, commit):
                         assert seasons_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     if 'light_r356' in info:
                         assert light_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
+                    if 'axis_r36' in info:
+                        assert axis_link.evaluate('a => a.getBoundingClientRect().right <= innerWidth')
                     page.set_viewport_size(SIZES[device])
             if 'study_r35' in info:
                 study_link=page.locator('a[href="./study-r35/index.html"]')
@@ -159,6 +165,10 @@ def exercise(browser, base, device, out, commit):
         if info.get('light_r356'):
             from browser_light_r356 import exercise_light
             light_report = exercise_light(page, base, device, out, info, shots, destinations)
+            expect(hero).to_be_visible()
+        if info.get('axis_r36'):
+            from browser_axis_r36 import exercise_axis
+            axis_report = exercise_axis(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('plan_r339'):
             from browser_plan_r339 import formal
@@ -426,6 +436,8 @@ def exercise(browser, base, device, out, commit):
             result['seasons_r354'] = seasons_report
         if 'light_r356' in info:
             result['light_r356'] = light_report
+        if 'axis_r36' in info:
+            result['axis_r36'] = axis_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 
