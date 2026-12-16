@@ -92,6 +92,8 @@ def publication(old,read):
     return {**old,KEY:metadata(),'files_sha256':hashes},files
 
 def restore(info,read):
+    from route_r38 import restore as restore_route38
+    info,read=restore_route38(info,read)
     if KEY not in info:return info,read
     assert info[KEY]==metadata()
     # Earlier release verifiers also traverse this path. Verify every public
@@ -116,7 +118,7 @@ def restore(info,read):
     assert sha(old['build-info.json'])==seal['inventory_sha256']
     return prior,lambda k:old[k] if k in old else read(k)
 
-def check_tiles(read):
+def check_tiles(read,expected=MASTER):
     # Independent JPEG reconstruction. Preserve the entropy stream and restart markers.
     columns=[]
     for n in range(90):
@@ -136,10 +138,12 @@ def check_tiles(read):
     for i in range(5400):
         body+=columns[(i//600)*10+i%10][(i//10)%60]
         body.extend((255,217 if i==5399 else 208+i%8))
-    assert sha(body)==MASTER
+    assert sha(body)==expected
     return len(body)
 
 def verify(info,read):
+    from route_r38 import restore as restore_route38
+    info,read=restore_route38(info,read)
     prior,before=restore(info,read)
     rebuilt,files=publication(prior,before)
     assert info==rebuilt

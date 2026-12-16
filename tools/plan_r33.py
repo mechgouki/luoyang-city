@@ -28,6 +28,9 @@ def metadata():
                 stages=['R33.0','R33.1','R33.2','R33.3'])
 
 def strip_home(body):
+    if b'./route-r38/full.webp' in body:
+        from route_r38 import homepage as route_home
+        body=route_home(body,True)
     from plan_r338 import NAV as OUTER_NAV
     from plan_r339 import NAV as PLATE_NAV
     from bird_r34 import NAV as BIRD_NAV

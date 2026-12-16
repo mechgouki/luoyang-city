@@ -1,0 +1,51 @@
+body,body.browse:not(.large){grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
+#mainnav,#actions,#planehead,#booktop{display:flex;align-items:center;gap:8px;padding:6px 2.1vw}
+#mainnav{background:#203f38;color:#fff6da;justify-content:center}
+#mainnav button{letter-spacing:.13em;line-height:2.15;padding:0 1.75em;border-radius:3px}
+#mainnav button[aria-pressed=true],#mainnav button:hover{background:#f8efd8;color:#273d34}
+#actions{background:#eee8d9;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}
+.action{font-size:14px;white-space:nowrap;line-height:2;padding:1px 12px;border:1px solid #bfb397;border-radius:4px}
+.action:first-child,.chip:first-of-type,#planeSource{background:#8a3d29;color:#fff6e1;border-color:transparent}
+#book,#plane{padding:0;overflow:hidden;box-shadow:0 20px 90px #101e197a}
+#book{max-width:min(700px,95vw)}
+#book.wide{max-width:min(1180px,95vw)}
+#booktop,#planehead{background:#23453c;color:#f7efd7;gap:10px;min-height:52px;padding:8px 16px}
+#booktop strong,#planehead b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#booktop button,#planehead button{white-space:nowrap;line-height:2.1;font-size:14px;padding:0 9px;border:1px solid #c4c5ad;border-radius:4px}
+#content{padding:20px clamp(16px,3vw,36px) 30px;max-height:calc(88dvh - 55px);overflow-y:auto;overscroll-behavior:contain}
+#content h2,#content h3{font-family:var(--song);line-height:1.4}
+#content h2{font-size:23px}
+#content p{font-size:15px;word-break:break-word}
+#content .note,#content .total{font-size:13px;color:#59675e}
+#content .callout{border-left:3px solid #923726;padding:9px 14px;background:#ebe6d7}
+.src{display:block;width:fit-content;font-size:14px;color:#8b412f;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.chip,.types,.find{line-height:2.1;padding:3px 12px;display:inline-block;border-radius:4px;background:#fcf8ee;color:#254338;border:1px solid #b7b7a6;margin:4px 7px 5px 0}
+.find{width:65%;font:inherit;font-size:16px;height:43px}.types{width:30%;height:43px;margin-right:0}
+.row,.plate{display:block;text-align:left;width:100%;padding:13px 7px;font-size:17px;line-height:1.5;font-weight:600;border-bottom:1px solid var(--rule)}
+.row small,.plate small{display:block;color:#58625a;font-weight:400;font-size:14px;margin:4px 0 0;overflow-wrap:anywhere}
+.row:hover,.plate:hover,.chip:hover,.action:hover{background:#e8dfc8;color:#793726}
+.pair,.groups,.zones{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.groups{gap:0;margin-bottom:16px;background:#ebe5d7;text-align:center}
+.groups>div{padding:5px 6px 14px}.groups>div+div{border-left:10px solid #c7ac7a}
+.groups h3{margin:10px 0}.groups .chip{margin:4px;padding:4px 10px;background:#f9f6ed;color:#23453c}
+.zones img{display:block;margin:9px 0;width:100%;height:clamp(90px,19vh,190px);object-fit:cover}
+.pic{position:relative;aspect-ratio:1.6;background-size:100%;margin:9px 0}
+.pic img{position:absolute;width:100%;left:0}
+#plane{max-width:98vw;width:1400px;height:96dvh;max-height:96dvh}
+#surface{display:block;width:100%;height:calc(100% - 54px);border:0}
+body:has(dialog[open]) #stage{pointer-events:none}
+@media(max-width:820px){
+ #mainnav{justify-content:space-evenly;padding:5px 4px;gap:0}
+ #mainnav button{font-size:14px;letter-spacing:0;padding:2px 7px}
+ #actions{padding:5px 9px;gap:6px}.action{font-size:13px;padding:1px 9px}
+ #content{padding-top:13px}
+ .pair,.zones{grid-template-columns:1fr;gap:8px}.plate{padding:3px 0 10px}.plate small{font-size:13px}
+ #booktop,#planehead{padding:7px 9px;font-size:14px;gap:6px}
+ .find{width:61%}.types{width:35%}.chip,.find,.types{padding-left:8px;padding-right:8px;font-size:14px}
+ #booktop button,#planehead button{font-size:13px;padding:0 6px}
+}
+@media(max-width:360px){#mainnav button{font-size:13px;padding:3px 4px}.types,.find{width:100%}}
+@media(max-width:820px) and (orientation:portrait) and (min-height:566px){
+ body.browse:not(.large){grid-template-rows:auto auto minmax(0,min(calc(56.25vw + 90px),47dvh)) auto auto minmax(0,1fr)}
+}
+@media(max-height:565px){#rail{display:none}#mainnav,#actions{padding-block:1px}#mainnav button,.action{font-size:13px;line-height:1.9}}

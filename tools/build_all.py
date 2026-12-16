@@ -210,6 +210,12 @@ SITE = [
         ('python', 'tools/panorama_r37.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_panorama_r37*.py'),
     ]),
+    ('R38 imperial route, paired reviews and city painting', [
+        ('node', '--check', 'research/route-r38/reader.js'),
+        ('python', 'tools/route_r38.py'),
+        ('node', '--check', '_site/route-r38/guide.js'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_route_r38*.py'),
+    ]),
 ]
 
 
