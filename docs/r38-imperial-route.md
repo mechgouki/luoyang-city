@@ -25,3 +25,15 @@ D14 分属图 06a 与张炜图 3.6。D15、D16 位于同一复原图的过河段
 原画 15,360 × 8,640，37,757,995 字节，SHA-256 `7f0e32c93b577a614f027a3154a55135d0301785ed21826b3a3d23b7117df13d`。原幅下载无叠线。近看宫前与寺塔仍可调用比原画密度更高的 R36 中轴底稿。
 
 从空目录按仓库流程执行 `python tools/build_all.py`，或在已经生成 R37 的构建目录下执行 `python tools/route_r38.py`。构建读取封存的 R35 工程、R33.9 目录与 R37 图块。三个 paint 包按编号串读，依 painting.json 中的前缀、后缀与替换长度重建局部 JPEG。只发布有变化的 16 像素行带，保留 79 幅完整旧图块。浏览器和 Python 各自独立拼回 90 幅，校验全图并比对局部像素。原图、旧入口和下载可由归档的首页、版本清单及校验值还原。原图、图册和离线全卷随里程碑另行交付。
+
+## 正式站的历史文件
+
+R38 的研究版和图版保持原编号。完整构建和历史回归检查结束后，运行 `python tools/compact_pages.py` 即可生成与 Pages 相同的发布目录。浏览器测试、部署和 HTTPS 验收使用这份目录。原仓库、历版发布记录、地图、正文及下载包均保留。
+
+| 原单独文件 | 在正式站取回原件 |
+| --- | --- |
+| V15 至 R36.3 的 28 份 `*/archive/build-info.json` | [历史清单合集](https://mechgouki.github.io/luoyang-city/history/build-inventories.tar.xz) 中的同名路径 |
+| `dual/modern-relative-height-1km.tif` 与 `dual/modern-terrain-reading-classes.tif` | [双图资料包](https://mechgouki.github.io/luoyang-city/downloads/dual-map-package.zip) 中的同名路径 |
+| `historical-frame/frame-summary.svg` 与 `dual/maps/T4-north.svg` | [城北 B4 资料包](https://mechgouki.github.io/luoyang-city/downloads/dual-north-b4-package.zip) 中的同名路径 |
+
+上述文件的旧独立地址退出发布。[当前清单](https://mechgouki.github.io/luoyang-city/build-info.json) 的 `files_sha256` 只列发布文件，`pages_cleanup.recovered_sha256` 保留合集内各原件的校验值。验收先下载并校验全部公开文件，再从三个已校验的包中按原路径读取旧文件，重建完整清单并核对其 SHA-256，随后执行各版校核。现代地形栅格仍只供现代地貌判读。

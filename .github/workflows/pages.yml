@@ -161,6 +161,10 @@ jobs:
           python tools/core_r17.py --verify | tee artifacts/core-r17-publication-verify.json
           python -m unittest discover -s tests -p 'test_homepage_plan_r18.py' -v 2>&1 | tee artifacts/homepage-plan-r18-tests.txt
           python tools/homepage_plan_r18.py --verify | tee artifacts/homepage-plan-r18-publication-verify.json
+      - name: Remove redundant Pages copies after the full archival checks
+        run: |
+          python -m unittest discover -s tests -p 'test_compact_pages.py' -v
+          python tools/compact_pages.py
       - name: Fetch pinned browser runtime with preinstalled dependencies
         timeout-minutes: 6
         run: |
