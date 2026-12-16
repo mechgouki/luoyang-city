@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>盛时洛阳 · 北魏都城全景精绘</title><meta name="description" content="从洛水北望宫城，沿铜驼街近看九层塔。浏览北魏洛阳全城精绘，对读地面参照与史料留白。">
+<link rel="stylesheet" href="atlas.css"><link rel="icon" href="data:,"></head>
+<body>
+<header>
+<a id="back" href="../index.html" aria-label="返回北魏洛阳首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 12H4m6 7-7-7 7-7"/></svg><span>首页</span></a>
+<div class="brand"><span class="seal" aria-hidden="true">洛</span><h1>盛时洛阳</h1><small>北魏　516—528 年</small></div>
+<div class="tools">
+<button id="compare" aria-pressed="false" title="与 R36.3 左右对照"><svg viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></svg>对照</button>
+<button id="evidence" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>依据</button>
+<button id="info" title="读图与下载"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>图与说明</span></button>
+</div>
+</header>
+<main id="stage">
+<canvas id="map" tabindex="0" aria-label="北魏洛阳复原画。拖动平移，滚轮或双指缩放。方向键平移，数字 0 返回全城。"></canvas>
+<div id="compass" aria-hidden="true"><span>北</span><svg viewBox="0 0 20 24"><path d="M10 1 2 22l8-5Z" fill="currentColor"/><path d="m10 1 8 21-8-5Z"/></svg></div>
+<div id="proof" hidden><div class="legend"><b>地面参照</b><i class="gold"></i>道路<i class="blue"></i>水线<i class="mint"></i>墙线<i class="pink"></i>断口　<span>虚线含候选</span></div>
+<select aria-label="定位参照或断口" id="focus"><option value="">查 28 处参照与 24 组断口</option></select></div>
+<div class="zoom"><button id="plus" aria-label="放大" title="放大 (+)">+</button><button id="minus" aria-label="缩小" title="缩小 (−)">−</button><button id="fit" aria-label="全城" title="全城 (0)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="expand" aria-label="全屏看图" title="全屏看图"><svg viewBox="0 0 24 24"><path d="M4 11V4h7M4 4l6 6m10 3v7h-7m7 0-6-6"/></svg></button></div>
+<div id="wipe" hidden><div id="divider"><span>R36.3</span><span>R37</span><i>‹　›</i></div><input id="slider" aria-label="新旧分界" type="range" min="0" max="100" value="50"></div>
+<div id="readout"><span id="level">1×</span><span id="loading" role="status">载入全景…</span></div>
+<button id="count" hidden aria-pressed="false">数九檐</button>
+<button id="exit" hidden>退出全屏</button>
+</main>
+<section id="caption" aria-label="当前图景"><div class="caption-start"><span id="num"></span><h2 id="name"></h2></div><p id="story" aria-live="polite"></p>
+<div class="turn"><button id="prev" aria-label="上一景">‹</button><button id="next" aria-label="下一景">›</button></div></section>
+<nav aria-label="全城分景" id="rail"></nav>
+<dialog id="sheet"><form method="dialog"><button aria-label="关闭" class="close">×</button></form>
+<small>盛时洛阳　·　R37</small><h2>读图与下载</h2>
+<p>站在洛水以南向北看，左西右东。点下方分景可直达各处。滚轮、双指或双击缩放，拖动平移。按 0 回到全城。对照时拖动竖线，左看 R36.3，右看本卷。</p>
+<div class="downloads"><button id="save">下载全城原图</button><a href="register.json" download>绘制记录</a><button id="link">复制当前视角</button></div>
+<p id="fileState" role="status">15,360 × 8,640 像素，约 37 MB。原图不含标记。</p>
+<h3>图上能确认什么</h3>
+<p>点「依据」查看 28 处参照和 24 组断口。成对的空心圈标出原线两端。永桥候选过河线归入道路虚线。虚线表示候选、地下墙线等不同性质的笔段。A、B、C 沿用项目图源分级，不能用来量算遗址精度。图上屋脊与地面参照会有投影差。</p>
+<p>太极殿台、阊阖门和永宁寺塔基承接原图。永宁寺九檐为便于辨层而调高。瑶光寺与景明寺取候选方位，院墙及施工状态是画意。不要从图面推定塔高、寺界、门址和桥头。</p>
+<h3>底稿与出处</h3>
+<p>本卷沿用 R35.6 绘图母框、R36.2 中轴与南段、R36.3 全城及 R36.4 断口校读。依据项目《洛阳伽蓝记》卷一、三、四的著录及 R35 工程包绘制。局部以生成式图像辅助，按原道路和地面参照逐区合成。林地、房舍、舟车和人群属情景推绘。</p>
+<div class="refs"><a href="../axis-r36/index.html#gate">中轴底稿</a><a href="../places-r363/index.html">街坊原画</a><a href="../gates-r364/index.html#all">十六处校读</a><a href="../plan-r339/index.html">全城平面</a><a href="../study-r35/index.html">建筑考证</a><a href="../light-r356/geometry/control.svg">原始线图</a></div>
+</dialog>
+<script src="frame.js"></script><script src="strips.js"></script><script src="scenes.js"></script><script src="atlas.js"></script>
+</body></html>

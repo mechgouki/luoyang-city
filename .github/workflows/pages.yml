@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 28
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -167,7 +167,7 @@ jobs:
           docker pull mcr.microsoft.com/playwright/python:v1.57.0-noble
           docker image inspect --format '{{json .RepoDigests}}' mcr.microsoft.com/playwright/python:v1.57.0-noble > artifacts/browser-runtime-digest.json
       - name: Exercise current and all earlier map interactions
-        timeout-minutes: 16
+        timeout-minutes: 26
         shell: bash
         run: |
           docker run --rm --init --ipc=host \
@@ -359,7 +359,7 @@ jobs:
   verify-live:
     needs: deploy
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -378,7 +378,7 @@ jobs:
           mkdir -p artifacts
           docker image inspect --format '{{json .RepoDigests}}' mcr.microsoft.com/playwright/python:v1.57.0-noble > artifacts/browser-runtime-digest.json
       - name: Exercise current and all earlier deployed map versions
-        timeout-minutes: 20
+        timeout-minutes: 30
         shell: bash
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}

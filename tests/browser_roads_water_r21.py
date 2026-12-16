@@ -96,6 +96,14 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert release_response.ok
             release = release_response.json()
             assert release['source_commit'] == info['source_commit']
+            if 'panorama_r37' in info:
+                assert release['homepage_primary_view'] == 'shengshi_high_view'
+                assert release['homepage_art_revision'] == info['panorama_r37']['art_version']
+                archive = 'panorama-r37/archive/release.json'
+                previous = context.request.get(base + archive)
+                assert previous.ok and digest(previous.body()) == hashes[archive]
+                release = previous.json()
+                assert release['source_commit'] == info['source_commit']
             if 'high_view_r30' in info:
                 assert release['homepage_primary_view'] == 'shengshi_high_view'
                 assert release['homepage_art_revision'] == info['high_view_r30']['art_version']

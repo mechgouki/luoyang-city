@@ -19,7 +19,7 @@ def exercise(browser, base, device, out, commit):
         page = context.new_page()
         audit = info.get('core_spatial_r29')
         high = info.get('high_view_r30')
-        active = high or audit
+        active = info.get('panorama_r37') or high or audit
         art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -43,6 +43,14 @@ def exercise(browser, base, device, out, commit):
             raw = context.request.get(artwork).body()
             assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            if 'panorama_r37' in info:
+                link = page.locator('a[href="./panorama-r37/index.html"]')
+                expect(link).to_have_text('全城精绘')
+                expect(link).to_be_visible()
+                expect(page.locator('a[href="./high-view-r30/shengshi.webp"]')).to_be_visible()
+                old_path = high['art_small' if mobile else 'art_full']
+                old_art = context.request.get(base + old_path)
+                assert old_art.ok and hashlib.sha256(old_art.body()).hexdigest() == info['files_sha256'][old_path]
             if 'light_r356' in info:
                 light_link = page.locator('a[href="./light-r356/index.html"]')
                 expect(light_link).to_have_text('初秋全景')
@@ -185,6 +193,10 @@ def exercise(browser, base, device, out, commit):
         if info.get('places_r363'):
             from browser_places_r363 import exercise_places
             places_report = exercise_places(page, base, device, out, info, shots, destinations)
+            expect(hero).to_be_visible()
+        if info.get('panorama_r37'):
+            from browser_panorama_r37 import exercise_panorama
+            panorama37_report = exercise_panorama(page, base, device, out, info, shots, destinations)
             expect(hero).to_be_visible()
         if info.get('gates_r364'):
             from browser_gates_r364 import exercise_gates
@@ -462,6 +474,8 @@ def exercise(browser, base, device, out, commit):
             result['places_r363'] = places_report
         if 'gates_r364' in info:
             result['gates_r364'] = gates_report
+        if 'panorama_r37' in info:
+            result['panorama_r37'] = panorama37_report
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 

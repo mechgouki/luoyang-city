@@ -193,6 +193,8 @@ def publication(old,read):
 
 
 def restore(info,read):
+    from panorama_r37 import restore as restore_panorama37
+    info,read=restore_panorama37(info,read)
     if KEY not in info:return info,read
     assert info[KEY]==metadata()
     hashes=info['files_sha256']
@@ -222,6 +224,8 @@ def restore(info,read):
 
 
 def verify(info,read):
+    from panorama_r37 import restore as restore_panorama37
+    info,read=restore_panorama37(info,read)
     from pypdf import PdfReader
     prior,before=restore(info,read)
     after,files=publication(prior,before)
