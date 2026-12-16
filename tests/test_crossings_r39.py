@@ -43,6 +43,8 @@ class Crossings(unittest.TestCase):
         self.assertEqual(sum(p['intersects'] is None for p in self.pairs.values()),12)
 
     def test_identification(self):
+        self.assertIn('北邙陵墓',self.rec['refs']['su'][0])
+        self.assertIn('车辙',self.pairs['D18']['study'])
         self.assertIn('7.5',self.pairs['D07']['study'])
         self.assertIn('推测',self.pairs['D07']['study'])
         self.assertIn('东掖门',self.pairs['D19']['study'])

@@ -34,9 +34,14 @@
     jump.append(og);
   }
   if(offline){
-    $('return').href='../R39.jpg';
-    $('return').title='查看本地精绘原图';
-    $('progress').textContent='离线全卷已附原图，直接保存即可。';
+    $('return').title='返回离线全卷';
+    $('progress').textContent='原图位于解压目录的 R39.jpg。点击上方按钮可在新标签页打开。';
+    $('master').firstChild.nodeValue='打开全图　·　15,360 × 8,640 ';
+    $('open').firstChild.nodeValue='文件 ';
+    $('file-title').textContent='查看本地文件';
+    for(const node of all('#files a[download]')){
+      node.removeAttribute('download');node.target='_blank';node.rel='noopener';
+    }
   }
   const sleep=t=>new Promise(done=>setTimeout(done,t));
   async function retry(op){
@@ -187,7 +192,7 @@
         groups.map((g,i)=>btn(D.pairs.find(p=>p.group===g).id,['御道南北','宫前横街','东郭与东壕','西郭与西壕','北侧水道'][i]+`<small>${D.groups[i]} 组断口</small>`,'area')).join('')+
         btn('scenes','八处精绘<small>R38 对照</small>','area')+'</div>'+
         note('时间取熙平元年至河阴之变前。全城图综合不同时层的线索，不能逐段断定同期通行。')+
-        link(offline?'../R38.jpg':'../route-r38/index.html#catalog',offline?'查看 R38 原图':'查阅 R38 的 339 条名物依据');
+        link('sheet.svg','看三幅路水关系示意')+'<br>'+link('../route-r38/index.html#catalog','查阅 R38 的 339 条名物依据');
     }else if(isScene){
       const [area,title,study,limit,ref]=r.caption;
       s=intro(`精绘 ${pad(index-23)} / 08　·　${area}`,title)+`<p>${study}</p>`+note(limit)+
@@ -293,7 +298,7 @@
     return Strips.pack(h,h.parts,1536,960);
   }
   $('master').onclick=async()=>{
-    if(offline)return save('../R39.jpg');
+    if(offline)return window.open('../R39.jpg','_blank','noopener');
     $('master').disabled=true;
     let count=0;
     try{
