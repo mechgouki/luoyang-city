@@ -74,6 +74,9 @@ try:
  from places_r363 import verify as verify_places, restore as restore_places
  from gates_r364 import verify as verify_gates, restore as restore_gates
  from panorama_r37 import verify as verify_panorama37, restore as restore_panorama37
+ from route_r38 import verify as verify38, restore as restore38
+ route38_report=verify38(info,get)
+ info,get=restore38(info,get)
  panorama37_report=verify_panorama37(info,get)
  info,get=restore_panorama37(info,get)
  gates_report=verify_gates(info,get)
@@ -1018,6 +1021,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['route_r38']=route38_report
  report['panorama_r37']=panorama37_report
  report['gates_r364']=gates_report
  report['places_r363']=places_report
