@@ -45,13 +45,16 @@ def homepage(body,reverse=False):
         body=body.replace(old.encode(),new.encode())
     return body
 
+def tile_paths():
+    return {*(f'map/{i:02}.jpg' for i in range(90)),*(f'axis/{i:02}.webp' for i in range(12)),
+              *(f'thumb/{i:02}.webp' for i in range(20))}
+
 def assets():
     result={f:(SRC/f).read_bytes() for f in FILES}
     blocks=(SRC/'blocks.json').read_bytes()
     assert json.loads((SRC/'manifest.json').read_bytes())=={
         **{k:sha(v) for k,v in result.items()},'blocks.json':sha(blocks)}
-    expected={*(f'map/{i:02}.jpg' for i in range(90)),*(f'axis/{i:02}.webp' for i in range(12)),
-              *(f'thumb/{i:02}.webp' for i in range(20))}
+    expected=tile_paths()
     for index,(name,entries) in enumerate(json.loads(blocks)):
         assert name==f'{index:02}.pack'
         packet=(SRC/name).read_bytes()
@@ -91,6 +94,13 @@ def publication(old,read):
 def restore(info,read):
     if KEY not in info:return info,read
     assert info[KEY]==metadata()
+    # Earlier release verifiers also traverse this path. Verify every public
+    # byte before removing the R37 namespace from the reconstructed inventory.
+    emitted=set(FILES)|tile_paths()|{'previous.json'}|{'archive/'+k for k in MUTABLE}
+    actual={k for k in info['files_sha256'] if k.startswith(FOLDER)}
+    assert actual=={FOLDER+k for k in emitted}
+    for k in sorted(actual):
+        assert sha(read(k))==info['files_sha256'][k],k
     prior={k:v for k,v in info.items() if k!=KEY}
     sums={k:v for k,v in info['files_sha256'].items() if not k.startswith(FOLDER)}
     old={k:read(FOLDER+'archive/'+k) for k in MUTABLE}

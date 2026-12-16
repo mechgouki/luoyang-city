@@ -70,6 +70,18 @@ class Panorama(unittest.TestCase):
           assert.equal(require('vm').runInNewContext(fs.readFileSync('scenes.js','utf8')+';new Set(scenes37.map(x=>x[0])).size'),20)
         """], cwd=pub.SITE/pub.FOLDER, check=True)
 
+    def test_restore_reads_all_declared_assets(self):
+        seen = set()
+        def tracking_reader(k):
+            seen.add(k)
+            return read(k)
+        pub.restore(self.info, tracking_reader)
+        announced = {k for k in self.info['files_sha256'] if k.startswith(pub.FOLDER)}
+        self.assertEqual(seen, announced | set(pub.MUTABLE))
+        target = pub.FOLDER+'axis/02.webp'
+        with self.assertRaises(AssertionError):
+            pub.restore(self.info, lambda k: read(k) + (b'!' if k == target else b''))
+
     def test_tampering(self):
         for path in ('index.html','release.json',pub.FOLDER+'archive/release.json',pub.FOLDER+'map/31.jpg'):
             bad = read(path)+b' '
