@@ -73,6 +73,9 @@ try:
  from axis_r36 import verify as verify_axis, restore as restore_axis
  from places_r363 import verify as verify_places, restore as restore_places
  from gates_r364 import verify as verify_gates, restore as restore_gates
+ from panorama_r37 import verify as verify_panorama37, restore as restore_panorama37
+ panorama37_report=verify_panorama37(info,get)
+ info,get=restore_panorama37(info,get)
  gates_report=verify_gates(info,get)
  info,get=restore_gates(info,get)
  places_report=verify_places(info,get)
@@ -1015,6 +1018,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['panorama_r37']=panorama37_report
  report['gates_r364']=gates_report
  report['places_r363']=places_report
  report['axis_r36']=axis_report

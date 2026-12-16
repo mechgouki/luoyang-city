@@ -202,6 +202,14 @@ SITE = [
         ('python', 'tools/gates_r364.py'),
         ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_gates_r364*.py'),
     ]),
+    ('R37 full-resolution panorama, axis, evidence and comparison', [
+        ('node', '--check', 'research/panorama-r37/atlas.js'),
+        ('node', '--check', 'research/panorama-r37/scenes.js'),
+        ('node', '--check', 'research/panorama-r37/frame.js'),
+        ('node', '--check', 'research/panorama-r37/strips.js'),
+        ('python', 'tools/panorama_r37.py'),
+        ('python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_panorama_r37*.py'),
+    ]),
 ]
 
 

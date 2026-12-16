@@ -12,14 +12,16 @@ import gates_r364 as pub
 import plan_r33
 
 
-def read(k):
+def raw_read(k):
     return (pub.SITE/k).read_bytes()
 
 
 class Gates(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.info=json.loads(read('build-info.json'))
+        global read
+        from panorama_r37 import restore
+        cls.info,read=restore(json.loads(raw_read('build-info.json')),raw_read)
         cls.data=json.loads(read(pub.FOLDER+'review.json'))
 
     def test_release(self):
