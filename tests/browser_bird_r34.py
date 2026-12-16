@@ -47,9 +47,18 @@ def panorama(page, base, device, out, info, shots, destinations):
         expect(atlas.locator('img').first).to_be_attached()
         atlas.evaluate("""async el => {
             const shown = img => img.getClientRects().length && getComputedStyle(img).visibility !== 'hidden';
-            await Promise.all(Array.from(el.querySelectorAll('img')).filter(shown).map(async img => {
-                try { await img.decode() } catch(e) { throw new Error(String(e)+' '+img.currentSrc) }
-            }));
+            // Decode in order. Retry only a transient decoder error on a complete, unchanged image.
+            for (const img of Array.from(el.querySelectorAll('img')).filter(shown)) {
+                const src = img.currentSrc;
+                for (let attempt = 0; ; attempt++) {
+                    try { await img.decode(); break; }
+                    catch(e) {
+                        if (e.name !== 'EncodingError' || attempt >= 2 || !img.complete ||
+                            !img.naturalWidth || !src || src !== img.currentSrc) throw new Error(String(e)+' '+img.currentSrc);
+                        await new Promise(resolve=>setTimeout(resolve,150*(attempt+1)));
+                    }
+                }
+            }
             await document.fonts.ready;
         }""")
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')

@@ -59,6 +59,9 @@ try:
  # Rebuild historical inputs only after checking every actual public asset via HTTPS.
  from compact_pages import restore as restore_pages
  info,get,cleanup_report=restore_pages(info,get)
+ from crossings_r39 import verify as verify39, restore as restore39
+ crossings39_report=verify39(info,get)
+ info,get=restore39(info,get)
  from roads_water_r21 import verify as verify_roads_water_r21, restore_city_panorama_r20_context
  from roads_water_r22 import verify as verify_r22, restore as restore_r21
  from roads_water_r23 import verify as verify_r23, restore as restore_r22
@@ -1024,6 +1027,7 @@ try:
  report['high_view_r30']=high_view_report
  report['outer_r31']=outer_report
  report['landscape_r32']=landscape_report
+ report['crossings_r39']=crossings39_report
  report['route_r38']=route38_report
  report['pages_cleanup']=cleanup_report
  report['panorama_r37']=panorama37_report
