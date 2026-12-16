@@ -204,11 +204,22 @@ def actual_downloads(page, base, output, data, info, report):
             last_click = time.monotonic()
             attempt["click_started_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
             attempt["click_started_seconds"] = last_click - started
-            with page.expect_download(timeout=30000) as pending:
-                link.click()
-            download = pending.value
-            attempt["download_url"] = download.url
-            failure = download.failure()
+            for retry in range(3):
+                with page.expect_download(timeout=30000) as pending:
+                    link.click()
+                download = pending.value
+                attempt["download_url"] = download.url
+                failure = download.failure()
+                if failure is None:
+                    break
+                if retry == 2 or failure.lower() not in (
+                    "canceled", "cancelled", "network_failed", "network_timeout",
+                    "network_disconnected", "server_unreachable", "network_server_down"
+                ):
+                    raise AssertionError(f"{path}: {failure}")
+                attempt.setdefault("transient_failures", []).append(failure)
+                assert link.get_attribute("href") == attempt["link_href"]
+                page.wait_for_timeout(600 * (retry+1))
             assert failure is None, f"{path}: {failure}"
             target = output / "downloads" / report["device"] / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -320,10 +331,19 @@ def check_page(page, base, output, device):
         entry.click()
         page.wait_for_url("**/" + PAGE + "*")
         ready(page)
-        info_response = page.request.get(base + "build-info.json")
-        data_response = page.request.get(base + "north-471/readings.json")
+        def get_json(path):
+            for retry in range(3):
+                response = page.request.get(base + path)
+                if response.ok or retry == 2 or (response.status < 500 and response.status not in (408, 429)):
+                    return response
+                report.setdefault("transient_responses", []).append({"path": path, "status": response.status})
+                page.wait_for_timeout(600 * (retry+1))
+
+        info_response = get_json("build-info.json")
+        data_response = get_json("north-471/readings.json")
         assert info_response.ok and data_response.ok
         info, data = info_response.json(), data_response.json()
+        assert sha(data_response.body()) == info["files_sha256"]["north-471/readings.json"]
         report.update(source_commit=info["source_commit"], counts=data["counts"])
         entries = {row["id"]: row for row in data["north_entries"]}
         evidence = {row["id"]: row for row in data["evidence"]}

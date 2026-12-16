@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盛时洛阳 · 路水合图 | 北魏洛阳 R39</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script src="data.js" defer></script>
+<script src="../route-r38/strips.js" defer></script>
+<script src="reader.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html" id="return"><span class="seal">北魏<br>洛阳</span><span>盛时洛阳<small>路水合图　/　R39</small></span></a>
+  <nav aria-label="图面选择">
+    <button id="plan">平面图</button><button id="art">鸟瞰图</button><button id="compare">新旧对照</button>
+  </nav>
+  <button id="open" aria-haspopup="dialog">下载 <span>↓</span></button>
+</header>
+<main>
+<section id="workspace" aria-label="洛阳全城">
+  <div id="stage" role="region" tabindex="0" aria-label="拖动图面平移，滚轮或加减键缩放，双击放大" data-ready="no">
+    <div id="vector"></div>
+    <canvas aria-label="北魏洛阳全城推绘"></canvas>
+    <div id="marks"></div>
+    <div id="split" hidden><div class="divider"></div><span>R38</span><span>R39</span>
+      <input id="wipe" aria-label="拖动分界线对比 R38 与 R39" type="range" min="0" max="100" value="50">
+    </div>
+    <div id="zoom"><button id="in" aria-label="放大">＋</button><button id="out" aria-label="缩小">−</button><button id="reset">复位</button></div>
+    <div id="status" role="status"></div>
+  </div>
+  <div id="legend"><span id="kind"></span><span id="ratio"></span></div>
+</section>
+<aside>
+  <div id="pager">
+    <button id="back" aria-label="上一处">←</button>
+    <select id="jump" aria-label="选取断口或精绘区域"></select>
+    <button id="next" aria-label="下一处">→</button>
+  </div>
+  <div id="reading" aria-live="polite"></div>
+  <div id="foot"><button id="home">全城总览</button><button id="all">全部断口</button><button id="places">八处精绘</button></div>
+</aside>
+</main>
+<dialog id="files" aria-labelledby="file-title">
+  <form method="dialog"><button id="close" aria-label="关闭">×</button></form>
+  <div class="kicker">R39　/　资料下载</div>
+  <h2 id="file-title">把洛阳带走</h2>
+  <button id="master">全城精绘　·　15,360 × 8,640 <b>JPG</b></button>
+  <p id="progress" role="status">原图约 36.1 MiB。分幅在本机合成，通过完整校验后保存。</p>
+  <a href="sheet.svg" download>路水合图　·　A1 矢量版 <b>SVG</b></a>
+  <a href="gaps.csv" download>24 组断口　·　坐标与出处 <b>CSV</b></a>
+  <a href="register.json" download>图源、原笔与母图校验值 <b>JSON</b></a>
+  <p>底图有不同年代的材料。艺术画面采用生成图像辅助推绘，不作考古定位。</p>
+</dialog>
+<noscript>交互读图需要启用 JavaScript。可直接<a href="sheet.svg">查看全城路水合图</a>。</noscript>
+</body></html>

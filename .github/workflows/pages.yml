@@ -164,6 +164,10 @@ jobs:
       - name: Remove redundant Pages copies after the full archival checks
         run: |
           python -m unittest discover -s tests -p 'test_compact_pages.py' -v
+          python tools/crossings_r39.py
+          node --check _site/crossings-r39/reader.js
+          node --check _site/crossings-r39/data.js
+          python -m unittest discover -s tests -p 'test_crossings_r39.py' -v
           python tools/compact_pages.py
       - name: Fetch pinned browser runtime with preinstalled dependencies
         timeout-minutes: 6
