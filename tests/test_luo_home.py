@@ -20,7 +20,8 @@ class LandingView(unittest.TestCase):
         report = home.verify(info, read)
         self.assertEqual(report['png_sha256'], home.PNG)
         self.assertEqual(info['files_sha256'][home.QUICK], home.JPG)
-        for name, dims in [(home.FULL, (1672, 941)), (home.SMALL, (960, 540)), (home.QUICK, (1672, 941))]:
+        for name, dims in [(home.FULL, (1672, 941)), (home.SMALL, (960, 540)),
+                           (home.MEDIUM, (1280, 720)), (home.QUICK, (1672, 941))]:
             with Image.open(io.BytesIO(read(name))) as frame:
                 self.assertEqual(frame.size, dims)
                 frame.verify()
@@ -39,6 +40,8 @@ class LandingView(unittest.TestCase):
             self.assertEqual(page.count('data-home-primary-image='), 1)
             self.assertIn(home.r39.NAV, page)
             self.assertNotIn(home.OLD_SCRIPT, page)
+            self.assertIn('srcset="' + home.SOURCES + '"', page)
+            self.assertIn('南城门位置、浮桥两端的上岸处及里坊细节均为推绘', page)
             for key, _, full, small, *_ in home.VIEWS:
                 self.assertEqual(page.count(f'data-luo-view="{key}"'), 1)
                 for asset in (full, small):

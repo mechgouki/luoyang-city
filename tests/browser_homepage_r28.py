@@ -21,6 +21,8 @@ def exercise(browser, base, device, out, commit):
         high = info.get('high_view_r30')
         active = info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
         art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
+        if 'luo_home' in info:
+            art_paths.add(active['art_medium'])
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         hero = page.locator('#home-hero')
@@ -132,7 +134,7 @@ def exercise(browser, base, device, out, commit):
                     expect(button).to_have_attribute('aria-pressed', 'true')
                     image.evaluate('el => el.decode()')
                     current = image.evaluate('el => el.currentSrc').removeprefix(base)
-                    assert current in (view['art_full'], view['art_small'])
+                    assert current in (view['art_full'], view['art_small'], view.get('art_medium'))
                     expect(hero.get_by_role('link', name='查看全幅')).to_have_attribute('href', './' + view['art_full'])
                     expect(hero.locator('figure > a')).to_have_attribute('href', './' + view['art_full'])
                     expect(save).to_have_attribute('href', './' + (active['download'] if view is active else view['art_full']))

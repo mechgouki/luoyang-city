@@ -17,10 +17,12 @@ SOURCE = ROOT / 'research' / 'luo-home'
 FULL = DIR + 'Luoyang-Study.png'
 QUICK = DIR + 'Luoyang-Study.jpg'
 SMALL = DIR + 'mobile.webp'
+MEDIUM = DIR + 'tablet.webp'
+SOURCES = f'./{SMALL} 960w, ./{MEDIUM} 1280w, ./{FULL} 1672w'
 PNG = '7baeede873fdcb4e9b62486d2ae3385729d9814a494ff5e091ca4d6c0c3cc4b5'
 JPG = '7aa0f749490b25edf375bb36aebbe3f0add6afa9b39d80a3feacf33811cf0775'
 BASE = '175d71189038d6594d0427048d5b93b5496551ed6132bce2367028c3e3d12b3f'
-META = dict(version='luo-home-1', art_version=ART, art_full=FULL, art_small=SMALL,
+META = dict(version='luo-home-1', art_version=ART, art_full=FULL, art_small=SMALL, art_medium=MEDIUM,
             download=QUICK, primary_view='luo_south', dimensions=[1672, 941],
             approved_png_sha256=PNG, download_sha256=JPG, approved_date='2026-12-17',
             source_art='core-r29/shengshi.webp', source_sha256=BASE, research=r39.TITLE,
@@ -29,12 +31,12 @@ META = dict(version='luo-home-1', art_version=ART, art_full=FULL, art_small=SMAL
 VIEWS = (
     ('luo', '洛水北望', FULL, SMALL, 1672, 941, 960,
      '从洛水南岸北望，浮桥从右下通向城门，御道西侧是永宁寺塔，远处为宫城。',
-     '自洛水南岸北望。浮桥、御道与宫城依次入画，两侧里坊为艺术推绘。'),
+     '自洛水南岸北望。南城门位置、浮桥两端的上岸处及里坊细节均为推绘。'),
     ('city', '全城鸟瞰', 'crossings-r39/full.webp', 'crossings-r39/pocket.webp',
      3360, 1890, 1280, '高处俯瞰盛时洛阳的里坊、道路与水系。',
      'R39 全城鸟瞰。街坊、塔身和舟桥含推绘。'),
     ('prior', '原版近景', META['source_art'], 'core-r29/shengshi-small.webp', 1672, 941, 960,
-     'R29 原画，洛水浮桥、宫门前双阙和永宁寺塔。', 'R29 宫前近景。可与洛水北望对照两侧里坊。'),
+     'R29 原画，洛水浮桥、宫门前双阙和永宁寺塔。', 'R29 宫前近景。可对照两侧里坊，南城门及桥头位置为示意。'),
 )
 
 
@@ -43,9 +45,11 @@ def media():
     assert sha(files[FULL]) == PNG and sha(files[QUICK]) == JPG
     with Image.open(io.BytesIO(files[FULL])) as image:
         assert image.size == (1672, 941)
-        small = io.BytesIO()
-        image.resize((960, 540), Image.Resampling.LANCZOS).save(small, 'WEBP', quality=91, method=6)
-        files[SMALL] = small.getvalue()
+        for key, width in [(SMALL, 960), (MEDIUM, 1280)]:
+            stream = io.BytesIO()
+            size = width, round(image.height * width / image.width)
+            image.resize(size, Image.Resampling.LANCZOS).save(stream, 'WEBP', quality=91, method=6)
+            files[key] = stream.getvalue()
     for ext in ('js', 'css'):
         name = 'luo-home.' + ext
         files[DIR + name] = (ROOT / 'web' / name).read_bytes()
@@ -56,11 +60,12 @@ def media():
 def toolbar():
     buttons = []
     for key, label, full, small, w, h, sw, alt, caption in VIEWS:
+        sources = SOURCES if key == 'luo' else f'./{small} {sw}w, ./{full} {w}w'
         download = QUICK if key == 'luo' else full
         active = 'true' if key == 'luo' else 'false'
         buttons.append(
             f'<button type="button" data-luo-view="{key}" aria-pressed="{active}" '
-            f'data-full="./{full}" data-sources="./{small} {sw}w, ./{full} {w}w" '
+            f'data-full="./{full}" data-sources="{sources}" '
             f'data-width="{w}" data-height="{h}" data-download="./{download}" '
             f'data-alt="{escape(alt)}" data-caption="{escape(caption)}">{label}</button>')
     return ('<div class="luo-tools"><div class="luo-views" hidden role="group" aria-label="鸟瞰视角">'
@@ -85,7 +90,7 @@ def homepage(raw):
     nav = hero.index(r39.NAV)
     main = (f'<a href="./{FULL}" aria-label="打开盛时洛阳全幅图">'
             f'<img data-home-primary-image="shengshi-luoyang" src="./{FULL}" '
-            f'srcset="./{SMALL} 960w, ./{FULL} 1672w" sizes="(max-width: 1439px) 96vw, 1380px" '
+            f'srcset="{SOURCES}" sizes="(max-width: 1439px) 96vw, 1380px" '
             f'width="1672" height="941" alt="{VIEWS[0][-2]}" loading="eager" '
             'fetchpriority="high" decoding="async"></a>')
     hero = (hero[:first].replace('北魏洛阳全城鸟瞰', '北魏都城') + main + toolbar() + hero[nav:])
