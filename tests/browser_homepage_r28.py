@@ -19,8 +19,10 @@ def exercise(browser, base, device, out, commit):
         page = context.new_page()
         audit = info.get('core_spatial_r29')
         high = info.get('high_view_r30')
-        active = info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
+        active = info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
         art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
+        if 'luo_home' in info:
+            art_paths.add(active['art_medium'])
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         hero = page.locator('#home-hero')
@@ -116,7 +118,30 @@ def exercise(browser, base, device, out, commit):
                     target = out / f'{device}-{label}.png'
                     area.screenshot(path=str(target), animations='disabled')
                     shots[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
-            if high:
+            if 'luo_home' in info:
+                save = hero.locator('#luo-save')
+                expect(save).to_have_attribute('href', './' + active['download'])
+                if not home:
+                    with page.expect_download() as event:
+                        save.click()
+                    download = event.value
+                    assert download.failure() is None
+                    jpg_hash = hashlib.sha256(Path(download.path()).read_bytes()).hexdigest()
+                    assert jpg_hash == active['download_sha256'] == info['files_sha256'][active['download']]
+                for label, view in [('全城鸟瞰', info['crossings_r39']), ('原版近景', audit), ('洛水北望', active)]:
+                    button = hero.get_by_role('button', name=label, exact=True)
+                    button.click()
+                    expect(button).to_have_attribute('aria-pressed', 'true')
+                    image.evaluate('el => el.decode()')
+                    current = image.evaluate('el => el.currentSrc').removeprefix(base)
+                    assert current in (view['art_full'], view['art_small'], view.get('art_medium'))
+                    expect(hero.get_by_role('link', name='查看全幅')).to_have_attribute('href', './' + view['art_full'])
+                    expect(hero.locator('figure > a')).to_have_attribute('href', './' + view['art_full'])
+                    expect(save).to_have_attribute('href', './' + (active['download'] if view is active else view['art_full']))
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                assert image.evaluate('el => el.currentSrc') == artwork
+                expect(hero.locator('figure img')).to_have_count(1)
+            elif high:
                 hero.get_by_role('button', name='看宫前近景').click()
                 image.evaluate('el => el.decode()')
                 assert image.evaluate('el => el.currentSrc').removeprefix(base) in {audit['art_full'], audit['art_small']}
@@ -484,6 +509,8 @@ def exercise(browser, base, device, out, commit):
             result['gates_r364'] = gates_report
         if 'panorama_r37' in info:
             result['panorama_r37'] = panorama37_report
+        if 'luo_home' in info:
+            result['luo_home'] = dict(views=3, primary=active['art_full'], entries=2, downloaded_sha256=jpg_hash)
         if 'crossings_r39' in info:
             result['crossings_r39'] = crossings39_report
         if 'route_r38' in info:
