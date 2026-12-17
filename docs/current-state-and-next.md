@@ -1,11 +1,11 @@
 # 洛阳城复原：当前状态与续接顺序
 
 <!-- current-state:start -->
-当前状态（2026-12-03）：研究 **R26 / roads-water-r26.1**（全城道路、水系与交会总图）；研究进度 **84项道路、31项水系逐项处理，缺料登记；生产验收见 #52**；首页修订为 **盛时洛阳 · 道路与水系修订全景 `r27-home-1`**（据R26修订首幅艺术全景；正式站验收见 #52）；几何封存基线 **v2.4**。研究时段为 **516—528 年**。
+截至 2026-12-17，首页为 **R40 洛水北望 · 四处精绘**（`river-home-40.1`），研究沿用 **R39 盛时洛阳路水合图**（`crossings-r39.1`）。时段为 516—528 年，几何封存基线为 v2.4。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [现行研究入口](https://mechgouki.github.io/luoyang-city/luoyang-roads-water-r26.html) · [上一已验收发布 `e2a4c73`](https://github.com/mechgouki/luoyang-city/actions/runs/47117965590) · [长期验收证据](https://github.com/mechgouki/luoyang-city/issues/52) · [最新交接 #52](https://github.com/mechgouki/luoyang-city/issues/52)。
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [四处同位对照](https://mechgouki.github.io/luoyang-city/river-r40/index.html) · [现行研究入口](https://mechgouki.github.io/luoyang-city/crossings-r39/index.html) · [交接说明](https://github.com/mechgouki/luoyang-city/blob/main/docs/river-r40.md)
 
-以上摘要由[当前状态登记](../research/current-state.json)生成。研究版本、首页实现修订、所选艺术图和封存底图分别记录；重新采用旧版艺术图不代表回退研究数据。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。
+[当前状态登记](../research/current-state.json)分别记录研究、艺术图和首页实现。主分支的构建、部署和正式站验收通过后方可认定发布完成。[上一次发布 `d49b681`](https://github.com/mechgouki/luoyang-city/actions/runs/49968970694) · [上一次验收记录](https://github.com/mechgouki/luoyang-city/pull/127#issuecomment-7794933560)
 <!-- current-state:end -->
 
 ## 2026-11-30　盛时洛阳首页选图与下一 session

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>洛水北望 · 四处精绘对照 | 北魏洛阳文献地图</title>
+  <meta name="description" content="从洛水南岸北望，拖动分界线比对永宁寺塔、两侧街坊和浮桥的精绘前后。">
+  <link rel="stylesheet" href="./compare.css">
+  <script src="./compare.js" defer></script>
+</head>
+<body>
+  <header><nav class="frame" aria-label="页面导航">
+    <a href="../index.html#home" class="home"><span aria-hidden="true">洛</span>返回首页</a>
+    <div class="files"><a href="./Luoyang-R40.jpg" download>下载 JPG</a><a href="./Luoyang-R40.png" download>无损 PNG</a></div>
+  </nav></header>
+  <main class="frame">
+    <div class="title"><h1>洛水北望</h1><span>盛时洛阳　·　R40 四处精绘</span></div>
+    <div class="layout">
+      <section class="canvas" aria-label="同一位置前后对照">
+        <div class="tools">
+          <div class="switch" role="group" aria-label="显示版本">
+            <button data-split="100" aria-pressed="false">上版</button>
+            <button data-split="50" aria-pressed="true">对照</button>
+            <button data-split="0" aria-pressed="false">R40</button>
+          </div>
+          <div class="scale" role="group" aria-label="缩放">
+            <button id="out" aria-label="缩小">−</button><output id="factor" aria-label="放大倍数">1×</output>
+            <button id="in" aria-label="放大">＋</button><button id="reset">复位</button>
+          </div>
+        </div>
+        <div id="stage" tabindex="0" role="group" aria-label="可拖动画面，用方向键平移，按加减键缩放" aria-describedby="usage">
+          <div class="layer"><img id="after" alt="R40 精绘后的洛水北望" draggable="false" src="./Luoyang-R40.jpg"></div>
+          <div id="under" class="layer"><img id="before" alt="上版洛水北望" draggable="false" src="../luo-home/Luoyang-Study.jpg"></div>
+          <span id="left-label" class="label">上版</span><span id="right-label" class="label">R40</span>
+          <div id="line" role="slider" tabindex="0" aria-label="上版所占比例" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true">‹　›</span></div>
+          <div id="loading" role="status">正在打开两幅画…</div>
+        </div>
+        <p id="usage">拖动分界线对照，拖动画面平移。双指或双击可缩放。</p>
+      </section>
+      <aside>
+        <nav id="locations" aria-label="选择位置">@@LOCATIONS@@</nav>
+        <section class="reading" aria-live="polite" aria-atomic="true">
+          <h2 id="name">从南岸看进城里</h2>
+          <p id="note">浮桥斜向城门，沿御道北望，永宁寺塔居西，宫城在远处。</p>
+          <a id="evidence" href="../crossings-r39/index.html">查阅 R39 路水合图</a>
+        </section>
+      </aside>
+    </div>
+    <div class="limits">
+      <strong>复原说明</strong>
+      <p>516—528 年河阴之变前。画面沿用上版构图，人物、屋宇细节和交通情景均为推绘。
+      <a href="../crossings-r39/index.html#D14">南城门位置</a>与浮桥的<a href="../crossings-r39/index.html#D15">北岸</a>、<a href="../crossings-r39/index.html#D16">南岸</a>落点仍待考证。</p>
+    </div>
+    <footer><a href="../luo-home/Luoyang-Study.png">上版无损图</a><a href="./art.json">画稿与校验记录</a><a href="../crossings-r39/index.html">R39 路水合图</a></footer>
+    <noscript><p>可直接打开<a href="../luo-home/Luoyang-Study.jpg">上版</a>和<a href="./Luoyang-R40.jpg">R40 全图</a>。拖动对照需要启用 JavaScript。</p></noscript>
+  </main>
+</body>
+</html>

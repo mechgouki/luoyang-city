@@ -96,6 +96,16 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert release_response.ok
             release = release_response.json()
             assert release['source_commit'] == info['source_commit']
+            if 'river_r40' in info:
+                stage = info['river_r40']
+                assert release['current_milestone'] == stage['title']
+                assert release['homepage_primary_view'] == 'luo_south'
+                assert release['homepage_art_revision'] == stage['art_version']
+                archive = 'river-r40/archive/release.json'
+                previous = context.request.get(base + archive)
+                assert previous.ok and digest(previous.body()) == hashes[archive]
+                release = previous.json()
+                assert release['source_commit'] == info['source_commit']
             if 'luo_home' in info:
                 assert release['homepage_primary_view'] == 'luo_south'
                 assert release['homepage_art_revision'] == info['luo_home']['art_version']

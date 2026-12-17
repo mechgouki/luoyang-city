@@ -19,10 +19,13 @@ def exercise(browser, base, device, out, commit):
         page = context.new_page()
         audit = info.get('core_spatial_r29')
         high = info.get('high_view_r30')
-        active = info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
+        active = info.get('river_r40') or info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
+        r40 = 'river_r40' in info
         art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
         if 'luo_home' in info:
             art_paths.add(active['art_medium'])
+        if r40:
+            art_paths.add(active['art_large'])
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         hero = page.locator('#home-hero')
@@ -45,6 +48,18 @@ def exercise(browser, base, device, out, commit):
             raw = context.request.get(artwork).body()
             assert path in art_paths
             assert hashlib.sha256(raw).hexdigest() == info['files_sha256'][path]
+            if r40:
+                fold = hero.locator('details.river-past')
+                expect(fold.locator('summary')).to_be_visible()
+                expect(fold.locator('.river-folds h3')).to_have_count(3)
+                expect(fold.locator('.river-folds a')).to_have_count(18)
+                if not home:
+                    assert not fold.evaluate('d => d.open')
+                    expect(fold.locator('.river-folds')).to_be_hidden()
+                    fold.locator('summary').click()
+                    page.evaluate("scrollTo({top:0,behavior:'instant'})")
+                expect(fold.locator('.river-folds')).to_be_visible()
+                expect(hero.locator('.river-launch')).to_have_attribute('href', './'+active['page']+'#tower')
             if 'panorama_r37' in info:
                 link = page.locator('a[href="./panorama-r37/index.html"]')
                 expect(link).to_have_text('全城精绘')
@@ -134,7 +149,7 @@ def exercise(browser, base, device, out, commit):
                     expect(button).to_have_attribute('aria-pressed', 'true')
                     image.evaluate('el => el.decode()')
                     current = image.evaluate('el => el.currentSrc').removeprefix(base)
-                    assert current in (view['art_full'], view['art_small'], view.get('art_medium'))
+                    assert current in (view['art_full'], view['art_small'], view.get('art_medium'), view.get('art_large'))
                     expect(hero.get_by_role('link', name='查看全幅')).to_have_attribute('href', './' + view['art_full'])
                     expect(hero.locator('figure > a')).to_have_attribute('href', './' + view['art_full'])
                     expect(save).to_have_attribute('href', './' + (active['download'] if view is active else view['art_full']))
@@ -163,6 +178,10 @@ def exercise(browser, base, device, out, commit):
 
         page.goto(base)
         destinations = {}
+        if r40:
+            from browser_river_r40 import exercise_river
+            river_report = exercise_river(page,base,device,out,info,shots,destinations)
+            expect(hero).to_be_visible()
         for label, expected in [
             ('查看全幅', active['art_full'] if active else info['homepage_r27']['assets']['full']['path']),
             ('对照原图', info['homepage_r27']['base_artwork']['path']),
@@ -509,7 +528,9 @@ def exercise(browser, base, device, out, commit):
             result['gates_r364'] = gates_report
         if 'panorama_r37' in info:
             result['panorama_r37'] = panorama37_report
-        if 'luo_home' in info:
+        if r40:
+            result['river_r40'] = dict(river_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=jpg_hash)
+        elif 'luo_home' in info:
             result['luo_home'] = dict(views=3, primary=active['art_full'], entries=2, downloaded_sha256=jpg_hash)
         if 'crossings_r39' in info:
             result['crossings_r39'] = crossings39_report
