@@ -19,7 +19,7 @@ def exercise(browser, base, device, out, commit):
         page = context.new_page()
         audit = info.get('core_spatial_r29')
         high = info.get('high_view_r30')
-        active = info.get('temples_r41') or info.get('river_r40') or info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
+        active = info.get('qinglan_r431') or info.get('temples_r41') or info.get('river_r40') or info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
         r40 = 'river_r40' in info
         art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
         if 'luo_home' in info:
@@ -136,13 +136,17 @@ def exercise(browser, base, device, out, commit):
             if 'luo_home' in info:
                 save = hero.locator('#luo-save')
                 expect(save).to_have_attribute('href', './' + active['download'])
+                if 'qinglan_r431' in info:
+                    expect(image).to_have_attribute('src', './' + active['art_full'])
+                    expect(save).to_have_attribute('download', 'Luoyang-R43.1-Qinglan.png')
+                    expect(hero.locator('#view-caption')).to_contain_text('晴岚')
                 if not home:
                     with page.expect_download() as event:
                         save.click()
                     download = event.value
                     assert download.failure() is None
-                    jpg_hash = hashlib.sha256(Path(download.path()).read_bytes()).hexdigest()
-                    assert jpg_hash == active['download_sha256'] == info['files_sha256'][active['download']]
+                    download_hash = hashlib.sha256(Path(download.path()).read_bytes()).hexdigest()
+                    assert download_hash == active['download_sha256'] == info['files_sha256'][active['download']]
                 for label, view in [('全城鸟瞰', info.get('temples_r41',{}).get('wide',info['crossings_r39'])), ('原版近景', audit), ('洛水北望', active)]:
                     button = hero.get_by_role('button', name=label, exact=True)
                     button.click()
@@ -155,6 +159,9 @@ def exercise(browser, base, device, out, commit):
                     expect(save).to_have_attribute('href', './' + (active['download'] if view is active else view['art_full']))
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 assert image.evaluate('el => el.currentSrc') == artwork
+                if 'qinglan_r431' in info:
+                    expect(save).to_have_attribute('download', 'Luoyang-R43.1-Qinglan.png')
+                    expect(hero.locator('#view-caption')).to_have_text(active['caption'])
                 expect(hero.locator('figure img')).to_have_count(1)
             elif high:
                 hero.get_by_role('button', name='看宫前近景').click()
@@ -533,11 +540,13 @@ def exercise(browser, base, device, out, commit):
         if 'panorama_r37' in info:
             result['panorama_r37'] = panorama37_report
         if r40:
-            result['river_r40'] = dict(river_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=jpg_hash)
+            result['river_r40'] = dict(river_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=download_hash)
         elif 'luo_home' in info:
-            result['luo_home'] = dict(views=3, primary=active['art_full'], entries=2, downloaded_sha256=jpg_hash)
+            result['luo_home'] = dict(views=3, primary=active['art_full'], entries=2, downloaded_sha256=download_hash)
         if 'temples_r41' in info:
-            result['temples_r41'] = dict(temples_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=jpg_hash)
+            result['temples_r41'] = dict(temples_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=download_hash)
+        if 'qinglan_r431' in info:
+            result['qinglan_r431'] = dict(views=3, primary=active['art_full'], entries=2, downloaded_sha256=download_hash)
         if 'crossings_r39' in info:
             result['crossings_r39'] = crossings39_report
         if 'route_r38' in info:

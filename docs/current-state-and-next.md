@@ -1,11 +1,11 @@
 # 洛阳城复原：当前状态与续接顺序
 
 <!-- current-state:start -->
-截至 2026-12-17，首页为 **R41 洛水北望 · 全城佛寺**（`river-home-41.1`），研究专题为 **R41 洛阳佛寺建筑复原**（`temples-r41.1`）。时段为 516—528 年，几何封存基线为 v2.4。
+截至 2026-12-17，首页为 **R43.1 洛水北望 · 晴岚**（`river-home-43.1`），研究专题为 **R41 洛阳佛寺建筑复原**（`temples-r41.1`）。时段为 516—528 年，几何封存基线为 v2.4。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [寺院新旧对照](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#compare/T01) · [现行研究入口](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#map/T01) · [交接说明](https://github.com/mechgouki/luoyang-city/blob/main/docs/temples-r41.md)
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [寺院新旧对照](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#compare/T01) · [现行研究入口](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#map/T01) · [交接说明](https://github.com/mechgouki/luoyang-city/blob/main/docs/qinglan-r431.md)
 
-[当前状态登记](../research/current-state.json)分别记录研究、艺术图和首页实现。主分支的构建、部署和正式站验收通过后方可认定发布完成。[上一次发布 `e7b708d`](https://github.com/mechgouki/luoyang-city/actions/runs/49985998515) · [上一次验收记录](https://github.com/mechgouki/luoyang-city/pull/128#issuecomment-7797944329)
+[当前状态登记](../research/current-state.json)分别记录研究、艺术图和首页实现。主分支的构建、部署和正式站验收通过后方可认定发布完成。[上一次发布 `be42525`](https://github.com/mechgouki/luoyang-city/actions/runs/50033673395) · [上一次验收记录](https://github.com/mechgouki/luoyang-city/pull/129#issuecomment-7804524964)
 <!-- current-state:end -->
 
 ## 2026-11-30　盛时洛阳首页选图与下一 session
