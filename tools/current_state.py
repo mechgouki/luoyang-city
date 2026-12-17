@@ -16,10 +16,10 @@ def summary(data, source_link):
     return '\n'.join([
         START,
         f"截至 {data['updated_at_beijing']}，首页为 **{home['label']}**（`{home['revision']}`），"
-        f"研究沿用 **{research['version']} {research['title']}**（`{research['implementation_version']}`）。"
+        f"研究专题为 **{research['version']} {research['title']}**（`{research['implementation_version']}`）。"
         f"时段为 {years} 年，几何封存基线为 {data['geometry_baseline']}。",
         '',
-        f"[正式首页]({home['url']}) · [四处同位对照]({home['compare_url']}) · "
+        f"[正式首页]({home['url']}) · [寺院新旧对照]({home['compare_url']}) · "
         f"[现行研究入口]({research['url']}) · [交接说明]({data['handoff_url']})",
         '',
         f"[当前状态登记]({source_link})分别记录研究、艺术图和首页实现。"

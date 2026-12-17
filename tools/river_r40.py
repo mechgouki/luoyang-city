@@ -179,3 +179,6 @@ if __name__=='__main__':
         tmp.write_bytes(data)
         tmp.replace(dest)
     print(json.dumps(verify(result,current)))
+    # Complete the preceding homepage and validate it before applying the next layer.
+    from temples_r41 import build as build_temples
+    build_temples()
