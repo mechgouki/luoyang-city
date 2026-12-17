@@ -15,15 +15,17 @@ def summary(data, source_link):
     years = '—'.join(str(n) for n in data['target_years'])
     return '\n'.join([
         START,
-        f"当前状态（{data['updated_at_beijing']}）：研究 **{research['version']} / {research['implementation_version']}**（{research['title']}）；"
-        + (f"研究进度 **{research['publication_status_label']}**；" if research.get('publication_status_label') else '') +
-        f"首页修订为 **{home['label']} `{home['revision']}`**（{home['review_status_label']}）；几何封存基线 **{data['geometry_baseline']}**。研究时段为 **{years} 年**。",
+        f"截至 {data['updated_at_beijing']}，首页为 **{home['label']}**（`{home['revision']}`），"
+        f"研究沿用 **{research['version']} {research['title']}**（`{research['implementation_version']}`）。"
+        f"时段为 {years} 年，几何封存基线为 {data['geometry_baseline']}。",
         '',
-        f"[正式首页]({home['url']}) · [现行研究入口]({research['url']}) · "
-        f"[上一已验收发布 `{release['source_commit'][:7]}`]({release['workflow_url']}) · "
-        f"[长期验收证据]({release['acceptance_url']}) · [最新交接 #52]({data['handoff_url']})。",
+        f"[正式首页]({home['url']}) · [四处同位对照]({home['compare_url']}) · "
+        f"[现行研究入口]({research['url']}) · [交接说明]({data['handoff_url']})",
         '',
-        f"以上摘要由[当前状态登记]({source_link})生成。研究版本、首页实现修订、所选艺术图和封存底图分别记录；重新采用旧版艺术图不代表回退研究数据。新一批正式完成仍以对应发布提交的构建、部署与正式站验收为准。",
+        f"[当前状态登记]({source_link})分别记录研究、艺术图和首页实现。"
+        f"主分支的构建、部署和正式站验收通过后方可认定发布完成。"
+        f"[上一次发布 `{release['source_commit'][:7]}`]({release['workflow_url']}) · "
+        f"[上一次验收记录]({release['acceptance_url']})",
         END,
     ])
 

@@ -171,6 +171,10 @@ jobs:
           python tools/luo_home.py
           node --check _site/_assets/*-luo-home.js
           python -m unittest discover -s tests -p 'test_luo_home.py' -v
+          python tools/river_r40.py
+          node --check _site/_assets/*-river-r40.js
+          node --check _site/river-r40/compare.js
+          python -m unittest discover -s tests -p 'test_river_r40.py' -v
           python tools/compact_pages.py
       - name: Fetch pinned browser runtime with preinstalled dependencies
         timeout-minutes: 6

@@ -1,0 +1,58 @@
+/* R40 keeps the historic map's single hero figure and three view controls. */
+#home-hero .luo-tools {
+  max-width: none;
+  padding: 8px 0 0;
+  margin-top: 2px;
+  gap: 4px 12px;
+}
+#home-hero .luo-files a { white-space: nowrap; min-height: 44px; }
+#home-hero .luo-files .river-launch {
+  font-weight: 600; color: #fffaf0; background: #923f2a; text-decoration: none;
+  gap: .5em; border-radius: 5px;
+}
+#home-hero .river-launch small {
+  font: bold 13px Georgia,serif; letter-spacing: .04em; color:#fff0c5;
+}
+#home-hero .river-launch:hover {background:#6a2e22}
+#home-hero .r28-panorama figcaption {
+  display:block; text-align:left; padding: 4px 0 9px; line-height:1.65;
+}
+#home-hero .river-past { margin:14px 0; border-block:1px solid #c5ccbe; }
+#home-hero .river-past summary {
+  cursor:pointer; min-height:46px; padding:11px 0; color:#275247;
+  font-size:15px; font-weight:600; line-height:24px;
+}
+#home-hero .river-past summary:focus-visible { outline:2px solid #9f4b30;outline-offset:2px; }
+#home-hero .river-past summary small { font-weight:400; margin-left:.8em; color:#53675f; }
+#home-hero .river-folds {display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px 22px;margin:0 0 12px}
+#home-hero .river-folds h3 {
+  margin:0 0 5px; font-size:15px; color:#863f2c; font-family:inherit;
+}
+#home-hero .river-folds .r28-image-links {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px; font-size:15px;
+}
+#home-hero .river-folds .r28-image-links a {
+  display:flex;align-items:center; min-height:40px; color:#214d43; text-decoration:underline;
+  text-underline-offset:.2em;
+}
+#home-hero .river-folds .r28-image-links a:hover { color:#873c27; }
+#home-hero .main39 { margin-top:8px; }
+#home-hero .r28-panorama figcaption { text-align:center; padding:6px 0 0; }
+@media(max-width:960px) {
+  #home-hero .river-folds { grid-template-columns:1fr; gap:12px }
+  #home-hero .river-folds .r28-image-links { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  #home-hero .luo-tools { flex-direction:column;align-items:stretch; gap:5px; padding-top:4px; }
+  #home-hero .luo-tools .luo-views button {flex:1; padding:0 2px}
+  #home-hero .luo-files a {flex:1; padding:0 3px; font-size:14px}
+  #home-hero .luo-files .river-launch {flex:1.65; gap:.35em}
+  #home-hero .r28-panorama figcaption {font-size:13px;text-align:left}
+  #home-hero .river-past {margin:11px 0}
+  #home-hero .river-folds .r28-image-links {grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+  #home-hero .river-folds .r28-image-links a { min-height:44px }
+}
+@media(max-width:360px) {
+  #home-hero .luo-files a {font-size:13px}
+  #home-hero .luo-files .river-launch small {font-size:12px}
+}
