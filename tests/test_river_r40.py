@@ -11,10 +11,15 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import river_r40 as river
 import temples_r41 as temple
+import qinglan_r431 as art
 
 
 def current(path):
     return (river.SITE / path).read_bytes()
+
+
+def restored_temple():
+    return art.restore(json.loads(current('build-info.json')), current)
 
 
 def read(path):
@@ -24,8 +29,8 @@ def read(path):
 class RiverView(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        manifest = json.loads(current('build-info.json'))
-        cls.info, reader = temple.restore(manifest,current) if temple.KEY in manifest else (manifest,current)
+        manifest, reader = restored_temple()
+        cls.info, reader = temple.restore(manifest, reader)
         cls.reader = staticmethod(reader)
 
     def test_art_and_controls(self):
@@ -89,14 +94,15 @@ class RiverView(unittest.TestCase):
 class TempleAtlas(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.info = json.loads(current('build-info.json'))
+        cls.info, reader = restored_temple()
+        cls.reader = staticmethod(reader)
         register = json.loads(current(temple.DIR+'register.json'))
         cls.sites = {r['id']:r for r in register['records']}
 
     def test_rebuild_and_archive(self):
-        report = temple.verify(self.info,current)
+        report = temple.verify(self.info,self.reader)
         self.assertEqual((report['positions'],report['closeups']),(18,6))
-        old,original = temple.restore(self.info,current)
+        old,original = temple.restore(self.info,self.reader)
         self.assertEqual(json.loads(original('release.json'))['current_milestone'],river.TITLE)
         for path,value in old['files_sha256'].items():
             if path not in temple.MUTABLE:
@@ -105,7 +111,7 @@ class TempleAtlas(unittest.TestCase):
         for key in ['new_road_links','new_water_links','new_field_points']:
             self.assertEqual(self.info[temple.KEY][key],0)
         with self.assertRaises(AssertionError):
-            temple.restore(self.info,lambda name:b'-' if name==temple.DIR+'archive/release.json' else current(name))
+            temple.restore(self.info,lambda name:b'-' if name==temple.DIR+'archive/release.json' else self.reader(name))
 
     def test_register_scope(self):
         from collections import Counter
@@ -135,8 +141,41 @@ class TempleAtlas(unittest.TestCase):
         self.assertIn('三池',self.sites['T38']['fact'])
         self.assertNotEqual(self.sites['T41']['key'],self.sites['T42']['key'])
         for entry in ['index.html','v3.0-dual.html']:
-            page = current(entry).decode()
+            page = self.reader(entry).decode()
             self.assertEqual(page.count('class="temple-launch"'),1)
             self.assertIn('./'+temple.FULL,page)
             self.assertIn('./'+temple.WIDE,page)
             self.assertIn('river-r40/index.html#tower',page)
+
+
+class QinglanHomepage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.info = json.loads(current('build-info.json'))
+
+    def test_approved_original_and_previews(self):
+        report = art.verify(self.info, current)
+        self.assertEqual(report['png_sha256'], 'a496dcac08a79eeda3b098a69f89c8ae868c0ee7725d7fafc822fe6347ae139a')
+        release = json.loads(current('release.json'))
+        self.assertEqual(release['current_milestone'], art.TITLE)
+        self.assertEqual(json.loads(current(release['homepage_primary_metadata'])), self.info[art.KEY])
+        for entry in ('index.html', 'v3.0-dual.html'):
+            page = current(entry).decode()
+            self.assertIn(f'src="./{art.FULL}"', page)
+            self.assertIn(f'download="{art.PNG}"', page)
+            self.assertIn('width="1672" height="941"', page)
+            self.assertEqual(page.count(art.SETS), 2)
+            self.assertEqual(page.count(art.CAPTION), 2)
+            self.assertIn('./' + temple.WIDE, page)
+            self.assertIn('./temples-r41/index.html#T01', page)
+
+    def test_preserves_atlas_and_older_entries(self):
+        old, reader = restored_temple()
+        self.assertEqual(json.loads(reader('release.json'))['current_milestone'], temple.TITLE)
+        for path, digest in old['files_sha256'].items():
+            if path not in temple.MUTABLE:
+                self.assertEqual(self.info['files_sha256'][path], digest, path)
+        self.assertEqual(self.info[temple.KEY], old[temple.KEY])
+        for path in (art.FULL, art.DIR + 'archive/index.html'):
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                art.verify(self.info, lambda name: b'corrupt' if name == path else current(name))
