@@ -22,6 +22,13 @@ SOURCES = f'./{SMALL} 960w, ./{MEDIUM} 1280w, ./{FULL} 1672w'
 PNG = '7baeede873fdcb4e9b62486d2ae3385729d9814a494ff5e091ca4d6c0c3cc4b5'
 JPG = '7aa0f749490b25edf375bb36aebbe3f0add6afa9b39d80a3feacf33811cf0775'
 BASE = '175d71189038d6594d0427048d5b93b5496551ed6132bce2367028c3e3d12b3f'
+# The two shared entry points also host the v2.x map. Every dependency
+# on those pages must keep its content-addressed URL across updates.
+JS = (ROOT / 'web' / 'luo-home.js').read_bytes()
+CSS = (ROOT / 'web' / 'luo-home.css').read_bytes()
+SCRIPT = f'_assets/{sha(JS)[:20]}-luo-home.js'
+STYLE = f'_assets/{sha(CSS)[:20]}-luo-home.css'
+ASSETS = {SCRIPT: JS, STYLE: CSS}
 META = dict(version='luo-home-1', art_version=ART, art_full=FULL, art_small=SMALL, art_medium=MEDIUM,
             download=QUICK, primary_view='luo_south', dimensions=[1672, 941],
             approved_png_sha256=PNG, download_sha256=JPG, approved_date='2026-12-17',
@@ -50,9 +57,7 @@ def media():
             size = width, round(image.height * width / image.width)
             image.resize(size, Image.Resampling.LANCZOS).save(stream, 'WEBP', quality=91, method=6)
             files[key] = stream.getvalue()
-    for ext in ('js', 'css'):
-        name = 'luo-home.' + ext
-        files[DIR + name] = (ROOT / 'web' / name).read_bytes()
+    files.update(ASSETS)
     files[DIR + 'art.json'] = encode(META)
     return files
 
@@ -80,8 +85,8 @@ def homepage(raw):
     html = raw.decode()
     script = f'<script src="./{OLD_SCRIPT}" defer></script>'
     assert html.count(script) == 1
-    html = html.replace(script, f'<link rel="stylesheet" href="./{DIR}luo-home.css">'
-                         f'<script src="./{DIR}luo-home.js" defer></script>')
+    html = html.replace(script, f'<link rel="stylesheet" href="./{STYLE}">'
+                         f'<script src="./{SCRIPT}" defer></script>')
     start = html.index('<section id="home-hero"')
     end = html.index('</figure>', start)
     hero = html[start:end]
@@ -105,7 +110,7 @@ def homepage(raw):
 def publication(prior, read):
     assert KEY not in prior and prior[r39.KEY] == r39.metadata()
     hashes = prior['files_sha256'].copy()
-    assert not any(k.startswith(DIR) for k in hashes)
+    assert not any(k.startswith(DIR) or k in ASSETS for k in hashes)
     assert sha(read(META['source_art'])) == BASE
     files = media()
     for k in MUTABLE:
@@ -129,7 +134,7 @@ def restore(info, read):
     assert info[KEY] == META
     raw = {k: read(DIR + 'archive/' + k) for k in MUTABLE}
     prior = {k: v for k, v in info.items() if k != KEY}
-    sums = {k: v for k, v in info['files_sha256'].items() if not k.startswith(DIR)}
+    sums = {k: v for k, v in info['files_sha256'].items() if not k.startswith(DIR) and k not in ASSETS}
     sums.update({k: sha(v) for k, v in raw.items()})
     prior['files_sha256'] = sums
     raw['build-info.json'] = encode(prior)

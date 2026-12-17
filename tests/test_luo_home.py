@@ -40,6 +40,12 @@ class LandingView(unittest.TestCase):
             self.assertEqual(page.count('data-home-primary-image='), 1)
             self.assertIn(home.r39.NAV, page)
             self.assertNotIn(home.OLD_SCRIPT, page)
+            for asset, data in home.ASSETS.items():
+                self.assertTrue(asset.startswith('_assets/' + home.sha(data)[:20] + '-'))
+                self.assertIn('./' + asset, page)
+                self.assertEqual(read(asset), data)
+                self.assertEqual(info['files_sha256'][asset], home.sha(data))
+                self.assertNotIn(asset, prior['files_sha256'])
             self.assertIn('srcset="' + home.SOURCES + '"', page)
             self.assertIn('南城门位置、浮桥两端的上岸处及里坊细节均为推绘', page)
             for key, _, full, small, *_ in home.VIEWS:

@@ -169,7 +169,7 @@ jobs:
           node --check _site/crossings-r39/data.js
           python -m unittest discover -s tests -p 'test_crossings_r39.py' -v
           python tools/luo_home.py
-          node --check _site/luo-home/luo-home.js
+          node --check _site/_assets/*-luo-home.js
           python -m unittest discover -s tests -p 'test_luo_home.py' -v
           python tools/compact_pages.py
       - name: Fetch pinned browser runtime with preinstalled dependencies
