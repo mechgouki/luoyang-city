@@ -10,16 +10,23 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import river_r40 as river
+import temples_r41 as temple
+
+
+def current(path):
+    return (river.SITE / path).read_bytes()
 
 
 def read(path):
-    return (river.SITE / path).read_bytes()
+    return RiverView.reader(path)
 
 
 class RiverView(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.info = json.loads(read('build-info.json'))
+        manifest = json.loads(current('build-info.json'))
+        cls.info, reader = temple.restore(manifest,current) if temple.KEY in manifest else (manifest,current)
+        cls.reader = staticmethod(reader)
 
     def test_art_and_controls(self):
         report = river.verify(self.info, read)
@@ -77,3 +84,59 @@ class RiverView(unittest.TestCase):
         for name in (river.DIR+'archive/index.html',river.FULL,river.SCRIPT):
             with self.assertRaises(AssertionError):
                 river.verify(self.info,lambda k:b'corrupt' if k==name else read(k))
+
+
+class TempleAtlas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.info = json.loads(current('build-info.json'))
+        register = json.loads(current(temple.DIR+'register.json'))
+        cls.sites = {r['id']:r for r in register['records']}
+
+    def test_rebuild_and_archive(self):
+        report = temple.verify(self.info,current)
+        self.assertEqual((report['positions'],report['closeups']),(18,6))
+        old,original = temple.restore(self.info,current)
+        self.assertEqual(json.loads(original('release.json'))['current_milestone'],river.TITLE)
+        for path,value in old['files_sha256'].items():
+            if path not in temple.MUTABLE:
+                self.assertEqual(value,self.info['files_sha256'][path],path)
+        self.assertEqual(self.info['crossings_r39'],old['crossings_r39'])
+        for key in ['new_road_links','new_water_links','new_field_points']:
+            self.assertEqual(self.info[temple.KEY][key],0)
+        with self.assertRaises(AssertionError):
+            temple.restore(self.info,lambda name:b'-' if name==temple.DIR+'archive/release.json' else current(name))
+
+    def test_register_scope(self):
+        from collections import Counter
+        from xml.etree import ElementTree as ET
+        self.assertEqual(list(self.sites),[f'T{n:02}' for n in range(1,87)])
+        rows = self.sites.values()
+        self.assertEqual(Counter(r['period'] for r in rows),{0:30,1:47,2:7,3:2})
+        located = {r['id'] for r in rows if r['frame']}
+        self.assertEqual(len(located),18)
+        self.assertEqual(Counter(self.sites[t]['role'] for t in located),{'图源参照':1,'方位候选':17})
+        self.assertEqual(sum(r['phase']==temple.PHASES[0] and not r['frame'] for r in rows),12)
+        xml = ET.fromstring(current(temple.DIR+'distribution.svg'))
+        self.assertEqual(Counter(el.get('data-link') for el in xml.iter() if el.get('data-link')),Counter(located))
+        for site in rows:
+            self.assertTrue(site['choice'] and site['fact'] and site['ref'])
+            self.assertTrue(set(site['see'])<=set(self.sites))
+            if site['period']:
+                for attr in ('xy','projected','frame','near'):
+                    self.assertIsNone(site[attr])
+        self.assertEqual(len(current(temple.DIR+'temples.csv').decode('utf-8-sig').splitlines()),87)
+
+    def test_phases_and_towers(self):
+        for num,expected in {1:'9',3:'3',4:'5',5:'0',7:'5',13:'3',30:'3',32:'5',34:'0',
+                             38:'工7',41:'5',42:'5',55:'工5',57:'3',63:'5',64:'0',65:'0'}.items():
+            self.assertEqual(self.sites[f'T{num:02}']['tower'],expected)
+        self.assertIn('532',self.sites['T34']['choice'])
+        self.assertIn('三池',self.sites['T38']['fact'])
+        self.assertNotEqual(self.sites['T41']['key'],self.sites['T42']['key'])
+        for entry in ['index.html','v3.0-dual.html']:
+            page = current(entry).decode()
+            self.assertEqual(page.count('class="temple-launch"'),1)
+            self.assertIn('./'+temple.FULL,page)
+            self.assertIn('./'+temple.WIDE,page)
+            self.assertIn('river-r40/index.html#tower',page)

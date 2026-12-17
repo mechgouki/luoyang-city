@@ -19,7 +19,7 @@ def exercise(browser, base, device, out, commit):
         page = context.new_page()
         audit = info.get('core_spatial_r29')
         high = info.get('high_view_r30')
-        active = info.get('river_r40') or info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
+        active = info.get('temples_r41') or info.get('river_r40') or info.get('luo_home') or info.get('crossings_r39') or info.get('route_r38') or info.get('panorama_r37') or high or audit
         r40 = 'river_r40' in info
         art_paths = {active['art_full'], active['art_small']} if active else {v['path'] for v in info['homepage_r27']['assets'].values()}
         if 'luo_home' in info:
@@ -59,7 +59,7 @@ def exercise(browser, base, device, out, commit):
                     fold.locator('summary').click()
                     page.evaluate("scrollTo({top:0,behavior:'instant'})")
                 expect(fold.locator('.river-folds')).to_be_visible()
-                expect(hero.locator('.river-launch')).to_have_attribute('href', './'+active['page']+'#tower')
+                expect(hero.locator('.river-launch')).to_have_attribute('href', './'+info['river_r40']['page']+'#tower')
             if 'panorama_r37' in info:
                 link = page.locator('a[href="./panorama-r37/index.html"]')
                 expect(link).to_have_text('全城精绘')
@@ -143,7 +143,7 @@ def exercise(browser, base, device, out, commit):
                     assert download.failure() is None
                     jpg_hash = hashlib.sha256(Path(download.path()).read_bytes()).hexdigest()
                     assert jpg_hash == active['download_sha256'] == info['files_sha256'][active['download']]
-                for label, view in [('全城鸟瞰', info['crossings_r39']), ('原版近景', audit), ('洛水北望', active)]:
+                for label, view in [('全城鸟瞰', info.get('temples_r41',{}).get('wide',info['crossings_r39'])), ('原版近景', audit), ('洛水北望', active)]:
                     button = hero.get_by_role('button', name=label, exact=True)
                     button.click()
                     expect(button).to_have_attribute('aria-pressed', 'true')
@@ -178,6 +178,10 @@ def exercise(browser, base, device, out, commit):
 
         page.goto(base)
         destinations = {}
+        if 'temples_r41' in info:
+            from browser_temples_r41 import exercise_temples
+            temples_report = exercise_temples(page,base,device,out,info,shots,destinations)
+            expect(hero).to_be_visible()
         if r40:
             from browser_river_r40 import exercise_river
             river_report = exercise_river(page,base,device,out,info,shots,destinations)
@@ -532,6 +536,8 @@ def exercise(browser, base, device, out, commit):
             result['river_r40'] = dict(river_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=jpg_hash)
         elif 'luo_home' in info:
             result['luo_home'] = dict(views=3, primary=active['art_full'], entries=2, downloaded_sha256=jpg_hash)
+        if 'temples_r41' in info:
+            result['temples_r41'] = dict(temples_report,views=3,primary=active['art_full'],entries=2,downloaded_sha256=jpg_hash)
         if 'crossings_r39' in info:
             result['crossings_r39'] = crossings39_report
         if 'route_r38' in info:
