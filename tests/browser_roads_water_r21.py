@@ -96,6 +96,14 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert release_response.ok
             release = release_response.json()
             assert release['source_commit'] == info['source_commit']
+            if 'luo_home' in info:
+                assert release['homepage_primary_view'] == 'luo_south'
+                assert release['homepage_art_revision'] == info['luo_home']['art_version']
+                archive = 'luo-home/archive/release.json'
+                previous = context.request.get(base + archive)
+                assert previous.ok and digest(previous.body()) == hashes[archive]
+                release = previous.json()
+                assert release['source_commit'] == info['source_commit']
             if 'crossings_r39' in info:
                 assert release['homepage_primary_view'] == 'shengshi_high_view'
                 assert release['homepage_art_revision'] == info['crossings_r39']['art_version']
