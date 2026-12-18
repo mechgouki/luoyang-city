@@ -551,6 +551,9 @@ def exercise(browser, base, device, out, commit):
             result['crossings_r39'] = crossings39_report
         if 'route_r38' in info:
             result['route_r38'] = route38_report
+        if 'explore_r44' in info:
+            from browser_explore_r44 import exercise_44
+            result['explore_r44'] = exercise_44(context, base, device, out, info)
         (out / f'{device}.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 
 

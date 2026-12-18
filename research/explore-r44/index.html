@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173e38">
+<title>从洛水到宫城 · 盛时洛阳</title>
+<link rel="stylesheet" href="./atlas.css">
+<script type="module" src="./atlas.js"></script>
+</head>
+<body>
+<header><div class="frame top"><a href="../index.html#home" class="back"><b>洛</b> 盛时洛阳</a>
+<div>北魏　516—528 年 <span>／</span> R44</div>
+<a href="../qinglan-r431/Luoyang-R43.1-Qinglan.png" download>下载《晴岚》</a></div></header>
+<main class="frame">
+<nav id="chapters" aria-label="图集章节"></nav>
+<section id="intro"><div><p id="eyebrow">盛时洛阳　/　城市研究图集</p><h1 id="title">从洛水到宫城</h1></div>
+<nav id="detail" aria-label="本章图版"></nav></section>
+<p id="loading" role="status">正在载入图版与依据…</p>
+<noscript><a href="temples.csv">下载寺院目录</a>　<a href="plots.csv">下载院址表</a>　<a href="gaps.csv">下载净距表</a></noscript>
+<div id="layout" hidden>
+<section class="plate">
+<div id="viewer">
+<div id="pan"><div id="drawing"></div></div>
+<div id="tools" role="group" aria-label="图版工具">
+<button id="less" aria-label="缩小">−</button><button id="size" title="还原比例">100%</button><button id="more" aria-label="放大">＋</button>
+<span></span><button id="names" aria-pressed="true">注记</button><button id="big" aria-pressed="false">大图</button><button id="save">存 SVG</button>
+</div>
+</div>
+<div id="options"></div><div id="legend"></div><div id="measure"></div>
+</section>
+<aside aria-label="读图与依据">
+<p id="summary"></p><div id="facts"></div><div id="claims"></div><div id="sources"></div>
+<nav id="further" aria-label="相关图版"></nav>
+</aside>
+</div>
+<section id="list" hidden>
+<div class="row"><h2>全城寺院目录</h2><strong id="result" aria-live="polite"></strong></div>
+<div class="filter">
+<label>寺名或编号<input type="search" placeholder="例如 平等寺、T34" id="search"></label>
+<label>时段<select id="period"><option value="">全部时段</option><option value="0">时限内有据</option><option value="1">年代未定</option><option value="2">宅在寺先</option><option value="3">仅存名号</option></select></label>
+<label>绘制状态<select id="mode"><option value="">全部记录</option><option value="yes">有院图</option><option value="no">未落位</option><option value="works">始造待考</option></select></label>
+<button id="reset">重置</button>
+</div>
+<nav id="entries" aria-label="分寺记录"></nav>
+</section>
+<details class="guide"><summary>证据等级与读图方法</summary>
+<p>图中采用盛时合成层。具体判断分级，单独的文献记载另标“原文”。同一座寺的塔基、殿名、院界和屋顶可以分别有不同的依据。</p>
+<ul><li><b>A　考古</b>　发掘或勘探所见的遗迹、尺寸。</li>
+<li><b>B　互证</b>　历史文献与考古所见相互支持的关系。</li>
+<li><b>C　方位推定</b>　依据相对次序、距离或既有参照形成的候选位置。</li>
+<li><b>D　类比推绘</b>　供比较的形制、色彩、人物与场景假设。</li></ul>
+<p>有比例尺的图按本项目二维模型读数。北向沿用项目轴，永宁寺院图沿寺轴扶正。地面全图、透视图和首页艺术画各自独立。无尺的关系图不提供量距。图中保留底稿的假设，不新增实测点、桥址或路水连线。</p>
+</details>
+<section class="downloads"><h2>图表与底稿</h2>
+<nav><a href="plots.csv" download>68 处院址表</a><a href="gaps.csv" download>2,278 对净距</a><a href="temples.csv" download>86 条寺院复核</a><a href="study.json" download>研究数据 JSON</a><a href="scene.json" download>B 视角底稿</a><a href="reference.json" download>相机参考</a></nav>
+</section>
+<footer><a href="../index.html#home">← 返回《晴岚》</a>
+<a href="../temples-r41/index.html#map/T01">佛寺分布</a>
+<a href="../crossings-r39/index.html">道路与水系</a>
+<a href="https://github.com/mechgouki/luoyang-city/blob/main/docs/explore-r44.md">研究说明 ↗</a></footer>
+</main>
+</body></html>

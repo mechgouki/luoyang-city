@@ -4,11 +4,11 @@
 仓库：`mechgouki/luoyang-city`；既有研究工作线：**B1—B8**。
 
 <!-- current-state:start -->
-截至 2026-12-17，首页为 **R43.1 洛水北望 · 晴岚**（`river-home-43.1`），研究专题为 **R41 洛阳佛寺建筑复原**（`temples-r41.1`）。时段为 516—528 年，几何封存基线为 v2.4。
+截至 2026-12-18，首页为 **R43.1 洛水北望 · 晴岚**（`river-home-43.1`），研究专题为 **R44.1—R44.6 从洛水到宫城**（`explore-44.1-6`）。时段为 516—528 年，几何封存基线为 v2.4。
 
-[正式首页](https://mechgouki.github.io/luoyang-city/) · [寺院新旧对照](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#compare/T01) · [现行研究入口](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#map/T01) · [交接说明](https://github.com/mechgouki/luoyang-city/blob/main/docs/qinglan-r431.md)
+[正式首页](https://mechgouki.github.io/luoyang-city/) · [寺院新旧对照](https://mechgouki.github.io/luoyang-city/temples-r41/index.html#compare/T01) · [现行研究入口](https://mechgouki.github.io/luoyang-city/explore-r44/index.html#scale) · [交接说明](https://github.com/mechgouki/luoyang-city/blob/main/docs/explore-r44.md)
 
-[当前状态登记](research/current-state.json)分别记录研究、艺术图和首页实现。主分支的构建、部署和正式站验收通过后方可认定发布完成。[上一次发布 `be42525`](https://github.com/mechgouki/luoyang-city/actions/runs/50033673395) · [上一次验收记录](https://github.com/mechgouki/luoyang-city/pull/129#issuecomment-7804524964)
+[当前状态登记](research/current-state.json)分别记录研究、艺术图和首页实现。主分支的构建、部署和正式站验收通过后方可认定发布完成。[上一次发布 `15e2e51`](https://github.com/mechgouki/luoyang-city/actions/runs/50086057607) · [上一次验收记录](https://github.com/mechgouki/luoyang-city/pull/130#issuecomment-7811927356)
 <!-- current-state:end -->
 
 > 盛时图采用 516—528 年河阴之变前的文献合成时层，不是某一年实测地图。文献关系画布的图形大小与显示间距不代表历史测量；来源图坐标、表列尺寸、工作朝向和未定院界分别记录，不能拼接成未经验证的精确遗址边线。

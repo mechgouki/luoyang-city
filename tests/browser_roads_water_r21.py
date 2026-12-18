@@ -96,7 +96,7 @@ def exercise(browser, base, device, output, expected_commit=None):
             assert release_response.ok
             release = release_response.json()
             assert release['source_commit'] == info['source_commit']
-            for key, folder in [('qinglan_r431', 'qinglan-r431'), ('temples_r41', 'temples-r41')]:
+            for key, folder in [('explore_r44', 'explore-r44'), ('qinglan_r431', 'qinglan-r431'), ('temples_r41', 'temples-r41')]:
                 if key not in info:
                     continue
                 stage = info[key]
