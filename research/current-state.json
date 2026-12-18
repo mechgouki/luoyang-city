@@ -1,18 +1,18 @@
 {
   "schema": "luoyang-current-state-v1",
-  "updated_at_beijing": "2026-12-17",
+  "updated_at_beijing": "2026-12-18",
   "target_years": [
     516,
     528
   ],
   "research": {
-    "version": "R41",
-    "implementation_version": "temples-r41.1",
-    "title": "洛阳佛寺建筑复原",
-    "url": "https://mechgouki.github.io/luoyang-city/temples-r41/index.html#map/T01",
-    "publication_status": "verified",
-    "publication_status_label": "R41 全城佛寺已通过正式站验收",
-    "baseline_source_commit": "e7b708d758ff7b747092360e4996753eca22c4f3",
+    "version": "R44.1—R44.6",
+    "implementation_version": "explore-44.1-6",
+    "title": "从洛水到宫城",
+    "url": "https://mechgouki.github.io/luoyang-city/explore-r44/index.html#scale",
+    "publication_status": "check_main_workflow",
+    "publication_status_label": "主分支三项检查和实施 PR 验收记录为准",
+    "baseline_source_commit": "15e2e517896a621b61b320885f0378bd5ae520ea",
     "new_ancient_coordinates": 0,
     "city_wide_metric_registration": false
   },
@@ -29,20 +29,26 @@
     "retained_artwork_revision": "luo-south-41.1",
     "selected_artwork_revision": "luo-south-43.1",
     "selected_artwork_source": "research/qinglan-r431/Luoyang-R43.1-Qinglan.png",
-    "selected_artwork_sha256": "a496dcac08a79eeda3b098a69f89c8ae868c0ee7725d7fafc822fe6347ae139a"
+    "selected_artwork_sha256": "a496dcac08a79eeda3b098a69f89c8ae868c0ee7725d7fafc822fe6347ae139a",
+    "exploration": {
+      "revision": "explore-44.1-6",
+      "default_visible": false,
+      "locations": 8,
+      "changes_artwork": false
+    }
   },
   "geometry_baseline": "v2.4",
   "historical_research_series": "B1—B8",
   "last_verified_release": {
-    "source_commit": "be4252597399acc03d2549b21995e142f7e7623d",
-    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/50033673395",
-    "acceptance_url": "https://github.com/mechgouki/luoyang-city/pull/129#issuecomment-7804524964",
-    "status": "R41 build, deploy, verify-live success",
+    "source_commit": "15e2e517896a621b61b320885f0378bd5ae520ea",
+    "workflow_url": "https://github.com/mechgouki/luoyang-city/actions/runs/50086057607",
+    "acceptance_url": "https://github.com/mechgouki/luoyang-city/pull/130#issuecomment-7811927356",
+    "status": "R43.1 build, deploy, verify-live success",
     "verified_at_beijing": "2026-12-17"
   },
-  "handoff_url": "https://github.com/mechgouki/luoyang-city/blob/main/docs/qinglan-r431.md",
+  "handoff_url": "https://github.com/mechgouki/luoyang-city/blob/main/docs/explore-r44.md",
   "research_log_url": "https://github.com/mechgouki/luoyang-city/issues/47",
-  "meaning": "全城 86 条寺院记录分列年代、建筑依据和推绘。18 条进图，沿用原有几何、街道和水系缺口。",
+  "meaning": "R44 在已确认的《晴岚》上提供可关闭的导览。尺度、宫城、里坊、佛寺、洛水五章独立作图，保留原画、24 组路水断口和未定院址。",
   "homepage_candidate": {
     "revision": "panorama-candidate-v14",
     "status": "needs_revision",
@@ -58,17 +64,28 @@
     "all_attempts_rejected": true
   },
   "research_previous": {
-    "version": "R39",
-    "implementation_version": "crossings-r39.1",
-    "title": "盛时洛阳路水合图",
-    "url": "https://mechgouki.github.io/luoyang-city/crossings-r39/index.html",
+    "version": "R41",
+    "implementation_version": "temples-r41.1",
+    "title": "洛阳佛寺建筑复原",
+    "url": "https://mechgouki.github.io/luoyang-city/temples-r41/index.html#map/T01",
     "publication_status": "verified",
-    "publication_status_label": "24 组断口与 8 处精绘对照可查",
-    "baseline_source_commit": "d49b6819359e3f5a6a3df3a77d77b8291bd7ff43",
+    "publication_status_label": "R41 全城佛寺已通过正式站验收",
+    "baseline_source_commit": "e7b708d758ff7b747092360e4996753eca22c4f3",
     "new_ancient_coordinates": 0,
     "city_wide_metric_registration": false
   },
   "research_history": [
+    {
+      "version": "R41",
+      "implementation_version": "temples-r41.1",
+      "title": "洛阳佛寺建筑复原",
+      "url": "https://mechgouki.github.io/luoyang-city/temples-r41/index.html#map/T01",
+      "publication_status": "verified",
+      "publication_status_label": "R41 全城佛寺已通过正式站验收",
+      "baseline_source_commit": "e7b708d758ff7b747092360e4996753eca22c4f3",
+      "new_ancient_coordinates": 0,
+      "city_wide_metric_registration": false
+    },
     {
       "version": "R39",
       "implementation_version": "crossings-r39.1",
@@ -168,9 +185,9 @@
     "visual_review_file": "research/homepage-yongning-v16-20261128/visual-review.md"
   },
   "next_session": {
-    "handoff_file": "docs/qinglan-r431.md",
-    "handoff_public_url": "https://mechgouki.github.io/luoyang-city/",
-    "first_deliverable": "从分布图回查 18 处图上关系，继续核对 12 条有盛时依据但缺位置的记录。",
+    "handoff_file": "docs/explore-r44.md",
+    "handoff_public_url": "https://mechgouki.github.io/luoyang-city/explore-r44/index.html#scale",
+    "first_deliverable": "按用户后续选择审阅 R44 分图。未授权替换《晴岚》、改用三维渲染或推进毁后图。",
     "start_from": "最新 main、正式站 build-info.json 与发布验收记录",
     "deferred": "G01—G03 仍缺桥岸、渠口及门外末测点的同期证据，G04—G07 的接续另记。T26 乐里道待有独立定位资料后绘制。"
   },

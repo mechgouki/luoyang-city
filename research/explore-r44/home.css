@@ -1,0 +1,12 @@
+#home-hero .walkbar{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 auto 12px;font-family:inherit;line-height:1.35}
+#home-hero .walkbar :is(button,a){font:inherit;font-size:14px;letter-spacing:.06em;color:#244d47;background:#fbf8ee;padding:8px 16px;text-decoration:none;border:1px solid #b0b9aa;border-radius:22px;cursor:pointer}
+#home-hero .walkbar button:before{content:"◎";margin-right:.5em}
+#home-hero .walkbar button[aria-expanded=true],#home-hero .walkbar :is(a,button):hover{background:#204f48;color:#fffaf1}
+#home-hero .r28-panorama{position:relative}
+#walk-marks[hidden],#walk-toggle[hidden]{display:none!important}
+#walk-marks{position:absolute;display:block;z-index:3;padding:0;margin:0;pointer-events:none;background:transparent;border:0}
+#walk-marks svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff2c9;fill:#ab462d;stroke-width:2;filter:drop-shadow(0 1px 2px #392106)}
+#walk-marks path{fill:none;vector-effect:non-scaling-stroke;stroke-width:1.25}
+#home-hero #walk-marks a{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);background:#163b36f5;color:#fffae9;white-space:nowrap;font:600 clamp(12px,1.15vw,17px)/1.25 serif;letter-spacing:.065em;padding:8px clamp(6px,1.2vw,15px);border:1px solid #f8e7b8;border-radius:5px;box-shadow:0 2px 7px #1b150772;text-decoration:none}
+#home-hero #walk-marks a:is(:hover,:focus-visible){background:#973f27;outline:2px solid #fff}
+@media(max-width:550px){#walk-marks circle{r:8px}#home-hero #walk-marks a{padding:7px 5px}#home-hero .walkbar{margin-bottom:8px}}

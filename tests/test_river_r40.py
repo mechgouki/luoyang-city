@@ -12,10 +12,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import river_r40 as river
 import temples_r41 as temple
 import qinglan_r431 as art
+import explore_r44 as explore
+import r44_measure as geometry
 
 
-def current(path):
+def actual(path):
     return (river.SITE / path).read_bytes()
+
+
+previous44, current = explore.restore(json.loads(actual("build-info.json")), actual)
 
 
 def restored_temple():
@@ -179,3 +184,58 @@ class QinglanHomepage(unittest.TestCase):
         for path in (art.FULL, art.DIR + 'archive/index.html'):
             with self.subTest(path=path), self.assertRaises(AssertionError):
                 art.verify(self.info, lambda name: b'corrupt' if name == path else current(name))
+
+
+class Exploration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.info = json.loads(actual('build-info.json'))
+        cls.data = json.loads(actual(explore.DIR+'study.json'))
+
+    def test_stage_and_sealed_art(self):
+        self.assertEqual(explore.verify(self.info, actual)['status'], 'passed')
+        for name, digest in previous44['files_sha256'].items():
+            if name not in explore.MUTABLE:
+                self.assertEqual(digest, self.info['files_sha256'][name], name)
+        for path in [art.FULL, explore.DIR+'archive/index.html', explore.DIR+'gaps.csv']:
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                explore.verify(self.info, lambda k: b'corrupt' if k == path else actual(k))
+        for name in ('index.html', 'v3.0-dual.html'):
+            s = actual(name).decode()
+            self.assertEqual(s.count('id="walk-marks" hidden'), 1)
+            self.assertEqual(s.count('data-home-primary-image='), 1)
+            for key in self.info[explore.KEY]['guide']:
+                self.assertIn('explore-r44/index.html#'+key+'"', s)
+        rel = json.loads(actual('release.json'))
+        self.assertEqual(rel['current_milestone'], explore.TITLE)
+        self.assertEqual(rel['homepage_primary_metadata'], art.DIR+'art.json')
+
+    def test_oriented_boundaries(self):
+        import math
+        a = geometry.rect(0, 0, 2, 2)
+        for x,y,angle,expected in [(5,6,0,5),(2,0,0,0),(1,0,0,-1),(5,0,math.pi/4,4-math.sqrt(2))]:
+            b = geometry.rect(x,y,2,2,angle)
+            self.assertAlmostEqual(geometry.offset(a,b),expected)
+            self.assertAlmostEqual(geometry.offset(b,a),expected)
+        q = self.data
+        self.assertEqual(len({frozenset(p[:2]) for p in q['pairs']}), 2278)
+        self.assertEqual((q['columns'],q['hits'],q['pairs'][0][2]), (285,[],9))
+        self.assertEqual(q['legs'][0][-1], 368.8141)
+        self.assertEqual(q['legs'][-1][-1], 285)
+        self.assertEqual(q['shift'], 113.894)
+        self.assertEqual(len(q['errors']), 12)
+        self.assertLess(max(q['errors'].values()), .1)
+
+    def test_reconciliation(self):
+        import csv
+        rows = {r['id']:r for r in self.data['temples']}
+        self.assertEqual(len(rows), 86)
+        self.assertEqual(sum(r['mapped'] for r in rows.values()),18)
+        self.assertEqual(sum(not r['mapped'] and r['period']==0 for r in rows.values()),12)
+        self.assertFalse(any(r['mapped'] and r['period'] for r in rows.values()))
+        self.assertIn('532',rows['T34']['towerStatus'])
+        self.assertEqual({k for k,r in rows.items() if r['towerStatus']=='始造，完工待考'},{'T38','T55'})
+        self.assertIn('未加庄严',rows['T13']['towerStatus'])
+        for name, count in [('temples',86),('plots',68),('gaps',2278)]:
+            decoded=actual(explore.DIR+name+'.csv').decode('utf-8-sig')
+            self.assertEqual(len(list(csv.reader(io.StringIO(decoded)))), count+1)

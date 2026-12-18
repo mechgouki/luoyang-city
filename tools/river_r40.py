@@ -184,3 +184,5 @@ if __name__=='__main__':
     build_temples()
     from qinglan_r431 import build as build_qinglan
     build_qinglan()
+    from explore_r44 import build as build_explore
+    build_explore()
