@@ -204,6 +204,11 @@ class Exploration(unittest.TestCase):
             s = actual(name).decode()
             self.assertEqual(s.count('id="walk-marks" hidden'), 1)
             self.assertEqual(s.count('data-home-primary-image='), 1)
+            for path, body in explore.DEPENDENCIES.items():
+                self.assertTrue(path.startswith('_assets/'+river.sha(body)[:20]+'-'))
+                self.assertIn('./'+path, s)
+                self.assertEqual(actual(path), body)
+            self.assertNotIn('./explore-r44/home.', s)
             for key in self.info[explore.KEY]['guide']:
                 self.assertIn('explore-r44/index.html#'+key+'"', s)
         rel = json.loads(actual('release.json'))

@@ -13,7 +13,12 @@ DIR = 'explore-r44/'
 TITLE = '盛时洛阳 · 从洛水到宫城 R44'
 BASE = '15e2e517896a621b61b320885f0378bd5ae520ea'
 MUTABLE = prior.prior.MUTABLE
-ASSETS = ['home.js','home.css','index.html','atlas.css','atlas.js','plates.js','scene.json','reference.json']
+HOME_CSS = (SRC/'home.css').read_bytes()
+HOME_JS = (SRC/'home.js').read_bytes()
+STYLE = f'_assets/{sha(HOME_CSS)[:20]}-explore-r44.css'
+SCRIPT = f'_assets/{sha(HOME_JS)[:20]}-explore-r44.js'
+DEPENDENCIES = {STYLE: HOME_CSS, SCRIPT: HOME_JS}
+ASSETS = ['index.html','atlas.css','atlas.js','plates.js','scene.json','reference.json']
 # Coordinates relative to the painted 960 x 540 artwork. Labels have separate
 # positions so the target and the touch area need not obscure one another.
 GUIDE = [
@@ -42,8 +47,8 @@ def landing(raw):
         nonlocal page
         assert page.count(marker)==1, marker
         page=page.replace(marker,new+marker)
-    insert('</head>', '<link rel="stylesheet" href="./explore-r44/home.css">'
-           '<script src="./explore-r44/home.js" defer></script>')
+    insert('</head>', f'<link rel="stylesheet" href="./{STYLE}">'
+           f'<script src="./{SCRIPT}" defer></script>')
     insert('<figure class="r28-panorama">','''<div class="walkbar">
     <button type="button" id="walk-toggle" aria-controls="walk-marks" aria-expanded="false" hidden>画中探索</button>
     <a href="./explore-r44/index.html#scale">全城尺度 ↗</a>
@@ -95,7 +100,7 @@ def records(read, plots):
 
 def publication(info, read):
     assert info[prior.KEY]==prior.metadata() and KEY not in info
-    assert not any(k.startswith(DIR) for k in info['files_sha256'])
+    assert not any(k.startswith(DIR) or k in DEPENDENCIES for k in info['files_sha256'])
     for name,(digest,_) in prior.MEDIA.items():
         assert sha(read(name))==info['files_sha256'][name]==digest
     audit=measure()
@@ -104,6 +109,7 @@ def publication(info, read):
     assert len(q)==68 and len(audit['pairs'])==2278 and audit['pairs'][0][2]>=0
     assert not audit['hits']
     files={DIR+k:(SRC/k).read_bytes() for k in ASSETS}
+    files.update(DEPENDENCIES)
     files[DIR+'previous.json']=encode(dict(sha256=sha(encode(info))))
     files[DIR+'study.json']=encode({**audit,'temples':temples,'meta':metadata()})
     files[DIR+'gaps.csv']=table(['甲','乙','模型院界最短间距_m'],audit['pairs'])
@@ -129,7 +135,7 @@ def restore(info, read):
     assert info[KEY] == metadata()
     old = {k: read(DIR + 'archive/' + k) for k in MUTABLE}
     before = {k: v for k, v in info.items() if k != KEY}
-    hashes = {k: v for k, v in info['files_sha256'].items() if not k.startswith(DIR)}
+    hashes = {k: v for k, v in info['files_sha256'].items() if not k.startswith(DIR) and k not in DEPENDENCIES}
     hashes.update({k: sha(v) for k, v in old.items()})
     before['files_sha256'] = hashes
     old['build-info.json'] = encode(before)
